@@ -8,11 +8,11 @@ def F4(x, y):          # Multiple Choice 4: dy/dx = y - x
 def F5(x, y):          # Multiple Choice 5: dy/dx = y(2 - y)/2
     return y * (2 - y) / 2
 
-def F1(x, y):          # Free Response 1: dy/dx = x(y - 1)
-    return x * (y - 1)
+def F1(x, y):          # Free Response 1: dy/dx = 2(x - 1) sqrt(y)
+    return 2 * (x - 1) * np.sqrt(y)
 
-FRQ1_X = [-1, 0, 1]
-FRQ1_Y = [-1, 0, 1, 2]
+FRQ1_X = [0, 1, 2, 3]
+FRQ1_Y = [0, 1, 4]
 
 
 def frame(ax, xlim, ylim, xticks, yticks, fs=14):
@@ -45,7 +45,7 @@ def mc5():
 
 def frq1(answer=False):
     fig, ax = plt.subplots(figsize=(3.0, 3.6))
-    frame(ax, (-1.6, 1.6), (-1.6, 2.6), range(-1, 2), range(-1, 3), fs=13 if answer else 14)
+    frame(ax, (-0.6, 3.6), (-0.6, 4.6), range(0, 4), FRQ1_Y, fs=13 if answer else 14)
     ax.set_aspect('equal')
     if answer:
         slopefield(ax, F1, FRQ1_X, FRQ1_Y, L=0.55, c=BLUE, lw=1.8)

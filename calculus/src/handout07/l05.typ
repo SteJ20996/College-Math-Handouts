@@ -189,7 +189,7 @@ The equation gives the sign of $display((d y)/(d x))$ and of $display((d^2 y)/(d
   + The solution $f$ of $display((d y)/(d x)) = -display(x/y)$ passes through $(0, 5)$. Does $f$ have a relative maximum or a relative minimum at $x = 0$? Justify.
   + For $display((d y)/(d x)) = x + y - 1$, describe the region where solution curves are increasing and the region where they are concave up.
   + For $display((d y)/(d x)) = y^2 - 1$, for which values of $y$ are solution curves increasing? Find $display((d^2 y)/(d x^2))$ and the values of $y$ where solution curves are concave up.
-  + *AP style.* Let $y = f(x)$ be the particular solution of $display((d y)/(d x)) = x^2 (y - 1)$ with $f(1) = 3$. \
+  + *AP style.* Let $y = f(x)$ be the particular solution of $display((d y)/(d x)) = 5 - x^2 y$ with $f(1) = 2$. \
     (a) Write the tangent line to the graph of $f$ at $x = 1$ and use it to approximate $f(1.2)$. \
     (b) Find $display((d^2 y)/(d x^2))$ in terms of $x$ and $y$. Is the approximation in (a) an overestimate or an underestimate? Justify.
   + *AP style.* Let $y = f(x)$ be the particular solution of $display((d y)/(d x)) = y - x^2$ with $f(2) = 4$. Which statement is true about $f$ at $x = 2$?

@@ -181,7 +181,7 @@ where $v_0$ is the starting velocity and $h_0$ is the starting height. The accel
   + A car's velocity $v(t)$, in ft/s, is differentiable, with $v(t) > 0$ for $0 < t <= 12$ seconds.
     #vtable(([$t$ (seconds)], [$0$], [$2$], [$5$], [$9$], [$12$]), ([$v(t)$ (ft/s)], [$0$], [$18$], [$30$], [$24$], [$12$]))
     (a) Estimate $a(7)$. Include units. (b) Using your estimate, is the car speeding up or slowing down at $t = 7$? (c) Must there be a time with $2 < t < 5$ when $v(t) = 20$ ft/s? Explain.
-  + #calc A particle moves along a line with velocity $v(t) = 3 + 4.1 cos(0.9t)$ m/s. Find $a(4)$. Is the speed increasing or decreasing at $t = 4$? Explain.
+  + #calc A toy train moves along a straight track with velocity $v(t) = 2 sin(0.6t) - 0.5t$ m/s. Find $a(4)$. Is the speed increasing or decreasing at $t = 4$? Explain.
   + A particle has position $s(t) = t^3 - 9t^2 + 15t$ feet for $1 <= t <= 5$ seconds. (a) When is it speeding up, and when slowing down? (b) What is its greatest speed on this interval, and when?
   + An object has height $h(t) = -16t^2 + v_0 t + h_0$ feet, with $v_0 > 0$. Show that its maximum height is $h_0 + display((v_0^2)/64)$ feet.
 ]

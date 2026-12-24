@@ -56,12 +56,12 @@
 
 #frq(2)[
   #calc #h(3pt) A particle moves along the $x$-axis. Its velocity at time $t$ seconds is
-  $ v(t) = ln(t^2 - 3t + 3) "meters per second", quad 0 <= t <= 4. $
-  At time $t = 0$ the particle is at position $x = 1$ meter.
-  + For $0 < t < 4$, find all times at which the particle is moving to the left. Give a reason for your answer.
-  + Find the displacement of the particle and the total distance traveled by the particle from $t = 0$ to $t = 4$.
-  + Find the position of the particle at time $t = 4$.
-  + Find the average velocity of the particle for $0 <= t <= 4$. Is the speed of the particle increasing or decreasing at time $t = 1.8$? Give a reason for your answer.
+  $ v(t) = sqrt(t^3 + 1) - 2t "meters per second", quad 0 <= t <= 5. $
+  At time $t = 0$ the particle is at position $x = 3$ meters.
+  + For $0 < t < 5$, find all times at which the particle is moving to the left. Give a reason for your answer.
+  + Find the displacement of the particle and the total distance traveled by the particle from $t = 0$ to $t = 5$.
+  + Find the position of the particle at time $t = 5$.
+  + Find the average velocity of the particle for $0 <= t <= 5$. Is the speed of the particle increasing or decreasing at time $t = 3$? Give a reason for your answer.
 ]
 
 #frq(3)[

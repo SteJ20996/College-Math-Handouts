@@ -227,7 +227,7 @@ The figure puts the four parts together. The blue solution curve follows the slo
   + A roast cools so that $display((d T)/(d t)) = -0.08(T - 72)$, $T(0) = 200$, with $T$ in °F and $t$ in minutes. Find the rate of change when $T = 122$. Find $display((d^2 T)/(d t^2))$ in terms of $T$, and explain why the roast cools more slowly as time goes on.
   + Let $display((d y)/(d t)) = k(M - y)$ with $k > 0$. Show that $display((d^2 y)/(d t^2)) = -k^2 (M - y)$. Use it to explain why a solution with $y_0 < M$ is concave down, and one with $y_0 > M$ is concave up.
   + #calc A drug enters the blood at $4$ mg per hour, and the body removes $25%$ of the amount present per hour, so $display((d Q)/(d t)) = 4 - 0.25 Q$ with $Q(0) = 0$. Find $Q(t)$, the long-run amount, and the time when $Q$ reaches $90%$ of the long-run amount.
-  + *AP style.* Consider $display((d y)/(d x)) = (3 - y) cos x$, and let $y = f(x)$ be the particular solution with $f(0) = 1$. \
+  + *AP style.* Consider $display((d y)/(d x)) = display((y + 4)/(2x + 1))$, and let $y = f(x)$ be the particular solution with $f(0) = -1$. \
     (a) Write the tangent line at $x = 0$ and approximate $f(0.1)$. \
     (b) Find $display((d^2 y)/(d x^2))$ in terms of $x$ and $y$, and decide whether the estimate in (a) is an overestimate or an underestimate. \
     (c) Find $y = f(x)$ and its domain.

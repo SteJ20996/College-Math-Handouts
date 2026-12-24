@@ -227,11 +227,11 @@ Finally, a number series is sometimes one of the six series *at a particular $x$
     #choices([$-display(4/15)$], [$-display(1/120)$], [$display(2/15)$], [$display(4/15)$])]
   + #block(breakable: false)[*AP style.* What is $display(lim_(x -> 0) (1 - cos(3x))/(x sin x))$?
     #choices([$0$], [$display(3/2)$], [$display(9/2)$], [$9$])]
-  + *AP style.* Let $f(x) = display((1 - cos x)/x^2)$ for $x != 0$ and $f(0) = display(1/2)$. (Example 11.5 found the limit of this function at $0$; now we use its series.)
+  + *AP style.* Let $f(x) = display((x - arctan x)/x^3)$ for $x != 0$ and $f(0) = display(1/3)$. (Check 11.3 found the limit of this function at $0$; now we use its series.)
     \
     (a) Find the first three nonzero terms and the general term of the Maclaurin series for $f$.
     \
-    (b) Use the series to find $f''(0)$. Does $f$ have a relative maximum, a relative minimum, or neither at $x = 0$? Justify your answer.
+    (b) Use the series to show that $x = 0$ is a critical point of $f$. Is it a relative maximum, a relative minimum, or neither? Justify your answer.
     \
-    (c) Use the first two nonzero terms of the series to estimate $display(integral_0^1 f(x) dif x)$. Show that the estimate differs from the true value by less than $display(1/1000)$.
+    (c) Use the first two nonzero terms of the series to estimate $display(integral_0^(1/2) f(x) dif x)$. Show that the estimate differs from the true value by less than $display(1/1000)$.
 ]

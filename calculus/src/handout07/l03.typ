@@ -190,7 +190,7 @@ On the AP exam you are often given a grid of dots and asked to "sketch the slope
   #block(sticky: true)[Grids C and D are for Problems 13 and 14.]
   #grid(columns: (1fr, 50%), column-gutter: 14pt, align: horizon, [
   #set enum(start: 13)
-  + *AP style.* Consider $(d y)/(d x) = x(y - 1)$. (a) On Grid C, sketch the slope field at the twelve points shown. (b) Describe all points in the $x y$-plane where the slopes are positive. (c) Explain why $y = 1$ is a solution of the differential equation.
+  + *AP style.* Consider $(d y)/(d x) = y(x - y)$. (a) On Grid C, sketch the slope field at the twelve points shown. (b) Describe all points in the $x y$-plane where the slopes are positive. (c) Explain why $y = 0$ is a solution of the differential equation.
   ], fig("p03_pcd", width: 100%, caption: [Grids C and D.]))
   #set enum(start: 14)
   + *AP style.* Consider $(d y)/(d x) = -display((2x)/y)$. (a) Where is the slope undefined? (b) On Grid D, sketch the slope field at the nine points shown. (c) Use implicit differentiation to show that every curve $2x^2 + y^2 = C$ satisfies the differential equation.

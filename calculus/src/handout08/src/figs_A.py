@@ -164,16 +164,19 @@ def vpr():
     done(fig, "p02_vpr")
 
 
-# ---------- Example 2.6: v(t) = 2 sin(e^(t/4)) + 1 on [0, 6] ----------
+# ---------- Example 2.6: v(t) = 6 e^(-t^2/9) - 1 on [0, 6] ----------
 def vcalc():
-    v = lambda t: 2 * np.sin(np.exp(t / 4)) + 1
-    fig, ax = plt.subplots(figsize=(2.9, 2.3))
-    axes(ax, (-0.3, 6.7), (-1.4, 3.6), xticks=range(1, 7), yticks=[-1, 1, 2, 3], xlabel="t", ylabel="v")
+    v = lambda t: 6 * np.exp(-t**2 / 9) - 1
+    fig, ax = plt.subplots(figsize=(2.9, 2.5))
+    axes(ax, (-0.3, 6.7), (-1.5, 5.7), xticks=range(1, 7), yticks=[-1, 1, 2, 3, 4, 5], xlabel="t", ylabel="v")
     shade(ax, v, 0, 6)
     curve(ax, v, 0, 6)
-    z = 4 * np.log(7 * np.pi / 6)
+    ax.set_xticklabels(["1", "2", "3", "4", "", ""])   # 5 and 6 go above the axis, clear of the curve
+    for k in (5, 6):
+        ax.text(k, 0.18, str(k), fontsize=10.5, ha="center", va="bottom")
+    z = 3 * np.sqrt(np.log(6))
     closedpt(ax, z, 0, RED)
-    ax.annotate(r"$t \approx 5.196$", xy=(z, 0.06), xytext=(5.35, 1.45), fontsize=10.5, color=RED, ha="center", va="bottom",
+    ax.annotate(r"$t \approx 4.016$", xy=(z, 0.08), xytext=(4.9, 1.9), fontsize=10.5, color=RED, ha="center", va="bottom",
                 arrowprops=dict(arrowstyle="->", color=RED, lw=1.0), zorder=7)
     done(fig, "p02_vcalc")
 

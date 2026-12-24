@@ -51,13 +51,13 @@
 #frq(1)[
   #grid(columns: (1fr, 30%), column-gutter: 16pt, align: (top, horizon),
   [Consider the differential equation
-  $ (d y)/(d x) = x (y - 1). $
+  $ (d y)/(d x) = 2(x - 1) sqrt(y), quad y >= 0. $
   + On the axes provided, sketch a slope field for the given differential equation at the twelve points indicated.
-  + Find $(d^2 y)/(d x^2)$ in terms of $x$ and $y$. Describe all points in the $x y$-plane at which the solution curves are concave up.],
+  + Find $(d^2 y)/(d x^2)$ in terms of $x$ and $y$ for $y > 0$. Explain why every solution curve is concave up wherever $y > 0$.],
   fig("p10_frq1grid", width: 100%, caption: [Dot grid for part (a).]))
   #set enum(start: 3)
-  + Let $y = f(x)$ be the particular solution of the differential equation with the initial condition $f(1) = 0$. Write an equation for the line tangent to the graph of $f$ at $x = 1$, and use it to approximate $f(1.2)$. Is this approximation an overestimate or an underestimate of $f(1.2)$? Give a reason for your answer.
-  + Find $y = f(x)$, the particular solution of the differential equation with $f(1) = 0$.
+  + Let $y = f(x)$ be the particular solution of the differential equation with the initial condition $f(2) = 1$. Write an equation for the line tangent to the graph of $f$ at $x = 2$, and use it to approximate $f(2.2)$. Is this approximation an overestimate or an underestimate of $f(2.2)$? Give a reason for your answer.
+  + Find $y = f(x)$, the particular solution of the differential equation with $f(2) = 1$.
 ]
 
 #frq(2)[

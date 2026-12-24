@@ -48,11 +48,11 @@
 #let frq(n, body) = block(width: 100%, above: 14pt, below: 10pt, breakable: false)[#text(weight: "bold", fill: accent, size: 11.5pt)[Question #n] #v(4pt) #body]
 
 #frq(1)[
-  Consider the curve given by $x y^2 - x^3 y = 6$.
-  + Show that $display((d y)/(d x) = (3x^2 y - y^2)/(2x y - x^3))$.
-  + Find all points on the curve whose $x$-coordinate is $1$, and write an equation of the tangent line at each of them.
-  + Find the $x$-coordinate of each point on the curve where the tangent line is vertical.
-  + Find $display((d^2 y)/(d x^2))$ at the point $(1, 3)$. Near this point, does the curve bend up or down?
+  Consider the curve given by $y^2 + 2x y - 2x^3 = 1$.
+  + Show that $display((d y)/(d x) = (3x^2 - y)/(x + y))$.
+  + Two points on the curve have $x$-coordinate $1$. Find them, and write an equation of the tangent line at each one.
+  + The curve has exactly one point where the tangent line is vertical. Find both coordinates of that point.
+  + Find $display((d^2 y)/(d x^2))$ at the point $(1, 1)$. Near this point, does the curve bend up or down?
 ]
 
 #frq(2)[

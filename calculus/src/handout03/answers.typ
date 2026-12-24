@@ -334,16 +334,16 @@
 
 #set enum(numbering: "(a)", spacing: 0.9em)
 #block(sticky: true, above: 10pt, below: 4pt)[*Question 1*]
-+ Differentiate $x y^2 - x^3 y = 6$ with respect to $x$:
-  $ y^2 + 2x y (d y)/(d x) - 3x^2 y - x^3 (d y)/(d x) = 0. $
-  So $display((2x y - x^3) (d y)/(d x) = 3x^2 y - y^2)$, and $display((d y)/(d x) = (3x^2 y - y^2)/(2x y - x^3))$.
-+ At $x = 1$: $y^2 - y = 6$, so $(y - 3)(y + 2) = 0$ and $y = 3$ or $y = -2$. \
-  At $(1, 3)$: $display((d y)/(d x) = (9 - 9)/(6 - 1) = 0)$. Tangent line: $y = 3$. \
-  At $(1, -2)$: $display((d y)/(d x) = (-6 - 4)/(-4 - 1) = 2)$. Tangent line: $y + 2 = 2(x - 1)$.
-+ Vertical tangent: the bottom is $0$ and the top is not. $2x y - x^3 = x(2y - x^2) = 0$. If $x = 0$, the curve gives $0 = 6$, which is impossible. So $display(y = x^2/2)$. Substitute: $display(x^5/4 - x^5/2 = 6)$, so $x^5 = -24$ and $display(x = -root(5, 24) approx -1.888)$. There the top is $display(3x^4/2 - x^4/4 = 5/4 x^4 != 0)$, so the tangent is vertical.
-+ Differentiate the equation from (a) again:
-  $ 2y y' + 2y y' + 2x (y')^2 + 2x y y'' - 6x y - 3x^2 y' - 3x^2 y' - x^3 y'' = 0. $
-  At $(1, 3)$ with $y' = 0$: $6y'' - 18 - y'' = 0$, so $display(y'' = 18/5)$. This is positive, so near $(1, 3)$ the curve bends up.
++ Differentiate $y^2 + 2x y - 2x^3 = 1$ with respect to $x$:
+  $ 2y (d y)/(d x) + 2y + 2x (d y)/(d x) - 6x^2 = 0. $
+  So $display((2x + 2y) (d y)/(d x) = 6x^2 - 2y)$. Divide by $2$: $display((d y)/(d x) = (3x^2 - y)/(x + y))$.
++ At $x = 1$: $y^2 + 2y - 2 = 1$, so $(y - 1)(y + 3) = 0$ and $y = 1$ or $y = -3$. \
+  At $(1, 1)$: $display((d y)/(d x) = (3 - 1)/(1 + 1) = 1)$. Tangent line: $y - 1 = 1(x - 1)$, that is, $y = x$. \
+  At $(1, -3)$: $display((d y)/(d x) = (3 + 3)/(1 - 3) = -3)$. Tangent line: $y + 3 = -3(x - 1)$.
++ Vertical tangent: the bottom is $0$ and the top is not. $x + y = 0$ gives $y = -x$. Substitute: $x^2 - 2x^2 - 2x^3 = 1$, so $2x^3 + x^2 + 1 = 0$. Try $x = -1$: $-2 + 1 + 1 = 0$, so $(x + 1)(2x^2 - x + 1) = 0$. The quadratic has no real solution, because $(-1)^2 - 4(2)(1) = -7 < 0$. So $x = -1$ and $y = 1$: the point is $(-1, 1)$. There the top is $3 - 1 = 2 != 0$, so the tangent is vertical.
++ Differentiate $(x + y) y' = 3x^2 - y$, which is the equation from (a):
+  $ (1 + y') y' + (x + y) y'' = 6x - y'. $
+  At $(1, 1)$ with $y' = 1$: $2 + 2y'' = 5$, so $display(y'' = 3/2)$. This is positive, so near $(1, 1)$ the curve bends up.
 
 #block(sticky: true, above: 10pt, below: 4pt)[*Question 2*]
 + $h'(1) = f'(g(1)) g'(1) = f'(3) dot (-5) = 6 dot (-5) = -30$.

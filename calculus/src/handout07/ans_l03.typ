@@ -43,10 +43,10 @@
 #ans("10.")[No segment on the $y$-axis ($x = 0$). \ On $y = 2x$ with $x != 0$: $display(y/x) = display((2x)/x) = 2$.]
 #ans("11.")[At $(1, 3)$ the slope is $1 - 3 = -2 < 0$, so the segment must fall. (The student probably swapped $x$ and $y$: $3 - 1 = 2$.)]
 #ans("12.")[$x^2 >= 0$ and $y^2 >= 0$, so the slope is never negative. It is $0$ only when $x = 0$ and $y = 0$: at the origin. Steepest at the four corners $(plus.minus 2, plus.minus 2)$, where the slope is $4 + 4 = 8$.]
-#block(breakable: false)[#ans("13.")[(a) Slopes $x(y - 1)$ (row $y = 2$ on top):
-#vtable(([$y backslash x$], [$-1$], [$0$], [$1$]), ([$2$], [$-1$], [$0$], [$1$]), ([$1$], [$0$], [$0$], [$0$]), ([$0$], [$1$], [$0$], [$-1$]), ([$-1$], [$2$], [$0$], [$-2$]))]]
-#block(below: 7pt)[#fig("p03_a_pc", width: 85%, caption: [Grid C: $(d y)/(d x) = x(y - 1)$.])
-(b) Positive when $x$ and $y - 1$ have the same sign: $x > 0$ and $y > 1$, or $x < 0$ and $y < 1$. \ (c) For $y = 1$: $(d y)/(d x) = 0$, and $x(1 - 1) = 0$ for every $x$. Both sides are $0$, so $y = 1$ is a solution.]
+#block(breakable: false)[#ans("13.")[(a) Slopes $y(x - y)$ (row $y = 1$ on top):
+#vtable(([$y backslash x$], [$0$], [$1$], [$2$], [$3$]), ([$1$], [$-1$], [$0$], [$1$], [$2$]), ([$0$], [$0$], [$0$], [$0$], [$0$]), ([$-1$], [$-1$], [$-2$], [$-3$], [$-4$]))]]
+#block(below: 7pt)[#fig("p03_a_pc", width: 85%, caption: [Grid C: $(d y)/(d x) = y(x - y)$.])
+(b) Positive when $y$ and $x - y$ have the same sign: $y > 0$ and $y < x$, or $y < 0$ and $y > x$. These are the points between the $x$-axis and the line $y = x$. \ (c) For $y = 0$: $(d y)/(d x) = 0$, and $0(x - 0) = 0$ for every $x$. Both sides are $0$, so $y = 0$ is a solution.]
 #ans("14.")[(a) Where $y = 0$ (on the $x$-axis). \ (b) Row $y = 1$: $2$, $0$, $-2$. Row $y = 2$: $1$, $0$, $-1$. \ Row $y = 3$: $display(2/3)$, $0$, $display(-2/3)$ (at $x = -1$, $0$, $1$).
 #fig("p03_a_pd", width: 85%, caption: [Grid D: $(d y)/(d x) = -display((2x)/y)$.])
 (c) Differentiate $2x^2 + y^2 = C$: $4x + 2y display((d y)/(d x)) = 0$, so $display((d y)/(d x)) = display((-4x)/(2y)) = -display((2x)/y)$.]

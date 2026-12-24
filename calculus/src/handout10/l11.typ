@@ -146,11 +146,11 @@ The hardest part of a polar area question is often the limits $alpha$ and $beta$
 On the AP exam, polar area is often a calculator part. Write the integral with its limits, then let the calculator find its value. Use radian mode and give three decimal places.
 
 #example("11.6", [Two calculator areas])[
-  #calc (a) Find the area of the region bounded by $r = theta + sin 2 theta$ and the rays $theta = 0$ and $theta = pi$.
+  #calc (a) Find the area of the region bounded by $r = 4 + theta cos theta$ and the rays $theta = 0$ and $theta = pi$.
   \
   (b) Find the area inside the curve $r = 4 - 2 sin theta$.
 
-  #sol[ (a) $A = display(1/2) integral_0^pi (theta + sin 2 theta)^2 dif theta approx 4.382$.
+  #sol[ (a) $A = display(1/2) integral_0^pi (4 + theta cos theta)^2 dif theta approx 20.109$.
   \
   (b) Here $r >= 4 - 2 = 2 > 0$ for every $theta$, so the curve never reaches the pole, and it is traced once for $0 <= theta <= 2 pi$:
   $ A = 1/2 integral_0^(2 pi) (4 - 2 sin theta)^2 dif theta approx 56.549. $

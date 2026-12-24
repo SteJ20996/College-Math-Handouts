@@ -25,7 +25,7 @@ FIELDS = {
     'p03_c4_3': lambda x, y: x * y,
     'p03_pa': lambda x, y: x + 2 * y,
     'p03_pb': lambda x, y: 2 - y,
-    'p03_pc': lambda x, y: x * (y - 1),
+    'p03_pc': lambda x, y: y * (x - y),
     'p03_pd': lambda x, y: -2 * x / y,
     'p04_ex1': lambda x, y: 1 - y,
     'p04_ex2': lambda x, y: x * y,
@@ -52,7 +52,7 @@ GRIDS = {
     'p03_c4_1': ([-1, 0, 1], [-1, 0, 1]), 'p03_c4_2': ([-1, 0, 1], [0, 1, 2]),
     'p03_c4_3': ([-1, 0, 1, 2], [-1, 0, 1]),
     'p03_pa': ([-1, 0, 1], [-1, 0, 1]), 'p03_pb': ([0, 1, 2], [0, 1, 2, 3]),
-    'p03_pc': ([-1, 0, 1], [-1, 0, 1, 2]), 'p03_pd': ([-1, 0, 1], [1, 2, 3]),
+    'p03_pc': ([0, 1, 2, 3], [-1, 0, 1]), 'p03_pd': ([-1, 0, 1], [1, 2, 3]),
     'p04_ex1': (I2, frange(-1, 3, 1)), 'p04_ex2': (I2, I2),
     'p04_c1_I': (I2, I2), 'p04_c1_II': (I2, I2), 'p04_c1_III': (I2, I2), 'p04_c1_IV': (I2, I2),
     'p04_ex3': (H2, H2), 'p04_c2': (H2, H2),
@@ -236,8 +236,8 @@ def main():
     # Practice 3 grids A, B and C, D (empty)
     panels('p03_pab', ['p03_pa', 'p03_pb'], ['Grid A', 'Grid B'], size=(4.2, 2.9), empty=True,
            width_ratios=[1, 1], fs=14, title_fs=14)
-    panels('p03_pcd', ['p03_pc', 'p03_pd'], ['Grid C', 'Grid D'], size=(4.2, 2.9), empty=True,
-           width_ratios=[1, 1], fs=12, title_fs=12.5)
+    panels('p03_pcd', ['p03_pc', 'p03_pd'], ['Grid C', 'Grid D'], size=(4.6, 2.5), empty=True,
+           width_ratios=[4.2, 3.2], fs=12, title_fs=12.5)
     # Answer figures, Lesson 3
     for k in ['p03_c4_1', 'p03_c4_2', 'p03_c4_3', 'p03_pa', 'p03_pb', 'p03_pc', 'p03_pd']:
         xs, ys = GRIDS[k]

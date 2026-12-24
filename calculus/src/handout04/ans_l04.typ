@@ -36,6 +36,6 @@
 #ans("10.")[$v = -9.8t + 14.7 = 0$ at $t = 1.5$: \ max $h(1.5) = 30.625$ m. \ Ground: $-4.9(t - 4)(t + 1) = 0$, $t = 4$ s. \ $v(4) = -24.5$ m/s: impact speed $24.5$ m/s.]
 #ans("11.")[(a) $v = -32t + 48$. Rising for $0 <= t < 1.5$; falling from $t = 1.5$ until it lands at $t = 5$ (from $-16(t - 5)(t + 2) = 0$). \ (b) $h(1.5) = 196$ ft. \ (c) $v(4) = -80$ ft/s, speed $80$ ft/s. $a = -32 < 0$: speeding up.]
 #ans("12.")[(a) $a(7) approx display((24 - 30)/(9 - 5)) = -1.5$ ft/s#super[2]. \ (b) $v(7) > 0$ and $a(7) < 0$: slowing down. \ (c) Yes. $v$ is differentiable, so it is continuous, and $v(2) = 18 < 20 < 30 = v(5)$, so the Intermediate Value Theorem gives such a time.]
-#ans("13.")[$a(t) = -3.69 sin(0.9t)$, so $a(4) approx 1.633$ m/s#super[2]. $v(4) approx -0.677$ m/s. Opposite signs, so the speed is decreasing.]
+#ans("13.")[$a(t) = 1.2 cos(0.6t) - 0.5$, so $a(4) approx -1.385$ m/s#super[2]. $v(4) approx -0.649$ m/s. Same sign, so the speed is increasing.]
 #ans("14.")[$v = 3(t - 1)(t - 5) < 0$ on $1 < t < 5$ (moving left), and $a = 6(t - 3)$. \ (a) Speeding up for $1 < t < 3$; slowing down for $3 < t < 5$. \ (b) $v$ is lowest at $t = 3$: $v(3) = -12$. Greatest speed $12$ ft/s at $t = 3$.]
 #ans("15.")[$v = -32t + v_0 = 0$ at $t = display(v_0/32)$. Then \ $-16 (display(v_0/32))^2 = display(-(v_0^2)/64)$ and $v_0 dot display(v_0/32) = display((v_0^2)/32)$, \ so the maximum height is \ $h_0 - display((v_0^2)/64) + display((v_0^2)/32) = h_0 + display((v_0^2)/64)$ feet.]

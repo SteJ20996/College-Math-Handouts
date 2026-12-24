@@ -44,10 +44,10 @@
 + $s = x - 3 cos(display(x/2))$, the diameter. Radius $display(s/2)$, so $A(x) = display(pi/8) s^2$. \ $V = display(pi/8) integral_A^pi (x - 3 cos(display(x/2)))^2 dif x$ \ $approx 1.644$ #box[cubic units]. #pts[1~pt: area of a cross section; 1~pt: integral; 1~pt: answer]
 
 #block(sticky: true, above: 10pt, below: 4pt)[*Question 2*]
-+ $v(t) < 0$ when $t^2 - 3t + 3 < 1$, that is, $t^2 - 3t + 2 < 0$, or $(t - 1)(t - 2) < 0$. The particle moves left for $1 < t < 2$, because $v(t) < 0$ there. #pts[1~pt: interval; 1~pt: reason]
-+ Displacement $= integral_0^4 v(t) dif t approx 2.470$ #box[meters]. \ Distance $= integral_0^4 abs(v(t)) dif t approx 2.842$ #box[meters]. #pts[1~pt: displacement; 1~pt: distance integral; 1~pt: answer]
-+ $x(4) = 1 + integral_0^4 v(t) dif t$ \ $approx 1 + 2.470 = 3.470$ #box[meters]. #pts[1~pt: uses $x(0) = 1$ with the integral; 1~pt: answer]
-+ Average velocity $= display(1/4) integral_0^4 v(t) dif t approx 0.617$ \ #box[meters per second]. \ $v(1.8) = ln 0.84 approx -0.174 < 0$ and \ $a(t) = v'(t) = display((2t - 3)/(t^2 - 3t + 3))$, so \ $a(1.8) = display(0.6/0.84) approx 0.714 > 0$. \ Velocity and acceleration have opposite signs, so the speed is decreasing. #pts[1~pt: average velocity; 1~pt: speed decreasing with reason]
++ $v(t) = 0$ at $t approx 0.537$ and $t approx 3.935$. \ The particle moves left for $0.537 < t < 3.935$, because $v(t) < 0$ there. #pts[1~pt: interval; 1~pt: reason]
++ Displacement $= integral_0^5 v(t) dif t approx -1.404$ #box[meters]. \ Distance $= integral_0^5 abs(v(t)) dif t approx 3.152$ #box[meters]. #pts[1~pt: displacement; 1~pt: distance integral; 1~pt: answer]
++ $x(5) = 3 + integral_0^5 v(t) dif t$ \ $approx 3 - 1.404 = 1.596$ #box[meters]. #pts[1~pt: uses $x(0) = 3$ with the integral; 1~pt: answer]
++ Average velocity $= display(1/5) integral_0^5 v(t) dif t approx -0.281$ \ #box[meters per second]. \ $v(3) = sqrt(28) - 6 approx -0.708 < 0$ and \ $a(t) = v'(t) = display((3t^2)/(2 sqrt(t^3 + 1))) - 2$, so \ $a(3) = display(27/(2 sqrt(28))) - 2 approx 0.551 > 0$. \ Velocity and acceleration have opposite signs, so the speed is decreasing. #pts[1~pt: average velocity; 1~pt: speed decreasing with reason]
 
 #block(sticky: true, above: 10pt, below: 4pt)[*Question 3*]
 + $integral_0^8 E(t) dif t approx display(2 dot (30.0 + 38.4)/2) + display(1 dot (38.4 + 40.0)/2)$ \ $+ display(2 dot (40.0 + 36.0)/2) + display(3 dot (36.0 + 22.4)/2)$ \ $= 68.4 + 39.2 + 76.0 + 87.6 = 271.2$ #box[gallons]. \ $integral_0^8 E(t) dif t$ is the total number of gallons of water that flowed into the tank from $t = 0$ to $t = 8$ hours. #pts[1~pt: trapezoidal sum; 1~pt: meaning with units]

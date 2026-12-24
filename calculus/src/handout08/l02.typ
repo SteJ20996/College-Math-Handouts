@@ -162,24 +162,24 @@ On calculator questions the velocity is often a formula you cannot integrate by 
 #example("2.6", [An AP-style particle question])[
   #grid(columns: (1fr, 36%), column-gutter: 14pt, align: horizon, [
   #set par(justify: false)
-  #calc A particle moves along the $x$-axis with velocity $v(t) = 2 sin(e^(t/4)) + 1$ for $0 <= t <= 6$ ($t$ in seconds, $v$ in m/s). Its position at $t = 0$ is $x(0) = -2$ m.
+  #calc A test cart moves along a straight track with velocity $v(t) = 6 e^(-t^2/9) - 1$ for $0 <= t <= 6$ ($t$ in seconds, $v$ in m/s). Its position at $t = 0$ is $x(0) = -4$ m.
   \
-  (a) At what time does the particle change direction?
+  (a) At what time does the cart change direction?
   \
-  (b) Find the position of the particle at $t = 6$.
+  (b) Find the position of the cart at $t = 6$.
   \
   (c) Find the total distance traveled on $[0, 6]$.
   \
-  (d) Is the particle speeding up or slowing down at $t = 5.5$? Explain.
+  (d) Is the cart speeding up or slowing down at $t = 5$? Explain.
   ], fig("p02_vcalc", width: 100%, caption: [The graph of $v$ on $[0, 6]$.]))
 
-  #sol[ (a) Solve $v(t) = 0$ on the calculator: $t approx 5.196$. The graph shows that $v$ changes from positive to negative there, so the particle changes direction at $t approx 5.196$ seconds.
+  #sol[ (a) Solve $v(t) = 0$ on the calculator: $t approx 4.016$. The graph shows that $v$ changes from positive to negative there, so the cart changes direction at $t approx 4.016$ seconds.
   \
-  (b) $x(6) = -2 + integral_0^6 v(t) dif t approx -2 + 11.69628 approx 9.696$ m.
+  (b) $x(6) = -4 + integral_0^6 v(t) dif t approx -4 + 9.87747 approx 5.877$ m.
   \
-  (c) Total distance $= integral_0^6 abs(v(t)) dif t approx 12.573$ m.
+  (c) Total distance $= integral_0^6 abs(v(t)) dif t approx 12.134$ m.
   \
-  (d) $v(5.5) approx -0.453 < 0$ and $a(5.5) = v'(5.5) approx -1.359 < 0$ (use the calculator's numerical derivative). Velocity and acceleration have the same sign, so the particle is speeding up.]
+  (d) $v(5) approx -0.627 < 0$ and $a(5) = v'(5) approx -0.415 < 0$ (use the calculator's numerical derivative). Velocity and acceleration have the same sign, so the cart is speeding up.]
 ]
 
 #check("2.4")[

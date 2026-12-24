@@ -210,5 +210,5 @@ On the AP exam, a free-response question often asks about a polar curve in sever
   + #block(breakable: false)[*AP style.* For the polar curve $r = 2 + 3 cos theta$, what is the value of $display((dif y)/(dif x))$ at $theta = display(pi/2)$?
     #choices([$-3$], [$-display(3/2)$], [$display(2/3)$], [$display(3/2)$])]
   + *AP style.* A polar curve $r = f(theta)$ has $f(2) = -1.5$ and $f'(2) = 0.8$. At $theta = 2$, is the curve moving toward or away from the origin? Explain. At what rate is the distance from the origin changing?
-  + #calc *AP style.* Consider the curve $r = theta + sin 2 theta$ for $0 <= theta <= pi$. (a) Find $display((dif y)/(dif x))$ at $theta = 1$. (b) At $theta = 2$, is the curve moving toward or away from the origin? Explain. (c) At $theta = 2$, is the point moving up or down? Explain.
+  + #calc *AP style.* Consider the curve $r = 4 + theta cos theta$ for $0 <= theta <= pi$. (a) Find $display((dif y)/(dif x))$ at $theta = 1$. (b) At $theta = 2$, is the curve moving toward or away from the origin? Explain. (c) At $theta = 2$, is the point moving up or down? Explain.
 ]

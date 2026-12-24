@@ -79,7 +79,7 @@ For an absolute value, look at the sign of the inside *at the initial point*. A 
   Solve each initial value problem. Say which sign you chose and why.
   + $display((d y)/(d x) = x/y)$, $y(0) = 4$.
   + $display((d y)/(d x) = -x/y)$, $y(0) = -2$.
-  + $display((d y)/(d x) = 3x^2 (y - 1))$, $y(0) = 4$.
+  + $display((d y)/(d x) = (2x (y + 3))/(x^2 + 1))$, $y(0) = 1$.
   + $display((d y)/(d x) = (y + 2) cos x)$, $y(0) = -5$.
 ]
 
@@ -137,19 +137,19 @@ The dashed piece in the figure, for $x > 1$, also satisfies $y' = y^2$, but it i
 On the AP exam, a separable initial value problem is usually one part of a free-response question, worth about $5$ points. Here is a complete solution, with the work that earns each point.
 
 #example("7.6", [AP style, with the scoring])[
-  Let $y = f(x)$ be the particular solution to $display((d y)/(d x) = (y - 1)^2 cos(pi x))$ with $f(1) = 0$. Find $y = f(x)$.
+  Let $y = f(x)$ be the particular solution to $display((d y)/(d x) = (y + 2)^2 e^(-3x))$ with $f(0) = -1$. Find $y = f(x)$.
 
   #sol[
   *Point 1: separate the variables.*
-  $ 1/(y - 1)^2 dif y = cos(pi x) dif x $
-  *Points 2 and 3: one antiderivative on each side.* With $u = y - 1$ on the left and $u = pi x$ on the right (Handout 6):
-  $ integral (y - 1)^(-2) dif y = integral cos(pi x) dif x quad => quad -1/(y - 1) = 1/pi sin(pi x) + C. $
-  *Point 4: the constant of integration and the initial condition.* Put in $x = 1$, $y = 0$: $display(-1/(0 - 1)) = 1$ and $sin pi = 0$, so $1 = 0 + C$ and $C = 1$.
+  $ 1/(y + 2)^2 dif y = e^(-3x) dif x $
+  *Points 2 and 3: one antiderivative on each side.* With $u = y + 2$ on the left and $u = -3x$ on the right (Handout 6):
+  $ integral (y + 2)^(-2) dif y = integral e^(-3x) dif x quad => quad -1/(y + 2) = -1/3 e^(-3x) + C. $
+  *Point 4: the constant of integration and the initial condition.* Put in $x = 0$, $y = -1$: $display(-1/(-1 + 2)) = -1$ and $e^0 = 1$, so $-1 = display(-1/3) + C$ and $C = display(-2/3)$.
   \
   *Point 5: solve for $y$.*
-  $ -1/(y - 1) = (sin(pi x))/pi + 1 = (pi + sin(pi x))/pi quad => quad y - 1 = -pi/(pi + sin(pi x)), $
-  $ f(x) = 1 - pi/(pi + sin(pi x)). $
-  *Check:* $f(1) = 1 - display(pi/pi) = 0$. #sym.checkmark Since $sin(pi x) >= -1$, the bottom is at least $pi - 1 > 0$, so $f$ is defined for every $x$.]
+  $ -1/(y + 2) = -1/3 e^(-3x) - 2/3 = -(e^(-3x) + 2)/3 quad => quad y + 2 = 3/(e^(-3x) + 2), $
+  $ f(x) = 3/(e^(-3x) + 2) - 2. $
+  *Check:* $f(0) = display(3/(1 + 2)) - 2 = -1$. #sym.checkmark Since $e^(-3x) > 0$, the bottom is always greater than $2$, so $f$ is defined for every $x$.]
 ]
 
 #tipbox(title: "How a separation problem is scored")[
@@ -216,8 +216,8 @@ The same steps work with any antiderivatives from Handout 6. Two patterns come u
   ])
   #set enum(start: 12)
   + A student solved $display((d y)/(d x) = 2x y)$, $y(0) = 4$, like this: "$ln abs(y) = x^2$, so $abs(y) = e^(x^2) + C$. Then $4 = 1 + C$, so $y = e^(x^2) + 3$." Find the mistakes and give the correct particular solution. Check that $y = e^(x^2) + 3$ does not satisfy the equation.
-  + #block(breakable: false)[*AP style.* If $display((d y)/(d x) = y sec^2 x)$ and $y = 5$ when $x = 0$, then $y =$
-    #choices([$e^(tan x) + 4$], [$e^(tan x) + 5$], [$5 e^(tan x)$], [$tan x + 5$])]
+  + #block(breakable: false)[*AP style.* If $display((d y)/(d x) = y/(1 + x^2))$ and $y = 3$ when $x = 0$, then $y =$
+    #choices([$e^(arctan x) + 2$], [$e^(arctan x) + 3$], [$3 e^(arctan x)$], [$arctan x + 3$])]
   + *AP style.* Let $y = f(x)$ be the particular solution to $display((d y)/(d x) = e^y (2x - 1))$ with $f(1) = 0$. \
     (a) Write an equation of the tangent line to the graph of $f$ at $x = 1$, and use it to approximate $f(1.2)$. \
     (b) Find $y = f(x)$ by separation of variables. \
