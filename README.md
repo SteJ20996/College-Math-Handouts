@@ -8,6 +8,16 @@ Handouts for three college-level math courses, written for students who are new 
 | [statistics/](statistics/) | Statistics (AP Statistics scope) | 10 handouts, 3 exams with answers |
 | [linear-algebra/](linear-algebra/) | Introductory Linear Algebra | 8 handouts, 3 exams with answer keys |
 
+## Source files
+
+Each subject folder has a `src/` folder with the source for every handout and exam, one subfolder each. Each `src/README.md` lists the requirements and full build steps.
+
+| Subject | Written in | Source | How to build one handout |
+|---|---|---|---|
+| Calculus | Typst (figures: Python/matplotlib SVG) | [calculus/src/](calculus/src/README.md) | From `calculus/src/`: `python handout01/src/render.py` |
+| Statistics | Python (ReportLab, matplotlib) | [statistics/src/](statistics/src/README.md) | In one folder: `python3 figures.py` then `python3 build.py` |
+| Linear Algebra | LaTeX (figures: Python/matplotlib) | [linear-algebra/src/](linear-algebra/src/README.md) | In one folder: `mkdir -p fig`, `python3 figs.py`, then `latexmk -pdf main.tex` |
+
 ## Calculus
 
 | No. | Course | Title | Pages |
