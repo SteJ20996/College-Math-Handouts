@@ -40,6 +40,12 @@ def rng_range(lo, hi, w):
     return lambda s: len(s) == w and lo <= int(s) <= hi
 
 
+# Problem 4.4: 24 weekly estimates of p = 0.35. Weeks 1-8: 20 students met on campus at 9 p.m.; weeks 9-16: 80
+# such students (among them the proportion is 0.56); weeks 17-24: an SRS of 80 students.
+_w = np.random.default_rng(4192)
+WEEKLY = np.concatenate([_w.binomial(20, 0.56, 8) / 20, _w.binomial(80, 0.56, 8) / 80, _w.binomial(80, 0.35, 8) / 80])
+
+
 if __name__ == "__main__":
     for n in LINES:
         print(n, line_groups(n))

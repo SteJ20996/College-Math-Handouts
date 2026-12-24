@@ -452,14 +452,14 @@ def part4():
                 "school then uses the same method with 2,000 students.",
          ["How does the variability of $\\hat{p}$ change?",
           "If the original method had bias from undercoverage, does the larger sample remove it? Explain."]),
-        ("4.4", "Four sampling methods were each used many times to estimate a population proportion $p$ = 0.30. "
-                "Figure [[f_cp43]] shows the results.", [], [
-            figure(F("cp43"), "Sample proportions from four methods for Problem 4.4. The dashed line is p = 0.30.",
-                   width=TEXT_W * 0.98, key="f_cp43"),
-            RP("(a)&nbsp;&nbsp;Which method has low bias and low variability?", part),
-            RP("(b)&nbsp;&nbsp;Which methods are biased? In which direction?", part),
-            RP("(c)&nbsp;&nbsp;Methods A and C have low bias. What is the most likely reason that Method A has more "
-               "variability?", part)]),
+        ("4.4", "College records show that a proportion $p$ = 0.35 of all students live on campus. To practice sampling, "
+                "a class estimated $p$ once a week for 24 weeks. The class changed its method in week 9 and again in "
+                "week 17. Figure [[f_cp43]] shows the three methods and the results.", [], [
+            figure(F("cp43"), "Weekly estimates of p from three sampling methods. The dashed line is p = 0.35.",
+                   width=TEXT_W * 0.94, key="f_cp43"),
+            RP("(a)&nbsp;&nbsp;What did the change in week 9 improve? What problem did it not fix?", part),
+            RP("(b)&nbsp;&nbsp;Why do you think the estimates in weeks 1 to 16 are too high?", part),
+            RP("(c)&nbsp;&nbsp;How did the change in week 17 affect the bias and the variability?", part)]),
         ("4.5", "During the week of final exams, a school emails a survey about stress to a random sample of 300 "
                 "students. Only 54 students answer.",
          ["What percent of the chosen students responded?",

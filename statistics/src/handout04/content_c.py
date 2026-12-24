@@ -209,9 +209,10 @@ def answers():
     A("4.3", f"(a) The variability {kp('decreases')}: values of $\\hat{{p}}$ from samples of 2,000 will be closer "
              f"together and closer to the center. (b) <b>No.</b> {kp('A larger sample does not reduce bias')}. The "
              "same students are still missing from the list, so the estimate is still pushed in the same direction.")
-    A("4.4", "(a) <b>Method C</b>: centered at 0.30 with little spread. (b) <b>Method B</b> is biased low (its values "
-             "are centered near 0.22, below 0.30). <b>Method D</b> is biased high (centered near 0.38). (c) Method A "
-             f"most likely uses {kp('smaller samples')}; smaller random samples have more sampling variability.")
+    A("4.4", f"(a) The estimates became {kp('less variable')} (larger samples). The {kp('bias')} stayed: they are still "
+             "centered near 0.56. (b) Students who live on campus are more likely to be there at night, so they are "
+             f"asked too often. (c) The SRS {kp('removed the bias')}: the center is now near 0.35. The variability is "
+             "about the same (still 80 students).")
     A("4.5", "(a) $\\dfrac{54}{300} = 0.18$, so <b>18%</b>. (b) "
              f"{kp('Nonresponse')}. Students who are very stressed during finals may be too busy to answer, or "
              "students with strong feelings about stress may be more likely to answer. Either way, the 54 students who "

@@ -272,23 +272,26 @@ def sample_size():
 
 
 def cp43():
-    rng = np.random.default_rng(31)
-    true = 0.30
-    cases = [("Method A", 0.30, 40), ("Method B", 0.22, 700), ("Method C", 0.30, 700), ("Method D", 0.38, 40)]
-    fig, axs = plt.subplots(1, 4, figsize=(7.6, 1.75), sharex=True)
-    for ax, (t, p, n) in zip(axs.flat, cases):
-        v = rng.binomial(n, p, 70) / n
-        top = dotstack(ax, v, ms=2.4)
-        ax.axvline(true, color=ORANGE, lw=1.4, ls="--")
-        ax.set_title(t, fontsize=8.8)
-        ax.set_yticks([])
-        ax.spines["left"].set_visible(False)
-        ax.set_ylim(0, max(top, 10) + 2)
-        ax.set_xlim(0.05, 0.6)
-        ax.set_xticks([0.1, 0.2, 0.3, 0.4, 0.5])
-        ax.tick_params(labelsize=7.2)
-        ax.set_xlabel("sample proportion $\\hat{p}$", fontsize=7.6)
-    fig.tight_layout(w_pad=1.0)
+    from data4 import WEEKLY
+    fig, ax = plt.subplots(figsize=(7.6, 2.05))
+    stages = [(1, "20 students met on\ncampus at 9 p.m.", BLUE, "o"), (9, "80 students met on\ncampus at 9 p.m.", GREEN, "s"),
+              (17, "SRS of 80 students from\nthe college's list", NAVY, "D")]
+    for start, lab, col, mk in stages:
+        x = np.arange(start, start + 8)
+        ax.plot(x, WEEKLY[start - 1:start + 7], mk, ms=4.6, color=col, mec="none")
+        ax.text(start + 3.5, 1.0, lab, ha="center", va="top", fontsize=8, color=col, linespacing=1.15)
+    for x in (8.5, 16.5):
+        ax.axvline(x, color="#999999", lw=0.8)
+    ax.axhline(0.35, color=ORANGE, lw=1.4, ls="--")
+    ax.text(24.7, 0.355, "p = 0.35", color=ORANGE, fontsize=8, va="center", ha="left")
+    ax.set_xlim(0.3, 24.6)
+    ax.set_ylim(0.15, 1.02)
+    ax.set_yticks([0.2, 0.4, 0.6, 0.8])
+    ax.set_xticks([1, 4, 8, 9, 12, 16, 17, 20, 24])
+    ax.tick_params(labelsize=7.6)
+    ax.set_xlabel("week", fontsize=8)
+    ax.set_ylabel("estimate $\\hat{p}$", fontsize=8)
+    fig.tight_layout()
     return save(fig, "cp43")
 
 
