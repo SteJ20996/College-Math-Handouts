@@ -157,20 +157,19 @@ An AP free-response question on differential equations usually combines four ski
   + Find $y = f(x)$, and state its domain.
 ]
 
-#grid(columns: (1fr, 34%), column-gutter: 16pt, align: horizon, [
+#grid(columns: (1fr, 29%), column-gutter: 16pt, align: horizon, [
 #example("9.7", [Parts (a) and (b)])[
   #set par(justify: false)
   #sol[ (a) Compute $(1 - x) y^2$ at each point. Every point with $y = 0$ has slope $0$, and so does every point with $x = 1$. At $(0, plus.minus 1)$ the slope is $1$, and at $(-1, plus.minus 1)$ it is $2$. Draw a short segment with that slope at each dot (figure).
   \
-  (b) At $(0, 2)$: $lr((d y)/(d x)|)_((0, 2)) = (1 - 0)(2)^2 = 4$. The tangent line is $y = 2 + 4x$, so
-  $ f(0.1) approx 2 + 4(0.1) = 2.4. $]
+  (b) At $(0, 2)$: $lr((d y)/(d x)|)_((0, 2)) = (1 - 0)(2)^2 = 4$. The tangent line is $y = 2 + 4x$, so $f(0.1) approx 2 + 4(0.1) = 2.4$.]
 ]
-], fig("p09_frq9", width: 100%, caption: [Part (a): the slope field at the nine points.]))
+], fig("p09_frq9", width: 92%, caption: [Part (a): the slope field at the nine points.]))
 
 #example("9.8", [Parts (c) and (d)])[
   #sol[ (c) Differentiate $(1 - x) y^2$ with the product rule. The derivative of $y^2$ is $2y display((d y)/(d x))$ (implicit differentiation):
-  $ (d^2 y)/(d x^2) = -y^2 + (1 - x) dot 2y (d y)/(d x) = -y^2 + 2(1 - x)^2 y^3, $
-  after replacing $display((d y)/(d x))$ by $(1 - x) y^2$. At $(0, 2)$: $-4 + 2(1)(8) = 12 > 0$. The graph of $f$ is concave up at $x = 0$, so the tangent line lies below the curve near $x = 0$, and $2.4$ is an *underestimate*.
+  $ (d^2 y)/(d x^2) = -y^2 + (1 - x) dot 2y (d y)/(d x) = -y^2 + 2(1 - x)^2 y^3 = y^2 (2(1 - x)^2 y - 1), $
+  after replacing $display((d y)/(d x))$ by $(1 - x) y^2$. On $[0, 0.1]$ this slope is positive, so $y >= 2$ and $2(1 - x)^2 y >= 2(0.9)^2 (2) = 3.24 > 1$. So $f''(x) > 0$: the graph of $f$ is concave up on $[0, 0.1]$, the tangent line lies below the curve there, and $2.4$ is an *underestimate*.
   \
   (d) Separate and integrate:
   $ integral 1/y^2 dif y = integral (1 - x) dif x quad => quad -1/y = x - x^2/2 + C. $
@@ -184,7 +183,7 @@ An AP free-response question on differential equations usually combines four ski
   #set par(justify: false)
   - (a) Slopes at all nine points, with zero slopes drawn flat.
   - (b) The slope $4$ and the tangent line, then the estimate $2.4$.
-  - (c) The product rule *and* the chain rule step $2y display((d y)/(d x))$; then a reason: "concave up, so the tangent line is below the curve."
+  - (c) The product rule *and* the chain rule step $2y display((d y)/(d x))$; then a reason: "concave up on $[0, 0.1]$, so the tangent line is below the curve."
   - (d) Separate, antidifferentiate, include $+ C$, use $f(0) = 2$, solve for $y$, and state the domain. An answer with no constant of integration can earn only the separation and antiderivative points on (d).
 ]
 The figure puts the four parts together. The blue solution curve follows the slope segments. The red tangent line at $(0, 2)$ lies below the curve, as part (c) said. As $x -> 1$ the curve rises without bound, so it never reaches the dashed line $x = 1$. That is why the domain stops at $x < 1$.
@@ -204,7 +203,7 @@ The figure puts the four parts together. The blue solution curve follows the slo
   - *Forgetting the room.* The solution is $T = A + (T_0 - A) e^(-k t)$, not $T = T_0 e^(-k t)$. The second formula cools the coffee all the way down to $0$°F.
   - *A missing minus sign.* With $u = M - y$ we get $dif u = -dif y$, so $integral display(1/(M - y)) dif y = -ln abs(M - y) + C$.
   - *The wrong long-run value.* Solutions of $k(M - y)$ models approach $M$, not $0$.
-  - *Concavity without substitution.* When you differentiate $display((d y)/(d x))$, the derivative of any $y$ brings a factor $display((d y)/(d x))$, which must then be replaced by the equation. Then use the sign of $display((d^2 y)/(d x^2))$ at the point of tangency: concave up means an underestimate.
+  - *Concavity without substitution.* When you differentiate $display((d y)/(d x))$, the derivative of any $y$ brings a factor $display((d y)/(d x))$, which must then be replaced by the equation. Then use the sign of $display((d^2 y)/(d x^2))$ on the whole interval between the two $x$-values: concave up means an underestimate.
   - *A domain that is not one interval.* The domain of a particular solution is one open interval that contains the initial $x$, such as $x < 1$, not "all $x != 1$."
 ]
 

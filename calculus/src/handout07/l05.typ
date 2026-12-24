@@ -76,26 +76,26 @@ To learn about concavity we need $display((d^2 y)/(d x^2))$. We do not have a fo
 
 == Concavity: overestimate or underestimate?
 
-The sign of $display((d^2 y)/(d x^2))$ at the point tells how the curve bends there (Handout 5).
+The sign of $display((d^2 y)/(d x^2))$ on an interval tells how the curve bends there (Handout 5). Look at the *whole interval* between the point of tangency and the $x$-value you want, not only at the point.
 
 #grid(columns: (1fr, 34%), column-gutter: 16pt, align: horizon, [
 #set par(justify: false)
-- If $display((d^2 y)/(d x^2)) > 0$, the curve is *concave up*. It bends upward away from its tangent line, so near the point the curve lies *above* the tangent line. The tangent line value is too small: an *underestimate*.
-- If $display((d^2 y)/(d x^2)) < 0$, the curve is *concave down* and lies *below* the tangent line. The tangent line value is too big: an *overestimate*.
+- If $display((d^2 y)/(d x^2)) > 0$ on the whole interval, the curve is *concave up* there. It bends upward away from its tangent line, so it lies *above* the tangent line. The tangent line value is too small: an *underestimate*.
+- If $display((d^2 y)/(d x^2)) < 0$ on the whole interval, the curve is *concave down* there and lies *below* the tangent line. The tangent line value is too big: an *overestimate*.
 This holds on both sides of the point, for a step to the right or to the left.
 ], fig("p05_tangent", width: 100%, caption: [Example 5.4(a): the curve is concave up, so it lies above its tangent line.]))
 
 #keybox(title: "The justification sentence")[
-  "The approximation is an underestimate because $display((d^2 y)/(d x^2)) > 0$ at the point, so the solution curve is concave up there and lies above its tangent line." For an overestimate, change "$> 0$", "up", and "above" to "$< 0$", "down", and "below".
+  "The approximation is an underestimate because $display((d^2 y)/(d x^2)) > 0$ on the whole interval between the two $x$-values, so the solution curve is concave up there and lies above its tangent line." For an overestimate, change "$> 0$", "up", and "above" to "$< 0$", "down", and "below".
 ]
 
 #example("5.4", [Deciding with the second derivative])[
   (a) In Example 5.1, is $f(0.2) approx 1.2$ an overestimate or an underestimate? \
   (b) Let $y = g(x)$ solve $display((d y)/(d x)) = (y - 1) cos x$ with $g(0) = 0$. Approximate $g(0.1)$ with the tangent line at $x = 0$ and decide whether it is too big or too small.
 
-  #sol[ (a) From Example 5.2(a), $display((d^2 y)/(d x^2)) = 1 + x + y$, which is $2 > 0$ at $(0, 1)$. The curve is concave up and lies above its tangent line, so $1.2$ is an *underestimate*. (The true solution is $y = 2e^x - x - 1$; you can check it as in Lesson 2. It gives $f(0.2) approx 1.2428$, which is indeed larger.)
+  #sol[ (a) From Example 5.2(a), $display((d^2 y)/(d x^2)) = 1 + x + y$. On $[0, 0.2]$ the slope $x + y$ starts at $1$ and stays positive, so $y >= 1$ and $1 + x + y >= 2 > 0$. The curve is concave up there and lies above its tangent line, so $1.2$ is an *underestimate*. (The true solution is $y = 2e^x - x - 1$; you can check it as in Lesson 2. It gives $f(0.2) approx 1.2428$, which is indeed larger.)
   \
-  (b) The slope at $(0, 0)$ is $(0 - 1) cos 0 = -1$, so the tangent line is $y = -x$ and $g(0.1) approx -0.1$. From Example 5.3, $display((d^2 y)/(d x^2)) = -1 < 0$ at $(0, 0)$. The curve is concave down and lies below its tangent line, so $-0.1$ is an *overestimate*.]
+  (b) The slope at $(0, 0)$ is $(0 - 1) cos 0 = -1$, so the tangent line is $y = -x$ and $g(0.1) approx -0.1$. From Example 5.3, $display((d^2 y)/(d x^2)) = (y - 1)(cos^2 x - sin x)$. On $[0, 0.1]$, $y < 1$ (the curve cannot cross the equilibrium solution $y = 1$), $sin x <= 0.1$, and $cos^2 x = 1 - sin^2 x >= 0.99$. So $display((d^2 y)/(d x^2)) < 0$: the curve is concave down there and lies below its tangent line, so $-0.1$ is an *overestimate*.]
 ]
 
 #check("5.3")[
@@ -164,7 +164,7 @@ The equation gives the sign of $display((d y)/(d x))$ and of $display((d^2 y)/(d
   - *Differentiating $y$ as if it were a constant.* The derivative of $y^2$ is $2y display((d y)/(d x))$, not $0$ and not just $2y$.
   - *Mixing up over and under.* Concave up means the curve is above the tangent line, so the tangent line value is an *under*\estimate.
   - *Forgetting to check $display((d y)/(d x)) = 0$.* The Second Derivative Test only works at a point with a horizontal tangent.
-  - *Using only a number as a reason.* "$display((d^2 y)/(d x^2)) = 2$" is not a justification. Say what it means: positive, so concave up, so the curve lies above the tangent line.
+  - *Using only a number as a reason.* "$display((d^2 y)/(d x^2)) = 2$" is not a justification. Say what it means: positive on the whole interval, so concave up there, so the curve lies above the tangent line.
 ]
 
 #practice(5)[

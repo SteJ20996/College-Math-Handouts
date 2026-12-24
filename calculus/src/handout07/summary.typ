@@ -42,7 +42,7 @@
   - Slope at $(x_0, y_0)$: $F(x_0, y_0)$.
   - Tangent line approximation: \ $y(x_0 + h) approx y_0 + F(x_0, y_0) h$.
   - Second derivative: differentiate $F$ (chain rule on every $y$), then replace $display((d y)/(d x))$ by $F$. \ Example: $display((d y)/(d x)) = x + y$ gives $display((d^2 y)/(d x^2)) = 1 + x + y$.
-  - Concave up at the point: tangent line below the curve, so an *underestimate*. Concave down: an *overestimate*.
+  - Concave up on the whole interval from $x_0$ to $x_0 + h$: tangent line below the curve, so an *underestimate*. Concave down: an *overestimate*.
   - Where $display((d y)/(d x)) = 0$: if $display((d^2 y)/(d x^2)) > 0$, a relative minimum; if $display((d^2 y)/(d x^2)) < 0$, a relative maximum.
 ]
 ])

@@ -8,7 +8,7 @@
   - Use the initial condition to find $C$ *before* you solve for $y$. It also tells you which sign to keep when you remove an absolute value or a square root.
   - For a slope field, draw a short segment with the correct slope at *each* given point. Slope $0$ means a flat segment.
   - For $(d^2 y)/(d x^2)$, differentiate $(d y)/(d x)$ with the chain rule, then *replace* $(d y)/(d x)$ by the differential equation.
-  - To say a tangent line approximation is an overestimate or an underestimate, give the reason: "$(d^2 y)/(d x^2) < 0$ at the point, so the graph is *concave down* there and the tangent line lies *above* the curve."
+  - To say a tangent line approximation is an overestimate or an underestimate, give the reason: "$(d^2 y)/(d x^2) < 0$ on the whole interval between the two $x$-values, so the graph is *concave down* there and the tangent line lies *above* the curve."
   - The domain of a particular solution is one open interval that contains the initial $x$-value.
 ]
 
