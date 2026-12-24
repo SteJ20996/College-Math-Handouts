@@ -12,7 +12,7 @@
 #ans("3.")[A straight line: $y = -x - 1$. Check: $y' = -1$, and $x + y = x + (-x - 1) = -1$. Equal for every $x$.
 #fig("p04_a_c2", width: 85%, caption: [Solution curves of $(d y)/(d x) = x + y$ through $(0, 1)$, $(0, 0)$, and $(0, -1)$.])]
 #ans("4.")[The slope at $(0, 0)$ is $0 + 0 = 0$. Just to the left the curve is in the region $x + y < 0$, where the segments fall. Just to the right it is in the region $x + y > 0$, where they rise. Falling, then rising: $(0, 0)$ is the lowest point.]
-#ans("5.")[No. Only one solution curve passes through each point, so two different solution curves never cross or touch. The curve through $(0, 1)$ stays above the line $y = -x - 1$.]
+#ans("5.")[No. For the equations in this lesson, only one solution curve passes through each point, so two different solution curves never cross or touch. The curve through $(0, 1)$ stays above the line $y = -x - 1$.]
 #sub[Check 4.3]
 #ans("1.")[$(y - 1)(y - 3) = 0$: $y = 1$ and $y = 3$. They are the two rows of horizontal segments.]
 #ans("2.")[At $y = 2$: $(1)(-1) = -1 < 0$, so it is decreasing. It stays between the lines $y = 1$ and $y = 3$, so it falls toward $1$: the limit is $1$.]
@@ -35,7 +35,7 @@
 #ans("7.")[The curve through $(0, 1)$ is the line $y = x + 1$. Check: $y' = 1$, and $y - x = (x + 1) - x = 1$. Equal for every $x$.]
 #ans("8.")[Through $(0, 2)$: above the line $y = x + 1$; it rises faster and faster and grows without bound. \ Through $(0, 0)$: below the line; it is flat at $(0, 0)$, then falls faster and faster and decreases without bound. Both move away from the line $y = x + 1$.]
 #ans("9.")[No. $y = 2$ is an equilibrium solution. The solution through $(0, 1)$ starts below $2$ and can never cross or touch the line $y = 2$, so $f(x) < 2$ for every $x$. So $f(3) = 2.5$ is impossible.]
-#ans("10.")[$y = C e^(2x)$. The slope $2y$ uses only $y$, so the solution curves are horizontal shifts of each other. $y = x^2 + C$ and $y = e^(2x) + C$ are vertical shifts: out. \ Check: $y' = 2C e^(2x) = 2y$.]
+#ans("10.")[$y = C e^(2x)$. The slope $2y$ uses only $y$, so shifting any solution curve left or right gives another solution curve. $y = x^2 + C$ and $y = e^(2x) + C$ are vertical shifts: out. \ Check: $y' = 2C e^(2x) = 2y$.]
 #ans("11.")[The rising segment at $(2, 5)$ is wrong: $4 - 5 = -1 < 0$, so it must fall. At $(-1, 1)$: $1 - 1 = 0$, flat. At $(0, -2)$: $0 + 2 = 2 > 0$, rising.]
 #ans("12.")[(A). $x - y = 0$ on $y = x$, and $x - y > 0$ when $y < x$. (B) falls below the line; (C) and (D) are not $0$ all along $y = x$ (for example at $(1, 1)$).]
 #ans("13.")[$(y - 1)^2 = 0$: $y = 1$. \ Through $(0, 0)$: slope $1 > 0$; it rises toward $1$, with limit $1$. \ Through $(0, 2)$: slope $1 > 0$; it rises away from $1$ and grows without bound. \ No: the slope is never negative, so solutions below $y = 1$ move toward it, but solutions above it move away.]

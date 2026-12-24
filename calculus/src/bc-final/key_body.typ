@@ -44,7 +44,7 @@
 #K(21, "C")[$v(0) = 3 > 0$. The first zero of $v$ for $t > 0$ is $t = 1.915$, and $v$ changes from positive to negative there. (A) solves $t^2 = 3$. (B) is where $v'(t) = 0$. (D) is the second change of direction.]
 #K(22, "B")[$f'$ has three zeros in $(0, 3)$: $x = 1.133$, $2.308$, $2.669$. $f'$ changes from positive to negative at $1.133$ and $2.669$ (relative maxima) and from negative to positive at $2.308$ (a relative minimum). (C) counts all critical points.]
 #K(23, "D")[$200 + integral_0^8 (r(t) - 45) dif t = 200 + 49.968 = 249.97$ liters. (A) leaves out the $200$ liters at the start. (C) leaves out the drain. (B) leaves out both constant rates.]
-#K(24, "A")[The graphs meet at $x = plus.minus b$ with $b = 1.26542$, and $2 cos x >= x^2 - 1$ between them. Washers about $y = -2$: \ $pi integral_(-b)^b [(2 cos x + 2)^2 - (x^2 + 1)^2] dif x = 78.732$. (B) revolves about the $x$-axis. (C) squares the difference of the radii. (D) revolves about $y = 2$.]
+#K(24, "A")[The graphs meet at $x = plus.minus b$ with $b = 1.26542$, and $2 cos x >= x^2 - 1$ between them. Washers about $y = -2$: \ $pi integral_(-b)^b [(2 cos x + 2)^2 - (x^2 + 1)^2] dif x = 78.732$. (B) uses the radii $2 cos x$ and $x^2 - 1$, without the shift to $y = -2$. (C) squares the difference of the radii. (D) revolves about $y = 2$.]
 #K(25, "C")[Distance $= integral_0^3 sqrt((1 + cos(t^2))^2 + (3e^(-t))^2) dif t = 4.924$. (A) is the length of the displacement vector. (B) adds the two integrals. (D) is the speed at $t = 3$.]
 #K(26, "B")[$ln(1 + x) = sum_(n = 1)^oo display(((-1)^(n + 1) x^n)/n)$ for $-1 < x <= 1$. At $x = 0.6$ the sum is $ln 1.6 = 0.470$. (A) is $ln 0.4$. (C) is the geometric sum $display(0.6/1.6)$. (D): $0.6$ is inside the interval of convergence.]
 ]

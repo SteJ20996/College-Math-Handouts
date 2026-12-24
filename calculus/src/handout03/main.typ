@@ -85,7 +85,7 @@ In Handout 2 you learned the derivative and the rules for sums, products, quotie
 ]
 
 #tipbox(title: "Calculator policy")[
-  Problems are meant to be done *without a calculator* unless they carry the #calc label. On the AP exam, about half of the multiple-choice questions and one third of the free-response questions allow a graphing calculator. Always use *radian mode* for trigonometry in calculus.
+  Problems are meant to be done *without a calculator* unless they carry the #calc label. On the AP exam, about one third of the multiple-choice questions and one third of the free-response questions allow a graphing calculator. Always use *radian mode* for trigonometry in calculus.
 ]
 
 #v(2pt)

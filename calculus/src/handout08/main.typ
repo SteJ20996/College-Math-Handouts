@@ -85,7 +85,7 @@ In Handout 6 you learned what a definite integral is and how to compute one. Thi
 ]
 
 #tipbox(title: "Calculator policy")[
-  Problems are meant to be done *without a calculator* unless they carry the #calc label. On the AP exam, about half of the multiple-choice questions and one third of the free-response questions allow a graphing calculator. On calculator questions, write the expression you evaluate. Always use *radian mode*.
+  Problems are meant to be done *without a calculator* unless they carry the #calc label. On the AP exam, about one third of the multiple-choice questions and one third of the free-response questions allow a graphing calculator. On calculator questions, write the expression you evaluate. Always use *radian mode*.
 ]
 
 #v(2pt)

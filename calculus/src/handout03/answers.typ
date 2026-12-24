@@ -255,7 +255,7 @@
 #ans("5.")[$2x sec(x^2) tan(x^2)$]
 #ans("6.")[$display(arctan(2x) + (2x)/(1 + 4x^2))$]
 #ans("7.")[$5^(sin x) ln 5 cos x$]
-#ans("8.")[$display(ln x/(2 sqrt(x)) + sqrt(x)/x = (ln x + 2)/(2 sqrt(x)))$]
+#ans("8.")[$display((ln x)/(2 sqrt(x)) + sqrt(x)/x = (ln x + 2)/(2 sqrt(x)))$]
 #ans("9.")[For $x != 3$, $y = x + 3$, so $y' = 1$.]
 #ans("10.")[$e^(x sin x) (sin x + x cos x)$]
 #ans("11.")[$sin y + x cos y dot y' + y' = 2x$, so $display(y' = (2x - sin y)/(x cos y + 1))$.]

@@ -4,7 +4,7 @@
 
 #tipbox(title: "Writing Free-Response Answers")[
   - Give *units* with every answer in context. If $T$ is in degrees Fahrenheit and $t$ is in minutes, then $(d T)/(d t)$ is in degrees Fahrenheit per minute.
-  - In a separation of variables, show the separated form, then integrate *both* sides. Write $+ C$ *right after* you integrate. A solution with no constant of integration earns almost nothing on that part.
+  - In a separation of variables, show the separated form, then integrate *both* sides. Write $+ C$ *right after* you integrate. A solution with no constant of integration can earn only the separation and antiderivative points on that part.
   - Use the initial condition to find $C$ *before* you solve for $y$. It also tells you which sign to keep when you remove an absolute value or a square root.
   - For a slope field, draw a short segment with the correct slope at *each* given point. Slope $0$ means a flat segment.
   - For $(d^2 y)/(d x^2)$, differentiate $(d y)/(d x)$ with the chain rule, then *replace* $(d y)/(d x)$ by the differential equation.

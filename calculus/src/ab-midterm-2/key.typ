@@ -87,7 +87,7 @@ The graphs meet where $6 - x^2 = e^(x/2)$: $x = A approx 1.86118$. On $(0, A)$, 
 #frqhead(3, 9)
 Areas from the graph: the triangle on $[-4, -2]$ has area $2$ (above the axis); each quarter of the semicircle on $[-2, 0]$ and $[0, 2]$ has area $pi$ (below the axis); the triangle on $[2, 4]$ has area $2$ and the rectangle on $[4, 6]$ has area $4$ (above the axis).
 #pp2("a", [$g(-4) = -integral_(-4)^0 f(t) dif t = -(2 - pi) = pi - 2$. #h(6pt) $g(4) = integral_0^4 f(t) dif t = -pi + 2 = 2 - pi$.], [#pt(1) $g(-4)$ #h(4pt) #pt(1) $g(4)$])
-#pp2("b", [$g' = f$ is negative on $(-2, 2)$, so $g$ is decreasing there. $g'' = f'$ is positive where $f$ is increasing, on $(0, 4)$, so $g$ is concave up there. Both hold on *$(0, 2)$*.], [#pt(1) interval #h(4pt) #pt(1) reason])
+#pp2("b", [$g' = f$ is negative on $(-2, 2)$, so $g$ is decreasing there. $g' = f$ is increasing on $(0, 4)$, so $g$ is concave up there. Both hold on *$(0, 2)$*.], [#pt(1) interval #h(4pt) #pt(1) reason])
 #pp2("c", [$g'(x) = f(x) = 0$ at $x = -2$ and $x = 2$. Candidates: $g(-4) = pi - 2 approx 1.14$, $g(-2) = -integral_(-2)^0 f(t) dif t = pi$, $g(2) = -pi$, $g(6) = -pi + 2 + 4 = 6 - pi$. Since $pi > 3$, $6 - pi < 3 < pi$. The absolute maximum value is *$pi$*, at $x = -2$.], [#pt(1) critical points #h(4pt) #pt(1) candidates test #h(4pt) #pt(1) answer])
 #pp2("d", [On $[-2, 2]$, $f(x) = -sqrt(4 - x^2)$, so $f'(x) = display(x/sqrt(4 - x^2))$ and $g''(1) = f'(1) = display(1/sqrt(3)) = display(sqrt(3)/3)$. #linebreak() $h'(x) = g(x) + x f(x)$, so $h'(4) = (2 - pi) + 4 dot 2 = 10 - pi$.], [#pt(1) $g''(1)$ #h(4pt) #pt(1) $h'(4)$])
 

@@ -24,7 +24,7 @@ In Lesson 5 of Handout 7 you decided whether a tangent line approximation was to
 
 Look at the left figure (Example 7.1). The true solution is concave up, so it bends upward, away from its tangent line. The first step follows the tangent line at $(0, 1)$, so it ends *below* the curve, at $(0.5, 1.5)$.
 
-The second step starts from that low point. It follows the tangent line of the solution curve through $(0.5, 1.5)$, the gray dashed curve. That curve is concave up too, so the step ends below it. And the gray curve lies below the true curve, because two solution curves of the same equation never cross. So the second step ends even further below the true curve. Each step adds to the gap, and the final estimate is too small. In the right figure every curve is concave down, and everything is turned around.
+The second step starts from that low point. It follows the tangent line of the solution curve through $(0.5, 1.5)$, the gray dashed curve. That curve is concave up too, so the step ends below it. And the gray curve lies below the true curve, because two solution curves of this equation never cross. So the second step ends even further below the true curve. Each step adds to the gap, and the final estimate is too small. In the right figure every curve is concave down, and everything is turned around.
 
 #keybox(title: "Concavity decides: over or under")[
   #set par(justify: false)

@@ -57,7 +57,7 @@ Two steps in Lesson 6 left a choice of sign: taking a square root ($y^2 = dots$ 
 ]
 ], fig("p07_branches", width: 100%, caption: [The two curves $y = plus.minus sqrt(x^2 + 9)$. Only the lower one passes through $(0, -3)$.]))
 
-For an absolute value, look at the sign of the inside *at the initial point*. A solution of a separable equation never jumps across a constant solution (such as $y = 2$ below), so the inside keeps that sign.
+For an absolute value, look at the sign of the inside *at the initial point*. For the equations in this lesson, a solution never jumps across a constant solution (such as $y = 2$ below), so the inside keeps that sign.
 
 #example("7.3", [Removing an absolute value])[
   Solve (a) $display((d y)/(d x) = x (y - 2))$, $y(0) = 1$ #h(1.5em) (b) $display((d y)/(d x) = 2x y)$, $y(0) = -3$.

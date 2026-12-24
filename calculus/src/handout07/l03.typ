@@ -67,7 +67,7 @@ For example, take $(d y)/(d x) = x + y$. The solution curve through $(1, 2)$ has
 
 If $F$ has no $y$ in it, the equation is $(d y)/(d x) = f(x)$. Then all points with the same $x$ get the same slope: the segments in each *column* (each vertical line) are parallel. Moving up or down does not change the picture. This matches Lesson 2: the solutions are $y = $ (an antiderivative of $f$) $+ C$, and changing $C$ slides a curve up or down. So the solution curves are *vertical shifts* of each other.
 
-If $F$ has no $x$ in it, the equation is $(d y)/(d x) = g(y)$. Then all points with the same $y$ get the same slope: the segments in each *row* (each horizontal line) are parallel. Sliding a solution curve left or right gives another solution curve, so the solution curves are *horizontal shifts* of each other.
+If $F$ has no $x$ in it, the equation is $(d y)/(d x) = g(y)$. Then all points with the same $y$ get the same slope: the segments in each *row* (each horizontal line) are parallel. Shifting any solution curve left or right gives another solution curve.
 
 #example("3.3", [Two simple fields])[
   Describe the slope fields of (a) $(d y)/(d x) = x$ and (b) $(d y)/(d x) = y$, and their solution curves.
@@ -76,11 +76,11 @@ If $F$ has no $x$ in it, the equation is $(d y)/(d x) = g(y)$. Then all points w
   \ (b) The slope equals $y$: all segments in the row $y = 0$ are horizontal, the segments rise above the $x$-axis and fall below it, and they get steeper farther from the $x$-axis. The solutions are $y = C e^x$ (check: $y' = C e^x = y$). The curves through $(0, 1)$ and $(1, 1)$ are $y = e^x$ and $y = e^(x - 1)$: the same curve, moved $1$ unit to the right. The lower curve, through $(0, -1)$, is $y = -e^x$. The row of flat segments on the $x$-axis is the constant solution $y = 0$.]
 ]
 
-#fig("p03_ex3", width: 82%, caption: [Left: in each column the segments are parallel, and the solution curves are vertical shifts. Right: in each row the segments are parallel, and the solution curves are horizontal shifts.])
+#fig("p03_ex3", width: 82%, caption: [Left: in each column the segments are parallel, and the solution curves are vertical shifts. Right: in each row the segments are parallel, and shifting any solution curve left or right gives another solution curve.])
 
 #keybox(title: "Patterns to look for")[
   - $F$ uses only $x$: equal slopes in each *column*. Solution curves are vertical shifts of each other.
-  - $F$ uses only $y$: equal slopes in each *row*. Solution curves are horizontal shifts of each other.
+  - $F$ uses only $y$: equal slopes in each *row*. Shifting a solution curve left or right gives another one.
   - $F$ is a constant number: all segments are parallel, and the solution curves are parallel lines.
   - $F$ uses both $x$ and $y$: the slopes change along rows and along columns, as in Example 3.2.
 ]
@@ -94,7 +94,7 @@ If $F$ has no $x$ in it, the equation is $(d y)/(d x) = g(y)$. Then all points w
 
 == Where the slopes are zero, positive, negative, or missing
 
-You do not have to compute every grid point to know the shape of a field. To find *all* the horizontal segments at once, solve $F(x, y) = 0$. The answer is usually a curve, often a line. On one side of it $F > 0$ (segments rise), and on the other side $F < 0$ (segments fall), unless $F$ is undefined somewhere in between. In the same way, along a curve $F(x, y) = c$ all the segments have the same slope $c$.
+You do not have to compute every grid point to know the shape of a field. To find *all* the horizontal segments at once, solve $F(x, y) = 0$. The answer is usually a curve, often a line. Often $F > 0$ on one side of it (segments rise) and $F < 0$ on the other (segments fall), so test a point on each side. In the same way, along a curve $F(x, y) = c$ all the segments have the same slope $c$.
 
 #grid(columns: (1fr, 40%), column-gutter: 14pt, align: horizon, [
 #example("3.4", [Zero, positive, and negative slopes])[

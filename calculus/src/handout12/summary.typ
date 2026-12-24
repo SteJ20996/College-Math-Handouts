@@ -27,7 +27,7 @@
   - *Reading back:* $f^((k)) (a) = k! dot c_k$, where $c_k$ is the coefficient of $(x - a)^k$.
   - If $f'(a) = 0$: a positive $(x - a)^2$ coefficient gives a local minimum, a negative one a local maximum.
   - The Taylor polynomial of $f'$ is the derivative of $P_n$ (one degree lower). For an antiderivative, integrate $P_n$ term by term.
-  - Tangent line estimate: too small if $f''(a) > 0$, too big if $f''(a) < 0$.
+  - Tangent line estimate: too small if $f'' > 0$ between $a$ and $x$, too big if $f'' < 0$ there.
 ]
 #qr([The Lagrange error bound (Lesson 3)])[
   The *error* (remainder) is $R_n (x) = f(x) - P_n (x)$. If $abs(f^((n + 1)) (z)) <= M$ for every $z$ between $a$ and $x$, then

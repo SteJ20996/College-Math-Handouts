@@ -11,7 +11,7 @@ Suppose the temperature was $50 degree$F at 6 AM and $75 degree$F at 2 PM. Tempe
   $ f(c) = N. $
 ]
 
-#fig("f18_ivt", width: 96%, caption: [Left: a continuous graph must cross every horizontal line between $f(a)$ and $f(b)$ (here it crosses $y = N$ more than once). Right: a graph with a jump can skip a value.])
+#fig("f18_ivt", width: 96%, caption: [Left: a continuous graph must cross every horizontal line between $f(a)$ and $f(b)$. Right: a graph with a jump can skip a value.])
 
 Notes:
 - The IVT says a value $c$ *exists*. It does not say where $c$ is or how many there are. There may be several.

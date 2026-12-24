@@ -15,7 +15,7 @@
 #sub[Check 3.3]
 #ans("1.")[An overestimate, because $f''(x) = e^x > 0$, so $f$ is concave up.]
 #ans("2.")[$f''(x) = display(-1/(4 x^(3/2))) < 0$, so $f$ is concave down on $[1, 4]$. The trapezoidal sum is too small; the midpoint sum is too big.]
-#ans("3.")[$T = display(1/2) [ln 1 + 2 ln 2 + ln 3] approx 1.243$. \ $M = ln 1.5 + ln 2.5 approx 1.322$. \ $M$ is the overestimate (and $T$ the underestimate), because $f''(x) = display(-1/x^2) < 0$: $f$ is concave down.]
+#ans("3.")[$T = display(1/2) [ln 1 + 2 ln 2 + ln 3] approx 1.242$. \ $M = ln 1.5 + ln 2.5 approx 1.322$. \ $M$ is the overestimate (and $T$ the underestimate), because $f''(x) = display(-1/x^2) < 0$: $f$ is concave down.]
 #ans("4.")[$L < M < A < T < R$. Increasing: $L$ under, $R$ over. Concave up: $M$ under, $T$ over.]
 #ans("5.")[Decreasing: the left sum is over. Concave up: the trapezoidal sum is over. (The right and midpoint sums are under.)]
 #subp[Practice 3]

@@ -61,7 +61,7 @@ A *solution curve through a point* is the graph of the particular solution whose
   - Start at the point. Move a little to the right in the direction of the segment there.
   - Keep going. The curve is tangent to the segments it meets, and between segments its direction is a blend of the nearby ones. It runs along the segments; it never cuts across them.
   - Go back to the point and sketch to the left in the same way, unless the problem asks for one side only.
-  - Only one solution curve passes through each point. So two different solution curves never cross or touch.
+  - For the equations in this lesson, only one solution curve passes through each point. So two different solution curves never cross or touch.
 ], green-c, green-light, breakable: true)
 
 #example("4.3", [Three solution curves])[

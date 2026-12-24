@@ -57,7 +57,7 @@ Questions 4 and 5 refer to the graph of the function $f$ shown below.
 ]
 
 #frq(3)[
-  A pot of water is cooling. Its temperature $W(t)$, in degrees Celsius, is a continuous function of time $t$, in minutes. Selected values are shown.
+  The temperature of a pot of water is $W(t)$, in degrees Celsius, a continuous function of time $t$, in minutes. Selected values are shown.
   #vtable(([$t$ (minutes)], [$0$], [$5$], [$10$], [$15$], [$20$]), ([$W(t)$ ($degree$C)], [$80$], [$62$], [$50$], [$55$], [$41$]))
   + Find the average rate of change of $W$ over $0 <= t <= 10$. Include units, and explain what the number means.
   + Must there be a time $t$ in $(0, 20)$ at which $W(t) = 60$? Justify your answer.

@@ -119,7 +119,7 @@ Recall from Lesson 2 that an *equilibrium solution* is a constant solution $y = 
   - $y < 1$ (try $0$): $(-1)(-5) = 5 > 0$, so $y$ increases, toward $1$.
   - $1 < y < 5$ (try $3$): $(2)(-2) = -4 < 0$, so $y$ decreases, toward $1$.
   - $y > 5$ (try $6$): $(5)(1) = 5 > 0$, so $y$ increases, away from $5$.
-  A solution can never cross an equilibrium line (Lesson 4). So with $y(0) = 0$ or $y(0) = 3$, $y -> 1$. With $y(0) = 6$, $y$ increases without bound (in fact it becomes infinite after a finite time), so there is no limit.]
+  A solution of this equation can never cross an equilibrium line (Lesson 4). So with $y(0) = 0$ or $y(0) = 3$, $y -> 1$. With $y(0) = 6$, $y$ increases without bound (in fact it becomes infinite after a finite time), so there is no limit.]
 ]
 
 The tools of Lesson 5 work in context too. The equation gives the rate at once, and differentiating the equation gives the concavity.
@@ -185,7 +185,7 @@ An AP free-response question on differential equations usually combines four ski
   - (a) Slopes at all nine points, with zero slopes drawn flat.
   - (b) The slope $4$ and the tangent line, then the estimate $2.4$.
   - (c) The product rule *and* the chain rule step $2y display((d y)/(d x))$; then a reason: "concave up, so the tangent line is below the curve."
-  - (d) Separate, antidifferentiate, include $+ C$, use $f(0) = 2$, solve for $y$, and state the domain. An answer with no constant of integration earns almost nothing on (d).
+  - (d) Separate, antidifferentiate, include $+ C$, use $f(0) = 2$, solve for $y$, and state the domain. An answer with no constant of integration can earn only the separation and antiderivative points on (d).
 ]
 The figure puts the four parts together. The blue solution curve follows the slope segments. The red tangent line at $(0, 2)$ lies below the curve, as part (c) said. As $x -> 1$ the curve rises without bound, so it never reaches the dashed line $x = 1$. That is why the domain stops at $x < 1$.
 ], fig("p09_frqsol", width: 100%, caption: [The solution $y = display(2/(x - 1)^2)$ (blue) and its tangent line at $(0, 2)$ (red).]))

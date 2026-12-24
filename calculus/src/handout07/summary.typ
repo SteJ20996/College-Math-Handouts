@@ -36,7 +36,7 @@
   - Slope $0$: flat segment. A whole flat row is an equilibrium solution.
   - No segment where $F$ is undefined.
   *Matching tests:* slopes along $y = 0$ and along $x = 0$; are rows or columns constant; where is the slope $0$; the sign in each quadrant.
-  *Solution curves* follow the segments and never cross each other or an equilibrium line.
+  *Solution curves* follow the segments. When $F$ and its derivative with respect to $y$ are continuous, they never cross each other or an equilibrium line.
 ]
 #qr([Reading the equation without solving it])[
   - Slope at $(x_0, y_0)$: $F(x_0, y_0)$.
@@ -88,6 +88,6 @@
   Equilibrium $y = M$. $y_0 < M$: increasing, concave down. $y_0 > M$: decreasing, concave up. Rewrite $a - b y = b(display(a/b) - y)$.
 ]
 #qr([The AP free-response checklist])[
-  Separate, antidifferentiate, include $+ C$, use the initial condition, solve for $y$, state the domain. Without the constant of integration, the solution part earns almost nothing.
+  Separate, antidifferentiate, include $+ C$, use the initial condition, solve for $y$, state the domain. Without the constant of integration, the solution part can earn only the separation and antiderivative points.
 ]
 ])

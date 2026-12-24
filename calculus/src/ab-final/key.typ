@@ -94,15 +94,15 @@ Areas from the graph: $integral_(-4)^(-2) f = pi$ (quarter circle), $integral_(-
 #v(10pt)
 #set text(size: 10pt)
 == Unit Coverage
-#text(size: 9.5pt, fill: gray-c)[Share of score $= display(50/24) dot$ (MC questions) $+ display(50/36) dot$ (FR points), in percent. AP weights are the ranges College Board gives for the AP Calculus AB exam.]
+#text(size: 9.5pt, fill: gray-c)[Share of score $= display(50/24) dot$ (MC questions) $+ display(50/36) dot$ (FR points), in percent. AP weights are the ranges College Board gives for the multiple-choice section of the AP Calculus AB exam. By share of score, Unit 2 is a little below its range on this exam, and Unit 3 is a little above.]
 #v(2pt)
 #align(center, table(
   columns: 5, align: (left, center, center, center, center), inset: (x: 8pt, y: 4.5pt), stroke: 0.5pt + rgb("#9aa7b4"),
   fill: (x, y) => if y == 0 { accent-light } else { none },
   [*Unit*], [*MC questions*], [*FR points*], [*Share of score*], [*AP weight*],
   [1 Limits and Continuity], [1, 2, 5, 10, 16], [0], [10.4%], [10 to 15%],
-  [2 Differentiation: Definition and Basic Rules], [3, 8], [3], [8.3%], [5 to 10%],
-  [3 Composite, Implicit, and Inverse Functions], [7, 9, 11, 13], [2], [11.1%], [10 to 15%],
+  [2 Differentiation: Definition and Basic Rules], [3, 8], [3], [8.3%], [10 to 15%],
+  [3 Composite, Implicit, and Inverse Functions], [7, 9, 11, 13], [2], [11.1%], [5 to 10%],
   [4 Contextual Applications of Differentiation], [17, 19], [7], [13.9%], [10 to 15%],
   [5 Analytical Applications of Differentiation], [14, 15, 20], [9], [18.8%], [15 to 20%],
   [6 Integration and Accumulation of Change], [4, 6, 12, 18, 22], [5], [17.4%], [15 to 20%],

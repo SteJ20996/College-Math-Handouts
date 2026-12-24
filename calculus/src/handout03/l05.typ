@@ -44,7 +44,7 @@ $ d/(d x) [log_a x] = 1/(ln a) dot 1/x = 1/(x ln a). $
 #defbox(title: "Logarithmic functions")[
   For $a > 0$, $a != 1$, and $x > 0$:
   $ d/(d x) [log_a x] = 1/(x ln a), quad quad d/(d x) [log_a u] = 1/(u ln a) dot u'. $
-  Also, for $x != 0$: $display(d/(d x)) [ln |x|] = display(1/x)$.
+  Also, for $x != 0$: $display(d/(d x)) [ln abs(x)] = display(1/x)$.
 ]
 
 #example("5.2", [Logarithms with other bases])[
