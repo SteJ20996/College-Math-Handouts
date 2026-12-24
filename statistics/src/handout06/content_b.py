@@ -161,11 +161,12 @@ def part6():
                 "with mean 70 inches and standard deviation 3 inches. Women\u2019s heights $W$ are approximately "
                 "normal with mean 65 inches and standard deviation 2.5 inches. Find the probability that the woman "
                 "is taller than the man."),
-        ("6.4", "The four runners of a relay team have independent times that are approximately normal. Their means "
-                "are 12.1, 12.4, 11.9 and 12.6 seconds, and their standard deviations are 0.2, 0.3, 0.2 and "
-                "0.25 seconds.",
-         ["Find the mean and standard deviation of the team\u2019s total time.",
-          "Find the probability that the total time is less than 48.5 seconds."]),
+        ("6.4", "At a chili cook-off, each chili gets a taste score $T$ with mean 7 and standard deviation 1, and a "
+                "look score $L$ with mean 6 and standard deviation 2. The two scores are independent and "
+                "approximately normal. Taste counts more, so the final score is $F = 3T + 2L$.",
+         ["Find the mean and standard deviation of $F$.",
+          "Find the probability that a chili gets a final score between 30 and 40.",
+          "If the rule were $F = 2T + 3L$ instead, would the standard deviation be larger or smaller? Explain."]),
         ("6.5", "Roll a fair six-sided die. Its value $X$ has mean 3.5 and variance "
                 f"{fr(35, 12)} \u2248 2.9167.",
          ["Roll two dice independently and let $S = X_1 + X_2$. Find $\\mu_S$ and $\\sigma_S$.",

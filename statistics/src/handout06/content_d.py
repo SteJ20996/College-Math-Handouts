@@ -242,9 +242,10 @@ def answers():
              "\\sqrt{15.25}$ \u2248 3.905, and $D$ is approximately normal. "
              "$P(D > 0)$: $z = \\dfrac{0 - (-5)}{3.905}$ \u2248 1.28. Table: 1 \u2212 0.8997 = <b>0.1003</b>. "
              f"Calculator: {C('normalcdf(0, 1E99, -5, 3.905)')} = 0.1002.")
-    A("6.4", "(a) Mean 12.1 + 12.4 + 11.9 + 12.6 = <b>49.0 s</b>; SD $\\sqrt{0.04 + 0.09 + 0.04 + 0.0625} = "
-             "\\sqrt{0.2325}$ \u2248 <b>0.4822 s</b>. (b) $z = \\dfrac{48.5 - 49.0}{0.4822}$ \u2248 \u22121.04. "
-             f"Table: <b>0.1492</b>. Calculator: {C('normalcdf(-1E99, 48.5, 49, 0.4822)')} = 0.1499.")
+    A("6.4", "(a) $\\mu_F$ = 3(7) + 2(6) = <b>33</b>. $3T$ has SD 3 and $2L$ has SD 4, so $\\sigma_F = "
+             "\\sqrt{3^2 + 4^2}$ = <b>5</b>. (b) 30 and 40 have $z$ = \u22120.60 and 1.40. Table: 0.9192 \u2212 0.2743 = "
+             f"<b>0.6449</b>. Calculator: {C('normalcdf(30, 40, 33, 5)')} = 0.6450. "
+             "(c) Larger: $\\sqrt{2^2 + 6^2}$ \u2248 6.325. The look scores vary more, and now they count more.")
     A("6.5", f"(a) $\\mu_S$ = 3.5 + 3.5 = <b>7</b>; $\\sigma_S = \\sqrt{{2(2.9167)}} = \\sqrt{{5.8333}}$ \u2248 "
              f"<b>2.415</b>. (b) $\\mu_{{2X}}$ = <b>7</b>; $\\sigma_{{2X}} = 2\\sqrt{{2.9167}}$ \u2248 <b>3.416</b>. "
              "(c) With two dice, a high roll on one is often balanced by a lower roll on the other. Doubling one "

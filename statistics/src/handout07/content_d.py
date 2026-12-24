@@ -201,8 +201,9 @@ def answers():
 
     # ---------------- Checkpoint 3
     s.extend(ah("Checkpoint 3"))
-    A("3.1", "(a) A and B (centered at 50). (b) A and C (narrowest). (c) A: it is unbiased and has the lowest "
-             "variability, so its values are close to 50 in almost every sample.")
+    A("3.1", "(a) Yes, it is usually too high: its 1,000 values have mean 11.87, well above 9. (b) Unbiased means that "
+             "sample means are centered at 9 over many samples. One sample mean can miss: here they go from about 4 "
+             "to 16. (c) The longest call in a sample is usually much farther above 9 than the shortest is below 9.")
     A("3.2", "(a) True: larger random samples give less spread in the sampling distribution. (b) False: bias "
              "comes from the method (people choose themselves); more responses do not remove it. (c) True: both "
              "populations are more than 10 times the sample size, so the spread depends on $n$ = 1,000, not on the "

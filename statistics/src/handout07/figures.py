@@ -241,17 +241,19 @@ def sim32():
 
 
 def estimators():
-    fig, axs = plt.subplots(1, 4, figsize=(6.6, 1.8), sharey=True)
-    bins = np.arange(28, 72, 2)
-    for ax, (k, v) in zip(axs, D.EST.items()):
-        ax.hist(v, bins=bins, color=BLUE, ec="white", lw=0.4)
-        ax.axvline(50, color=RED, lw=1, ls="--")
-        ax.set_title(f"Estimator {k}", fontsize=8.8)
-        ax.set_xticks([30, 40, 50, 60, 70])
-        ax.set_xlim(28, 72)
-        ax.set_yticks([])
-        ax.spines["left"].set_visible(False)
-    axs[0].text(48.5, 70, "true\nvalue", color=RED, fontsize=7.5, va="top", ha="right")
+    fig, axs = plt.subplots(1, 2, figsize=(6.6, 1.75), sharex=True, sharey=True)
+    bins = np.arange(3, 26, 1)
+    for ax, v, name, col in ((axs[0], D.EST_MEAN, "Sample mean", BLUE), (axs[1], D.EST_SHORT, "Shortcut", GREEN)):
+        ax.hist(v, bins=bins, color=col, ec="white", lw=0.4)
+        ax.axvline(9, color=RED, lw=1.1, ls="--")
+        ax.set_title(name, fontsize=8.8)
+        ax.set_xticks([3, 6, 9, 12, 15, 18, 21, 24])
+        ax.set_xlim(2, 25)
+        ax.set_ylim(0, 235)
+        ax.set_xlabel("Estimate (minutes)", fontsize=8)
+        ax.text(8.6, 228, r"$\mu$ = 9", color=RED, fontsize=8, va="top", ha="right")
+        ax.text(24.8, 165, f"mean of the\n1,000 values:\n{v.mean():.2f}", fontsize=8, va="center", ha="right")
+    axs[0].set_ylabel("Count", fontsize=8)
     fig.tight_layout()
     return save(fig, "estimators")
 

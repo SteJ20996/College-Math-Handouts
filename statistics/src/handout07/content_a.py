@@ -343,11 +343,15 @@ def part3():
              [figure(F("sim32"), "Simulated sampling distributions of $\\hat{p}$ for $n$ = 25 and $n$ = 100 "
                      "($p$ = 0.40).", width=TEXT_W * 0.5, key="f_sim32")], TEXT_W * 0.48)], max_blank=320)
     s += checkpoint(3, [
-        ("3.1", "Figure [[f_est]] shows the sampling distributions of four different statistics used to estimate "
-                "the same parameter. The true value of the parameter is 50 (dashed line).",
-         ["Which statistics are unbiased?", "Which statistics have the lowest variability?",
-          "Which statistic is the best estimator? Explain."], (),
-         [figure(F("estimators"), "Sampling distributions of four estimators.", width=TEXT_W * 0.84, key="f_est")]),
+        ("3.1", "A help line answered 1,500 calls last month. The call lengths are strongly skewed right with mean "
+                "$\\mu$ = 9 minutes. Dev can estimate $\\mu$ from a random sample of 10 calls with the sample mean, "
+                "or with a shortcut: add the shortest and longest calls and divide by 2. Figure [[f_est]] shows both "
+                "estimates for 1,000 random samples of 10 calls.",
+         ["Is the shortcut a biased estimator of $\\mu$? If so, is it usually too high or too low? Use the figure.",
+          "Dev says, \u201cThe sample mean is unbiased, so my sample mean will be 9.\u201d Explain his mistake.",
+          "How does the skewed shape of the call lengths explain your answer to part (a)?"], (),
+         [figure(F("estimators"), "Two ways to estimate the mean call length, 1,000 samples each.",
+                 width=TEXT_W * 0.78, key="f_est")]),
         ("3.2", "True or false? Explain each answer.",
          ["Taking a larger random sample makes a statistic less variable.",
           "Taking a larger sample fixes the bias of a voluntary response survey.",
