@@ -1,12 +1,12 @@
 # College-Math-Handouts
 
-Handouts for three college-level math courses, written for students who are new to each subject. Every handout is in English and has worked examples, practice problems after each new idea, and answers at the back.
+Handouts for three college-level math courses, written for students who are new to each subject. Every handout is in English and has worked examples, practice problems after each new idea, and answers at the back. Each subject also has midterm and final exams with answers, in its exams/ folder.
 
-| Folder | Course | Handouts |
+| Folder | Course | Contents |
 |---|---|---|
-| [calculus/](calculus/) | AP Calculus AB (1–8) and BC (9–12) | 12 |
-| [statistics/](statistics/) | Statistics (AP Statistics scope) | 10 |
-| [linear-algebra/](linear-algebra/) | Introductory Linear Algebra | 8 |
+| [calculus/](calculus/) | AP Calculus AB (1–8) and BC (9–12) | 12 handouts, 4 exams with answer keys |
+| [statistics/](statistics/) | Statistics (AP Statistics scope) | 10 handouts, 3 exams with answers |
+| [linear-algebra/](linear-algebra/) | Introductory Linear Algebra | 8 handouts, 3 exams with answer keys |
 
 ## Calculus
 
@@ -25,6 +25,15 @@ Handouts for three college-level math courses, written for students who are new 
 | 11 | BC | [Sequences, Series, and Convergence Tests](calculus/Calculus_BC_Handout_11_Sequences_Series_and_Convergence_Tests.pdf) | 137 |
 | 12 | BC | [Taylor Polynomials and Power Series](calculus/Calculus_BC_Handout_12_Taylor_Polynomials_and_Power_Series.pdf) | 131 |
 
+### Calculus exams
+
+| Exam | Covers | Exam | Answer key |
+|---|---|---|---|
+| AB Midterm 1 | Handouts 1–4 (Units 1–4) | [Exam](calculus/exams/Calculus_AB_Midterm_Units_1-4.pdf) (11 pp.) | [Key](calculus/exams/Calculus_AB_Midterm_Units_1-4_Answer_Key.pdf) (4 pp.) |
+| AB Midterm 2 | Handouts 5–8 (Units 5–8) | [Exam](calculus/exams/Calculus_AB_Midterm_Units_5-8.pdf) (13 pp.) | [Key](calculus/exams/Calculus_AB_Midterm_Units_5-8_Answer_Key.pdf) (5 pp.) |
+| AB Final Exam | Handouts 1–8 (Units 1–8) | [Exam](calculus/exams/Calculus_AB_Final_Exam.pdf) (10 pp.) | [Key](calculus/exams/Calculus_AB_Final_Exam_Answer_Key.pdf) (5 pp.) |
+| BC Final Exam | Handouts 1–12 (AP Units 1–10) | [Exam](calculus/exams/Calculus_BC_Final_Exam.pdf) (13 pp.) | [Key](calculus/exams/Calculus_BC_Final_Exam_Answer_Key.pdf) (7 pp.) |
+
 ## Statistics
 
 | No. | Title | Pages |
@@ -40,6 +49,16 @@ Handouts for three college-level math courses, written for students who are new 
 | 9 | [Inference for Means](statistics/Statistics_Handout_09_Inference_for_Means.pdf) | 34 |
 | 10 | [Chi-Square Tests and Inference for Slope](statistics/Statistics_Handout_10_Chi_Square_and_Inference_for_Slope.pdf) | 42 |
 
+### Statistics exams
+
+Answers and scoring rubrics are at the back of each exam PDF.
+
+| Exam | Covers | PDF |
+|---|---|---|
+| Midterm 1 | Handouts 1–5 | [Exam](statistics/exams/Statistics_Midterm_1_Handouts_1-5.pdf) (21 pp.) |
+| Midterm 2 | Handouts 6–10 | [Exam](statistics/exams/Statistics_Midterm_2_Handouts_6-10.pdf) (22 pp.) |
+| Final Exam | Handouts 1–10 | [Exam](statistics/exams/Statistics_Final_Exam_Handouts_1-10.pdf) (23 pp.) |
+
 ## Linear Algebra
 
 | No. | Title | Pages |
@@ -52,3 +71,11 @@ Handouts for three college-level math courses, written for students who are new 
 | 6 | [Eigenvalues and Diagonalization](linear-algebra/Linear_Algebra_Handout_06_Eigenvalues_and_Diagonalization.pdf) | 63 |
 | 7 | [Orthogonality and Least Squares](linear-algebra/Linear_Algebra_Handout_07_Orthogonality_and_Least_Squares.pdf) | 60 |
 | 8 | [Symmetric Matrices and the Singular Value Decomposition](linear-algebra/Linear_Algebra_Handout_08_Symmetric_Matrices_and_SVD.pdf) | 49 |
+
+### Linear Algebra exams
+
+| Exam | Covers | Exam | Answer key |
+|---|---|---|---|
+| Midterm 1 | Handouts 1–4 | [Exam](linear-algebra/exams/Linear_Algebra_Midterm_1_Handouts_1-4.pdf) (13 pp.) | [Key](linear-algebra/exams/Linear_Algebra_Midterm_1_Answer_Key.pdf) (13 pp.) |
+| Midterm 2 | Handouts 5–8 | [Exam](linear-algebra/exams/Linear_Algebra_Midterm_2_Handouts_5-8.pdf) (12 pp.) | [Key](linear-algebra/exams/Linear_Algebra_Midterm_2_Answer_Key.pdf) (10 pp.) |
+| Final Exam | Handouts 1–8 | [Exam](linear-algebra/exams/Linear_Algebra_Final_Exam_Handouts_1-8.pdf) (14 pp.) | [Key](linear-algebra/exams/Linear_Algebra_Final_Exam_Answer_Key.pdf) (15 pp.) |
