@@ -1,0 +1,45 @@
+#import "tpl.typ": *
+
+#anshead[Lesson 13]
+#sub[Check 13.1]
+#ans("1.")[$lim_(n -> oo) display((4n - 1)/(n + 6)) = 4 != 0$, so the series diverges by the $n$th term test.]
+#ans("2.")[$root(5, n)/n = 1/n^(4/5)$. The terms go to $0$, so step 1 says nothing. It is a $p$-series with $p = 4/5 <= 1$, so it diverges by the $p$-series test.]
+#ans("3.")[Geometric: first term ($n = 2$) $display(9/64)$, ratio $r = display(3/4)$, $abs(r) < 1$. It converges to $display(9/64) div display(1/4) = display(9/16)$.]
+#ans("4.")[Telescoping: $S_n = 1 - display(1/(n + 1)^2) -> 1$. It converges, and its sum is $1$.]
+#sub[Check 13.2]
+#ans("1.")[A limit of $0$ never proves convergence. Limit comparison with $1/n$: $lim display(n/(5n + 2)) = display(1/5)$, $0 < 1/5 < oo$, and $sum 1/n$ diverges, so the series diverges.]
+#ans("2.")[$L = 1$ means the ratio test is inconclusive. Limit comparison with $1/n^2$: $lim display((n^4 + n^2)/(n^4 + 3)) = 1$, and $sum 1/n^2$ converges ($p = 2$), so the series converges.]
+#ans("3.")[The AST needs $b_n -> 0$, but $b_n = display((3n + 1)/(n + 2)) -> 3$. The terms are near $3$ and $-3$, so $lim a_n$ does not exist, and the series diverges by the $n$th term test.]
+#ans("4.")[The terms $1, display(3/4), display(1/9), display(3/16), dots$ are all positive, so the series is not alternating (and they do not decrease). Since $0 < a_n <= display(3/n^2)$ and $sum display(3/n^2)$ converges, the series converges by the direct comparison test.]
+#sub[Check 13.3]
+#ans("1.")[Limit comparison with $1/n$: \ $lim display((2n^2 + 5n)/(3n^2 + n)) = display(2/3)$, $0 < 2/3 < oo$. The harmonic series diverges, so the series diverges.]
+#ans("2.")[Ratio test: $display(((n + 1)/n)^3 dot 1/e) -> display(1/e) < 1$, so the series converges.]
+#ans("3.")[Direct comparison: for $n >= 1$, $0 <= ln n < n$, so $0 <= display((ln n)/n^4 < n/n^4 = 1/n^3)$. $sum 1/n^3$ converges ($p = 3 > 1$), so the series converges by the direct comparison test.]
+#ans("4.")[Integral test: $f(x) = x^3 e^(-x^4) > 0$, continuous, $f'(x) = x^2 e^(-x^4) (3 - 4x^4) < 0$ for $x >= 1$. With $u = x^4$: \ $integral_1^oo x^3 e^(-x^4) dif x = lim_(b -> oo) [display(-1/4) e^(-x^4)]_1^b = display(1/(4e))$. \ The integral converges, so the series converges. (The ratio test also works: $L = 0$.)]
+#ans("5.")[Ratio test: $display((n + 1)/3 dot n^2/(n + 1)^2 = n^2/(3(n + 1))) -> oo$. $L = oo > 1$, so the series diverges.]
+#sub[Check 13.4]
+#ans("1.")[$abs(a_n) = display(1/(n^3 + 2) < 1/n^3)$, and $sum 1/n^3$ converges ($p = 3$). By direct comparison $sum abs(a_n)$ converges: absolutely convergent.]
+#ans("2.")[$abs(a_n) = 1/n^(1/4)$: a $p$-series with $p = 1/4 <= 1$, which diverges. AST: $b_n = 1/n^(1/4)$ decreases and $-> 0$, so the series converges. Conditionally convergent.]
+#ans("3.")[Ratio test on $abs(a_n) = n^2/n!$: \ $display((n + 1)^2/((n + 1)!) dot (n!)/n^2 = (n + 1)/n^2) -> 0 < 1$. Absolutely convergent.]
+#ans("4.")[$abs(a_n)$: limit comparison with $1/n$ gives $lim display(n^2/(n^2 - 2)) = 1$, so $sum abs(a_n)$ diverges. AST: $f'(x) = display(-(x^2 + 2)/(x^2 - 2)^2) < 0$ for $x >= 2$, so $b_n$ decreases, and $b_n -> 0$. Conditionally convergent.]
+#subp[Practice 13]
+#ans("1.")[$lim_(n -> oo) a_n = display(6/2) = 3 != 0$: diverges by the $n$th term test.]
+#ans("2.")[Geometric: $a = display(1/5)$ (at $n = 0$), $r = display(2/5)$, $abs(r) < 1$. Converges to $display(1/5) div display(3/5) = display(1/3)$.]
+#ans("3.")[Telescoping: $S_n = 1 - display(1/(2n + 1)) -> 1$. Converges to $1$.]
+#ans("4.")[Limit comparison with $1/n$: \ $lim display(n^2/sqrt(n^4 + 3)) = 1$, and $sum 1/n$ diverges. The series diverges.]
+#ans("5.")[Terms positive ($0 < 1/n^2 <= 1$). Limit comparison with $1/n^2$: \ $lim_(t -> 0^+) display((sin t)/t) = 1$ with $t = 1/n^2$. $sum 1/n^2$ converges, so the series converges.]
+#ans("6.")[Ratio test: $display(4/((2n + 2)(2n + 1))) -> 0 < 1$. Converges.]
+#ans("7.")[Ratio: $display((n + 1)/(n + 4)) -> 1$, no answer. But $display((n!)/((n + 3)!) = 1/((n + 1)(n + 2)(n + 3)) < 1/n^3)$, and $sum 1/n^3$ converges ($p = 3$). Converges by direct comparison.]
+#ans("8.")[$display((n/(n + 1))^n = 1/((1 + 1/n)^n)) -> display(1/e) != 0$: diverges by the $n$th term test.]
+#ans("9.")[For $n >= 1$, $0 < display(1/n) <= 1 < display(pi/2)$, so $0 < cos(display(1/n)) <= 1$ and $0 < a_n <= display(1/n^2)$. $sum display(1/n^2)$ converges ($p = 2$), so the series converges by direct comparison. (Integral test: $integral_1^oo display(1/x^2) cos(display(1/x)) dif x = sin 1$.)]
+#ans("10.")[$abs(a_n) = display(n/(n^3 + 1) < n/n^3 = 1/n^2)$, and $sum 1/n^2$ converges. Absolutely convergent (direct comparison).]
+#ans("11.")[$abs(a_n)$: limit comparison with $1/sqrt(n)$ gives $lim display(sqrt(n)/(sqrt(n) + 1)) = 1$; $sum 1/sqrt(n)$ diverges ($p = 1/2$). AST: $sqrt(n) + 1$ increases, so $b_n$ decreases, and $b_n -> 0$. Conditionally convergent.]
+#ans("12.")[The signs do not alternate. $abs(sin n + cos n) <= 2$, so $abs(a_n) <= display(2/n^3)$, and $sum display(2/n^3)$ converges. Absolutely convergent (direct comparison).]
+#ans("13.")[(B). $abs(a_n) = 1/n^(3/4)$ diverges ($p = 3/4 <= 1$), but the AST holds. (A) and (D) converge absolutely; in (C) $abs(a_n) -> 1$, so it diverges.]
+#ans("14.")[(a) Limit comparison with $1/sqrt(n)$: $lim display(n/(2n + 1)) = display(1/2)$, $0 < 1/2 < oo$, and $sum 1/sqrt(n)$ diverges ($p = 1/2$). Diverges.
+  \
+  (b) $f(x) = display(sqrt(x)/(2x + 1))$, $f'(x) = display((1 - 2x)/(2 sqrt(x) (2x + 1)^2)) < 0$ for $x >= 1$, so $b_n$ decreases; $b_n -> 0$. Converges by the AST; conditionally, by (a).
+  \
+  (c) $(a_n)^2 = display(n/(2n + 1)^2)$. Limit comparison with $1/n$: $lim display(n^2/(2n + 1)^2) = display(1/4)$, $0 < 1/4 < oo$, and $sum 1/n$ diverges. Diverges.
+  \
+  (d) $b_n$ decreases and $-> 0$, so $abs(S - S_3) <= b_4 = display(sqrt(4)/(2 dot 4 + 1) = 2/9)$. The first unused term is $-b_4 < 0$, so $S < S_3$: $S_3$ is greater than $S$ (an overestimate).]

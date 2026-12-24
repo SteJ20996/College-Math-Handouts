@@ -1,0 +1,8 @@
+# Build output of the scripts in this folder
+*.pdf
+*.png
+pages/
+pages_*/
+*_p/
+preview/
+__pycache__/
