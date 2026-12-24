@@ -160,7 +160,7 @@ def section2():
         "since 1790.",
         pop_table(),
         f"Figure [[f_lin]] shows a scatterplot with the least-squares line and its residual plot. Part of the "
-        "computer output for this linear model is below.",
+        "computer output for this linear model is below. The output uses the unrounded counts.",
         figure(F("fr5_linear"), "Population against decades since 1790: scatterplot with the least-squares line "
                "(left) and residual plot (right).", width=TEXT_W * 0.92, key="f_lin"),
         lin_output(), Spacer(1, 6)], [

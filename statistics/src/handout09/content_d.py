@@ -391,7 +391,7 @@ def answers():
              f"{fr('4.042', '1.1555')} = 3.50. Table: df = 7; $t$ = 3.498 is almost exactly 3.499 (tail "
              "0.005), so P-value \u2248 0.005. Calculator: df = 12.92, P-value = <b>0.0020</b>. <b>Conclude:</b> reject $H_0$. "
              "There is convincing evidence that treats cause higher mean scores for puppies like these. (b) Table: "
-             "$t^*$ = 2.365, 4.042 \u00b1 2.733 = <b>(1.31, 6.77)</b>. Calculator: $t^*$ = 2.161, <b>(1.54, 6.54)</b>.")
+             "$t^*$ = 2.365, 4.042 \u00b1 2.733 = <b>(1.31, 6.77)</b>. Calculator: $t^*$ = 2.162, <b>(1.54, 6.54)</b>.")
 
     # ---------------- Checkpoint 8
     s.extend(ah("Checkpoint 8"))

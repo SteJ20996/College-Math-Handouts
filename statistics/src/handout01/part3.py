@@ -19,7 +19,7 @@ def story_mixed():
         Q("M7","Data: 2, 4, 5, 5, 6, 7, 8, 9, 10, 40. (a) Find the mean, median, standard deviation and IQR. "
              "(b) Remove the 40 and find all four again. (c) Which two measures changed the most? Explain why.")]
     mpath,_=figs.fig_matching()
-    s+=Fig(mpath,TW*0.98,"Figure 16. For M8")
+    s+=Fig(mpath,TW*0.98,"Figure 16. For M8. The whiskers go to the minimum and maximum.")
     s+=[Q("M8","Match each histogram (A, B, C) in Figure 16 with the boxplot (1, 2, 3) of the same data. Explain how you decided."),
         Q("M9","(a) The mean of 6 numbers is 15. One of the numbers, 30, is removed. What is the mean of the other 5 numbers? "
              "(b) Instead, a seventh number is added to the original 6 numbers and the new mean is 16. What number was added?"),

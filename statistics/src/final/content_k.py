@@ -145,7 +145,7 @@ def scoring():
             f"{b5[2]:g} ppm) than in 1961\u20131980 (median {a5[2]:g} ppm); the means show the same ({bm:.3f} vs "
             f"{am:.3f} ppm). <i>Variability:</i> the middle half of the increases is less spread out in "
             f"1981\u20132000 (IQR {biqr:.2f} vs {aiqr:.3f} ppm), although the range is larger "
-            f"({b5[4] - b5[0]:.2f} vs {a5[4] - a5[0]:.2f} ppm) because of 1998; the SDs are similar "
+            f"({b5[4] - b5[0]:.2f} vs {a5[4] - a5[0]:.2f} ppm) mostly because of 1998; the SDs are similar "
             f"({bsd:.3f} vs {asd:.3f}). <i>Shape and outliers:</i> 1961\u20131980 is skewed to the right with no "
             f"outliers; 1981\u20132000 is roughly symmetric apart from one high outlier (1998)."),
           rub([("1", "Compares centers with a comparing word (larger, greater) and values, in context (yearly "
@@ -214,7 +214,7 @@ def scoring():
             f"$\\sigma_X^2$ = (1 \u2212 2.15)\u00b2(0.35) + (2 \u2212 2.15)\u00b2(0.30) + (3 \u2212 2.15)\u00b2(0.20) "
             f"+ (4 \u2212 2.15)\u00b2(0.15) = {D.T_VAR:.4f}, so $\\sigma_X$ = {D.T_SD:.3f} tacos."),
           rub([("1", "Correct mean 2.15 with work."), ("1", "Correct SD \u2248 1.062 with work (not the variance).")]),
-          k(f"<b>(b)</b> $\\mu_Y$ = 3.50(2.15) + 1.00 = \\${D.Y_MU:.3f} \u2248 \\${D.Y_MU:.2f}. "
+          k(f"<b>(b)</b> $\\mu_Y$ = 3.50(2.15) + 1.00 = \\${D.Y_MU:.3f} \u2248 \\$8.53. "
             f"$\\sigma_Y$ = 3.50({D.T_SD:.3f}) = \\${D.Y_SD:.3f}. The \\$1.00 fee shifts the mean but does not "
             f"change the spread."),
           rub([("1", "Correct mean of Y."), ("1", "Correct SD of Y: multiplies by 3.50 and does not add the fee.")]),

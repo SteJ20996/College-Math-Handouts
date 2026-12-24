@@ -332,7 +332,7 @@ def section2():
     # ---------------- Q4
     brow = [["Brand", "n", "Mean (hours)", "SD (hours)"],
             ["P", "10", f"{D.PM:.2f}", f"{D.PS:.3f}"], ["Q", "10", f"{D.QM:.2f}", f"{D.QS:.3f}"]]
-    q4 = fr_head(4, "Paint drying times", 9, 13) + [
+    q4 = fr_head(4, "Paint drying times", 9, 12) + [
         P("A home-improvement magazine selected a random sample of 10 cans of Brand P exterior paint and an "
           "independent random sample of 10 cans of Brand Q exterior paint from the large stocks of a building "
           "supply chain. Paint from each can was brushed onto an identical test board in the same room, and the "

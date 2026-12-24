@@ -103,8 +103,9 @@ def answers():
           A("(c)", "The weight has area 0.90 to its left: z \u2248 1.2816 (invNorm(0.90, 206, 3.2)). "
               "Weight = 206 + 1.2816(3.2) \u2248 <b>210.1 grams</b>. Bags above about 210.1 g are set aside."),
           A("(d)", "We need 200 g to have area 0.01 to its left: z \u2248 \u22122.326. Solve "
-              f"$\\dfrac{{200 - \\mu}}{{3.2}}$ = \u22122.326, so \u03bc = 200 + 2.326(3.2) \u2248 <b>207.4 grams</b> "
-              "(table z = \u22122.33 gives 207.5)."),
+              f"$\\dfrac{{200 - \\mu}}{{3.2}}$ = \u22122.326, so \u03bc = 200 + 2.326(3.2) \u2248 207.44, "
+              "or about <b>207.5 g</b> (rounded up so that no more than 1% are below 200 g). Table z = \u22122.33: "
+              "207.46."),
           A("(e)", f"Solve $\\dfrac{{200 - 206}}{{\\sigma}}$ = \u22122.326, so \u03c3 = "
               f"$\\dfrac{{6}}{{2.326}}$ \u2248 <b>2.58 grams</b> (table: 2.58). The machine\u2019s standard deviation "
               "would have to fall from 3.2 g to about 2.58 g."),
@@ -115,7 +116,7 @@ def answers():
                   ("(b)", "2", "1 point: both boundaries correctly standardized or labeled. 1 point: correct answer."),
                   ("(c)", "1", "Uses area 0.90 to the left (not 0.10) and gets about 210.1 g."),
                   ("(d)", "2", "1 point: correct z for 1% (\u22122.326 or \u22122.33) in a correct equation. "
-                   "1 point: correct mean."),
+                   "1 point: 207.5 g (accept 207.4)."),
                   ("(e)", "2", "1 point: correct equation with \u03c3 unknown. 1 point: correct \u03c3.")])]
     # ---------------------------------------------------------------- Q3
     s += [CondPageBreak(110), ah("Section II, Question 3 (9 points)"),
@@ -230,8 +231,8 @@ def answers():
 def sources():
     s = [CondPageBreak(220), Marker("src"), Paragraph("Sources and Figure Credits", h_part),
          P("<b>Data.</b> Free-Response Question 5 uses the official U.S. census population counts for 1790\u20131870 "
-           "(U.S. Census Bureau, <i>Historical Statistics of the United States, Colonial Times to 1970</i>, Part 2, "
-           "p. 1168; the 1900 count in the same series is confirmed on the Census Bureau\u2019s \u201cDecennial "
+           "(U.S. Census Bureau, <i>Historical Statistics of the United States, Colonial Times to 1970</i>, Part 1, "
+           "p. 8, Series A 1\u20135; the 1900 count in the same series is confirmed on the Census Bureau\u2019s \u201cDecennial "
            "Census Historical Facts\u201d page, census.gov). U.S. government data are in the public domain. All "
            "other contexts and numbers in this exam are invented for this exam."),
          P("<b>Figures.</b> Every figure in this exam was drawn for this exam from the exam\u2019s own data, so "
