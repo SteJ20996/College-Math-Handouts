@@ -1,0 +1,73 @@
+\documentclass[11pt,letterpaper]{article}
+\input{common}
+\newcommand{\Aspace}[1]{\par\vspace{1.35\dimexpr#1\relax}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{notegray} Linear Algebra \textperiodcentered{} Final Exam (Handouts 1--8)}
+\fancyhead[R]{\small\color{notegray} Name: \rule{4.2cm}{0.4pt}}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+\input{questions}
+\newcommand{\Q}[1]{\clearpage #1}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\color{defc}\LARGE\bfseries Linear Algebra}\\[4pt]
+{\Large\bfseries Final Exam \textperiodcentered{} Handouts 1--8}\\[14pt]
+\end{center}
+\begin{tabularx}{\linewidth}{@{}lX@{\hspace{1.2cm}}lX@{}}
+Name: & \rule{0pt}{14pt}\hrulefill & Date: & \hrulefill
+\end{tabularx}
+
+\bigskip
+\begin{tcolorbox}[colback=defc!4,colframe=defc,boxrule=0.6pt,arc=2pt,title={\bfseries Instructions}]
+\begin{itemize}[itemsep=2pt,topsep=0pt,leftmargin=*]
+\item \textbf{Time allowed: 2 hours (120 minutes).} \textbf{Total: 100 points}, in 13 questions. The points for each part are shown in brackets, like \textcolor{chc}{\textbf{[3]}} (in Question 1 they are given in the instructions of the question).
+\item \textbf{No calculator.} All numbers are chosen so that the work can be done by hand. Give exact answers: leave fractions and square roots as they are (for example $\frac{1}{3}$ or $\frac{1}{\sqrt{5}}$).
+\item Show your work. A correct answer with no supporting work may not receive full credit, and clear work earns partial credit even when the final answer is wrong.
+\item Write your answers in the space below each question. If you need more room, use the back of the page and say so.
+\item In this exam, the columns of a stochastic matrix add up to $1$, and vectors are written as columns; $(a, b, c)$ is a short way to write a column vector.
+\item The questions start with quick checks and become longer. The suggested times below add up to $110$ minutes, which leaves $10$ minutes to look over your work. If you are stuck on a part, move on and come back later.
+\end{itemize}
+\end{tcolorbox}
+
+\bigskip
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}clccc@{}}
+\toprule
+\textbf{Question} & \textbf{Topic} & \textbf{Points} & \textbf{Suggested time} & \textbf{Score}\\
+\midrule
+1 & True or false (all handouts) & 10 & 8 min & \\
+2 & Curves through given points & 8 & 9 min & \\
+3 & A projection of the plane & 7 & 6 min & \\
+4 & Cofactors, Cramer's rule and the inverse & 9 & 11 min & \\
+5 & Rank and the fundamental subspaces & 9 & 8 min & \\
+6 & Coordinates of polynomials & 6 & 7 min & \\
+7 & Diagonalization & 9 & 11 min & \\
+8 & Two cafeterias & 7 & 8 min & \\
+9 & A least-squares curve through the origin & 7 & 8 min & \\
+10 & Projecting onto a plane & 8 & 10 min & \\
+11 & A quadratic form and its level curve & 6 & 7 min & \\
+12 & A singular value decomposition & 7 & 9 min & \\
+13 & Connecting the ideas & 7 & 8 min & \\
+\midrule
+ & \textbf{Total} & \textbf{100} & \textbf{110 min} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\Q{\QOne}
+\Q{\QTwo}
+\Q{\QThree}
+\Q{\QFour}
+\Q{\QFive}
+\Q{\QSix}
+\Q{\QSeven}
+\Q{\QEight}
+\Q{\QNine}
+\Q{\QTen}
+\Q{\QEleven}
+\Q{\QTwelve}
+\Q{\QThirteen}
+\vfill
+\begin{center}\itshape End of the exam. Check your work if you have time left.\end{center}
+\end{document}

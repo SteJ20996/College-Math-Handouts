@@ -1,0 +1,52 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 11}
+
+\ansitem{11.1}
+$(0.3, 0.7)$ is a probability vector. $(0.5, 0.6)$ is not, since its entries add up to $1.1$.
+
+$\sm{0.4 & 0.5\\ 0.6 & 0.5}$ is stochastic: each column adds up to $1$. $\sm{0.4 & 0.6\\ 0.5 & 0.5}$ is not: its columns add up to $0.9$ and $1.1$ (its \emph{rows} add up to $1$, which is not what we need). $\sm{1 & 0.2\\ 0 & 0.8}$ is stochastic: the columns add up to $1$.
+
+\ansitem{11.2}
+$M - I = \sm{-0.4 & 0.3\\ 0.4 & -0.3}$. Row 2 is $-1$ times row 1, so one equation is left: $0.4x_1 = 0.3x_2$, or $4x_1 = 3x_2$. A solution is $(3, 4)$, whose entries add up to $7$:
+\[
+\vb{q} = \cv{3/7\\ 4/7}.
+\]
+\emph{Check:} $M(3, 4) = (1.8 + 1.2,\; 1.2 + 2.8) = (3, 4)$.~\checkmark
+
+\ansitem{11.3}
+Column 1 is where a sunny day goes, column 2 where a rainy day goes:
+\[
+M = \am{cc}{0.8 & 0.4\\ 0.2 & 0.6}, \qquad \vb{x}_0 = \cv{1\\ 0}.
+\]
+\[
+\vb{x}_1 = M\vb{x}_0 = \cv{0.8\\ 0.2}, \qquad \vb{x}_2 = M\vb{x}_1 = \cv{0.64 + 0.08\\ 0.16 + 0.12} = \cv{0.72\\ 0.28}.
+\]
+Tomorrow is sunny with probability $0.8$, and the day after with probability $0.72$. For the steady state, $M - I = \sm{-0.2 & 0.4\\ 0.2 & -0.4}$ gives $x_1 = 2x_2$, so $(2, 1)$ and $\vb{q} = (2/3, 1/3)$. In the long run, two days out of three are sunny.
+
+\begin{keep}
+\ansitem{11.4}
+Multiply $M - I$ by $10$ to clear the decimals, and row reduce:
+\gen{a11_4}
+Row 2 gives $x_3 = 2x_2$ and row 1 gives $x_1 = x_2$. With $x_2 = 1$: $(1, 1, 2)$, whose entries add up to $4$. So
+\[
+\vb{q} = \cv{1/4\\ 1/4\\ 1/2} = \cv{0.25\\ 0.25\\ 0.5}.
+\]
+\emph{Check:} $M\vb{q} = (0.175 + 0.025 + 0.05,\; 0.025 + 0.225,\; 0.05 + 0.45) = (0.25, 0.25, 0.5)$.~\checkmark
+\end{keep}
+
+\begin{keep}
+\ansitem{11.5}
+(a) $M - I = \sm{-a & b\\ a & -b}$. Row 2 is $-1$ times row 1, so one equation is left: $ax_1 = bx_2$. A solution is $(b, a)$; its entries add up to $a + b$, so $\vb{q} = \dfrac{1}{a + b}(b, a)$. \emph{Check:} $M(b, a) = \bigl((1 - a)b + ab,\; ab + (1 - b)a\bigr) = (b, a)$.~\checkmark
+
+(b)
+\[
+M\cv{1\\ -1} = \cv{1 - a - b\\ a - 1 + b} = (1 - a - b)\cv{1\\ -1}.
+\]
+Any probability vector $\vb{x}_0$ minus $\vb{q}$ has entries adding up to $1 - 1 = 0$, so it is a multiple of $(1, -1)$: $\vb{x}_0 = \vb{q} + c(1, -1)$. Then
+\[
+\vb{x}_k = \vb{q} + c\,(1 - a - b)^k\cv{1\\ -1}.
+\]
+Since $0 < a + b < 2$, we have $|1 - a - b| < 1$, so the second term goes to $\vb{0}$ and $\vb{x}_k \to \vb{q}$.
+
+For Example~\ref{ex:city}, $a = 0.05$ and $b = 0.03$: $\vb{q} = \dfrac{1}{0.08}(0.03, 0.05) = (3/8, 5/8)$, and the other eigenvalue is $1 - 0.08 = 0.92$, as found there.~\checkmark
+\end{keep}

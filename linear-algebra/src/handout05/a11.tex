@@ -1,0 +1,12 @@
+%==================================================
+\subsection*{Checkpoint 11}
+
+\ansitem{11.1} No. $\rank A = 4 \neq 5$, so statement (q) fails and $A$ is not invertible. $\dim \Nul A = 5 - 4 = 1$.
+
+\ansitem{11.2} No.
+\gen{a11_2}
+Only $2$ pivots, so $\rank A = 2 < 3$ and the columns are not a basis of $\R^3$. The pivot columns of $A$ give a basis for $\Col A$: $\{(1, 2, 0),\; (-1, 1, 3)\}$. (Column 3 is column 1 minus column 2.)
+
+\ansitem{11.3} The set is a basis of $\R^2$ exactly when $A = \sm{1 & k\\ k & 4}$ is invertible, that is when $\det A = 4 - k^2 \neq 0$. So $k \neq 2$ and $k \neq -2$. (For $k = 2$ the vectors $(1, 2)$ and $(2, 4)$ lie on one line.)
+
+\ansitem{11.4} If $\Nul A = \Col A$, they have the same dimension: $\dim \Nul A = \rank A$. The Rank Theorem gives $\rank A + \dim \Nul A = n$, so $2\rank A = n$ and $n$ is even. For $A = \sm{0 & 1\\ 0 & 0}$: the columns are $(0, 0)$ and $(1, 0)$, so $\Col A = \Span\{(1, 0)\}$. $A\vb{x} = (x_2, 0) = \vb{0}$ means $x_2 = 0$, so $\Nul A = \Span\{(1, 0)\}$ too. Here $n = 2 = 2 \cdot 1$.~\checkmark

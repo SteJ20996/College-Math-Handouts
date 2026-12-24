@@ -1,0 +1,91 @@
+\section{Matrix Notation}
+
+\subsection{Matrices, rows, columns and entries}
+
+\begin{defbox}{matrix}
+A \textbf{matrix} is a rectangular array of numbers. A matrix with $m$ rows and $n$ columns is called an \textbf{$m \times n$ matrix} (read ``$m$ by $n$''); rows are always counted first. The number in row $i$ and column $j$ is called the \textbf{$(i, j)$-entry} and is written $a_{ij}$.
+\end{defbox}
+
+\begin{center}
+\begin{tikzpicture}
+\node (A) at (0,0) {$A = \left[\renewcommand{\arraystretch}{1.3}\begin{array}{rrrr}
+3 & -1 & 0 & 5\\
+2 & 7 & {\color{chc}\mathbf{-4}} & 1\\
+6 & 0 & 9 & -2
+\end{array}\right]$};
+\node[font=\small,align=left,anchor=west] at (2.7,0.55) {$3$ rows, $4$ columns:\\ $A$ is a $3\times 4$ matrix};
+\node[font=\small,align=left,anchor=west,color=chc] at (2.7,-0.45) {$a_{23} = -4$\\ (row 2, column 3)};
+\end{tikzpicture}
+\end{center}
+
+For this matrix, $a_{11} = 3$, $a_{14} = 5$, $a_{31} = 6$ and $a_{33} = 9$. The second row is $\begin{bmatrix} 2 & 7 & -4 & 1\end{bmatrix}$, and the first column is the vertical list $3, 2, 6$.
+
+\subsection{Coefficient matrix and augmented matrix}
+
+\begin{defbox}{coefficient and augmented matrix}
+For a linear system, the \textbf{coefficient matrix} holds the coefficients of the unknowns, one row per equation and one column per unknown. The \textbf{augmented matrix} is the coefficient matrix with one extra column on the right holding the constants. We draw a vertical bar to separate the two parts.
+\end{defbox}
+
+For a system of $m$ equations in $n$ unknowns, the coefficient matrix is $m \times n$ and the augmented matrix is $m \times (n + 1)$.
+
+\begin{example}[From a system to its matrices]
+Write the coefficient matrix and the augmented matrix of
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x_1 & - & 2x_2 & + & x_3 & = & 0\\
+ & & 3x_2 & - & 6x_3 & = & 9\\
+4x_1 & & & - & 4x_3 & = & 8
+\end{array}
+\]
+\textbf{Solution.} Line up the unknowns in columns. A missing unknown has coefficient $0$, and $-6x_3$ has coefficient $-6$:
+\[
+\text{coefficient matrix } \left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr} 1 & -2 & 1\\ 0 & 3 & -6\\ 4 & 0 & -4\end{array}\right],
+\qquad
+\text{augmented matrix } \left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr|r} 1 & -2 & 1 & 0\\ 0 & 3 & -6 & 9\\ 4 & 0 & -4 & 8\end{array}\right].
+\]
+The coefficient matrix is $3 \times 3$ and the augmented matrix is $3 \times 4$.
+\end{example}
+
+\begin{example}[Rearrange first]
+Write the augmented matrix of the system $\;3y = 6 - 2x,\;\; z + x = y - 1,\;\; 4z = 8$ (unknowns in the order $x, y, z$).
+
+\textbf{Solution.} First move every unknown to the left side and put them in the order $x, y, z$:
+\[
+2x + 3y = 6, \qquad x - y + z = -1, \qquad 4z = 8.
+\]
+Then
+$\left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr|r} 2 & 3 & 0 & 6\\ 1 & -1 & 1 & -1\\ 0 & 0 & 4 & 8\end{array}\right].$
+\end{example}
+
+\begin{example}[From a matrix back to a system]
+The augmented matrix $\left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrrr|r} 1 & 0 & -3 & 2 & 4\\ 0 & 1 & 5 & 0 & -1\end{array}\right]$ has 5 columns, so there are $5 - 1 = 4$ unknowns. The system is
+\[
+x_1 - 3x_3 + 2x_4 = 4, \qquad x_2 + 5x_3 = -1.
+\]
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Write a $0$ for every missing unknown. Leaving a gap shifts the numbers into the wrong columns.
+\item Keep the signs: $x - y$ gives the entries $1$ and $-1$.
+\item Put every equation in the form ``unknowns on the left, constant on the right'' with the unknowns in the same order before you copy the numbers.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{4}
+\begin{practice}{4}
+\item \lev1 Write the coefficient matrix and the augmented matrix of the system $x_1 - 3x_2 = 4$, \;$2x_1 + x_2 = -1$.
+\item \lev1 Write the augmented matrix (unknowns in the order $x, y, z$) of
+\[
+2x - z = 5, \qquad y + 4 = 3x, \qquad x + y + z = 0.
+\]
+\item \lev1 Write the system of equations whose augmented matrix is
+$\left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrrr|r} 1 & -2 & 0 & 4 & 7\\ 0 & 0 & 1 & -3 & 2\end{array}\right]$.
+\item \lev2 For the matrix $A = \left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrrr}3 & -1 & 0 & 5\\ 2 & 7 & -4 & 1\\ 6 & 0 & 9 & -2\end{array}\right]$ from this section, give the size of $A$ and the entries $a_{12}$, $a_{32}$ and $a_{34}$. Which entry $a_{ij}$ equals $7$?
+\item \lev2 \begin{probs}
+  \item An augmented matrix has 5 columns. How many unknowns does the system have?
+  \item A system has 3 equations in 5 unknowns. What is the size of its augmented matrix?
+  \item Can a $4 \times 3$ augmented matrix come from a system with 4 unknowns? Explain.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

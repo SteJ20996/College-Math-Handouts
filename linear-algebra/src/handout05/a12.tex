@@ -1,0 +1,42 @@
+%==================================================
+\subsection*{Checkpoint 12}
+
+\ansitem{12.1} The columns are $\crd{\vb{b}_1}{\cC} = (2, -1)$ and $\crd{\vb{b}_2}{\cC} = (1, 3)$. $\crd{\vb{x}}{\cB} = (1, -1)$, so
+\[
+\PCB = \am{rr}{2 & 1\\ -1 & 3}, \qquad \crd{\vb{x}}{\cC} = \am{rr}{2 & 1\\ -1 & 3}\cv{1\\ -1} = \cv{2 - 1\\ -1 - 3} = \cv{1\\ -4}.
+\]
+\emph{Check:} $\vb{b}_1 - \vb{b}_2 = (2\vb{c}_1 - \vb{c}_2) - (\vb{c}_1 + 3\vb{c}_2) = \vb{c}_1 - 4\vb{c}_2$.~\checkmark
+
+\ansitem{12.2} Row reduce $\left[\, \vb{c}_1 \;\, \vb{c}_2 \mid \vb{b}_1 \;\, \vb{b}_2 \,\right]$:
+\gen{a12_2}
+\[
+\PCB = \am{rr}{-2 & -3\\ 5 & 8}, \qquad \det \PCB = -16 + 15 = -1,
+\]
+\[
+\PBC = \dfrac{1}{-1}\am{rr}{8 & 3\\ -5 & -2} = \am{rr}{-8 & -3\\ 5 & 2}.
+\]
+For $\crd{\vb{x}}{\cB} = (1, 1)$: $\crd{\vb{x}}{\cC} = \PCB(1, 1) = (-2 - 3,\; 5 + 8) = (-5, 13)$.
+\emph{Check} in standard coordinates: $\vb{x} = \vb{b}_1 + \vb{b}_2 = (3, 1) + (5, 2) = (8, 3)$, and $-5\vb{c}_1 + 13\vb{c}_2 = (-5, -10) + (13, 13) = (8, 3)$.~\checkmark
+
+\ansitem{12.3} $\crd{\vb{x}}{\cB} = \PBC\crd{\vb{x}}{\cC} = \left(\PCB\right)^{-1}\crd{\vb{x}}{\cC}$. Here $\det \PCB = 6 - 5 = 1$, so
+\[
+\crd{\vb{x}}{\cB} = \am{rr}{2 & -1\\ -5 & 3}\cv{4\\ 7} = \cv{8 - 7\\ -20 + 21} = \cv{1\\ 1}.
+\]
+\emph{Check:} $\PCB(1, 1) = (3 + 1,\; 5 + 2) = (4, 7)$.~\checkmark
+
+\ansitem{12.4} Write $1$, $t$, $t^2$ in the basis $\cC$:
+\[
+1 = 1 \cdot 1, \qquad t = -1 + (1 + t), \qquad t^2 = -(1 + t) + (1 + t + t^2).
+\]
+So $\crd{1}{\cC} = (1, 0, 0)$, $\crd{t}{\cC} = (-1, 1, 0)$, $\crd{t^2}{\cC} = (0, -1, 1)$, and
+\[
+P_{\cC \leftarrow \cE} = \am{rrr}{1 & -1 & 0\\ 0 & 1 & -1\\ 0 & 0 & 1}, \qquad
+\crd{\vb{p}}{\cC} = P_{\cC \leftarrow \cE}\cv{3\\ 1\\ -1} = \cv{3 - 1\\ 1 + 1\\ -1} = \cv{2\\ 2\\ -1}.
+\]
+This is the same answer as Problem~8.4, as it must be: $\crd{\vb{p}}{\cE} = (3, 1, -1)$ is just the coefficient list of $\vb{p}$.
+
+\ansitem{12.5} For every $\vb{x}$,
+\[
+P_{\mathcal{D} \leftarrow \cC}\,\PCB\,\crd{\vb{x}}{\cB} = P_{\mathcal{D} \leftarrow \cC}\,\crd{\vb{x}}{\cC} = \crd{\vb{x}}{\mathcal{D}}.
+\]
+So the matrix $P_{\mathcal{D} \leftarrow \cC}\PCB$ turns every $\cB$-address into the $\mathcal{D}$-address. Only one matrix does this (apply it to $\crd{\vb{b}_i}{\cB} = \vb{e}_i$: its $i$th column must be $\crd{\vb{b}_i}{\mathcal{D}}$), so it equals $P_{\mathcal{D} \leftarrow \cB}$. Now take $\mathcal{D} = \cB$: then $\PBC\PCB = P_{\cB \leftarrow \cB}$, the matrix that turns a $\cB$-address into itself, which is $I$.

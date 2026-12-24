@@ -1,0 +1,72 @@
+\section{Summary and Mixed Review}
+
+\subsection{Key ideas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.6cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Why matrices & Only the coefficients matter, so a matrix records a system compactly and turns elimination into mechanical row operations. Geometrically, each row is a line or a plane, and solutions are their common points.\\
+Three outcomes & Every linear system has no solution, exactly one, or infinitely many.\\
+Row operations & Replacement \op{R_i \leftarrow R_i + cR_j}, interchange \op{R_i \leftrightarrow R_j}, scaling \op{R_i \leftarrow cR_i} with $c \neq 0$. They are reversible, so they never change the solution set.\\
+Echelon form & Staircase of leading entries, zeros below them. Tells us \emph{whether} solutions exist and \emph{how many}.\\
+Reduced echelon form & Leading 1's, zeros above and below them. Unique for each matrix. Tells us \emph{what} the solutions are.\\
+Pivots & Pivot columns give the basic variables; the other columns give the free variables.\\
+Existence & Consistent $\iff$ no row $[\,0 \cdots 0 \mid b\,]$ with $b \neq 0$.\\
+Uniqueness & A consistent system has exactly one solution $\iff$ there are no free variables.\\
+Parametric form & Solve for the basic variables in terms of the free ones; each free variable gets a parameter.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Mixed review}
+
+These problems mix all the topics, as on a test. They go roughly from easier to harder.
+
+\begin{practice}{M}
+\item \lev1 Write the augmented matrix of \;$4x - y + 2z = 0$, \;$x + 3z = -2$, \;$y - z = 5$. What is its size?
+\item \lev1 Solve by row reduction: \;$2x + 3y = 1$, \;$5x - y = 11$.
+\item \lev2 Find the reduced echelon form of $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrrr} 1 & 3 & -2 & 5\\ 2 & 6 & -1 & 7\\ -1 & -3 & 4 & -9\end{array}\right]$ and list its pivot columns.
+\item \lev2 Solve: \;$x + 2y - z = 3$, \;$2x + 5y + z = 10$, \;$3x + 7y = 13$.
+\item \lev2 Solve: \;$x - y + 2z = 3$, \;$2x + y + z = 4$, \;$4x - y + 5z = 9$.
+\item \lev2 For which values of $k$ does the system $x + ky = 1$, \;$kx + y = 1$ have no solution, exactly one solution, or infinitely many? When there is exactly one, find it.
+\item \lev2 True or false? Give a reason or an example.
+  \begin{probs}
+  \item Row operations can change the solution set of a system.
+  \item Every matrix has exactly one reduced echelon form.
+  \item If the coefficient matrix has a column without a pivot, the system has infinitely many solutions.
+  \item Two linear equations in three unknowns can have exactly one solution.
+  \item Interchanging two rows and then interchanging them again gives back the original matrix.
+  \end{probs}
+\item \lev2 Find $a$, $b$, $c$ so that the plane $z = a + bx + cy$ passes through the points $(0, 0, 1)$, $(1, 0, 3)$ and $(0, 1, -1)$.
+\item \lev2 Write a system of three linear equations in $x_1, x_2, x_3$ whose solution set is exactly $x_1 = 1 - t$, $x_2 = t$, $x_3 = 2$ ($t$ any real number).
+\item \lev2 Describe the solution set of each system in words (point, line, plane, or empty) and, where it is a line, give a parametric form.
+  \begin{probs}
+  \item $x + y + z = 1$
+  \item $x + y + z = 1$, \;$x - y = 0$
+  \item $x + y + z = 1$, \;$2x + 2y + 2z = 5$
+  \end{probs}
+\item \lev2 Balance the equation for photosynthesis: \;$x_1\,\mathrm{CO_2} + x_2\,\mathrm{H_2O} \longrightarrow x_3\,\mathrm{C_6H_{12}O_6} + x_4\,\mathrm{O_2}$.
+\item \lev3 Solve: \[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x_1 & + & 2x_2 & & & + & x_4 & = & 8\\
+2x_1 & + & 3x_2 & + & x_3 & & & = & 7\\
+ & & x_2 & + & 2x_3 & - & x_4 & = & -3\\
+x_1 & & & + & x_3 & + & 2x_4 & = & 6
+\end{array}\]
+\item \lev3 Suppose $(p_1, p_2, p_3)$ and $(q_1, q_2, q_3)$ are two different solutions of a linear system in three unknowns. Show that for every number $c$, the list $\big((1 - c)p_1 + cq_1,\; (1 - c)p_2 + cq_2,\; (1 - c)p_3 + cq_3\big)$ is also a solution. Explain why this proves that a linear system can never have exactly two solutions.
+\item \lev3 A matrix $B$ was obtained from $A$ by first applying \op{R_2 \leftarrow R_2 + 3R_1} and then \op{R_1 \leftrightarrow R_3}. Which operations, in which order, turn $B$ back into $A$?
+\item \lev3 Consider the system with augmented matrix $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr|r} 1 & 1 & 1 & 1\\ 1 & 2 & 3 & 2\\ 1 & 3 & a & b\end{array}\right]$.
+  \begin{probs}
+  \item For which $a$ and $b$ is there no solution? Exactly one? Infinitely many?
+  \item Find all solutions when $a = 5$ and $b = 3$.
+  \end{probs}
+\end{practice}
+
+\begin{previewbox}[Looking ahead: Handout 2]
+In this handout we read a system \emph{row by row}: each row is a line or a plane. Handout 2 reads the same system \emph{column by column}. For example, the system $x + 3y = 5$, $2x - y = 3$ asks for numbers $x$ and $y$ such that
+\[
+x\begin{bmatrix} 1\\ 2\end{bmatrix} + y\begin{bmatrix} 3\\ -1\end{bmatrix} = \begin{bmatrix} 5\\ 3\end{bmatrix}.
+\]
+This ``column picture'' leads to vectors, linear combinations, span and the matrix equation $A\mathbf{x} = \mathbf{b}$. Everything you learned about pivots will be used again there.
+\end{previewbox}

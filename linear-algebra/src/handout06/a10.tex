@@ -1,0 +1,42 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 10}
+
+\ansitem{10.1}
+(a) The eigenvalues are $0.5$ and $0.9$, both less than $1$: an \textbf{attractor}.
+
+(b) The eigenvalues are $2$ and $3$, both greater than $1$: a \textbf{repeller}.
+
+(c) $0.4 < 1 < 1.5$: a \textbf{saddle}.
+
+(d) $\det(A - \lambda I) = \lambda^2 - 1.2\lambda + 1$, so $\lambda = 0.6 \pm 0.8i$ and $r = \sqrt{0.36 + 0.64} = 1$. $A$ is a rotation: the points go around circles centered at the origin, neither inward nor outward.
+
+\ansitem{10.2}
+\[
+A\cv{1\\ 2} = \cv{0.4 + 0.6\\ -0.2 + 2.2} = \cv{1\\ 2}, \qquad A\cv{3\\ 1} = \cv{1.2 + 0.3\\ -0.6 + 1.1} = \cv{1.5\\ 0.5} = 0.5\cv{3\\ 1}.
+\]
+So the eigenvalues are $1$ and $0.5$. As in Example~\ref{ex:fox}, $\vb{x}_0 = (5, 5) = 2(1, 2) + (3, 1)$, so
+\[
+\vb{x}_k = 2(1)^k\cv{1\\ 2} + (0.5)^k\cv{3\\ 1} \;\longrightarrow\; \cv{2\\ 4}.
+\]
+In the long run there are about $200$ foxes and $4{,}000$ rabbits, and the populations stop changing.
+
+\ansitem{10.3}
+$A(1, 1) = (2, 2)$ and $A(1, -1) = (0.5, -0.5)$, so the eigenvalues are $2$ (eigenvector $(1, 1)$) and $0.5$ (eigenvector $(1, -1)$). Since $0.5 < 1 < 2$, the origin is a \textbf{saddle}. Write $\vb{x}_0 = c_1(1, 1) + c_2(1, -1)$. Then
+\[
+\vb{x}_k = c_1 2^k\cv{1\\ 1} + c_2(0.5)^k\cv{1\\ -1}.
+\]
+This goes to $\vb{0}$ exactly when $c_1 = 0$, that is, when $\vb{x}_0$ lies on the line through $(1, -1)$, the line $y = -x$.
+
+\ansitem{10.4}
+$A$ is already in the form $\sm{a & -b\\ b & a}$ with $a = b = 0.5$, so $\lambda = 0.5 \pm 0.5i$ and
+\[
+r = \sqrt{0.25 + 0.25} = \sqrt{0.5} \approx 0.71, \qquad \varphi = 45^\circ.
+\]
+Each step turns a point by $45^\circ$ counterclockwise and shrinks its distance to the origin by the factor $0.71$. So every trajectory spirals in to the origin.
+
+\ansitem{10.5}
+Since $A$ is diagonalizable, its eigenvectors $\vb{v}_1, \dots, \vb{v}_n$ form a basis, and $\vb{x}_0 = c_1\vb{v}_1 + \dots + c_n\vb{v}_n$. Then
+\[
+A^k\vb{x}_0 = c_1\lambda_1^k\vb{v}_1 + \dots + c_n\lambda_n^k\vb{v}_n.
+\]
+Each $|\lambda_i| < 1$, so $|\lambda_i|^k \to 0$ and every term goes to $\vb{0}$. For the matrix itself, $A^k = PD^kP^{-1}$, and every diagonal entry $\lambda_i^k$ of $D^k$ goes to $0$, so $D^k$ and then $A^k$ approach the zero matrix.

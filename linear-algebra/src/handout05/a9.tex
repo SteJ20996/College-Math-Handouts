@@ -1,0 +1,18 @@
+%==================================================
+\subsection*{Checkpoint 9}
+
+\ansitem{9.1} (a) $5$. (b) $5$ (basis $1, t, t^2, t^3, t^4$). (c) $6$ (one matrix with a single $1$ for each of the $6$ entries). (d) $2$ (a plane through the origin). (e) $1$ (a line through the origin).
+
+\ansitem{9.2} The vectors are $a(1, 2, 0) + b(-3, -6, 1) + c(1, 2, 1)$, so the set is the span of these three vectors. Put them in the columns of a matrix:
+\gen{a9_2}
+Pivots in columns $1$ and $2$, so a basis is $\{(1, 2, 0),\; (-3, -6, 1)\}$ and the dimension is $2$. (The third vector is redundant: $(1, 2, 1) = 4(1, 2, 0) + (-3, -6, 1)$.)
+
+\ansitem{9.3} The pivots are in columns $1$, $3$ and $5$. So $\dim \Col A = 3$ (the number of pivots) and $\dim \Nul A = 2$ (the free variables $x_2$ and $x_4$). $\Col A$ is a $3$-dimensional subspace of $\R^4$, so it is not all of $\R^4$ (which has dimension $4$).
+
+\ansitem{9.4} Both vectors lie in $H$: $2(1) + 0 - 2 = 0$ and $2(0) + 1 - 1 = 0$. They are not multiples of each other, so they are independent. $H$ is a plane, so $\dim H = 2$ ($H = \Nul\am{rrr}{2 & 1 & -1}$ has two free variables). By the Basis Theorem, two independent vectors in a $2$-dimensional space form a basis.
+
+\ansitem{9.5}
+(a) False. $\dim \R^3 = 3$, so any set of more than $3$ vectors in $\R^3$ is dependent.
+(b) True. By the Basis Theorem, a basis of the subspace is $3$ independent vectors in $\R^3$, which is a basis of $\R^3$; so the subspace contains all of $\R^3$.
+(c) True. $5$ vectors that span the $5$-dimensional space $\R^5$ form a basis (Basis Theorem).
+(d) False. $\dim \Pn{2} = 3$, so every basis has exactly $3$ polynomials; two polynomials cannot span $\Pn{2}$.

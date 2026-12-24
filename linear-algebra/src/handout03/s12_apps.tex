@@ -1,0 +1,79 @@
+\section{Applications}\label{sec:apps}
+
+\subsection{Computer graphics: moving a whole picture at once}
+
+A computer stores a drawing as a list of points. Put the points in the columns of a \textbf{data matrix} $D$. Then one product $AD$ moves every point at once, because $AD = \left[\, A\vb{d}_1 \;\; A\vb{d}_2 \;\; \cdots \,\right]$.
+
+\begin{example}[Slanting a house]
+A simple house has corners $(0, 0)$, $(2, 0)$, $(2, 2)$, $(1, 3)$ and $(0, 2)$. Apply the shear $S$ below to the whole picture.
+\[
+S = \am{rr}{1 & \frac{1}{2}\\[3pt] 0 & 1}
+\]
+
+\textbf{Solution.} Put the corners in the columns of $D$ and multiply:
+\[
+SD = \am{rr}{1 & \frac{1}{2}\\[3pt] 0 & 1}\am{rrrrr}{0 & 2 & 2 & 1 & 0\\ 0 & 0 & 2 & 3 & 2} = \am{ccccc}{0 & 2 & 3 & \frac{5}{2} & 1\\[3pt] 0 & 0 & 2 & 3 & 2}.
+\]
+Each corner $(x_1, x_2)$ moves to $\left(x_1 + \frac{1}{2}x_2,\; x_2\right)$: the floor stays put and higher points slide further to the right. Because $S$ is linear, straight edges stay straight, so the program only needs to move the corners and then join them again.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[black!10] (-0.5,-0.5) grid (4,3.5);
+\draw[->,black!70] (-0.5,0) -- (4.2,0) node[right,font=\small] {$x_1$};
+\draw[->,black!70] (0,-0.5) -- (0,3.7) node[above,font=\small] {$x_2$};
+\draw[thick,lA,fill=lA!15] (0,0) -- (2,0) -- (2,2) -- (1,3) -- (0,2) -- cycle;
+\draw[thick,warnc,fill=warnc!12,fill opacity=0.7] (0,0) -- (2,0) -- (3,2) -- (2.5,3) -- (1,2) -- cycle;
+\node[lA!80!black,font=\small] at (0.4,2.2) {$D$};
+\node[warnc,font=\small] at (2.45,1.55) {$SD$};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+If a program must rotate, then shear, then stretch a picture with thousands of points, it first multiplies the three $2 \times 2$ matrices (in the right order) into one matrix, and then uses that one matrix on every point. This is much less work than applying three moves to every point.
+
+\subsection{Population movement}
+
+\begin{example}[City and suburbs]
+Each year, $5\%$ of the people in a city move to its suburbs, and $3\%$ of the people in the suburbs move to the city. Everyone else stays. In 2026 the city has $600{,}000$ people and the suburbs $400{,}000$. Find the populations in 2027 and 2028.
+
+\textbf{Solution.} Let $\vb{x}_k = (\text{city}, \text{suburbs})$ after $k$ years. Column 1 of the matrix says where the city's people go, column 2 where the suburbs' people go:
+\[
+M = \am{cc}{0.95 & 0.03\\ 0.05 & 0.97}, \qquad \vb{x}_{k+1} = M\vb{x}_k.
+\]
+\[
+\vb{x}_1 = M\cv{600{,}000\\ 400{,}000} = \cv{570{,}000 + 12{,}000\\ 30{,}000 + 388{,}000} = \cv{582{,}000\\ 418{,}000},
+\]
+\[
+\vb{x}_2 = M\cv{582{,}000\\ 418{,}000} = \cv{552{,}900 + 12{,}540\\ 29{,}100 + 405{,}460} = \cv{565{,}440\\ 434{,}560}.
+\]
+Each column of $M$ adds up to $1$, so nobody is lost: the total stays $1{,}000{,}000$. After $k$ years, $\vb{x}_k = M^k\vb{x}_0$, so powers of a matrix predict the future. (Handout 6 explains where such populations settle in the long run.)
+\end{example}
+
+\subsection{Costs}
+
+\begin{example}[Cost per item]
+A workshop makes two products. One chair takes 2 hours of work and 3 kg of wood; one table takes 5 hours of work and 8 kg of wood. Work costs \$20 per hour and wood costs \$4 per kg. Find the cost of one chair and of one table, and the cost of an order of 10 chairs and 5 tables.
+
+\textbf{Solution.} Put the needs in a matrix (rows: hours, wood; columns: chair, table) and the prices in a row vector:
+\[
+A = \am{rr}{2 & 5\\ 3 & 8}, \qquad \vb{c} = \am{rr}{20 & 4}, \qquad \vb{c}A = \am{cc}{40 + 12 & 100 + 32} = \am{rr}{52 & 132}.
+\]
+A chair costs \$52 and a table \$132. For the order $\vb{x} = (10, 5)$, the cost is $(\vb{c}A)\vb{x} = 52(10) + 132(5) = \$1180$. Because the product is associative, we get the same total by first finding the hours and wood needed, $A\vb{x} = (45, 70)$, and then pricing them: $\vb{c}(A\vb{x}) = 20(45) + 4(70) = 1180$.
+\end{example}
+
+\begin{checkpoint}{12}
+\begin{practice}{12}
+\item \lev1 A triangle has corners $(0, 0)$, $(3, 0)$ and $(0, 2)$. Write its data matrix $D$, and use one matrix product to reflect it in the line $x_2 = x_1$. Give the new corners.
+\item \lev2 Use the matrix $M$ of Worked Example 12.2 with $\vb{x}_0 = (500, 500)$ (in thousands). Find $\vb{x}_1$ and $\vb{x}_2$.
+\item \lev2 A bakery makes bread and cake. One batch of bread needs 3 kg of flour, 1 kg of sugar and no butter; one batch of cake needs 2 kg of flour, 4 kg of sugar and 3 kg of butter. Flour costs \$2, sugar \$3 and butter \$1 per kg.
+  \begin{probs}
+  \item Write the matrix $A$ (rows: flour, sugar, butter; columns: bread, cake). Find $A\vb{x}$ for $\vb{x} = (20, 10)$ batches and say what it means.
+  \item Find the row vector $\vb{c}A$, the cost of one batch of each, and the total cost of $\vb{x}$.
+  \end{probs}
+\item \lev3 A graphics program uses $R = \sm{0 & -1\\ 1 & 0}$ (rotate by $90^\circ$) and $V = \sm{1 & 0\\ 1 & 1}$ (vertical shear).
+  \begin{probs}
+  \item Which single matrix does ``first rotate, then shear'' and which does ``first shear, then rotate''? Find both.
+  \item Find the image of $(1, 1)$ under each, and explain why the order matters.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

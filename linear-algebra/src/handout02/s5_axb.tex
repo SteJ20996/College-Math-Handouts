@@ -1,0 +1,140 @@
+\section{The Matrix Equation \texorpdfstring{$A\vb{x} = \vb{b}$}{Ax = b}}\label{sec:axb}
+
+A linear combination of the columns of a matrix comes up so often that we give it a short name: a matrix times a vector.
+
+\subsection{Matrix times vector: a combination of the columns}
+
+\begin{defbox}{The product $A\vb{x}$}
+Let $A$ be an $m \times n$ matrix with columns $\vb{a}_1, \ldots, \vb{a}_n$ (each in $\R^m$), and let $\vb{x}$ be in $\R^n$. Then
+\[
+A\vb{x} = \left[\begin{array}{cccc} \vb{a}_1 & \vb{a}_2 & \cdots & \vb{a}_n\end{array}\right]\cv{x_1\\x_2\\ \vdots\\ x_n} = x_1\vb{a}_1 + x_2\vb{a}_2 + \cdots + x_n\vb{a}_n.
+\]
+In words: \textbf{$A\vb{x}$ is the linear combination of the columns of $A$, using the entries of $\vb{x}$ as the weights.} The product is defined only when the number of columns of $A$ equals the number of entries of $\vb{x}$. The result $A\vb{x}$ is a vector in $\R^m$.
+\end{defbox}
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+\node (A) at (0,0) {$\left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr} {\color{lA}1} & {\color{lB}2} & {\color{lC}-1}\\ {\color{lA}0} & {\color{lB}-3} & {\color{lC}4}\end{array}\right]\cv{{\color{lA}3}\\{\color{lB}1}\\{\color{lC}2}}
+= {\color{lA}3}\cv{{\color{lA}1}\\{\color{lA}0}} + {\color{lB}1}\cv{{\color{lB}2}\\{\color{lB}-3}} + {\color{lC}2}\cv{{\color{lC}-1}\\{\color{lC}4}} = \cv{3\\5}$};
+\node[font=\small,align=center,below=4pt of A] {each entry of $\vb{x}$ is the weight on one column};
+\end{tikzpicture}
+\end{center}
+
+\subsection{The row-vector rule: a faster way to compute}
+
+Look at the first entry of the answer above: $3 \cdot 1 + 1 \cdot 2 + 2 \cdot (-1) = 3$. It uses only the \emph{first row} of $A$ and the entries of $\vb{x}$. The second entry uses only the second row: $3 \cdot 0 + 1 \cdot (-3) + 2 \cdot 4 = 5$.
+
+\begin{keybox}[Row-vector rule for computing $A\vb{x}$]
+Entry $i$ of $A\vb{x}$ is the sum of the products of the entries in \textbf{row $i$ of $A$} with the corresponding entries of $\vb{x}$:
+\[
+\cv{\;\text{row } 1\;\\ \text{row } 2\\ \vdots\\ \text{row } m}\vb{x} = \cv{(\text{row } 1)\cdot\vb{x}\\ (\text{row } 2)\cdot\vb{x}\\ \vdots\\ (\text{row } m)\cdot\vb{x}},
+\qquad (a_{i1}, \ldots, a_{in})\cdot\vb{x} = a_{i1}x_1 + \cdots + a_{in}x_n.
+\]
+\end{keybox}
+
+Both methods give the same answer. The \textbf{column view} ($A\vb{x}$ is a combination of columns) explains what the product \emph{means}. The \textbf{row view} is usually the faster way to \emph{compute} it by hand.
+
+\begin{example}[Two ways to compute]
+Compute $A\vb{x}$ for $A = \am{rr}{2 & -1\\ 0 & 3\\ -4 & 1}$ and $\vb{x} = \cv{5\\2}$.
+
+\textbf{Solution.} \emph{Column view:}
+\[
+A\vb{x} = 5\cv{2\\0\\-4} + 2\cv{-1\\3\\1} = \cv{10 - 2\\ 0 + 6\\ -20 + 2} = \cv{8\\6\\-18}.
+\]
+\emph{Row view:} \;$(2)(5) + (-1)(2) = 8$, \;$(0)(5) + (3)(2) = 6$, \;$(-4)(5) + (1)(2) = -18$. Same answer. Note that $A$ is $3 \times 2$, $\vb{x}$ is in $\R^2$, and $A\vb{x}$ is in $\R^3$.
+\end{example}
+
+\textbf{The identity matrix.} The $n \times n$ matrix $I_n$ with 1's on the diagonal and 0's elsewhere satisfies $I_n\vb{x} = \vb{x}$ for every $\vb{x}$ in $\R^n$. For example,
+\[
+I_3\vb{x} = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1}\cv{x_1\\x_2\\x_3} = x_1\cv{1\\0\\0} + x_2\cv{0\\1\\0} + x_3\cv{0\\0\\1} = \cv{x_1\\x_2\\x_3}.
+\]
+
+\subsection{Three ways to write the same system}
+
+Because $A\vb{x}$ is a combination of the columns, every linear system can now be written in three equivalent ways. Here is one system in all three forms:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\hspace{1.5em}}c@{}}
+\toprule
+\textbf{System of equations} &
+$\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x_1 & + & 2x_2 & - & x_3 & = & 4\\
+ & & -5x_2 & + & 3x_3 & = & 1
+\end{array}$\\[12pt]
+\textbf{Vector equation} &
+$x_1\cv{1\\0} + x_2\cv{2\\-5} + x_3\cv{-1\\3} = \cv{4\\1}$\\[14pt]
+\textbf{Matrix equation} &
+$\am{rrr}{1 & 2 & -1\\ 0 & -5 & 3}\cv{x_1\\x_2\\x_3} = \cv{4\\1}$\\[10pt]
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thmbox}{Three forms, one solution set}
+If $A$ is an $m \times n$ matrix with columns $\vb{a}_1, \ldots, \vb{a}_n$ and $\vb{b}$ is in $\R^m$, then the matrix equation $A\vb{x} = \vb{b}$, the vector equation $x_1\vb{a}_1 + \cdots + x_n\vb{a}_n = \vb{b}$, and the system with augmented matrix $\left[\begin{array}{c|c} A & \vb{b}\end{array}\right]$ all have the \textbf{same solution set}. In particular,
+\[
+A\vb{x} = \vb{b} \text{ has a solution} \quad\Longleftrightarrow\quad \vb{b} \text{ is a linear combination of the columns of } A.
+\]
+\end{thmbox}
+
+So we always solve $A\vb{x} = \vb{b}$ the same way: row reduce the augmented matrix $\left[\begin{array}{c|c} A & \vb{b}\end{array}\right]$.
+
+\begin{example}[Solving $A\vb{x} = \vb{b}$]
+Solve $A\vb{x} = \vb{b}$ for $A = \am{rrr}{1 & 2 & 0\\ 2 & 3 & 1\\ 1 & 1 & 2}$ and $\vb{b} = \cv{0\\2\\3}$, and write $\vb{b}$ as a combination of the columns of $A$.
+
+\textbf{Solution.}
+\gen{ex5_3}
+So $\vb{x} = (2, -1, 1)$, and therefore $\vb{b} = 2\vb{a}_1 - \vb{a}_2 + \vb{a}_3$. \emph{Check with the row view:} $2 - 2 + 0 = 0$~\checkmark, \;$4 - 3 + 1 = 2$~\checkmark, \;$2 - 1 + 2 = 3$~\checkmark.
+\end{example}
+
+\subsection{Two rules for \texorpdfstring{$A\vb{x}$}{Ax}}
+
+For any $m \times n$ matrix $A$, any $\vb{u}$, $\vb{v}$ in $\R^n$ and any scalar $c$:
+\[
+\text{(a)}\;\; A(\vb{u} + \vb{v}) = A\vb{u} + A\vb{v}, \qquad\qquad \text{(b)}\;\; A(c\vb{u}) = c(A\vb{u}).
+\]
+\emph{Why?} By the column view, $A(\vb{u} + \vb{v}) = (u_1 + v_1)\vb{a}_1 + \cdots + (u_n + v_n)\vb{a}_n$. Splitting each term gives $(u_1\vb{a}_1 + \cdots + u_n\vb{a}_n) + (v_1\vb{a}_1 + \cdots + v_n\vb{a}_n) = A\vb{u} + A\vb{v}$. Rule (b) works the same way. These two rules will be used again and again, starting in Section~\ref{sec:nonhomog}.
+
+\begin{previewbox}[Looking ahead: $A$ acts on space]
+There is a third way to read $A\vb{x}$: the matrix $A$ is a \emph{machine} that takes an input vector $\vb{x}$ and produces an output vector $A\vb{x}$. For example, $A = \am{rr}{0 & -1\\ 1 & 0}$ sends
+\[
+\cv{1\\0} \mapsto \cv{0\\1}, \qquad \cv{2\\1} \mapsto \cv{-1\\2}, \qquad \cv{0\\1} \mapsto \cv{-1\\0}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.75,>={Stealth[length=2.5mm]}]
+\draw[black!12] (-2.5,-0.5) grid (2.5,2.5);
+\draw[->,thick] (-2.5,0) -- (2.8,0) node[right,font=\small] {$x_1$};
+\draw[->,thick] (0,-0.5) -- (0,2.8) node[above,font=\small] {$x_2$};
+\draw[->,very thick,lA] (0,0) -- (2,1) node[right,font=\small] {$\vb{x}$};
+\draw[->,very thick,lB] (0,0) -- (-1,2) node[left,font=\small] {$A\vb{x}$};
+\draw[->,black!50,dashed] (1.6,0.8) arc (26.6:116.6:1.79);
+\end{tikzpicture}
+\end{center}
+Every vector is turned $90^\circ$ counterclockwise: this $A$ \emph{rotates} the plane. Handout 3 develops this view and shows how matrices stretch, rotate, reflect and shear space.
+\end{previewbox}
+
+\begin{checkpoint}{5}
+\begin{practice}{5}
+\item \lev1 Compute each product, or explain why it is not defined.
+\[
+\text{(a) } \am{rr}{2 & -1\\ 3 & 4}\cv{5\\2} \qquad
+\text{(b) } \am{rrr}{1 & 0 & 3\\ -2 & 1 & 1}\cv{2\\-1\\4}
+\]
+\[
+\text{(c) } \am{rr}{1 & 2\\ 0 & 1\\ 3 & -1}\cv{4\\-2} \qquad
+\text{(d) } \am{rr}{1 & 2\\ 3 & 4}\cv{1\\2\\3}
+\]
+\item \lev1 Write the system $3x_1 + x_2 = 5$, \;$x_1 - 4x_2 + x_3 = 0$, \;$2x_2 - x_3 = -1$ as a vector equation and as a matrix equation $A\vb{x} = \vb{b}$.
+\item \lev2 Solve $A\vb{x} = \vb{b}$ for $A = \am{rrr}{1 & 1 & 2\\ 1 & 2 & 3\\ 2 & 1 & 4}$ and $\vb{b} = \cv{1\\0\\4}$. Then write $\vb{b}$ as a linear combination of the columns of $A$.
+\item \lev2 Let $A$ be a $3 \times 3$ matrix with columns $\vb{a}_1, \vb{a}_2, \vb{a}_3$, and suppose that $A\cv{2\\-1\\3} = \cv{4\\0\\-1}$.
+  \begin{probs}
+  \item Write $\cv{4\\0\\-1}$ as a linear combination of $\vb{a}_1, \vb{a}_2, \vb{a}_3$.
+  \item Without knowing $A$, find one solution of $A\vb{x} = \cv{8\\0\\-2}$.
+  \end{probs}
+\item \lev3 Let $\vb{e}_1 = \cv{1\\0\\0}$, \;$\vb{e}_2 = \cv{0\\1\\0}$, \;$\vb{e}_3 = \cv{0\\0\\1}$.
+  \begin{probs}
+  \item Explain why $A\vb{e}_1$ is the first column of $A$ for any matrix $A$ with 3 columns.
+  \item A $2 \times 3$ matrix $A$ satisfies $A\vb{e}_1 = \cv{1\\4}$, \;$A\vb{e}_2 = \cv{-2\\0}$, \;$A\vb{e}_3 = \cv{3\\-1}$. Find $A$, and compute $A\cv{2\\1\\-1}$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

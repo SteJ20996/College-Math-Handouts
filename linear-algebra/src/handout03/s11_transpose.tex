@@ -1,0 +1,84 @@
+\section{The Transpose}\label{sec:transpose}
+
+\begin{defbox}{Transpose}
+The \textbf{transpose} of an $m \times n$ matrix $A$ is the $n \times m$ matrix $A^T$ whose rows are the columns of $A$. In entries, $(A^T)_{ij} = a_{ji}$.
+\end{defbox}
+
+You can picture the transpose as flipping $A$ over its main diagonal. For example,
+\[
+A = \am{rrr}{1 & 4 & -2\\ 0 & 3 & 5}, \qquad A^T = \am{rr}{1 & 0\\ 4 & 3\\ -2 & 5}, \qquad \cv{2\\-1\\3}^{T} = \am{rrr}{2 & -1 & 3}.
+\]
+The transpose of a column vector is a row vector. This gives a short way to write the dot product: for $\vb{u}$, $\vb{v}$ in $\R^n$, the product $\vb{u}^T\vb{v}$ is a $1 \times 1$ matrix whose entry is $u_1v_1 + u_2v_2 + \cdots + u_nv_n$. We will use it in Handout 7.
+
+\begin{keybox}[Rules for the transpose]
+\[
+(A^T)^T = A, \qquad (A + B)^T = A^T + B^T, \qquad (rA)^T = rA^T, \qquad (AB)^T = B^TA^T.
+\]
+The transpose of a product is the product of the transposes \textbf{in the reverse order}.
+\end{keybox}
+
+\emph{Why the reverse order?} Entry $(i, j)$ of $(AB)^T$ is entry $(j, i)$ of $AB$, which is row $j$ of $A$ times column $i$ of $B$. Row $j$ of $A$ is column $j$ of $A^T$, and column $i$ of $B$ is row $i$ of $B^T$. So the entry is row $i$ of $B^T$ times column $j$ of $A^T$, which is entry $(i, j)$ of $B^TA^T$. A size check also shows that the order has to flip: if $A$ is $m \times n$ and $B$ is $n \times p$, then $B^T$ is $p \times n$ and $A^T$ is $n \times m$, so only $B^TA^T$ is defined in general.
+
+A square matrix with $A^T = A$ is called \textbf{symmetric}: its entries are mirror images across the main diagonal, $a_{ij} = a_{ji}$.
+\[
+\text{symmetric: } \am{rrr}{2 & 7 & -1\\ 7 & 0 & 4\\ -1 & 4 & 5}, \qquad \text{not symmetric: } \am{rr}{1 & 2\\ 3 & 1}.
+\]
+
+\begin{example}[The transpose of a product]
+Let $A = \am{rr}{1 & 2\\ 3 & 0}$ and $B = \am{rrr}{1 & -1 & 2\\ 0 & 4 & 1}$. Find $(AB)^T$ and $B^TA^T$. Is $A^TB^T$ defined?
+
+\textbf{Solution.}
+\[
+AB = \am{ccc}{1 + 0 & -1 + 8 & 2 + 2\\ 3 + 0 & -3 + 0 & 6 + 0} = \am{rrr}{1 & 7 & 4\\ 3 & -3 & 6}, \qquad (AB)^T = \am{rr}{1 & 3\\ 7 & -3\\ 4 & 6}.
+\]
+\[
+B^TA^T = \am{rr}{1 & 0\\ -1 & 4\\ 2 & 1}\am{rr}{1 & 3\\ 2 & 0} = \am{cc}{1 + 0 & 3 + 0\\ -1 + 8 & -3 + 0\\ 2 + 2 & 6 + 0} = \am{rr}{1 & 3\\ 7 & -3\\ 4 & 6}.~\checkmark
+\]
+$A^T$ is $2 \times 2$ and $B^T$ is $3 \times 2$, so $A^TB^T$ is \textbf{not defined}.
+\end{example}
+
+\begin{example}[$A^TA$ is symmetric]
+Let
+\[
+A = \am{rr}{1 & 2\\ 0 & 1\\ 1 & -1}.
+\]
+Find $A^TA$ and show that it is symmetric. Then explain why $A^TA$ is symmetric for every matrix $A$.
+
+\textbf{Solution.}
+\[
+A^TA = \am{rrr}{1 & 0 & 1\\ 2 & 1 & -1}\am{rr}{1 & 2\\ 0 & 1\\ 1 & -1} = \am{cc}{1 + 0 + 1 & 2 + 0 - 1\\ 2 + 0 - 1 & 4 + 1 + 1} = \am{rr}{2 & 1\\ 1 & 6}.
+\]
+The two entries off the diagonal are equal, so it is symmetric. In general, by the rules,
+\[
+(A^TA)^T = A^T(A^T)^T = A^TA.
+\]
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $(AB)^T$ is $B^TA^T$, \textbf{not} $A^TB^T$.
+\item The transpose of an $m \times n$ matrix is $n \times m$. Only square matrices can be symmetric.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{11}
+\begin{practice}{11}
+\item \lev1 Write the transpose of each matrix. Which of them are symmetric?
+  \begin{probs}
+  \item $\am{rrr}{1 & -2 & 0\\ 4 & 5 & 3}$
+  \item $\cv{2\\-1\\3}$
+  \item $\am{rr}{2 & 7\\ 7 & -1}$
+  \end{probs}
+\item \lev2 Let $A = \am{rr}{1 & -1\\ 2 & 0}$ and $B = \am{rr}{3 & 1\\ 0 & 2}$. Find $(AB)^T$, $B^TA^T$ and $A^TB^T$. Which two are equal?
+\item \lev2 Find $a$, $b$ and $c$ so that this matrix is symmetric:
+\[
+\am{ccc}{1 & a & 3\\ 2 & 4 & b\\ c & 5 & 6}.
+\]
+\item \lev2 Simplify $(A^TB)^T$ and $(ABC)^T$ using the rules.
+\item \lev3 Let $A$ be any square matrix, $S = \frac{1}{2}(A + A^T)$ and $K = \frac{1}{2}(A - A^T)$.
+  \begin{probs}
+  \item Show that $S$ is symmetric, that $K^T = -K$, and that $A = S + K$.
+  \item Find $S$ and $K$ for $A = \am{rr}{1 & 4\\ 2 & 3}$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

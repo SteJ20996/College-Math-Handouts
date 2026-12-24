@@ -1,0 +1,121 @@
+\section{The SVD, the Four Subspaces and the Pseudoinverse}\label{sec:sub}
+
+\subsection{The picture: four orthonormal bases at once}
+
+Handout 7, Section 3.3 showed that every $m \times n$ matrix comes with four subspaces in two perpendicular pairs: $\Row A$ and $\Nul A$ in $\R^n$, and $\Col A$ and $\Nul A^T$ in $\R^m$. The SVD hands us an orthonormal basis of all four at once (Figure~\ref{fig:four}). The first $r$ vectors $\vb{v}_j$ are sent to $\sigma_j\vb{u}_j$, and the remaining $\vb{v}_j$ are sent to $\vb{0}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.4mm]},font=\small]
+\fill[lA!12,rounded corners] (0,1.1) rectangle (4.2,3.3);
+\fill[lB!14,rounded corners] (0,-1.9) rectangle (4.2,0.5);
+\fill[lA!12,rounded corners] (8.4,1.1) rectangle (12.6,3.3);
+\fill[lC!14,rounded corners] (8.4,-1.9) rectangle (12.6,0.5);
+\node[align=center] at (2.1,2.65) {$\Row A$, dimension $r$};
+\node[align=center] at (2.1,1.75) {basis $\vb{v}_1, \dots, \vb{v}_r$};
+\node[align=center] at (2.1,-0.15) {$\Nul A$, dimension $n - r$};
+\node[align=center] at (2.1,-1.05) {basis $\vb{v}_{r+1}, \dots, \vb{v}_n$};
+\node[align=center] at (10.5,2.65) {$\Col A$, dimension $r$};
+\node[align=center] at (10.5,1.75) {basis $\vb{u}_1, \dots, \vb{u}_r$};
+\node[align=center] at (10.5,-0.15) {$\Nul A^T$, dimension $m - r$};
+\node[align=center] at (10.5,-1.05) {basis $\vb{u}_{r+1}, \dots, \vb{u}_m$};
+\node[font=\normalsize] at (2.1,3.75) {in $\R^n$};
+\node[font=\normalsize] at (10.5,3.75) {in $\R^m$};
+\node[rotate=90,font=\scriptsize,text=black!60] at (-0.3,0.8) {orthogonal};
+\node[rotate=90,font=\scriptsize,text=black!60] at (12.9,0.8) {orthogonal};
+\draw[->,thick,lA!80!black] (4.35,2.2) -- node[above] {$A\vb{v}_j = \sigma_j\vb{u}_j$} node[below] {($j \leq r$)} (8.25,2.2);
+\draw[->,thick,lB!90!black] (4.35,-0.6) -- node[above] {$A\vb{v}_j = \vb{0}$} node[below] {($j > r$)} (6.3,-0.6);
+\node[dot] at (6.4,-0.6) {};
+\node[right] at (6.45,-0.6) {$\vb{0}$};
+\end{tikzpicture}
+\caption[]{The SVD gives orthonormal bases of the four fundamental subspaces of $A$. On the left are the two subspaces of $\R^n$ (the inputs), on the right the two of $\R^m$ (the outputs). $A$ sends the basis of $\Row A$ to the basis of $\Col A$, stretching by the singular values, and sends $\Nul A$ to $\vb{0}$.}
+\label{fig:four}
+\end{figure}
+
+\begin{thmbox}{Bases from the SVD}
+Let $A = U\Sig V^T$ have $r$ nonzero singular values. Then
+\begin{itemize}[itemsep=0pt,topsep=2pt]
+\item $\vb{u}_1, \dots, \vb{u}_r$ is an orthonormal basis of $\Col A$, and $\vb{u}_{r+1}, \dots, \vb{u}_m$ of $\Nul A^T = (\Col A)^\perp$;
+\item $\vb{v}_{r+1}, \dots, \vb{v}_n$ is an orthonormal basis of $\Nul A$, and $\vb{v}_1, \dots, \vb{v}_r$ of $\Row A = (\Nul A)^\perp$.
+\end{itemize}
+\end{thmbox}
+
+\emph{Why.} The first line is the theorem of Section~\ref{sec:sv} ($\vb{u}_j$ is $A\vb{v}_j$ scaled), together with Handout 7, Section 3.3. For the second: $A\vb{v}_j = \vb{0}$ for $j > r$, and these $n - r$ vectors are independent; by the Rank Theorem (Handout 5, Section 10), $\dim\Nul A = n - r$, so they are a basis. The remaining $\vb{v}_j$ are orthogonal to them, so they lie in $(\Nul A)^\perp = \Row A$, which has dimension $r$.
+
+For a square $n \times n$ matrix, ``$A$ is invertible'' now means that all $n$ singular values are nonzero. This adds four statements to the Invertible Matrix Theorem (Handout 4 listed (a)--(m), Handout 5, Section 11 added (n)--(s), and Handout 6, Section 3 added (t)).
+
+\begin{thmbox}{The Invertible Matrix Theorem, completed}
+Let $A$ be an $n \times n$ matrix. Then $A$ is invertible if and only if
+\begin{itemize}[itemsep=0pt,topsep=2pt]
+\item[(u)] $(\Col A)^\perp = \{\vb{0}\}$;
+\item[(v)] $(\Nul A)^\perp = \R^n$;
+\item[(w)] $\Row A = \R^n$;
+\item[(x)] $A$ has $n$ nonzero singular values.
+\end{itemize}
+\end{thmbox}
+
+\subsection{The reduced SVD}
+
+Only the first $r$ columns of $U$ and $V$ meet nonzero entries of $\Sig$. Dropping the rest gives a shorter form with no zero blocks. Write $U_r = [\,\vb{u}_1 \ \cdots \ \vb{u}_r\,]$ ($m \times r$), $V_r = [\,\vb{v}_1 \ \cdots \ \vb{v}_r\,]$ ($n \times r$) and $D = \diagm(\sigma_1, \dots, \sigma_r)$.
+
+\begin{keybox}[Reduced SVD]
+\[
+A = U_rDV_r^T = \sigma_1\vb{u}_1\vb{v}_1^T + \sigma_2\vb{u}_2\vb{v}_2^T + \cdots + \sigma_r\vb{u}_r\vb{v}_r^T.
+\]
+The sum on the right writes $A$ as $r$ rank-$1$ pieces, in order of size. Compare the spectral decomposition of Section~\ref{sec:spec}.
+\end{keybox}
+
+\subsection{The pseudoinverse and least squares}
+
+When $A$ is not invertible, $A\vb{x} = \vb{b}$ may have no solution, and the best we can do is least squares (Handout 7, Section 10). The reduced SVD gives a formula for a best answer.
+
+\begin{defbox}{Pseudoinverse}
+The \textbf{pseudoinverse} (or Moore--Penrose inverse) of $A = U_rDV_r^T$ is the $n \times m$ matrix
+\[
+\Ap = V_rD^{-1}U_r^T = \frac{1}{\sigma_1}\vb{v}_1\vb{u}_1^T + \cdots + \frac{1}{\sigma_r}\vb{v}_r\vb{u}_r^T.
+\]
+\end{defbox}
+
+The pseudoinverse undoes $A$ as far as possible: it sends each $\vb{u}_j$ back to $\vb{v}_j/\sigma_j$ for $j \leq r$, and sends $\Nul A^T$ to $\vb{0}$. If $A$ is invertible, $\Ap = A^{-1}$.
+
+\begin{thmbox}{The pseudoinverse solves least squares}
+For any $\vb{b}$ in $\R^m$, let $\xp = \Ap\vb{b}$. Then
+\begin{enumerate}[label=(\alph*),itemsep=0pt,topsep=2pt]
+\item $A\xp = U_rU_r^T\vb{b}$, the orthogonal projection of $\vb{b}$ onto $\Col A$, so $\xp$ is a least-squares solution of $A\vb{x} = \vb{b}$;
+\item $\xp$ lies in $\Row A$, and among all least-squares solutions it has the \textbf{smallest length}.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why.} (a) $A\xp = U_rDV_r^TV_rD^{-1}U_r^T\vb{b} = U_rU_r^T\vb{b}$, since $V_r^TV_r = I$; this is the projection formula of Handout 7, Section 6.4, and the Best Approximation Theorem (Handout 7, Section 6.3) makes $\xp$ a least-squares solution. (b) Every least-squares solution is $\xp + \vb{z}$ with $\vb{z}$ in $\Nul A$, and $\xp \perp \vb{z}$, so $\norm{\xp + \vb{z}}^2 = \norm{\xp}^2 + \norm{\vb{z}}^2 \geq \norm{\xp}^2$.
+
+\begin{example}[Least squares with dependent columns]\label{ex:pinv1}
+Let $A = \am{rr}{2 & 2\\ 1 & 1\\ -2 & -2}$ (Example~\ref{ex:svd3}) and $\vb{b} = (9, 0, 0)$. Find $\Ap$, the least-squares solution $\xp = \Ap\vb{b}$ of smallest length, and $A\xp$.
+
+\textbf{Solution.} The reduced SVD has $r = 1$: $\sigma_1 = 3\sqrt{2}$, $\vb{u}_1 = \frac{1}{3}(2, 1, -2)$, $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, 1)$. So
+\[
+\Ap = \frac{1}{\sigma_1}\vb{v}_1\vb{u}_1^T = \frac{1}{3\sqrt{2}} \cdot \frac{1}{\sqrt{2}}\cv{1\\ 1} \cdot \frac{1}{3}\am{rrr}{2 & 1 & -2} = \frac{1}{18}\am{rrr}{2 & 1 & -2\\ 2 & 1 & -2}.
+\]
+Then $\xp = \Ap\vb{b} = \frac{1}{18}(18, 18) = (1, 1)$ and $A\xp = (4, 2, -4)$.
+
+\emph{Check with the normal equations} (Handout 7, Section 10.2): $A^TA\vb{x} = A^T\vb{b}$ is $\sm{9 & 9\\ 9 & 9}\vb{x} = \cv{18\\ 18}$, that is, $x_1 + x_2 = 2$. There are infinitely many least-squares solutions, because the columns of $A$ are dependent (Handout 7, Section 10.3). The point $(1, 1)$ is the one on the line $x_1 + x_2 = 2$ closest to the origin, as part (b) promises. Also $\vb{b} - A\xp = (5, -2, 4)$ is orthogonal to $\vb{u}_1$: $10 - 2 - 8 = 0$.~\checkmark
+\end{example}
+
+\begin{example}[Independent columns]\label{ex:pinv2}
+For $A = \sm{1 & 1\\ 0 & 1\\ 1 & 0}$, find $\Ap$ and compare it with $(A^TA)^{-1}A^T$.
+
+\textbf{Solution.} From Problems 8.2 and 9.3, $\sigma_1 = \sqrt{3}$, $\sigma_2 = 1$, $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, 1)$, $\vb{v}_2 = \frac{1}{\sqrt{2}}(1, -1)$, $\vb{u}_1 = \frac{1}{\sqrt{6}}(2, 1, 1)$, $\vb{u}_2 = \frac{1}{\sqrt{2}}(0, -1, 1)$. So
+\[
+\Ap = \frac{1}{\sqrt{3}}\vb{v}_1\vb{u}_1^T + \frac{1}{1}\vb{v}_2\vb{u}_2^T = \frac{1}{6}\am{rrr}{2 & 1 & 1\\ 2 & 1 & 1} + \frac{1}{2}\am{rrr}{0 & -1 & 1\\ 0 & 1 & -1} = \frac{1}{3}\am{rrr}{1 & -1 & 2\\ 1 & 2 & -1}.
+\]
+On the other hand $A^TA = \sm{2 & 1\\ 1 & 2}$, $(A^TA)^{-1} = \frac{1}{3}\sm{2 & -1\\ -1 & 2}$, and $(A^TA)^{-1}A^T = \frac{1}{3}\sm{2 & -1\\ -1 & 2}\sm{1 & 0 & 1\\ 1 & 1 & 0} = \frac{1}{3}\sm{1 & -1 & 2\\ 1 & 2 & -1}$, the same matrix. When the columns of $A$ are independent, $\Ap = (A^TA)^{-1}A^T$, and $\xp$ is the unique least-squares solution of Handout 7, Section 10.3.
+\end{example}
+
+\begin{checkpoint}{10}
+\begin{practice}{10}
+\item \lev1 Using Example~\ref{ex:svd2}, give an orthonormal basis of each of $\Col A$, $\Row A$ and $\Nul A$ for $A = \sm{3 & 2 & 2\\ 2 & 3 & -2}$. What is $\Nul A^T$?
+\item \lev1 Write the reduced SVD of $A = \sm{2 & 2\\ 1 & 1\\ -2 & -2}$ as $\sigma_1\vb{u}_1\vb{v}_1^T$, and check it.
+\item \lev2 Find $\Ap$ for $A = \sm{1 & -1\\ -2 & 2\\ 2 & -2}$ (use Problem~9.4). Then find the least-squares solution of smallest length of $A\vb{x} = \vb{b}$ for $\vb{b} = (3, 0, 3)$, and check it with the normal equations.
+\item \lev2 For $A = \sm{3 & 2 & 2\\ 2 & 3 & -2}$ and $\vb{b} = (5, 5)$, the system $A\vb{x} = \vb{b}$ has infinitely many solutions. Show that $\xp = \Ap\vb{b} = (1, 1, 0)$, and explain why it is the solution of smallest length.
+\item \lev3 Show from $\Ap = V_rD^{-1}U_r^T$ that $A\Ap A = A$, that $\Ap A\Ap = \Ap$, and that $A\Ap = U_rU_r^T$. What does $A\Ap$ do to a vector of $\R^m$?
+\end{practice}
+\end{checkpoint}

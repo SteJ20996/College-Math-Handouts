@@ -1,0 +1,81 @@
+\section{The Row Reduction Algorithm}
+
+Row reduction (also called \textbf{Gaussian elimination}, or \textbf{Gauss--Jordan elimination} when we go all the way to RREF) is a fixed recipe. It works for every matrix, so you never have to guess what to do next.
+
+\begin{tcolorbox}[base,colback=keyc!5,colframe=keyc,title={The row reduction algorithm}]
+\textbf{Forward phase (gives an echelon form)}
+\begin{enumerate}[itemsep=2pt,topsep=2pt,label=\textbf{Step \arabic*.},leftmargin=*]
+\item Find the leftmost column that is not all zeros. This is a pivot column; its pivot position is at the top.
+\item Choose a nonzero entry in that column as the pivot. If needed, interchange rows to move it to the pivot position. (Tip: a row whose entry is $1$ or $-1$ avoids fractions.)
+\item Use replacement operations to create zeros in every position \emph{below} the pivot.
+\item Cover the row containing the pivot (and every row above it). Repeat Steps 1--3 on the rows that remain, until no nonzero rows remain.
+\end{enumerate}
+\textbf{Backward phase (gives the reduced echelon form)}
+\begin{enumerate}[resume,itemsep=2pt,topsep=2pt,label=\textbf{Step \arabic*.},leftmargin=*]
+\item Starting with the \emph{rightmost} pivot and working up and to the left, scale each pivot row to make the pivot $1$, and use replacements to create zeros \emph{above} the pivot.
+\end{enumerate}
+\end{tcolorbox}
+
+\begin{example}[A full reduction that needs an interchange]
+Solve the system
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+ & & y & + & 2z & = & -1\\
+2x & + & 4y & - & 2z & = & 10\\
+3x & + & 5y & + & z & = & 10
+\end{array}
+\]
+\textbf{Solution.} The first column is not zero, but its top entry is $0$, so we interchange rows. The notes under each operation say which step of the algorithm we are doing.
+\gen{ex7_1}
+The solution is $(x, y, z) = (2, 1, -1)$.
+
+\emph{Check in the original equations:} $1 + 2(-1) = -1$ \checkmark, \quad $2(2) + 4(1) - 2(-1) = 10$ \checkmark, \quad $3(2) + 5(1) + (-1) = 10$ \checkmark.
+\end{example}
+
+\begin{example}[Choosing pivots to avoid fractions]
+Solve the system with augmented matrix
+$\left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr|r} 2 & 3 & 1 & 1\\ 3 & 2 & 2 & 5\\ 1 & 1 & 2 & 4\end{array}\right]$.
+
+\textbf{Solution.} We could scale row 1 by $\frac{1}{2}$, but that creates fractions right away. Row 3 already starts with $1$, so we move it to the top instead.
+\gen{ex7_2}
+The solution is $(x_1, x_2, x_3) = (1, -1, 2)$.
+
+\emph{Check:} $2 - 3 + 2 = 1$ \checkmark, \quad $3 - 2 + 4 = 5$ \checkmark, \quad $1 - 1 + 4 = 4$ \checkmark.
+\end{example}
+
+\begin{warnbox}[Tips for accurate row reduction]
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Do the operations of one step using the \emph{same} pivot row, which does not change during that step.
+\item Work on one column at a time, from left to right in the forward phase, and from right to left in the backward phase. Do not create a nonzero entry in a column you have already cleared.
+\item Fractions are not wrong, but you can often delay them: create zeros first and scale at the end.
+\item Always check your final answer in the \emph{original} equations. It takes one minute and catches almost every arithmetic slip.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{7}
+Solve each system by row reducing its augmented matrix to RREF. Check your answers.
+\begin{practice}{7}
+\item \lev1 $x + 3y = 5$, \quad $2x - y = 3$
+\item \lev1 $\begin{array}[t]{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x & + & 2y & + & z & = & 1\\
+2x & + & 5y & + & 3z & = & 1\\
+-x & + & y & + & 4z & = & -6
+\end{array}$
+\item \lev2 $\begin{array}[t]{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+ & & 2y & - & z & = & 4\\
+x & + & y & + & z & = & 4\\
+3x & - & y & + & 2z & = & -2
+\end{array}$
+\item \lev2 $\begin{array}[t]{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+2x & + & y & + & z & = & 2\\
+4x & - & y & + & 3z & = & -3\\
+-2x & + & 2y & + & z & = & 2
+\end{array}$ \qquad (fractions will appear)
+\item \lev3 $\begin{array}[t]{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x_1 & + & x_2 & + & x_3 & + & x_4 & = & 2\\
+x_1 & - & x_2 & + & x_3 & - & x_4 & = & 0\\
+2x_1 & + & x_2 & - & x_3 & + & x_4 & = & 3\\
+x_1 & + & 2x_2 & + & 3x_3 & - & x_4 & = & -3
+\end{array}$
+\end{practice}
+\end{checkpoint}

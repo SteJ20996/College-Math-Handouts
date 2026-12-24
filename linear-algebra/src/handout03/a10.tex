@@ -1,0 +1,46 @@
+%==================================================
+\subsection*{Checkpoint 10}
+
+\ansitem{10.1}
+\[
+N^2 = \am{rr}{0 & 1\\ 0 & 0}\am{rr}{0 & 1\\ 0 & 0} = \am{rr}{0 & 0\\ 0 & 0}.
+\]
+A nonzero matrix can have square equal to the zero matrix. (In pictures: $N$ sends $\vb{e}_2$ to $\vb{e}_1$ and $\vb{e}_1$ to $\vb{0}$, so after two steps everything is at $\vb{0}$.)
+
+\ansitem{10.2}
+\[
+D^2 = \am{rr}{4 & 0\\ 0 & 9}, \qquad D^3 = \am{rr}{8 & 0\\ 0 & 27}.
+\]
+The power of a diagonal matrix is found by raising each diagonal entry to that power: stretching by $2$ three times is stretching by $2^3 = 8$, and stretching by $3$ three times is stretching by $3^3 = 27$.
+
+\ansitem{10.3}
+\[
+AB = \am{rr}{1 & 2\\ 3 & 4}\am{rr}{0 & 1\\ 1 & 0} = \am{rr}{2 & 1\\ 4 & 3}, \qquad BA = \am{rr}{0 & 1\\ 1 & 0}\am{rr}{1 & 2\\ 3 & 4} = \am{rr}{3 & 4\\ 1 & 2}.
+\]
+Multiplying by $B$ on the \textbf{right swaps the two columns} of $A$; multiplying on the \textbf{left swaps the two rows}. So $AB \neq BA$.
+
+\ansitem{10.4} $A + B = \am{rr}{1 & 1\\ 0 & 0}$, so
+\[
+(A + B)^2 = \am{rr}{1 & 1\\ 0 & 0}\am{rr}{1 & 1\\ 0 & 0} = \am{rr}{1 & 1\\ 0 & 0}.
+\]
+Also $A^2 = A$, $AB = \am{rr}{0 & 1\\ 0 & 0}$, $BA = \am{rr}{0 & 0\\ 0 & 0}$ and $B^2 = \am{rr}{0 & 0\\ 0 & 0}$. So
+\[
+A^2 + 2AB + B^2 = \am{rr}{1 & 2\\ 0 & 0} \neq (A + B)^2, \qquad A^2 + AB + BA + B^2 = \am{rr}{1 & 1\\ 0 & 0} = (A + B)^2.~\checkmark
+\]
+The formula with $2AB$ fails because $AB \neq BA$.
+
+\ansitem{10.5} With $\cos 45^\circ = \sin 45^\circ = \dfrac{\sqrt{2}}{2}$,
+\[
+R^2 = \am{rr}{\dfrac{\sqrt{2}}{2} & -\dfrac{\sqrt{2}}{2}\\[10pt] \dfrac{\sqrt{2}}{2} & \dfrac{\sqrt{2}}{2}}\am{rr}{\dfrac{\sqrt{2}}{2} & -\dfrac{\sqrt{2}}{2}\\[10pt] \dfrac{\sqrt{2}}{2} & \dfrac{\sqrt{2}}{2}}
+= \am{cc}{\frac{1}{2} - \frac{1}{2} & -\frac{1}{2} - \frac{1}{2}\\[4pt] \frac{1}{2} + \frac{1}{2} & -\frac{1}{2} + \frac{1}{2}} = \am{rr}{0 & -1\\ 1 & 0},
+\]
+the \textbf{rotation by $90^\circ$}: two turns of $45^\circ$ make one turn of $90^\circ$. We need $45k$ to be a multiple of $360$, so the smallest $k$ is $\mathbf{8}$.
+
+\ansitem{10.6} Let $X = \am{rr}{a & b\\ c & d}$. Then
+\[
+SX = \am{cc}{a + c & b + d\\ c & d}, \qquad XS = \am{cc}{a & a + b\\ c & c + d}.
+\]
+Compare entries. Position $(1, 1)$: $a + c = a$, so $c = 0$. Position $(1, 2)$: $b + d = a + b$, so $d = a$. Positions $(2, 1)$ and $(2, 2)$ then hold as well. So the matrices that commute with $S$ are exactly
+\[
+X = \am{rr}{a & b\\ 0 & a} \qquad \text{for any numbers } a, b.
+\]

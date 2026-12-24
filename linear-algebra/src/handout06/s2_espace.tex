@@ -1,0 +1,122 @@
+\section{Eigenspaces}\label{sec:espace}
+
+\subsection{The picture: all the eigenvectors for one eigenvalue}
+
+For the matrix $A = \sm{4 & -2\\ 1 & 1}$ of Section~\ref{sec:eig}, the eigenvectors for $\lambda = 2$ fill the line through $(1, 1)$ (without the origin), and the eigenvectors for $\lambda = 3$ fill the line through $(2, 1)$. If we add the zero vector, each set becomes a line through the origin, that is, a \emph{subspace} (Handout 5, Section 1).
+
+In $\R^3$ the eigenvectors for one eigenvalue can also fill a whole plane. For the matrix
+\[
+B = \am{rrr}{5 & 3 & -3\\ 3 & 5 & -3\\ 3 & 3 & -1}
+\]
+every vector in a certain plane through the origin is simply doubled, and every vector on a certain line is multiplied by $5$ (Figure~\ref{fig:espace3d}). Examples~\ref{ex:espace3} and~\ref{ex:espace3b} below find this plane and this line.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\textwidth]{fig/espace3d.pdf}
+\caption{The eigenspaces of $B$. On the blue plane $\Ev{2}$ the matrix doubles every vector ($B\vb{u} = 2\vb{u}$). On the purple line $\Ev{5}$ it multiplies every vector by $5$ ($B\vb{w} = 5\vb{w}$).}
+\label{fig:espace3d}
+\end{figure}
+
+\subsection{The definition}
+
+Section~\ref{sec:eig} showed that the eigenvectors for $\lambda$ are the nonzero solutions of $(A - \lambda I)\vb{x} = \vb{0}$. The set of \emph{all} solutions is a null space, and every null space is a subspace (Handout 5, Section 3).
+
+\begin{defbox}{Eigenspace}
+Let $\lambda$ be an eigenvalue of the $n \times n$ matrix $A$. The \textbf{eigenspace} of $A$ for $\lambda$ is
+\[
+\Ev{\lambda} = \Nul(A - \lambda I) = \{\vb{x} : A\vb{x} = \lambda\vb{x}\}.
+\]
+It contains the zero vector and all the eigenvectors for $\lambda$. It is a subspace of $\R^n$, and on it $A$ acts as multiplication by $\lambda$.
+\end{defbox}
+
+To describe an eigenspace, find a basis of the null space as in Handout 5, Section 3: row reduce $\left[\, A - \lambda I \mid \vb{0} \,\right]$, write the solution in parametric vector form, and take one vector for each free variable.
+
+\begin{example}[Eigenspaces of a $2 \times 2$ matrix]\label{ex:espace2}
+Find a basis for each eigenspace of $A = \am{rr}{4 & -2\\ 1 & 1}$, whose eigenvalues are $2$ and $3$.
+
+\textbf{Solution.} For $\lambda = 2$:
+\gen{ex2_1a}
+$x_1 = x_2$, so $\vb{x} = x_2(1, 1)$, and $\{(1, 1)\}$ is a basis of $\Ev{2}$.
+
+For $\lambda = 3$:
+\gen{ex2_1b}
+$x_1 = 2x_2$, so $\vb{x} = x_2(2, 1)$, and $\{(2, 1)\}$ is a basis of $\Ev{3}$. Both eigenspaces are lines, as Figure~\ref{fig:turn}b showed.
+\end{example}
+
+\begin{example}[An eigenspace that is a plane]\label{ex:espace3}
+For the matrix $B$ above, $2$ is an eigenvalue. Find a basis for its eigenspace.
+
+\textbf{Solution.} Subtract $2$ from each diagonal entry and row reduce:
+\gen{ex2_2a}
+Only one pivot, so $x_2$ and $x_3$ are free, and $x_1 = -x_2 + x_3$. In parametric vector form, \mbox{$\vb{x} = (-x_2 + x_3,\; x_2,\; x_3)$} $= x_2(-1, 1, 0) + x_3(1, 0, 1)$.
+A basis of $\Ev{2}$ is $\{(-1, 1, 0),\; (1, 0, 1)\}$: the eigenspace is a \textbf{plane}. \emph{Check:} $B(-1, 1, 0) = (-5 + 3,\; -3 + 5,\; -3 + 3) = (-2, 2, 0)$.~\checkmark
+\end{example}
+
+\begin{example}[An eigenspace that is a line]\label{ex:espace3b}
+For the same matrix $B$, find a basis for the eigenspace of $\lambda = 5$.
+
+\textbf{Solution.} Row reduce $[\,B - 5I \mid \vb{0}\,]$:
+\gen{ex2_2b}
+$x_1 = x_3$ and $x_2 = x_3$, so a basis of $\Ev{5}$ is $\{(1, 1, 1)\}$: a line. \emph{Check:} $B(1, 1, 1) = (5, 5, 5)$.~\checkmark
+\end{example}
+
+\subsection{Three useful facts}
+
+\begin{thmbox}{Triangular matrices}
+The eigenvalues of a triangular matrix are the entries on its main diagonal.
+\end{thmbox}
+
+\emph{Why.} If $A$ is triangular, so is $A - \lambda I$, with diagonal entries $a_{11} - \lambda, \dots, a_{nn} - \lambda$. Its determinant is the product of these entries (Handout 4, Section 9.2). So $A - \lambda I$ is not invertible, and $(A - \lambda I)\vb{x} = \vb{0}$ has a free variable, exactly when $\lambda$ equals one of the diagonal entries $a_{ii}$.
+
+\begin{thmbox}{Zero as an eigenvalue}
+A square matrix $A$ is invertible if and only if $0$ is \textbf{not} an eigenvalue of $A$.
+\end{thmbox}
+
+\emph{Why.} $0$ is an eigenvalue exactly when $A\vb{x} = 0\vb{x} = \vb{0}$ has a nontrivial solution, and by the Invertible Matrix Theorem (Handout 4, Section 6.2) that happens exactly when $A$ is not invertible. In the picture: an eigenvalue $0$ means that $A$ squashes a whole line to the origin, and a squashing move cannot be undone.
+
+\begin{example}[Reading eigenvalues off the diagonal]
+Find the eigenvalues of $A = \am{rrr}{2 & 5 & -1\\ 0 & 0 & 4\\ 0 & 0 & -3}$. Is $A$ invertible?
+
+\textbf{Solution.} $A$ is upper triangular, so its eigenvalues are $2$, $0$ and $-3$. Since $0$ is an eigenvalue, $A$ is \textbf{not} invertible. (Indeed, $A(5, -2, 0) = (10 - 10,\; 0,\; 0) = \vb{0}$: $A$ squashes the line through $(5, -2, 0)$ to the origin.)
+\end{example}
+
+\begin{thmbox}{Different eigenvalues give independent eigenvectors}
+If $\vb{v}_1, \dots, \vb{v}_p$ are eigenvectors of $A$ for \textbf{different} eigenvalues $\lambda_1, \dots, \lambda_p$, then $\{\vb{v}_1, \dots, \vb{v}_p\}$ is linearly independent.
+\end{thmbox}
+
+\emph{Why, for two vectors.} In the picture, $\vb{v}_1$ and $\vb{v}_2$ lie on lines that $A$ stretches by different amounts, so they cannot lie on the same line. In algebra: suppose $c_1\vb{v}_1 + c_2\vb{v}_2 = \vb{0}$. Multiply by $A$:
+\[
+c_1\lambda_1\vb{v}_1 + c_2\lambda_2\vb{v}_2 = \vb{0}.
+\]
+Subtract $\lambda_2$ times the first equation: $c_1(\lambda_1 - \lambda_2)\vb{v}_1 = \vb{0}$. Since $\lambda_1 \neq \lambda_2$ and $\vb{v}_1 \neq \vb{0}$, we get $c_1 = 0$, and then $c_2\vb{v}_2 = \vb{0}$ gives $c_2 = 0$. The same idea, repeated, works for more vectors.
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The eigenspace $\Ev{\lambda}$ contains $\vb{0}$, but $\vb{0}$ is not an eigenvector. ``A basis of the eigenspace'' and ``all the eigenvectors'' are different things.
+\item The diagonal shortcut works only for \textbf{triangular} matrices. For $\sm{4 & -2\\ 1 & 1}$ the diagonal entries are $4$ and $1$, but the eigenvalues are $2$ and $3$.
+\item If row reducing $A - \lambda I$ gives a pivot in every column, then $\lambda$ is not an eigenvalue: recheck your arithmetic or your $\lambda$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{2}
+\begin{practice}{2}
+\item \lev1 The matrix $A = \am{rr}{7 & 4\\ -3 & -1}$ has eigenvalues $1$ and $5$. Find a basis for each eigenspace.
+\item \lev1 Find the eigenvalues of each matrix, and say whether it is invertible.
+\[
+\text{(a) } \am{rrr}{4 & 0 & 0\\ 1 & -2 & 0\\ 7 & 3 & 0} \qquad
+\text{(b) } \am{rrr}{5 & 1 & 3\\ 0 & 5 & -2\\ 0 & 0 & 1}
+\]
+\item \lev2 Let $A = \am{rrr}{2 & 0 & 0\\ -3 & 2 & 3\\ -3 & 0 & 5}$ (from Problem~1.4). Find a basis for the eigenspace $\Ev{2}$, and describe it geometrically.
+\item \lev2 A $3 \times 3$ matrix $A$ has eigenvectors $\vb{v}_1$, $\vb{v}_2$, $\vb{v}_3$ with eigenvalues $1$, $2$ and $4$.
+  \begin{probs}
+  \item Explain why $\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$ is a basis of $\R^3$.
+  \item Find $A(\vb{v}_1 + \vb{v}_2)$. Is $\vb{v}_1 + \vb{v}_2$ an eigenvector of $A$?
+  \end{probs}
+\item \lev3 Let $c$ be a number.
+  \begin{probs}
+  \item Show that if $A\vb{x} = \lambda\vb{x}$, then $(A + cI)\vb{x} = (\lambda + c)\vb{x}$. So $A + cI$ has the same eigenvectors as $A$, with every eigenvalue shifted by $c$.
+  \item Let $J = \sm{1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1}$. Find $J(1, 1, 1)$, and use the rank of $J$ to find $\dim \Nul J$. What are the eigenvalues of $J$, and what is the dimension of each eigenspace?
+  \item Use (a) and (b) to find the eigenvalues of $\sm{3 & 1 & 1\\ 1 & 3 & 1\\ 1 & 1 & 3}$ without any row reduction.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

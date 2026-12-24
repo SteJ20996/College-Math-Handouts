@@ -1,0 +1,48 @@
+\section{Summary and Mixed Review}\label{sec:review}
+
+\subsection{Key ideas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Subspace & A set $H$ that contains $\vb{0}$ and is closed under sums and scalar multiples. In $\R^2$ and $\R^3$: $\{\vb{0}\}$, lines and planes through the origin, and the whole space. Every span is a subspace.\\
+Vector space & Any set with addition and scaling that obey the usual rules: $\R^n$, polynomials $\Pn{n}$, matrices $\M{m}{n}$, \ldots\\
+Null space & $\Nul A = \{\vb{x} : A\vb{x} = \vb{0}\}$, in $\R^n$: the directions that $A$ squashes to $\vb{0}$. Basis: the vectors of the parametric solution, one per free variable.\\
+Column space & $\Col A = \Span\{\text{columns}\} = \{A\vb{x}\}$, in $\R^m$: the outputs $A$ can reach. Basis: the pivot columns of $A$ itself.\\
+Row space & $\Row A = \Span\{\text{rows}\}$. Basis: the nonzero rows of an echelon form.\\
+Kernel and range & For a linear $T$: kernel $= \{\vb{x} : T(\vb{x}) = \vb{0}\}$, range $= \{T(\vb{x})\}$. Kernel $\{\vb{0}\}$ $\iff$ one-to-one.\\
+Basis & An independent set that spans. Too many vectors: dependent. Too few: do not span. Delete dependent vectors from a spanning set to get a basis.\\
+Coordinates & $\vb{x} = c_1\vb{b}_1 + \dots + c_n\vb{b}_n$ in exactly one way; $\crd{\vb{x}}{\cB} = (c_1, \dots, c_n)$. In $\R^n$: $\vb{x} = P_\cB\crd{\vb{x}}{\cB}$.\\
+Dimension & The number of vectors in any basis. $\dim \R^n = n$, $\dim \Pn{n} = n + 1$, $\dim \M{m}{n} = mn$.\\
+Rank Theorem & $\rank A = \dim \Col A = \dim \Row A = $ number of pivots, and $\rank A + \dim \Nul A = n$ (number of columns).\\
+Invertible Matrix Theorem & For $n \times n$ $A$, also: columns form a basis of $\R^n$ $\iff$ $\rank A = n$ $\iff$ $\Nul A = \{\vb{0}\}$.\\
+Change of basis & $\crd{\vb{x}}{\cC} = \PCB\crd{\vb{x}}{\cB}$, columns $\crd{\vb{b}_i}{\cC}$. In $\R^n$: $\left[\, P_\cC \mid P_\cB \,\right] \sim \left[\, I \mid \PCB \,\right]$. $\left(\PCB\right)^{-1} = \PBC$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Mixed review}
+
+These problems mix all the topics, as on a test. They go roughly from easier to harder.
+
+\begin{practice}{M}
+\item \lev1 Is the set of all $(x, y, z)$ with $x = 2y$ and $z = 0$ a subspace of $\R^3$? Is the set with $x = 2y + 1$ and $z = 0$ a subspace? Describe each set in words.
+\item \lev1 Give the dimension of each space: (a) $\M{3}{2}$; (b) $\Pn{3}$; (c) $\Nul A$ for a $3 \times 7$ matrix $A$ of rank $3$; (d) a plane through the origin in $\R^4$.
+\item \lev1 Let $A = \am{rrr}{2 & 3 & 1\\ 1 & 1 & 0}$. Is $\vb{u} = (1, -1, 1)$ in $\Nul A$? Is $\vb{w} = (5, 2)$ in $\Col A$?
+\item \lev1 Let $\cB = \{(1, 2),\, (3, 7)\}$. Find $\vb{x}$ if $\crd{\vb{x}}{\cB} = (2, -1)$, and find $\crd{\vb{y}}{\cB}$ for $\vb{y} = (1, 0)$.
+\item \lev2 A $7 \times 10$ matrix $A$ has rank $5$. Find $\dim \Nul A$, $\dim \Row A$ and $\dim \Col A$. Is $\Col A = \R^7$? Does $A\vb{x} = \vb{b}$ have a solution for every $\vb{b}$ in $\R^7$?
+\item \lev2 Find bases for $\Nul A$, $\Col A$ and $\Row A$, and state the rank and nullity, for
+\[
+A = \am{rrrr}{1 & 2 & -1 & 1\\ 2 & 4 & 1 & 5\\ 3 & 6 & 0 & 6}.
+\]
+\item \lev2 Is $\cB = \{(1, 0, 1),\, (1, 1, 0),\, (0, 1, 1)\}$ a basis of $\R^3$? If so, find $\crd{\vb{x}}{\cB}$ for $\vb{x} = (2, 2, 2)$.
+\item \lev2 Let $H$ be the set of all vectors $(a + 2b,\; b - c,\; a + 3b - c)$ with $a$, $b$, $c$ real. Find a basis for $H$ and $\dim H$. Is $H$ all of $\R^3$? If not, find an equation for $H$.
+\item \lev2 Are $\vb{p}_1 = 1 + t^2$, $\vb{p}_2 = t - t^2$, $\vb{p}_3 = 2 + t + t^2$ linearly independent in $\Pn{2}$? What is the dimension of their span?
+\item \lev2 Let $T : \Pn{2} \to \R^2$ be $T(\vb{p}) = (\vb{p}(1),\, \vb{p}(-1))$. Find a basis for the kernel of $T$, and find the range of $T$.
+\item \lev2 In $\R^2$ let $\cB = \{(1, 1),\, (2, 3)\}$ and $\cC = \{(1, 0),\, (1, 1)\}$. Find $\PCB$. If $\crd{\vb{x}}{\cB} = (1, 2)$, find $\crd{\vb{x}}{\cC}$ and check in standard coordinates.
+\item \lev2 For which numbers $h$ is $\{(1, 2, h),\; (0, 1, 1),\; (1, h, 2)\}$ a basis of $\R^3$? For the value(s) of $h$ where it is not, find the dimension of the span.
+\item \lev3 Let $W$ be the set of $2 \times 2$ matrices $A$ with $A\cv{1\\ 1} = \cv{0\\ 0}$. Show that $W$ is a subspace of $\M{2}{2}$, and find a basis and $\dim W$.
+\item \lev3 Let $H$ be the set of polynomials $\vb{p}$ in $\Pn{3}$ with $\vb{p}(0) = 0$ and $\vb{p}(1) = 0$. Use a linear map and the Rank Theorem idea to find $\dim H$, then find a basis of $H$.
+\item \lev3 $A$ is a $3 \times 3$ matrix with $A^2 = 0$ (the zero matrix). Explain why every vector of $\Col A$ lies in $\Nul A$ (we write $\Col A \subseteq \Nul A$), and deduce that $\rank A \le 1$. Give an example of such an $A$ that is not the zero matrix.
+\end{practice}

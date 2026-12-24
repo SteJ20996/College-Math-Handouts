@@ -1,0 +1,111 @@
+\section{Solving by Elimination}
+
+Before we use matrices, let us look closely at the method you already know: elimination. The goal is to see exactly which moves are allowed, and why they never change the answer.
+
+\subsection{Three legal moves}
+
+\begin{defbox}{the three elimination moves}
+We may change a system in any of these three ways. We write $E_1, E_2, \ldots$ for the equations.
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item \textbf{Replacement:} add a multiple of one equation to another equation.\;\; Example: \op{E_2 \leftarrow E_2 - 2E_1}.
+\item \textbf{Interchange:} swap two equations.\;\; Example: \op{E_1 \leftrightarrow E_3}.
+\item \textbf{Scaling:} multiply an equation by a \emph{nonzero} constant.\;\; Example: \op{E_3 \leftarrow \frac{1}{2}E_3}.
+\end{enumerate}
+\end{defbox}
+
+\textbf{Why the solutions do not change.} Suppose a list of numbers satisfies every equation. Then it also satisfies any sum or multiple of those equations, so it still solves the new system. And each move can be \emph{undone} by another legal move: subtract back what you added, swap back, or, after multiplying by $c$, multiply by $\frac{1}{c}$ (this is why $c$ must not be $0$). So any solution of the new system is also a solution of the old one. The old and new systems are equivalent.
+
+\subsection{The picture: lines rotate about the solution}
+
+Take the system from Section 1, $x + y = 3$ and $2x - y = 0$, and eliminate step by step:
+\gen{ex3_lines_eqs}
+Here is what each step does to the two lines:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.1cm},
+  width=5.1cm,height=5.1cm,axis lines=middle,xmin=-1,xmax=4,ymin=-1,ymax=4,
+  xtick={1,2,3},ytick={1,2,3},tick label style={font=\scriptsize},
+  xlabel={$x$},ylabel={$y$},xlabel style={at={(ticklabel* cs:1)},anchor=north west,font=\small},
+  ylabel style={at={(ticklabel* cs:1)},anchor=south east,font=\small},
+  title style={font=\small\bfseries,yshift=4pt,align=center},grid=major,grid style={black!10},clip=true]
+\nextgroupplot[title={Start}]
+  \addplot[lA,very thick,domain=-1:4] {3-x};
+  \addplot[lB,very thick,domain=-1:4] {2*x};
+  \addplot[only marks,mark=*,mark size=2.6pt] coordinates {(1,2)};
+  \node[font=\scriptsize,color=lA,anchor=west,fill=white,inner sep=1pt] at (axis cs:2.3,0.25) {$x+y=3$};
+  \node[font=\scriptsize,color=lB,anchor=west,fill=white,inner sep=1pt] at (axis cs:1.75,3.6) {$2x-y=0$};
+\nextgroupplot[title={After $E_2 \leftarrow E_2 - 2E_1$}]
+  \addplot[lA,very thick,domain=-1:4] {3-x};
+  \addplot[lB!50,thick,dashed,domain=-1:4] {2*x};
+  \addplot[lB,very thick,domain=-1:4] {2};
+  \addplot[only marks,mark=*,mark size=2.6pt] coordinates {(1,2)};
+  \node[font=\scriptsize,color=lB,anchor=south,fill=white,inner sep=1pt] at (axis cs:3,2.15) {$-3y=-6$};
+\nextgroupplot[title={After $E_1 \leftarrow E_1 - E_2$}]
+  \addplot[lA!50,thick,dashed,domain=-1:4] {3-x};
+  \addplot[lA,very thick] coordinates {(1,-1) (1,4)};
+  \addplot[lB,very thick,domain=-1:4] {2};
+  \addplot[only marks,mark=*,mark size=2.6pt] coordinates {(1,2)};
+  \node[font=\scriptsize,color=lA,anchor=west,fill=white,inner sep=1pt] at (axis cs:1.1,0.5) {$x=1$};
+  \node[font=\scriptsize,color=lB,anchor=south,fill=white,inner sep=1pt] at (axis cs:3,2.15) {$y=2$};
+\end{groupplot}
+\end{tikzpicture}
+\end{center}
+
+Each move replaces one line by a new line \emph{through the same point} $(1, 2)$. The lines rotate about the solution until one is vertical ($x = 1$) and the other is horizontal ($y = 2$). At that moment the answer can simply be read off. This is the geometric meaning of elimination: \textbf{we keep the solution and change the equations until they are as simple as possible.}
+
+\subsection{Triangular form and back substitution}
+
+With three unknowns, the usual plan is: use the first equation to remove $x$ from the equations below it, then use the second equation to remove $y$ from the equation below it. The system becomes \emph{triangular}, and we solve it from the bottom up.
+
+\begin{example}[Elimination with three unknowns]
+Solve the system
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x & + & y & + & z & = & 6\\
+2x & - & y & + & z & = & 3\\
+x & + & 2y & - & z & = & 2
+\end{array}
+\]
+\textbf{Solution.} First remove $x$ from $E_2$ and $E_3$. Then swap so that the simpler equation $y - 2z = -4$ is in the middle, remove $y$ from $E_3$, and scale the last equation.
+\gen{ex3_eqsteps}
+The system is now \textbf{triangular}: each equation has one fewer unknown than the one above it. \textbf{Back substitution} finishes the job, working from the bottom up:
+\[
+z = 3, \qquad y = -4 + 2z = -4 + 6 = 2, \qquad x = 6 - y - z = 6 - 2 - 3 = 1.
+\]
+The solution is $(x, y, z) = (1, 2, 3)$, the point where the three planes in Figure~\ref{fig:planes}(a) meet. We already checked this solution in Worked Example 2.1.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Apply a move to the \emph{whole} equation, including the right-hand side. A very common error is to forget the constant.
+\item In \op{E_2 \leftarrow E_2 - 2E_1}, only $E_2$ changes. Equation $E_1$ stays in the system unchanged.
+\item Never multiply an equation by $0$. That would erase information and cannot be undone.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{3}
+Solve each system by elimination on the equations (no matrices yet). Check your answer by substituting it back.
+\begin{practice}{3}
+\item \lev1 $\begin{array}[t]{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x & - & y & + & 2z & = & 5\\
+ & & y & + & z & = & 4\\
+ & & & & 3z & = & 6
+\end{array}$ \qquad (already triangular: use back substitution)
+\item \lev1 $\begin{array}[t]{r@{\;}c@{\;}r@{\;}c@{\;}r}
+3x & + & 2y & = & 7\\
+x & - & y & = & 4
+\end{array}$ \qquad (hint: swap the equations first)
+\item \lev2 $\begin{array}[t]{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x & + & y & + & z & = & 2\\
+x & + & 2y & + & 3z & = & 5\\
+2x & + & 3y & + & 5z & = & 9
+\end{array}$
+\item \lev2 $\begin{array}[t]{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+ & & 2y & + & z & = & 1\\
+x & + & y & - & z & = & -2\\
+3x & + & y & + & 2z & = & 11
+\end{array}$
+\item \lev3 A student says: ``To simplify $E_2$, I will use \op{E_2 \leftarrow 0 \cdot E_2}.'' Explain, using the system $x + y = 2$, $x - y = 0$, why this is not allowed.
+\end{practice}
+\end{checkpoint}

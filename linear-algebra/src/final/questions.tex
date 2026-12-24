@@ -1,0 +1,163 @@
+% Question texts, shared by the exam paper and the answer key.
+% \space{h} leaves answer room in the paper only (defined as nothing in the key).
+
+\newcommand{\TF}[1]{\textbf{T \;\; F}\quad\parbox[t]{0.84\linewidth}{#1}}
+\newcommand{\QOne}{%
+\Qtitle{1}{True or false}{10}
+For each statement, circle \textbf{T} (true) or \textbf{F} (false), and give a short reason: a one-line explanation, a fact from the course, or a counterexample. Each part is worth 2 points: 1 for the choice and 1 for the reason.
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item \TF{A system of linear equations can have exactly two solutions.}\Aspace{1.6cm}
+\item \TF{If $A$ and $B$ are invertible $n \times n$ matrices, then $(AB)^{-1} = A^{-1}B^{-1}$.}\Aspace{1.6cm}
+\item \TF{If $A$ is an $n \times n$ matrix with $\det A = 0$, then some row of $A$ is a multiple of another row of $A$.}\Aspace{1.6cm}
+\item \TF{A $2 \times 2$ matrix with real entries can have the two eigenvalues $1 + i$ and $2 - i$.}\Aspace{1.6cm}
+\item \TF{If $A$ is a symmetric matrix with $A\vb{u} = 2\vb{u}$ and $A\vb{w} = 5\vb{w}$, then $\vb{u} \cdot \vb{w} = 0$.}\Aspace{1.6cm}
+\end{enumerate}}
+
+\newcommand{\QTwo}{%
+\Qtitle{2}{Curves through given points}{8}
+We look for a parabola $y = a + bx + cx^2$ through the three points
+\[
+(-1,\, 6), \qquad (1,\, 2), \qquad (2,\, 3).
+\]
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Write the linear system for the unknowns $a$, $b$, $c$ and its augmented matrix.\pts{1}\Aspace{2.2cm}
+\item Row reduce the augmented matrix and find the parabola.\pts{3}\Aspace{5cm}
+\item A fourth point $(3,\, k)$ is added. For which values of $k$ is there a parabola $y = a + bx + cx^2$ through all four points? Explain using the augmented matrix of the new system (you may use your work from (b)).\pts{2}\Aspace{2.8cm}
+\item Now go back to the three points and allow polynomials of degree at most $3$, $y = a + bx + cx^2 + dx^3$. Describe all of them that pass through the three points: write the solution set $(a, b, c, d)$ in parametric vector form.\pts{2}\Aspace{3cm}
+\end{enumerate}}
+
+\newcommand{\QThree}{%
+\Qtitle{3}{A projection of the plane}{7}
+Let $T : \R^2 \to \R^2$ be the orthogonal projection onto the line $L$ through the origin in the direction $\vb{u} = (1,\, 2)$. So $T(\vb{x})$ is the point of $L$ closest to $\vb{x}$.
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Find $T(\vb{e}_1)$ and $T(\vb{e}_2)$, and write down the standard matrix $A$ of $T$.\pts{3}\Aspace{3.4cm}
+\item Show by multiplying that $A^2 = A$, and explain in one sentence why this is what you should expect from the geometry.\pts{2}\Aspace{2.6cm}
+\item Find $\det A$. Is $T$ one-to-one? Give a reason.\pts{2}\Aspace{2.2cm}
+\end{enumerate}}
+
+\newcommand{\QFour}{%
+\Qtitle{4}{Cofactors, Cramer's rule and the inverse}{9}
+Let
+\[
+A = \am{ccc}{2 & 1 & 0\\ 1 & 1 & 1\\ 0 & 1 & 3}, \qquad \vb{b} = \cv{1\\ 0\\ 2}.
+\]
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Compute $\det A$ by a cofactor expansion along a row or column of your choice.\pts{2}\Aspace{2.6cm}
+\item Use Cramer's rule to find $x_2$, the second entry of the solution of $A\vb{x} = \vb{b}$. (Do not solve the whole system.)\pts{2}\Aspace{2.6cm}
+\item Find $A^{-1}$ with the formula $A^{-1} = \dfrac{1}{\det A}\operatorname{adj} A$. Show the cofactors.\pts{4}\Aspace{4.2cm}
+\item Use $A^{-1}$ to solve $A\vb{x} = \vb{b}$, and check that your $x_2$ agrees with (b).\pts{1}\Aspace{1.6cm}
+\end{enumerate}}
+
+\newcommand{\QFive}{%
+\Qtitle{5}{Rank and the fundamental subspaces}{9}
+The $5 \times 4$ matrix $A$ below is row equivalent to the matrix $R$ shown next to it.
+\[
+A = \am{rrrr}{1 & 0 & 2 & 0\\ 1 & 1 & 1 & 0\\ 0 & 1 & -1 & 1\\ 2 & 0 & 4 & 1\\ -1 & 1 & -3 & 0},
+\qquad
+R = \am{rrrr}{1 & 0 & 2 & 0\\ 0 & 1 & -1 & 0\\ 0 & 0 & 0 & 1\\ 0 & 0 & 0 & 0\\ 0 & 0 & 0 & 0}.
+\]
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item How many pivot positions does $A$ have? Give $\rank A$ and $\dim \Nul A$, and say how the Rank Theorem links the two numbers.\pts{2}\Aspace{2cm}
+\item Choose some columns of $A$ that form a basis for the column space of $A$.\pts{2}\Aspace{2.2cm}
+\item Describe every solution of $A\vb{x} = \vb{0}$, and give a basis for $\Nul A$.\pts{2}\Aspace{2.6cm}
+\item Let $T(\vb{x}) = A\vb{x}$, so $T : \R^4 \to \R^5$. Is $T$ one-to-one? Does $T$ map $\R^4$ onto $\R^5$? Give a reason for each answer.\pts{2}\Aspace{2.2cm}
+\item Find $\dim \Nul A^{T}$ without row reducing $A^{T}$.\pts{1}\Aspace{1.6cm}
+\end{enumerate}}
+
+\newcommand{\QSix}{%
+\Qtitle{6}{Coordinates of polynomials}{6}
+In $\Pn{2}$, the space of polynomials of degree at most $2$, let
+\[
+\cB = \{\, \vb{b}_1, \vb{b}_2, \vb{b}_3 \,\} = \{\, 1 + t,\;\; 1 - t^2,\;\; t + 2t^2 \,\}.
+\]
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Show that $\cB$ is a basis for $\Pn{2}$.\pts{2}\Aspace{3cm}
+\item Find the coordinate vector $\crd{\vb{p}}{\cB}$ of $\vb{p}(t) = 1 + 5t + 7t^2$.\pts{3}\Aspace{3.6cm}
+\item Find the polynomial $\vb{q}$ whose coordinate vector is $\crd{\vb{q}}{\cB} = (1,\, 1,\, -1)$.\pts{1}\Aspace{1.6cm}
+\end{enumerate}}
+
+\newcommand{\QSeven}{%
+\Qtitle{7}{Diagonalization}{9}
+Let
+\[
+A = \am{rrr}{-1 & 3 & 0\\ 0 & 2 & 0\\ 3 & -3 & 2}.
+\]
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Find the characteristic polynomial and the eigenvalues of $A$, with their multiplicities.\pts{2}\Aspace{2.8cm}
+\item Find a basis for each eigenspace.\pts{3}\Aspace{4cm}
+\item Is $A$ diagonalizable? Explain. If it is, write down an invertible $P$ and a diagonal $D$ with \mbox{$A = PDP^{-1}$}. (You do not need to compute $P^{-1}$.)\pts{2}\Aspace{2.6cm}
+\item Why is $A$ invertible? Give the eigenvalues of $A^{-1}$ and of $A^2 - 2I$.\pts{2}\Aspace{2.4cm}
+\end{enumerate}}
+
+\newcommand{\QEight}{%
+\Qtitle{8}{Two cafeterias}{7}
+A campus has two cafeterias, East and West, and every student eats lunch at one of them each day. Of the students who eat at East on one day, $\frac{3}{4}$ eat at East again the next day and $\frac{1}{4}$ switch to West. Of the students who eat at West, $\frac{1}{2}$ switch to East the next day and $\frac{1}{2}$ stay at West. Let $\vb{x}_k = (\text{fraction at East},\ \text{fraction at West})$ on day $k$.
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Write the stochastic matrix $M$ with $\vb{x}_{k+1} = M\vb{x}_k$.\pts{1}\Aspace{1.6cm}
+\item Find the steady-state vector $\vb{q}$ of $M$.\pts{2}\Aspace{2.6cm}
+\item On day $0$ every student eats at East, so $\vb{x}_0 = (1,\, 0)$. Use the eigenvalues and eigenvectors of $M$ to find a formula for $\vb{x}_k$.\pts{3}\Aspace{3.8cm}
+\item Use your formula to find the fraction of students at West on day $2$.\pts{1}\Aspace{1.6cm}
+\end{enumerate}}
+
+\newcommand{\QNine}{%
+\Qtitle{9}{A least-squares curve through the origin}{7}
+A quantity $y$ is believed to follow the model $y = \beta_1 x + \beta_2 x^2$ (no constant term). Four measurements are
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{c|cccc}
+x & -2 & -1 & 1 & 2\\ \hline
+y & 1 & 2 & 0 & 7
+\end{array}
+\]
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Write the design matrix $X$ and the observation vector $\vb{y}$ for the equation $X\boldsymbol{\beta} = \vb{y}$, with $\boldsymbol{\beta} = (\beta_1, \beta_2)$. Then write the normal equations $X^{T}X\boldsymbol{\beta} = X^{T}\vb{y}$.\pts{3}\Aspace{3.4cm}
+\item Solve the normal equations. Call the solution $\bh$, and state the least-squares curve.\pts{2}\Aspace{2.4cm}
+\item Find the residual vector $\vb{y} - X\bh$ and the least-squares error $\norm{\vb{y} - X\bh}$, and check that the residual is orthogonal to both columns of $X$.\pts{2}\Aspace{2.6cm}
+\end{enumerate}}
+
+\newcommand{\QTen}{%
+\Qtitle{10}{Projecting onto a plane}{8}
+Let $W$ be the plane in $\R^3$ given by the equation $x_1 + x_2 - 2x_3 = 0$, and let $\vb{y} = (4,\, 0,\, 5)$.
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Find a nonzero vector $\vb{n}$ that spans $W^{\perp}$. Explain briefly.\pts{1}\Aspace{1.6cm}
+\item The vectors $\vb{w}_1 = (-1,\, 1,\, 0)$ and $\vb{w}_2 = (2,\, 0,\, 1)$ form a basis of $W$. Use the Gram--Schmidt process to find an orthogonal basis $\{\vb{v}_1, \vb{v}_2\}$ of $W$.\pts{3}\Aspace{3.2cm}
+\item Use your orthogonal basis to find $\yh = \proj_W \vb{y}$, and find the distance from $\vb{y}$ to $W$.\pts{3}\Aspace{3.4cm}
+\item Check your $\yh$ in a second way, using $\vb{n}$ from (a).\pts{1}\Aspace{1.8cm}
+\end{enumerate}}
+
+\newcommand{\QEleven}{%
+\Qtitle{11}{A quadratic form and its level curve}{6}
+Let $Q(\vb{x}) = x_1^2 + 8x_1x_2 - 5x_2^2$ for $\vb{x} = (x_1, x_2)$ in $\R^2$.
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Write the symmetric matrix $A$ with $Q(\vb{x}) = \vb{x}^{T}A\vb{x}$.\pts{1}\Aspace{1.4cm}
+\item Find an orthogonal matrix $P$ such that the change of variable $\vb{x} = P\vb{y}$ turns $Q$ into a quadratic form with no cross-product term. Write $Q$ in the new variables $y_1, y_2$.\pts{2}\Aspace{3.4cm}
+\item Is $Q$ positive definite, negative definite or indefinite? Why?\pts{1}\Aspace{1.4cm}
+\item What kind of curve is the set of points with $Q(\vb{x}) = 21$? Give the unit vectors along its principal axes, and the two points of the curve that are closest to the origin.\pts{2}\Aspace{2.6cm}
+\end{enumerate}}
+
+\newcommand{\QTwelve}{%
+\Qtitle{12}{A singular value decomposition}{7}
+Let
+\[
+A = \am{cc}{2 & 2\\ 1 & 1\\ 2 & 2}, \qquad \vb{b} = \cv{3\\ 0\\ 3}.
+\]
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Find both singular values of $A$, and the rank of $A$.\pts{2}\Aspace{2.6cm}
+\item Find unit vectors $\vb{u}_1$ in $\R^3$ and $\vb{v}_1$ in $\R^2$ with $A = \sigma_1\vb{u}_1\vb{v}_1^{T}$ (a reduced SVD). Then find the second right singular vector $\vb{v}_2$, and explain why it spans $\Nul A$.\pts{2}\Aspace{3.2cm}
+\item Find the pseudoinverse $A^{+}$. The equation $A\vb{x} = \vb{b}$ has infinitely many least-squares solutions; describe them all, and show that $\vb{x}^{+} = A^{+}\vb{b}$ is the one of smallest length.\pts{3}\Aspace{3.6cm}
+\end{enumerate}}
+
+\newcommand{\QThirteen}{%
+\Qtitle{13}{Connecting the ideas}{7}
+\begin{enumerate}[label=(\alph*),itemsep=4pt]
+\item Let $A$ be a $6 \times 6$ matrix with eigenvalue $2$, whose eigenspace has dimension $2$.
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item Find $\rank(A - 2I)$. Explain.\pts{1}
+\item Suppose also that $2$ is a root of multiplicity $3$ of the characteristic polynomial of $A$. Can $A$ be diagonalizable? Explain.\pts{2}
+\end{enumerate}\Aspace{3.6cm}
+\item Let $U$ be an $n \times n$ orthogonal matrix, so $U^{T}U = I$.
+\begin{enumerate}[label=(\roman*),itemsep=2pt]
+\item Show that $\norm{U\vb{x}} = \norm{\vb{x}}$ for every $\vb{x}$ in $\R^n$.\pts{2}
+\item Show that every real eigenvalue of $U$ is $1$ or $-1$.\pts{2}
+\end{enumerate}\Aspace{4.4cm}
+\end{enumerate}}

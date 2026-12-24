@@ -1,0 +1,276 @@
+\input{preamble}
+\newcommand{\ans}[1]{\par\vspace*{#1}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{notegray} Linear Algebra \textperiodcentered{} Midterm Exam 2}
+\fancyhead[R]{\small\color{notegray} Handouts 5--8}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+{\color{defc}\rule{\linewidth}{1.2pt}}\\[10pt]
+{\Huge\bfseries Linear Algebra}\\[8pt]
+{\LARGE Midterm Exam 2}\\[6pt]
+{\large Handouts 5--8: Vector Spaces, Eigenvalues, Orthogonality, Symmetric Matrices and the SVD}\\[8pt]
+{\color{defc}\rule{\linewidth}{1.2pt}}
+\end{center}
+\vspace{14pt}
+{\large Name: \rule{3.6in}{0.5pt}\hfill Date: \rule{1.4in}{0.5pt}}
+\vspace{16pt}
+
+\begin{tcolorbox}[colback=defc!4,colframe=defc,title={\bfseries Instructions},fonttitle=\bfseries,arc=2pt,boxrule=0.6pt]
+\begin{itemize}[itemsep=3pt,topsep=2pt,leftmargin=1.3em]
+\item \textbf{Time allowed: 2 hours.} The exam has 11 questions and is worth \textbf{100 points}. The points for each question are shown next to it.
+\item \textbf{No calculator} is allowed. All numbers are chosen so that the work can be done by hand.
+\item Show your work. A correct answer with no supporting work may not receive full credit, and clear work can earn partial credit even when the final answer is wrong.
+\item Give exact answers: fractions such as $\frac{3}{4}$ and roots such as $\sqrt{2}$, not decimals, unless a question asks for decimals.
+\item Any nonzero multiple of a correct eigenvector is accepted, unless the question asks for a unit vector. Signs need to match only where the question says so (for example, in the SVD).
+\item Write your answers in the space after each question. If you need more room, use the back of the page and say so.
+\end{itemize}
+\end{tcolorbox}
+\vspace{10pt}
+\begin{center}
+{\bfseries For the grader}\\[4pt]
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{c|ccccccccccc|c}
+\toprule
+Question & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & Total\\
+\midrule
+Points & 8 & 9 & 7 & 11 & 7 & 8 & 9 & 12 & 12 & 12 & 5 & 100\\
+Score & & & & & & & & & & & & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\vspace{6pt}
+{\small\color{notegray} A suggested pace: about 25 minutes for Questions 1--3, 30 minutes for Questions 4--6, 25 minutes for Questions 7--8 and 40 minutes for Questions 9--11.}
+\newpage
+
+%=============== Q1
+\question{True or false}{8}
+For each statement, write \textbf{True} or \textbf{False} and give a one-line reason or a small counterexample. (1 point each: half for the answer, half for the reason.)
+\begin{parts}
+\item The set of all polynomials $p$ in $\Pn{3}$ with $p(2) = 0$ is a subspace of $\Pn{3}$.
+\ans{1.15cm}
+\item If $A$ is a $6 \times 9$ matrix, then $\dim \Nul A \ge 3$.
+\ans{1.15cm}
+\item If a $3 \times 3$ matrix has eigenvalues $2$, $2$ and $7$, then it cannot be diagonalized.
+\ans{1.15cm}
+\item A square matrix that has $0$ as an eigenvalue is not invertible.
+\ans{1.15cm}
+\item If $U$ is a $5 \times 3$ matrix with orthonormal columns, then $UU^T = I_5$.
+\ans{1.15cm}
+\item The columns of a square orthogonal matrix are orthogonal to each other, but they do not have to be unit vectors.
+\ans{1.15cm}
+\item The singular values of a symmetric matrix are its eigenvalues.
+\ans{1.15cm}
+\item If $A = U\Sigma V^T$ is an SVD of a matrix $A$ of rank at least $1$, then $\sigma_1\vb{u}_1\vb{v}_1^T$ is a closest matrix of rank $1$ to $A$ (a best rank-1 approximation of $A$).
+\ans{1.0cm}
+\end{parts}
+\newpage
+
+%=============== Q2
+\question{Three bases from one matrix}{9}
+The matrix $A$ below is row equivalent to the reduced echelon form $R$:
+\[
+A = \am{rrrrr}{1 & 2 & 0 & 1 & 2\\ 2 & 4 & 1 & 0 & 3\\ -1 & -2 & 1 & -3 & 0\\ 3 & 6 & -1 & 5 & 4},
+\qquad
+R = \am{rrrrr}{1 & 2 & 0 & 1 & 0\\ 0 & 0 & 1 & -2 & 0\\ 0 & 0 & 0 & 0 & 1\\ 0 & 0 & 0 & 0 & 0}.
+\]
+\begin{parts}
+\item Find $\rank A$ and $\dim \Nul A$, and show that they agree with the Rank Theorem. \pts{2}
+\ans{1.6cm}
+\item Find a basis for $\Col A$. Is $\Col A$ all of $\R^4$? \pts{2}
+\ans{1.8cm}
+\item Find a basis for $\Row A$. \pts{1}
+\ans{1.3cm}
+\item Find a basis for $\Nul A$. \pts{2}
+\ans{3.0cm}
+\item Is the linear transformation $\vb{x} \mapsto A\vb{x}$ one-to-one? Explain using (a). \pts{1}
+\ans{1.3cm}
+\item Check that the first vector of your basis for $\Row A$ is orthogonal to each vector of your basis for $\Nul A$. Which general fact about $\Row A$ and $\Nul A$ does this show? \pts{1}
+\ans{1.2cm}
+\end{parts}
+\newpage
+
+%=============== Q3
+\question{Two grids on the plane}{7}
+In $\R^2$, let $\cB = \{\vb{b}_1, \vb{b}_2\}$ and $\cC = \{\vb{c}_1, \vb{c}_2\}$ be the bases
+\[
+\vb{b}_1 = \cv{1\\ 2},\quad \vb{b}_2 = \cv{1\\ 3},\qquad \vb{c}_1 = \cv{1\\ 1},\quad \vb{c}_2 = \cv{2\\ 1}.
+\]
+\begin{parts}
+\item Find the change-of-coordinates matrix $\PCB$, so that $\crd{\vb{x}}{\cC} = \PCB\,\crd{\vb{x}}{\cB}$ for every $\vb{x}$. \pts{3}
+\ans{4.2cm}
+\item A point $\vb{x}$ has $\cB$-coordinates $\crd{\vb{x}}{\cB} = \cv{3\\ -1}$. Find $\crd{\vb{x}}{\cC}$, and find $\vb{x}$ itself in standard coordinates. Check that both coordinate vectors describe the same point. \pts{2}
+\ans{3.0cm}
+\item Find $\PBC$ and check that $\PBC\,\PCB = I$. \pts{2}
+\ans{2.0cm}
+\end{parts}
+\newpage
+
+%=============== Q4
+\question{Diagonalization and powers}{11}
+Let
+\[
+A = \am{rrr}{3 & 0 & -2\\ -2 & 1 & 2\\ 0 & 0 & 1}.
+\]
+\begin{parts}
+\item Find the characteristic polynomial of $A$ and the eigenvalues of $A$ with their algebraic multiplicities. \pts{3}
+\ans{3.0cm}
+\item For each eigenvalue, find a basis for its eigenspace. \pts{3}
+\ans{4.0cm}
+\item Is $A$ diagonalizable? If it is, find an invertible matrix $P$ and a diagonal matrix $D$ with $A = PDP^{-1}$. Explain your answer using the multiplicities. \pts{2}
+\ans{2.4cm}
+\item Let $\vb{x}_0 = \cv{3\\ 1\\ 1}$. Write $\vb{x}_0$ as a combination of your eigenvectors, and use it to find a formula for $A^k\vb{x}_0$, $k = 1, 2, 3, \dots$ Check your formula for $k = 1$. \pts{3}
+\ans{3.0cm}
+\end{parts}
+\newpage
+
+%=============== Q5
+\question{Where do the bikes end up?}{7}
+A town has a bike-share system with three stations: \textbf{North}, \textbf{Park} and \textbf{Market}. The bikes are counted once a day. Each column of the table shows where the bikes that were at one station are found the next day.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l|ccc}
+\toprule
+ & \multicolumn{3}{c}{\textbf{from}}\\
+\textbf{to} & North & Park & Market\\
+\midrule
+North & 0.7 & 0.1 & 0.2\\
+Park & 0.2 & 0.8 & 0.2\\
+Market & 0.1 & 0.1 & 0.6\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{parts}
+\item Write the stochastic matrix $M$ (state 1 = North, state 2 = Park, state 3 = Market), and say why it is a stochastic matrix. \pts{1}
+\ans{1.6cm}
+\item The system has $300$ bikes. On Monday morning there are $100$ at each station. How many bikes are at each station on Tuesday and on Wednesday? \pts{2}
+\ans{2.4cm}
+\item Find the steady-state vector $\vb{q}$ of $M$. \pts{3}
+\ans{3.4cm}
+\item In the long run, about how many of the $300$ bikes are at each station? Does the answer depend on how the bikes were placed on Monday? Explain in one sentence. \pts{1}
+\ans{1.2cm}
+\end{parts}
+\newpage
+
+%=============== Q6
+\question{A turn and a stretch}{8}
+Let
+\[
+A = \am{rr}{3 & -5\\ 2 & 1},
+\]
+and consider the points $\vb{x}_{k+1} = A\vb{x}_k$ for a starting point $\vb{x}_0 \neq \vb{0}$.
+\begin{parts}
+\item Find the eigenvalues of $A$. \pts{2}
+\ans{2.4cm}
+\item Find an eigenvector $\vb{v}$ for the eigenvalue $\lambda = a - bi$ with $b > 0$. \pts{2}
+\ans{2.6cm}
+\item Find real matrices $P$ and $C = \am{rr}{a & -b\\ b & a}$ with $A = PCP^{-1}$, and check that $AP = PC$. \pts{2}
+\ans{3.0cm}
+\item Find the scale factor $r = |\lambda|$ and the tangent of the turning angle $\varphi$ of $C$. Describe what happens to the points $\vb{x}_k$ as $k$ grows. \pts{2}
+\ans{1.6cm}
+\end{parts}
+\newpage
+
+%=============== Q7
+\question{A line through plant data}{9}
+A student measures the height of a seedling once a week. Week $x$ and height $y$ (in centimeters) are:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{l|ccccc}
+\toprule
+week $x$ & 0 & 1 & 2 & 3 & 4\\
+height $y$ & 1 & 3 & 4 & 4 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+We want the least-squares line $y = \beta_0 + \beta_1 x$.
+\begin{parts}
+\item Write the design matrix $X$ and the observation vector $\vb{y}$ for the equation $X\boldsymbol{\beta} = \vb{y}$. \pts{1}
+\ans{2.0cm}
+\item Write the normal equations $X^TX\boldsymbol{\beta} = X^T\vb{y}$ and solve them. \pts{3}
+\ans{3.4cm}
+\item Find the residual vector $\boldsymbol{\epsilon} = \vb{y} - X\hat{\boldsymbol{\beta}}$ and the least-squares error $\|\boldsymbol{\epsilon}\|$. \pts{2}
+\ans{2.2cm}
+\item Check that $\boldsymbol{\epsilon}$ is orthogonal to both columns of $X$. Explain in one sentence why this must happen. \pts{2}
+\ans{1.6cm}
+\item Use the line to predict the height in week $6$. \pts{1}
+\ans{0.8cm}
+\end{parts}
+\newpage
+
+%=============== Q8
+\question{Gram--Schmidt, QR and a best approximation}{12}
+Let
+\[
+A = \am{rrr}{1 & 3 & 1\\ 1 & 3 & -1\\ 1 & 1 & 3\\ 1 & 1 & 1},
+\qquad
+\vb{b} = \cv{1\\ -5\\ 1\\ 3}.
+\]
+Denote the columns of $A$ by $\vb{x}_1$, $\vb{x}_2$ and $\vb{x}_3$.
+\begin{parts}
+\item Use the Gram--Schmidt process on $\vb{x}_1, \vb{x}_2, \vb{x}_3$ to find an orthogonal basis $\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$ of $\Col A$. \pts{4}
+\ans{5.2cm}
+\item Find a QR factorization $A = QR$, where $Q$ has orthonormal columns and $R$ is upper triangular with positive diagonal entries. \pts{3}
+\ans{3.6cm}
+\item Use $R\vb{x} = Q^T\vb{b}$ to find the least-squares solution $\hat{\vb{x}}$ of $A\vb{x} = \vb{b}$. \pts{3}
+\ans{3.0cm}
+\item Find the vector in $\Col A$ closest to $\vb{b}$, and the distance from $\vb{b}$ to $\Col A$. \pts{2}
+\ans{1.6cm}
+\end{parts}
+\newpage
+
+%=============== Q9
+\question{A quadratic form on the unit sphere}{12}
+Let
+\[
+Q(\vb{x}) = 3x_1^2 + 3x_2^2 + x_3^2 + 4x_1x_3 + 4x_2x_3, \qquad \vb{x} = (x_1, x_2, x_3).
+\]
+\begin{parts}
+\item Find the symmetric matrix $A$ with $Q(\vb{x}) = \vb{x}^TA\vb{x}$. \pts{1}
+\ans{1.6cm}
+\item The eigenvalues of $A$ are $5$, $3$ and $-1$ (you do not need to check this). Find an orthogonal matrix $P$ and a diagonal matrix $D$ with $A = PDP^T$. List the eigenvalues in $D$ from largest to smallest. \pts{4}
+\ans{4.6cm}
+\item Write $Q$ in the new variables $\vb{y}$, where $\vb{x} = P\vb{y}$. \pts{1}
+\ans{0.9cm}
+\item Is $Q$ positive definite, negative definite, indefinite, or none of these? Give a reason. \pts{1}
+\ans{0.9cm}
+\item Find the largest and the smallest value of $Q(\vb{x})$ on the unit sphere $\vb{x}^T\vb{x} = 1$, and a unit vector where each one is reached. \pts{3}
+\ans{1.8cm}
+\item Let $\vb{u}_1$ be your unit vector for the largest value in (e). Find the largest value of $Q(\vb{x})$ subject to $\vb{x}^T\vb{x} = 1$ \textbf{and} $\vb{x}^T\vb{u}_1 = 0$, and a unit vector where it is reached. \pts{2}
+\ans{1.2cm}
+\end{parts}
+\newpage
+
+%=============== Q10
+\question{A singular value decomposition}{12}
+Let
+\[
+A = \am{rrr}{5 & 5 & 5\\ 1 & 7 & -5}.
+\]
+\begin{parts}
+\item Compute $AA^T$. Find its eigenvalues and the singular values $\sigma_1 \ge \sigma_2$ of $A$. \pts{3}
+\ans{2.8cm}
+\item Find orthonormal eigenvectors $\vb{u}_1$, $\vb{u}_2$ of $AA^T$ for these eigenvalues. Then find $\vb{v}_1$ and $\vb{v}_2$ from $\vb{v}_i = \dfrac{1}{\sigma_i}A^T\vb{u}_i$. \pts{3}
+\ans{3.0cm}
+\item Find a unit vector $\vb{v}_3$ that completes an orthonormal basis of $\R^3$, and write the SVD $A = U\Sigma V^T$ (give $U$, $\Sigma$ and $V$). \pts{2}
+\ans{2.2cm}
+\item What is the largest value of $\|A\vb{x}\|$ for a unit vector $\vb{x}$ in $\R^3$, and at which unit vectors is it reached? \pts{1}
+\ans{0.9cm}
+\item Find the pseudoinverse $A^{+} = V_r\Sigma_r^{-1}U_r^T$. Then find the solution of $A\vb{x} = \cv{0\\ 12}$ of smallest length, $\vb{x}^{+} = A^{+}\cv{0\\ 12}$, and check that $A\vb{x}^{+} = \cv{0\\ 12}$. \pts{3}
+\ans{2.0cm}
+\end{parts}
+\newpage
+
+%=============== Q11
+\question{Two short proofs}{5}
+\begin{parts}
+\item Let $A$ be an $n \times n$ matrix with $A^2 = A$. Show that every eigenvalue of $A$ is $0$ or $1$. \pts{2}
+\ans{4.8cm}
+\item Let $A$ be any $m \times n$ matrix. Show that $A^TA$ is symmetric and that every eigenvalue of $A^TA$ is $\ge 0$. \\(Hint: for an eigenvector $\vb{v}$, look at $\|A\vb{v}\|^2$.) \pts{3}
+\ans{5.0cm}
+\end{parts}
+\vfill
+\begin{center}\bfseries End of the exam.\end{center}
+\end{document}

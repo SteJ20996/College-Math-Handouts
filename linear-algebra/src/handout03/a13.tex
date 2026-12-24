@@ -1,0 +1,84 @@
+%==================================================
+\subsection*{Mixed review}
+
+\ansitem{M.1} $A$ is $2 \times 3$, so the domain is $\R^3$ and the codomain is $\R^2$.
+\[
+T(1, 2, -1) = \am{rrr}{2 & -1 & 0\\ 1 & 3 & 4}\cv{1\\2\\-1} = \cv{2 - 2 + 0\\ 1 + 6 - 4} = \cv{0\\3}.
+\]
+
+\ansitem{M.2} The columns are $T(\vb{e}_1) = (1, 0)$, $T(\vb{e}_2) = (0, 2)$ and $T(\vb{e}_3) = (1, -1)$:
+\[
+A = \am{rrr}{1 & 0 & 1\\ 0 & 2 & -1}.
+\]
+
+\ansitem{M.3}
+\[
+2A - 3B = \am{rr}{2 & 8\\ -4 & 0} - \am{rr}{3 & 6\\ 0 & -3} = \am{rr}{-1 & 2\\ -4 & 3}.
+\]
+
+\ansitem{M.4} $\am{rr}{1 & 3\\ 0 & 5\\ -2 & 4}$, a $3 \times 2$ matrix.
+
+\ansitem{M.5} (a) \textbf{Linear}: it is $\vb{x} \mapsto \sm{3 & 0\\ 1 & -1}\vb{x}$.
+(b) \textbf{Not linear}: $T(0, 0) = (1, 0) \neq \vb{0}$.
+(c) \textbf{Not linear}: $T(2, 0) = (4, 0)$, but $2T(1, 0) = (2, 0)$.
+
+\ansitem{M.6} $AB$ is $(2 \times 3)(3 \times 2) = 2 \times 2$ and $BA$ is $(3 \times 2)(2 \times 3) = 3 \times 3$:
+\[
+AB = \am{cc}{2 + 2 + 0 & 4 + 5 + 0\\ 1 + 0 - 2 & 2 + 0 - 2} = \am{rr}{4 & 9\\ -1 & 0}, \qquad
+BA = \am{rrr}{4 & 1 & -2\\ 9 & 2 & -5\\ 6 & 2 & -2}.
+\]
+(For example, row 2 of $BA$ is $(2, 5)$ times $A$: $(4 + 5,\; 2 + 0,\; 0 - 5) = (9, 2, -5)$.)
+
+\ansitem{M.7} With $\cos 30^\circ = \dfrac{\sqrt{3}}{2}$ and $\sin 30^\circ = \dfrac{1}{2}$:
+\[
+A = \am{rr}{\dfrac{\sqrt{3}}{2} & -\dfrac{1}{2}\\[10pt] \dfrac{1}{2} & \dfrac{\sqrt{3}}{2}}, \qquad A\cv{2\\0} = \cv{\sqrt{3}\\ 1}.
+\]
+(The image is twice the first column. It still has length $2$, as a rotation should.)
+
+\ansitem{M.8} The two columns are not multiples of each other, so they are independent: a pivot in each column, and the map is \textbf{one-to-one}. A $3 \times 2$ matrix has at most 2 pivots for 3 rows, so the map is \textbf{not onto} $\R^3$.
+
+\ansitem{M.9} Row reduce the augmented matrix:
+\gen{m9}
+So $\vb{x} = (1, 2, 1)$. \emph{Check:} $(1 - 2 + 2,\; 2 - 1,\; 2 - 2 + 4) = (1, 1, 4)$.~\checkmark{}
+The coefficient part has a pivot in every row and every column, so the map is \textbf{onto} $\R^3$ and \textbf{one-to-one}.
+
+\ansitem{M.10} Reflect first ($F = \sm{1 & 0\\ 0 & -1}$), then shear ($S = \sm{1 & 2\\ 0 & 1}$). The product is $SF$:
+\[
+SF = \am{rr}{1 & 2\\ 0 & 1}\am{rr}{1 & 0\\ 0 & -1} = \am{rr}{1 & -2\\ 0 & -1}, \qquad SF\cv{1\\1} = \cv{-1\\-1}.
+\]
+\emph{Check:} the reflection sends $(1, 1)$ to $(1, -1)$, and the shear sends that to $(1 - 2, -1) = (-1, -1)$.~\checkmark
+
+\ansitem{M.11} Column 1 says where the bus users go, column 2 where the train users go:
+\[
+M = \am{cc}{0.9 & 0.2\\ 0.1 & 0.8}, \qquad
+\vb{x}_1 = M\cv{100\\200} = \cv{90 + 40\\ 10 + 160} = \cv{130\\170},
+\]
+\[
+\vb{x}_2 = M\cv{130\\170} = \cv{117 + 34\\ 13 + 136} = \cv{151\\149}.
+\]
+After one month 130 use the bus and 170 the train; after two months 151 and 149.
+
+\ansitem{M.12}
+\[
+P^2 = \am{cc}{\frac{1}{4} + \frac{1}{4} & \frac{1}{4} + \frac{1}{4}\\[4pt] \frac{1}{4} + \frac{1}{4} & \frac{1}{4} + \frac{1}{4}} = \am{rr}{\frac{1}{2} & \frac{1}{2}\\[3pt] \frac{1}{2} & \frac{1}{2}} = P.
+\]
+After the first projection, every point is already on the line $x_2 = x_1$, and projecting a point of the line onto the line does not move it. So projecting twice is the same as projecting once.
+
+\ansitem{M.13} The columns are $(1, 2, -1)$ and $(h, 4, 3)$. They are dependent only if $(h, 4, 3) = k(1, 2, -1)$ for some $k$. The second entries force $k = 2$, but then the third entries say $3 = -2$, which is false. So the columns are independent for \textbf{every} $h$, and the map is one-to-one. The matrix is $3 \times 2$, so it has at most 2 pivots for 3 rows: the map is \textbf{never onto} $\R^3$.
+
+\ansitem{M.14} (a) \textbf{False.} For example, $R$ (rotation by $90^\circ$) and $F$ (reflection in the $x_1$-axis) give $FR \neq RF$ (Section~\ref{sec:props}).
+(b) \textbf{True.} This is the rule for transposes of products.
+(c) \textbf{False.} See Section~\ref{sec:props}: $A = \sm{1 & 2\\ 2 & 4}$ gives $AB = AC$ with $B \neq C$.
+(d) \textbf{True.} 3 pivots in a $3 \times 3$ matrix also means a pivot in every row.
+(e) \textbf{False.} See Checkpoint 10.4: the correct expansion is $A^2 + AB + BA + B^2$.
+
+\ansitem{M.15} Rotating by $\beta$ and then by $\alpha$ turns the plane by $\alpha + \beta$ in total, so $R_\alpha R_\beta = R_{\alpha + \beta}$. Multiply out the left side:
+\[
+\am{rr}{\cos\alpha & -\sin\alpha\\ \sin\alpha & \cos\alpha}\am{rr}{\cos\beta & -\sin\beta\\ \sin\beta & \cos\beta}
+= \am{cc}{\cos\alpha\cos\beta - \sin\alpha\sin\beta & -\cos\alpha\sin\beta - \sin\alpha\cos\beta\\ \sin\alpha\cos\beta + \cos\alpha\sin\beta & -\sin\alpha\sin\beta + \cos\alpha\cos\beta}.
+\]
+The first column of $R_{\alpha + \beta}$ is $(\cos(\alpha + \beta), \sin(\alpha + \beta))$. Comparing first columns:
+\[
+\cos(\alpha + \beta) = \cos\alpha\cos\beta - \sin\alpha\sin\beta, \qquad \sin(\alpha + \beta) = \sin\alpha\cos\beta + \cos\alpha\sin\beta.
+\]
+These are the angle-addition formulas from trigonometry, found here just by multiplying matrices.

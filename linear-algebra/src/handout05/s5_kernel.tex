@@ -1,0 +1,103 @@
+\section{Kernel and Range of a Linear Transformation}\label{sec:ker}
+
+\subsection{The picture: the same two ideas for any linear move}
+
+In Handout 3 a linear transformation was a move $T$ that respects sums and stretches. For a matrix transformation $T(\vb{x}) = A\vb{x}$, Sections~\ref{sec:nul} and~\ref{sec:col} gave us two subspaces:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item the inputs that $T$ squashes to $\vb{0}$ (the null space of $A$), and
+\item the set where all outputs of $T$ land (the column space of $A$).
+\end{itemize}
+These two ideas make sense for any linear transformation, even one between spaces of polynomials. Here is an example from calculus. The \textbf{derivative} $D(\vb{p}) = \vb{p}'$ sends a polynomial to its derivative. Moving a graph up or down does not change its slope anywhere, so $\vb{p}$, $\vb{p} + 1$ and $\vb{p} + 2$ all have the same derivative (Figure~\ref{fig:deriv}). The polynomials that $D$ squashes to the zero polynomial are the constants.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=7.6cm,height=5.2cm,axis lines=middle,xmin=-2.2,xmax=2.2,ymin=-1.6,ymax=4.6,
+  xlabel={$t$},xtick={-2,-1,1,2},ytick={1,2,3,4},tick label style={font=\footnotesize},xticklabel style={anchor=north west,xshift=-1pt},
+  legend style={font=\footnotesize,at={(1.03,0.5)},anchor=west,draw=none},legend cell align=left]
+\addplot[lA!80!black,line width=1.5pt,domain=-2.2:2.2,samples=60] {x^2 - 1};
+\addlegendentry{$\vb{p}(t) = t^2 - 1$}
+\addplot[lB,line width=1.5pt,domain=-2.2:2.2,samples=60] {x^2};
+\addlegendentry{$\vb{p}(t) + 1$}
+\addplot[lC!80!black,line width=1.5pt,domain=-2.2:2.2,samples=60] {x^2 + 1};
+\addlegendentry{$\vb{p}(t) + 2$}
+\addplot[warnc,thick,domain=0.4:1.6] {2*x - 2};
+\addplot[warnc,thick,domain=0.4:1.6] {2*x - 1};
+\addplot[warnc,thick,domain=0.4:1.6] {2*x};
+\end{axis}
+\end{tikzpicture}
+\caption{Three graphs that differ by a constant. At $t = 1$ all three have the same slope $2$ (red tangent lines), and in fact all three have derivative $2t$. The derivative squashes every constant polynomial to $\vb{0}$.}
+\label{fig:deriv}
+\end{figure}
+
+\subsection{The definitions}
+
+\begin{defbox}{Linear transformation, kernel, range}
+Let $V$ and $W$ be vector spaces. A \textbf{linear transformation} $T: V \to W$ assigns to each $\vb{x}$ in $V$ a vector $T(\vb{x})$ in $W$ so that, for all $\vb{u}, \vb{v}$ in $V$ and all numbers $c$,
+\[
+T(\vb{u} + \vb{v}) = T(\vb{u}) + T(\vb{v}) \qquad \text{and} \qquad T(c\vb{u}) = cT(\vb{u}).
+\]
+The \textbf{kernel} of $T$ is the set of all $\vb{u}$ in $V$ with $T(\vb{u}) = \vb{0}$. The \textbf{range} of $T$ is the set of all outputs $T(\vb{x})$, for $\vb{x}$ in $V$.
+\end{defbox}
+
+The range is the same idea as in Handout 3, Section 1.2: the part of the codomain that is actually hit. The same three-line arguments as for $\Nul A$ and $\Col A$ show that the kernel is a subspace of $V$ and the range is a subspace of $W$. For a matrix transformation $T(\vb{x}) = A\vb{x}$:
+\[
+\text{kernel of } T = \Nul A, \qquad \text{range of } T = \Col A.
+\]
+For example, the projection $\vb{x} \mapsto \sm{1 & 0\\ 0 & 0}\vb{x}$ onto the $x_1$-axis has the $x_2$-axis as its kernel and the $x_1$-axis as its range (Handout 4, Figure 2).
+
+\begin{thmbox}{Kernel and one-to-one}
+A linear transformation $T$ is one-to-one if and only if its kernel is $\{\vb{0}\}$. It is onto $W$ if and only if its range is all of $W$.
+\end{thmbox}
+
+\emph{Why the first part.} If the kernel holds a nonzero $\vb{u}$, then $T(\vb{u}) = \vb{0} = T(\vb{0})$: two inputs share an output, so $T$ is not one-to-one. If the kernel is $\{\vb{0}\}$ and $T(\vb{u}) = T(\vb{v})$, then $T(\vb{u} - \vb{v}) = T(\vb{u}) - T(\vb{v}) = \vb{0}$, so $\vb{u} - \vb{v} = \vb{0}$ and $\vb{u} = \vb{v}$. This matches the test in Handout 3, Section 7.2.
+
+\begin{example}[A transformation from $\R^3$ to $\R^2$]
+Let $T(x_1, x_2, x_3) = (x_1 - x_3,\; x_2 + 2x_3)$. Find the kernel and the range of $T$. Is $T$ one-to-one? Onto?
+
+\textbf{Solution.} The standard matrix is $A = \am{rrr}{1 & 0 & -1\\ 0 & 1 & 2}$, already in reduced echelon form. The kernel is $\Nul A$: $x_3 = t$ is free, $x_1 = t$, $x_2 = -2t$, so
+\[
+\text{kernel} = \Span\{(1, -2, 1)\}, \text{ a line through the origin in } \R^3.
+\]
+$A$ has a pivot in each of its $2$ rows, so the range is $\Col A = \R^2$. Thus $T$ is onto $\R^2$, but not one-to-one (its kernel is not just $\vb{0}$). \emph{Check:} $T(1, -2, 1) = (1 - 1,\; -2 + 2) = (0, 0)$.~\checkmark
+\end{example}
+
+\begin{example}[The derivative]
+Let $D: \Pn{3} \to \Pn{2}$ be the derivative, $D(\vb{p}) = \vb{p}'$. Show that $D$ is linear, and find its kernel and range.
+
+\textbf{Solution.} The sum rule and the constant-multiple rule of calculus say $(\vb{p} + \vb{q})' = \vb{p}' + \vb{q}'$ and $(c\vb{p})' = c\vb{p}'$. So $D$ is linear.
+
+\emph{Kernel.} $D(a_0 + a_1t + a_2t^2 + a_3t^3) = a_1 + 2a_2t + 3a_3t^2$. This is the zero polynomial exactly when $a_1 = a_2 = a_3 = 0$. So the kernel is the set of constant polynomials $a_0$, as Figure~\ref{fig:deriv} suggests.
+
+\emph{Range.} Any $\vb{q} = b_0 + b_1t + b_2t^2$ in $\Pn{2}$ is an output:
+\[
+D\!\left(b_0t + \dfrac{b_1}{2}t^2 + \dfrac{b_2}{3}t^3\right) = b_0 + b_1t + b_2t^2.
+\]
+So the range is all of $\Pn{2}$: $D$ is onto, but not one-to-one.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The kernel lives in the space of inputs $V$; the range lives in the space of outputs $W$.
+\item ``Kernel'' and ``null space'' mean the same thing for $T(\vb{x}) = A\vb{x}$; so do ``range'' and ``column space''.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{5}
+\begin{practice}{5}
+\item \lev1 Let $T(x_1, x_2) = (x_1 + x_2,\; 2x_1 + 2x_2)$. Find the kernel and the range of $T$. Is $T$ one-to-one? Onto $\R^2$?
+\item \lev2 Let $T: \R^3 \to \R^3$ be the projection $T(x_1, x_2, x_3) = (x_1, x_2, 0)$ onto the $x_1x_2$-plane. Describe its kernel and range in geometric words.
+\item \lev2 Define $T: \Pn{2} \to \R^2$ by $T(\vb{p}) = (\vb{p}(0), \vb{p}(1))$. For example, $T(1 + 2t) = (1, 3)$.
+  \begin{probs}
+  \item Show that $T$ is linear.
+  \item Find the kernel of $T$.
+  \item Show that the range of $T$ is all of $\R^2$.
+  \end{probs}
+\item \lev2 Let $T(\vb{x}) = A\vb{x}$ with
+\[
+A = \am{rrrr}{1 & 2 & 0 & -1\\ 2 & 4 & 1 & 1\\ 3 & 6 & 1 & 0}.
+\]
+Find a spanning set for the kernel of $T$. Is $T$ onto $\R^3$?
+\item \lev3 Define $T: \M{2}{2} \to \M{2}{2}$ by $T(A) = A - A^T$. Show that $T$ is linear. Find its kernel, and show that its range is the set of matrices of the form $\sm{0 & b\\ -b & 0}$.
+\end{practice}
+\end{checkpoint}

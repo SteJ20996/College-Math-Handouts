@@ -1,0 +1,99 @@
+\section{Eigenvectors and Linear Transformations}\label{sec:lintrans}
+
+\subsection{The picture: choose the basis that makes the matrix simple}
+
+Sections~\ref{sec:similar} and \ref{sec:diag} looked at a move $\vb{x} \mapsto A\vb{x}$ in a new grid. The same idea works for any linear transformation $T : V \to V$ of a vector space $V$ with a basis $\cB = \{\vb{b}_1, \dots, \vb{b}_n\}$ (Handout 5, Section 8). Coordinates turn each vector of $V$ into a list of $n$ numbers, and then $T$ becomes multiplication by an $n \times n$ matrix. A good choice of basis makes that matrix simple, and the best choice, when it exists, is a basis of eigenvectors: then the matrix is diagonal.
+
+\begin{defbox}{The matrix of $T$ relative to a basis}
+Let $T : V \to V$ be linear and let $\cB = \{\vb{b}_1, \dots, \vb{b}_n\}$ be a basis of $V$. The \textbf{matrix of $T$ relative to $\cB$}, or \textbf{$\cB$-matrix} of $T$, is
+\[
+\crd{T}{\cB} = \left[\, \crd{T(\vb{b}_1)}{\cB} \;\; \crd{T(\vb{b}_2)}{\cB} \;\; \cdots \;\; \crd{T(\vb{b}_n)}{\cB} \,\right].
+\]
+It does the work of $T$ in coordinates: $\crd{T(\vb{x})}{\cB} = \crd{T}{\cB}\,\crd{\vb{x}}{\cB}$ for every $\vb{x}$ in $V$.
+\end{defbox}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.4mm]},every node/.style={font=\small}]
+\node (x) at (0,1.8) {$\vb{x}$};
+\node (Tx) at (5.2,1.8) {$T(\vb{x})$};
+\node (cx) at (0,0) {$\crd{\vb{x}}{\cB}$};
+\node (cTx) at (5.2,0) {$\crd{T(\vb{x})}{\cB}$};
+\draw[->,thick] (x) -- node[above] {$T$} (Tx);
+\draw[->,thick,keyc] (cx) -- node[below] {multiply by $\crd{T}{\cB}$} (cTx);
+\draw[->,thick,black!60] (x) -- node[left,align=right,font=\footnotesize] {take\\ coordinates} (cx);
+\draw[->,thick,black!60] (Tx) -- node[right,align=left,font=\footnotesize] {take\\ coordinates} (cTx);
+\node[anchor=west,font=\footnotesize,notegray] at (6.8,1.8) {in $V$};
+\node[anchor=west,font=\footnotesize,notegray] at (6.8,0) {in $\R^n$};
+\end{tikzpicture}
+\caption{Two routes from $\vb{x}$ to $\crd{T(\vb{x})}{\cB}$: apply $T$ and then take coordinates, or take coordinates and then multiply by the $\cB$-matrix. Both routes give the same result.}
+\label{fig:bmatrix}
+\end{figure}
+
+The rule is the same as for the standard matrix (Handout 3, Section 4): \emph{column $j$ is where $T$ sends the $j$th basis vector}, but now written in $\cB$-coordinates.
+
+\emph{Why the formula works.} If $\crd{\vb{x}}{\cB} = (c_1, \dots, c_n)$, then $\vb{x} = c_1\vb{b}_1 + \dots + c_n\vb{b}_n$, and since $T$ and taking coordinates are both linear,
+\[
+\crd{T(\vb{x})}{\cB} = c_1\crd{T(\vb{b}_1)}{\cB} + \dots + c_n\crd{T(\vb{b}_n)}{\cB} = \crd{T}{\cB}\,\crd{\vb{x}}{\cB}.
+\]
+
+\begin{thmbox}{The $\cB$-matrix in $\R^n$}
+Let $T(\vb{x}) = A\vb{x}$ on $\R^n$, let $\cB$ be a basis of $\R^n$, and let $P = \left[\, \vb{b}_1 \; \cdots \; \vb{b}_n \,\right]$. Then
+\[
+\crd{T}{\cB} = P^{-1}AP.
+\]
+If $\cB$ is a basis of eigenvectors of $A$, then $\crd{T}{\cB} = D$, the diagonal matrix of eigenvalues.
+\end{thmbox}
+
+This is the route of Section~\ref{sec:similar}: from $\cB$-coordinates go to standard coordinates ($P$), apply $A$, and come back ($P^{-1}$). The second sentence is the Diagonalization Theorem seen from the side of transformations: \emph{$A$ is diagonalizable exactly when there is a basis of $\R^n$ in which the move only stretches along the basis directions.}
+
+\begin{example}[An eigenvector basis]
+Let $T(\vb{x}) = A\vb{x}$ with $A = \am{rr}{4 & -2\\ 1 & 1}$, and $\cB = \{(1, 1),\, (2, 1)\}$. Find $\crd{T}{\cB}$.
+
+\textbf{Solution.} $T(\vb{b}_1) = (2, 2) = 2\vb{b}_1 + 0\vb{b}_2$ and $T(\vb{b}_2) = (6, 3) = 0\vb{b}_1 + 3\vb{b}_2$. So
+\[
+\crd{T}{\cB} = \am{cc}{2 & 0\\ 0 & 3}.
+\]
+In the eigenvector basis the matrix is diagonal, as Figure~\ref{fig:diaggrid} showed.
+\end{example}
+
+\begin{example}[A basis that is not made of eigenvectors]\label{ex:bmat}
+Same $T$, now with $\cB = \{(1, 0),\, (1, 1)\}$. Find $\crd{T}{\cB}$ in two ways.
+
+\textbf{Solution.} \emph{Column by column.} $T(\vb{b}_1) = (4, 1)$. To write it in $\cB$-coordinates, solve $c_1(1, 0) + c_2(1, 1) = (4, 1)$: $c_2 = 1$ and $c_1 = 3$. So $\crd{T(\vb{b}_1)}{\cB} = (3, 1)$. Next $T(\vb{b}_2) = (2, 2) = 0\vb{b}_1 + 2\vb{b}_2$, so $\crd{T(\vb{b}_2)}{\cB} = (0, 2)$. Hence
+\[
+\crd{T}{\cB} = \am{cc}{3 & 0\\ 1 & 2}.
+\]
+\emph{With the theorem.} $P = \sm{1 & 1\\ 0 & 1}$, and Example~\ref{ex:sim1} computed $P^{-1}AP = \sm{3 & 0\\ 1 & 2}$. The same matrix. It is triangular but not diagonal, because $\vb{b}_1 = (1, 0)$ is not an eigenvector of $A$.
+\end{example}
+
+\subsection{Eigenvectors of other linear transformations}
+
+The definitions of Section~\ref{sec:eig} make sense for any linear $T : V \to V$: a nonzero $\vb{x}$ in $V$ is an eigenvector of $T$ if $T(\vb{x}) = \lambda\vb{x}$. The eigenvectors can be polynomials or matrices. The $\cB$-matrix turns such a problem into a matrix problem.
+
+\begin{example}[Polynomials that are only stretched]\label{ex:polyT}
+Define $T : \Pn{2} \to \Pn{2}$ by $T(\vb{p})(t) = \vb{p}(2t)$; for example $T(3 + t - t^2) = 3 + 2t - 4t^2$. Find the matrix of $T$ relative to $\cB = \{1, t, t^2\}$, and the eigenvalues and eigenvectors of $T$.
+
+\textbf{Solution.} $T(1) = 1$, $T(t) = 2t$ and $T(t^2) = (2t)^2 = 4t^2$. In $\cB$-coordinates these are $(1, 0, 0)$, $(0, 2, 0)$ and $(0, 0, 4)$, so
+\[
+\crd{T}{\cB} = \am{ccc}{1 & 0 & 0\\ 0 & 2 & 0\\ 0 & 0 & 4}.
+\]
+The matrix is diagonal, so $\cB$ is already a basis of eigenvectors: the eigenvalues are $1$, $2$, $4$, with eigenvectors the polynomials $1$, $t$ and $t^2$. (``Doubling the input'' multiplies $t^2$ by $4$, $t$ by $2$, and leaves constants alone.)
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Column $j$ of $\crd{T}{\cB}$ is $T(\vb{b}_j)$ written in $\cB$-\textbf{coordinates}, not $T(\vb{b}_j)$ itself. In Example~\ref{ex:bmat} the first column is $(3, 1)$, not $(4, 1)$.
+\item $P^{-1}AP$ and $PAP^{-1}$ are different. With $P$ = the basis vectors as columns, the $\cB$-matrix is $P^{-1}AP$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{8}
+\begin{practice}{8}
+\item \lev1 Let $T(\vb{x}) = A\vb{x}$ with $A = \am{rr}{2 & 3\\ 4 & 1}$, and $\cB = \{(1, 1),\, (3, -4)\}$. Find $\crd{T}{\cB}$ without computing $P^{-1}$.
+\item \lev2 Let $T(\vb{x}) = A\vb{x}$ with $A = \am{rr}{4 & -2\\ 1 & 1}$, and $\cB = \{(1, 1),\, (1, 0)\}$. Find $\crd{T}{\cB}$ column by column, and check it with $P^{-1}AP$.
+\item \lev2 Let $T$ be the projection of $\R^2$ onto the line $y = -x$. Find $\crd{T}{\cB}$ for $\cB = \{(1, -1),\, (1, 1)\}$ from the picture, and then the standard matrix of $T$.
+\item \lev2 Define $T : \Pn{2} \to \Pn{2}$ by $T(\vb{p})(t) = \vb{p}(t + 1)$. Find $\crd{T}{\cB}$ for $\cB = \{1, t, t^2\}$. Find the eigenvalues and eigenvectors of $T$. Is there a basis of $\Pn{2}$ made of eigenvectors of $T$?
+\item \lev3 Define $T : \M{2}{2} \to \M{2}{2}$ by $T(X) = X^T$. Find the eigenvalues of $T$ and a basis of each eigenspace. (Hint: which matrices satisfy $X^T = X$? Which satisfy $X^T = -X$?) Find a basis $\cB$ of $\M{2}{2}$ for which $\crd{T}{\cB}$ is diagonal.
+\end{practice}
+\end{checkpoint}

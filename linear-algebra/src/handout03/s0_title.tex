@@ -1,0 +1,38 @@
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.6in}
+{\color{notegray}\large Introductory Linear Algebra}\\[10pt]
+{\Huge\bfseries Handout 3}\\[10pt]
+{\LARGE Linear Transformations and Matrix Algebra}\\[18pt]
+{\large Transformations \textperiodcentered{} Standard matrix \textperiodcentered{} Geometry of the plane \textperiodcentered{} Matrix products \textperiodcentered{} Transpose}
+\vspace{0.4in}
+\end{center}
+
+\begin{tcolorbox}[base,colback=defc!4,colframe=defc,title={What you will be able to do after this handout}]
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Think of a matrix $A$ as a machine that \emph{moves} vectors: $\vb{x} \mapsto A\vb{x}$. Find images, and find the vectors that are sent to a given vector.
+\item Decide whether a transformation is linear, using its two defining properties.
+\item Find the matrix of a linear transformation from where it sends $\vb{e}_1, \ldots, \vb{e}_n$.
+\item Write the matrices of rotations, reflections, projections, stretches and shears of the plane, and draw what they do to a grid.
+\item Decide whether a transformation is one-to-one or onto by counting pivots.
+\item Add, scale and multiply matrices, and explain matrix multiplication as ``do one transformation, then another''.
+\item Use the rules of matrix algebra, and avoid the rules from ordinary algebra that \emph{fail} for matrices.
+\item Take transposes and use the rule $(AB)^T = B^TA^T$.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=black!3,colframe=black!45,title={How to use this handout}]
+As in Handouts 1 and 2, each section follows the same pattern: a \textbf{picture first} (the geometric idea), then the \textbf{definition} (the algebra), then \textbf{worked examples}, and then a \textbf{Checkpoint} with practice problems. Stop at every Checkpoint and try the problems before reading on. Problems are marked by difficulty:
+\[
+\lev1 \text{warm-up} \qquad \lev2 \text{core skill} \qquad \lev3 \text{challenge}
+\]
+Answers and full worked solutions are in the back half of the handout. Row operations are written in {\color{opblue}blue}, for example \op{R_2 \leftarrow R_2 - 3R_1}.
+
+\textbf{What you need from Handouts 1 and 2.} Row reduction, pivots and the existence and uniqueness test (Handout 1). Vectors in $\R^n$, linear combinations, span, the product $A\vb{x}$ as a combination of the columns of $A$, the rules $A(\vb{u} + \vb{v}) = A\vb{u} + A\vb{v}$ and $A(c\vb{u}) = cA\vb{u}$, the identity matrix $I_n$, and linear independence (Handout 2).
+
+\textbf{Two vectors we use all the time.} In $\R^2$, $\vb{e}_1 = \cv{1\\0}$ and $\vb{e}_2 = \cv{0\\1}$. In $\R^n$, $\vb{e}_j$ is the vector with a $1$ in entry $j$ and $0$ in every other entry. These are the \textbf{standard basis vectors}.
+\end{tcolorbox}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\newpage

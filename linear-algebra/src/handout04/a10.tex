@@ -1,0 +1,51 @@
+%==================================================
+\subsection*{Checkpoint 10}
+
+\ansitem{10.1}
+(a) A swap changes the sign: $-5$.
+(b) Scaling one row by $3$ multiplies the determinant by $3$: $15$.
+(c) A replacement does not change it: $5$.
+(d) All three rows are multiplied by $2$: $2 \cdot 2 \cdot 2 \cdot 5 = 40$.
+
+\ansitem{10.2} Replacements only, so the determinant never changes:
+\gen{c10_2}
+$\det = 1 \cdot 2 \cdot 3 = 6$.
+
+\ansitem{10.3}
+\gen{c10_3}
+There were two swaps, so the sign changed twice: $\det = (-1)^2 \cdot 1 \cdot 1 \cdot 7 = 7$.
+\emph{Check} along row 1: $0 - 2(4 - 6) + 1(1 + 2) = 4 + 3 = 7$.~\checkmark
+
+\ansitem{10.4} Replacements only:
+\gen{c10_4}
+$\det A = 1 \cdot 2 \cdot 1 \cdot 2 = 4$.
+
+\ansitem{10.5} Along row 1:
+\[
+1\left|\begin{array}{rr} 5 & 1\\ 1 & 3 \end{array}\right| - 2\left|\begin{array}{rr} 2 & 1\\ 0 & 3 \end{array}\right| + h\left|\begin{array}{rr} 2 & 5\\ 0 & 1 \end{array}\right| = 14 - 12 + 2h = 2 + 2h.
+\]
+The matrix is invertible exactly when $2 + 2h \neq 0$, that is, $h \neq -1$.
+
+%==================================================
+\subsection*{Checkpoint 11}
+
+\ansitem{11.1}
+\begin{align*}
+\det(AB) &= 4(-3) = -12, & \det(A^T) &= 4, & \det(A^{-1}) &= \frac{1}{4},\\
+\det(B^3) &= (-3)^3 = -27, & \det(-A) &= (-1)^3 \cdot 4 = -4, & \det(3B) &= 3^3(-3) = -81.
+\end{align*}
+
+\ansitem{11.2} $\det A = 4 - 6 = -2$ and $\det B = 0 - 5 = -5$, so $\det A \cdot \det B = 10$. And
+\[
+AB = \am{rr}{0 + 10 & 1 + 4\\ 0 + 20 & 3 + 8} = \am{rr}{10 & 5\\ 20 & 11}, \qquad \det(AB) = 110 - 100 = 10.~\checkmark
+\]
+
+\ansitem{11.3} If $A^2 = -I_3$, then $(\det A)^2 = \det(A^2) = \det(-I_3) = (-1)^3 = -1$. A real number squared cannot be $-1$, so no such $A$ exists.
+
+For the rotation $R = \sm{0 & -1\\ 1 & 0}$: $R^2 = \sm{-1 & 0\\ 0 & -1} = -I_2$. In the picture, two quarter turns make a half turn, which sends every $\vb{x}$ to $-\vb{x}$. There is no contradiction here, because $\det(-I_2) = (-1)^2 = 1 = (\det R)^2$.
+
+\ansitem{11.4} $(\det Q)^2 = \det(Q^T)\det Q = \det(Q^TQ) = \det I = 1$, so $\det Q = 1$ or $-1$. A rotation has $\det = 1$; a reflection, such as $\sm{1 & 0\\ 0 & -1}$, has $\det = -1$. Both keep lengths, so they keep areas; the sign tells whether they flip the plane.
+
+\ansitem{11.5} $(\det P)^2 = \det(P^2) = \det P$, so $\det P\,(\det P - 1) = 0$, and $\det P = 0$ or $1$.
+
+Now suppose $P^2 = P$ and $\det P \neq 0$. Then $P$ is invertible, and multiplying $P^2 = P$ by $P^{-1}$ gives $P = I$. So if $P \neq I$, then $\det P = 0$. In the picture, a projection such as the one onto the $x_1$-axis squashes the plane onto a line, so every area becomes $0$.

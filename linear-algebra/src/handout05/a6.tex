@@ -1,0 +1,26 @@
+%==================================================
+\subsection*{Checkpoint 6}
+
+\ansitem{6.1}
+(a) Not a basis: one vector spans only a line, not $\R^2$.
+(b) A basis: the two vectors are not multiples of each other, so they are independent, and two independent vectors in $\R^2$ span $\R^2$ (the matrix $\sm{1 & 3\\ 2 & 4}$ has determinant $4 - 6 = -2 \neq 0$).
+(c) Not a basis: $(2, 4) = 2(1, 2)$, so the set is dependent and spans only a line.
+(d) Not a basis: three vectors in $\R^2$ are dependent ($(1, 1) = (1, 0) + (0, 1)$). They do span $\R^2$, but there are too many.
+
+\ansitem{6.2} No.
+\gen{a6_2}
+Only $2$ pivots, so the columns are dependent. The reduced matrix shows $(2, 5, 1) = 2(1, 2, -1) + (0, 1, 3)$. \emph{Check:} $(2, 4, -2) + (0, 1, 3) = (2, 5, 1)$.~\checkmark
+
+\ansitem{6.3} $\vb{v}_2 = 2\vb{v}_1$, so remove $\vb{v}_2$. $\vb{v}_4 = (1, 1, 2) = \vb{v}_1 + \vb{v}_3$, so remove $\vb{v}_4$. The remaining $\vb{v}_1 = (1, 0, 1)$ and $\vb{v}_3 = (0, 1, 1)$ are not multiples of each other, so $\{\vb{v}_1, \vb{v}_3\}$ is a basis for $H$ (a plane in $\R^3$).
+
+\ansitem{6.4} Solve for $x_1$: $x_1 = 3x_2 - 2x_3$, with $x_2$ and $x_3$ free:
+\[
+\vb{x} = x_2\cv{3\\ 1\\ 0} + x_3\cv{-2\\ 0\\ 1}.
+\]
+The vectors $(3, 1, 0)$ and $(-2, 0, 1)$ span the plane and are not multiples of each other, so they form a basis.
+
+\ansitem{6.5} Yes. Write $a + bt + ct^2$ as the column $(a, b, c)$. The three polynomials become the columns of
+\[
+\am{rrr}{1 & 0 & 1\\ 1 & 1 & 0\\ 0 & 1 & 1}, \qquad \det = 1(1 - 0) - 0 + 1(1 - 0) = 2 \neq 0.
+\]
+So the columns are independent and span $\R^3$. In the same way the polynomials are independent and span $\Pn{2}$: if $c_1(1 + t) + c_2(t + t^2) + c_3(1 + t^2) = 0$, matching coefficients gives exactly the homogeneous system with this matrix, so $c_1 = c_2 = c_3 = 0$; and any $a + bt + ct^2$ can be reached by solving the system with right-hand side $(a, b, c)$.

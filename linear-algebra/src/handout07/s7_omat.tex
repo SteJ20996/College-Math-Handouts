@@ -1,0 +1,103 @@
+\section{Orthogonal Matrices}\label{sec:omat}
+
+\subsection{The picture: moves that keep shapes}
+
+Some moves of the plane change neither lengths nor angles: rotations and reflections (Handout 3, Sections 5.1 and 5.2). A square stays a square of the same size; it is only turned or flipped (Figure~\ref{fig:omat}). The columns of such a matrix are the images of $\vb{e}_1$ and $\vb{e}_2$, so they are unit vectors at a right angle: an \emph{orthonormal} set. This section shows that the link works both ways: a matrix keeps lengths and angles exactly when its columns are orthonormal, and such matrices are very easy to invert.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.35,>={Stealth[length=2.2mm]}]
+\begin{scope}
+\draw[black!8] (-1.4,-0.4) grid (2.4,2.4);
+\draw[->,black!60] (-1.5,0) -- (2.6,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-0.5) -- (0,2.6) node[above,font=\footnotesize] {$x_2$};
+\fill[lB!15] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+\fill[lA!25,rotate=30] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+\draw[lA!80!black,thick,rotate=30] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+\draw[vec,lB] (0,0) -- (1,0) node[below,font=\footnotesize,text=black] {$\vb{e}_1$};
+\draw[vec,lB] (0,0) -- (0,1) node[right,font=\footnotesize,text=black] {$\vb{e}_2$};
+\draw[vec,lA!80!black] (0,0) -- ({cos(30)},{sin(30)}) node[above left,font=\footnotesize,text=black,inner sep=1pt] {$U\vb{e}_1$};
+\draw[vec,lA!80!black] (0,0) -- ({-sin(30)},{cos(30)}) node[left,font=\footnotesize,text=black] {$U\vb{e}_2$};
+\draw[vec,lC!80!black] (0,0) -- (2,1) node[right,font=\footnotesize,text=black] {$\vb{x}$};
+\draw[vec,lC!80!black,densely dashed] (0,0) -- ({2*cos(30)-sin(30)},{2*sin(30)+cos(30)}) node[above,font=\footnotesize,text=black] {$U\vb{x}$};
+\draw[black!50,->] (1.35,0) arc (0:30:1.35);
+\node[font=\scriptsize] at (1.55,0.32) {$30^\circ$};
+\end{scope}
+\end{tikzpicture}
+\caption{The rotation $U$ by $30^\circ$ sends the unit square (orange) to a unit square (blue). Its columns $U\vb{e}_1$ and $U\vb{e}_2$ are orthonormal, and the vector $\vb{x} = (2, 1)$ and its image $U\vb{x}$ have the same length $\sqrt{5}$.}
+\label{fig:omat}
+\end{figure}
+
+\subsection{Matrices with orthonormal columns}
+
+Let $U = [\,\vb{u}_1\ \cdots\ \vb{u}_n\,]$ be an $m \times n$ matrix. The $(i, j)$ entry of $U^TU$ is row $i$ of $U^T$ times column $j$ of $U$, that is $\vb{u}_i^T\vb{u}_j = \vb{u}_i \cdot \vb{u}_j$. So $U^TU$ is the table of all dot products of the columns. For orthonormal columns that table has $1$'s on the diagonal and $0$'s elsewhere.
+
+\begin{thmbox}{Orthonormal columns}
+An $m \times n$ matrix $U$ has orthonormal columns if and only if $U^TU = I_n$. In that case, for all $\vb{x}$ and $\vb{y}$ in $\R^n$:
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $\norm{U\vb{x}} = \norm{\vb{x}}$ \hfill (lengths are kept)
+\item $(U\vb{x}) \cdot (U\vb{y}) = \vb{x} \cdot \vb{y}$ \hfill (dot products, and so angles, are kept)
+\item $(U\vb{x}) \cdot (U\vb{y}) = 0$ if and only if $\vb{x} \cdot \vb{y} = 0$ \hfill (right angles are kept)
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why.} $(U\vb{x}) \cdot (U\vb{y}) = (U\vb{x})^T(U\vb{y}) = \vb{x}^TU^TU\vb{y} = \vb{x}^T I\vb{y} = \vb{x} \cdot \vb{y}$, using $(U\vb{x})^T = \vb{x}^TU^T$ (Handout 3, Section 11). This is (b); take $\vb{y} = \vb{x}$ to get (a), and (c) follows from (b).
+
+\begin{example}[Lengths are kept]\label{ex:onc}
+Let $U = \am{cc}{\dfrac{1}{\sqrt{2}} & \dfrac{2}{3}\\[10pt] \dfrac{1}{\sqrt{2}} & -\dfrac{2}{3}\\[10pt] 0 & \dfrac{1}{3}}$ and $\vb{x} = \cv{\sqrt{2}\\ 3}$. Check that $U$ has orthonormal columns, and that $\norm{U\vb{x}} = \norm{\vb{x}}$.
+
+\textbf{Solution.}
+\[
+U^TU = \am{cc}{\dfrac{1}{2} + \dfrac{1}{2} + 0 & \dfrac{2}{3\sqrt{2}} - \dfrac{2}{3\sqrt{2}} + 0\\[10pt] \dfrac{2}{3\sqrt{2}} - \dfrac{2}{3\sqrt{2}} + 0 & \dfrac{4}{9} + \dfrac{4}{9} + \dfrac{1}{9}} = \am{cc}{1 & 0\\ 0 & 1}.
+\]
+Next, $U\vb{x} = (1 + 2,\; 1 - 2,\; 0 + 1) = (3, -1, 1)$, so $\norm{U\vb{x}} = \sqrt{9 + 1 + 1} = \sqrt{11}$, and $\norm{\vb{x}} = \sqrt{2 + 9} = \sqrt{11}$.~\checkmark\ Notice that $U$ sends $\R^2$ into $\R^3$ and still keeps every length.
+\end{example}
+
+\subsection{Square orthogonal matrices}
+
+\begin{defbox}{Orthogonal matrix}
+An \textbf{orthogonal matrix} is a \textbf{square} matrix $U$ with $U^TU = I$, that is, with orthonormal columns. Then
+\[
+U^{-1} = U^T.
+\]
+\end{defbox}
+
+The name is a little unlucky: the columns must be ortho\emph{normal}, not just orthogonal. For a square $U$, $U^TU = I$ says that $U^T$ is the inverse of $U$ (Handout 4), so also $UU^T = I$, and the \emph{rows} of $U$ are orthonormal too. Since $\det(U^T)\det(U) = \det(I) = 1$ and $\det U^T = \det U$ (Handout 4, Section 11), we get $(\det U)^2 = 1$, so $\det U = \pm 1$: an orthogonal matrix never changes area or volume (Handout 4, Section 8). In $\R^2$, the orthogonal matrices with $\det U = 1$ are exactly the rotations, and those with $\det U = -1$ are the reflections.
+
+Solving $U\vb{x} = \vb{b}$ needs no row reduction: $\vb{x} = U^T\vb{b}$. Each entry of $\vb{x}$ is a dot product $\vb{u}_j \cdot \vb{b}$, just as in Section~\ref{sec:oset}.
+
+\begin{example}[Inverting by transposing]\label{ex:omat}
+Let $U = \dfrac{1}{3}\am{rrr}{1 & 2 & 2\\ 2 & 1 & -2\\ 2 & -2 & 1}$. Show that $U$ is an orthogonal matrix, and solve $U\vb{x} = (0, 3, 3)$.
+
+\textbf{Solution.} The columns $(1, 2, 2)$, $(2, 1, -2)$, $(2, -2, 1)$ have dot products $2 + 2 - 4 = 0$, $2 - 4 + 2 = 0$ and $4 - 2 - 2 = 0$, and each has length $\sqrt{9} = 3$. After dividing by $3$ they are orthonormal, so $U$ is orthogonal and $U^{-1} = U^T$. Here $U^T = U$, so
+\[
+\vb{x} = U^T\cv{0\\ 3\\ 3} = \frac{1}{3}\cv{0 + 6 + 6\\ 0 + 3 - 6\\ 0 - 6 + 3} = \cv{4\\ -1\\ -1}.
+\]
+\emph{Check:} $\norm{\vb{x}} = \sqrt{16 + 1 + 1} = \sqrt{18}$ and $\norm{(0, 3, 3)} = \sqrt{18}$, as (a) predicts.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item ``Orthogonal matrix'' means \textbf{orthonormal} columns. The matrix $\am{rr}{1 & 1\\ -1 & 1}$ has orthogonal columns, but they have length $\sqrt{2}$, so it is not an orthogonal matrix (it stretches lengths by $\sqrt{2}$).
+\item If $U$ is not square, $U^TU = I$ can hold while $UU^T \neq I$. Such a $U$ has no inverse; $UU^T$ is the projection onto $\Col U$ (Section~\ref{sec:proj}).
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{7}
+\begin{practice}{7}
+\item \lev1 Which of these are orthogonal matrices?
+\[
+\text{(a) } \am{rr}{\dfrac{3}{5} & -\dfrac{4}{5}\\[10pt] \dfrac{4}{5} & \dfrac{3}{5}} \qquad\qquad
+\text{(b) } \am{rr}{1 & 1\\ -1 & 1} \qquad\qquad
+\text{(c) } \am{rrr}{0 & 0 & 1\\ 1 & 0 & 0\\ 0 & 1 & 0}
+\]
+\item \lev2 Let $U = \am{cc}{\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{3}}\\[10pt] \dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{3}}\\[10pt] 0 & \dfrac{1}{\sqrt{3}}}$ and $\vb{x} = \cv{\sqrt{2}\\ \sqrt{3}}$. Check that $U^TU = I$, find $U\vb{x}$, and check that $\norm{U\vb{x}} = \norm{\vb{x}}$. Is $UU^T = I$?
+\item \lev2 Let $U = \dfrac{1}{7}\am{rrr}{2 & 3 & 6\\ 3 & -6 & 2\\ 6 & 2 & -3}$. Show that $U$ is orthogonal, and solve $U\vb{x} = (7, 0, 7)$ without row reduction.
+\item \lev2 Find all $a$ and $b$ for which $\am{cc}{\dfrac{1}{\sqrt{2}} & a\\[10pt] \dfrac{1}{\sqrt{2}} & b}$ is an orthogonal matrix. For each answer, find the determinant and say whether the matrix is a rotation or a reflection.
+\item \lev3 Let $U$ and $V$ be $n \times n$ orthogonal matrices.
+  \begin{probs}
+  \item Show that $UV$ and $U^{-1}$ are orthogonal matrices.
+  \item Suppose $U\vb{x} = \lambda\vb{x}$ for a real number $\lambda$ and a vector $\vb{x} \neq \vb{0}$. Show that $\lambda = 1$ or $\lambda = -1$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

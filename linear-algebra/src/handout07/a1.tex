@@ -1,0 +1,162 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 1}
+
+\ansitem{1.1}
+$\vb{u} \cdot \vb{v} = -4 + 12 = 8$, \quad $\vb{v} \cdot \vb{v} = 16 + 36 = 52$, \quad $\vb{w} \cdot \vb{x} = 18 + 2 - 15 = 5$, \quad $\norm{\vb{x}} = \sqrt{36 + 4 + 9} = \sqrt{49} = 7$.
+
+\ansitem{1.2}
+(a) $\norm{(8, -15)} = \sqrt{64 + 225} = \sqrt{289} = 17$, so the unit vector is $\left(\dfrac{8}{17}, -\dfrac{15}{17}\right)$.
+
+(b) $\norm{(6, -2, 3)} = 7$ (Problem 1.1), so the unit vector is $\left(\dfrac{6}{7}, -\dfrac{2}{7}, \dfrac{3}{7}\right)$.
+
+\ansitem{1.3}
+(a) The difference is $(10, -3) - (-1, -5) = (11, 2)$, so the distance is $\sqrt{121 + 4} = \sqrt{125} = 5\sqrt{5}$.
+
+(b) The difference is $(0, -5, 2) - (-4, -1, 8) = (4, -4, -6)$, so the distance is $\sqrt{16 + 16 + 36} = \sqrt{68} = 2\sqrt{17}$.
+
+\ansitem{1.4}
+$\norm{c\,(1, 2, 2)} = |c|\,\norm{(1, 2, 2)} = 3|c|$. This equals $6$ when $|c| = 2$, so $c = 2$ or $c = -2$. The vectors $c\,(1, 2, 2)$ all lie on one line through the origin; the two answers $(2, 4, 4)$ and $(-2, -4, -4)$ are the two points of that line at distance $6$ from the origin, one on each side.
+
+\ansitem{1.5}
+By the rules for the dot product,
+\[
+\norm{\vb{u} + \vb{v}}^2 = (\vb{u} + \vb{v}) \cdot (\vb{u} + \vb{v}) = \vb{u} \cdot \vb{u} + \vb{u} \cdot \vb{v} + \vb{v} \cdot \vb{u} + \vb{v} \cdot \vb{v} = \norm{\vb{u}}^2 + 2\,\vb{u} \cdot \vb{v} + \norm{\vb{v}}^2,
+\]
+using $\vb{v} \cdot \vb{u} = \vb{u} \cdot \vb{v}$. With the given numbers, $\norm{\vb{u} + \vb{v}}^2 = 9 + 12 + 16 = 37$, so $\norm{\vb{u} + \vb{v}} = \sqrt{37}$.
+
+\ansitem{1.6}
+In the same way, $\norm{\vb{u} - \vb{v}}^2 = \norm{\vb{u}}^2 - 2\,\vb{u} \cdot \vb{v} + \norm{\vb{v}}^2$. Adding this to the formula of Problem 1.5, the middle terms cancel:
+\[
+\norm{\vb{u} + \vb{v}}^2 + \norm{\vb{u} - \vb{v}}^2 = 2\norm{\vb{u}}^2 + 2\norm{\vb{v}}^2.
+\]
+In a parallelogram with sides $\vb{u}$ and $\vb{v}$, the diagonals are $\vb{u} + \vb{v}$ and $\vb{u} - \vb{v}$. So: the squares of the two diagonals add up to the squares of the four sides.
+
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 2}
+
+\ansitem{2.1}
+(a) $24 - 9 - 15 = 0$: orthogonal. \quad (b) $-12 + 2 + 10 + 0 = 0$: orthogonal. \quad (c) $-3 - 56 + 60 + 0 = 1 \neq 0$: not orthogonal.
+
+\ansitem{2.2}
+(a) $\vb{u} \cdot \vb{v} = \sqrt{3} + \sqrt{3} = 2\sqrt{3}$ and both lengths are $2$, so $\cos\theta = \dfrac{2\sqrt{3}}{4} = \dfrac{\sqrt{3}}{2}$ and $\theta = 30^\circ$.
+
+(b) $\vb{u} \cdot \vb{v} = 2 - 2 + 0 = 0$, so $\theta = 90^\circ$.
+
+(c) $\vb{u} \cdot \vb{v} = -1$ and both lengths are $\sqrt{2}$, so $\cos\theta = -\dfrac{1}{2}$ and $\theta = 120^\circ$.
+
+\ansitem{2.3}
+(a) $(1, k, 3) \cdot (k, 2, -1) = k + 2k - 3 = 3k - 3$. This is $0$ only for $k = 1$.
+
+(b) $(x_1, x_2) \cdot (3, 4) = 3x_1 + 4x_2 = 0$. These are all multiples of $(-4, 3)$: the line through the origin perpendicular to the arrow $(3, 4)$.
+
+\ansitem{2.4}
+$\vb{u} \cdot \vb{v} = 2 - 2 + 0 = 0$, so $\vb{u} \perp \vb{v}$. Then $\vb{u} + \vb{v} = (3, 1, 2)$, and
+\[
+\norm{\vb{u} + \vb{v}}^2 = 9 + 1 + 4 = 14, \qquad \norm{\vb{u}}^2 + \norm{\vb{v}}^2 = (4 + 1 + 4) + (1 + 4 + 0) = 9 + 5 = 14.~\checkmark
+\]
+
+\ansitem{2.5}
+At the corner $(4, 3)$ the two sides are $(1, 1) - (4, 3) = (-3, -2)$ and $(2, 6) - (4, 3) = (-2, 3)$. Their dot product is $6 - 6 = 0$, so the right angle is at $(4, 3)$. (At the other corners the dot products are $(3, 2) \cdot (1, 5) = 13$ and $(-1, -5) \cdot (2, -3) = 13$, not $0$.)
+
+\ansitem{2.6}
+$\vb{u} \cdot (c\vb{v} + d\vb{w}) = c\,(\vb{u} \cdot \vb{v}) + d\,(\vb{u} \cdot \vb{w}) = c \cdot 0 + d \cdot 0 = 0$. Picture: if $\vb{v}$ and $\vb{w}$ span a plane through the origin in $\R^3$, then $\vb{u}$ is a pole standing straight up on that plane, and it is perpendicular to every direction in the plane, not just to $\vb{v}$ and $\vb{w}$.
+
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 3}
+
+\ansitem{3.1}
+$\vb{z} = (z_1, z_2)$ is in $W^\perp$ when $3z_1 - 4z_2 = 0$. A basis of $W^\perp$ is $\{(4, 3)\}$. In the picture, $W$ is the line through $(3, -4)$ and $W^\perp$ is the perpendicular line through $(4, 3)$.
+
+\ansitem{3.2}
+Put the spanning vectors in the rows and row reduce $[\,A \mid \vb{0}\,]$:
+\gen{a3_2}
+$x_3$ is free, $x_1 = -3x_3$ and $x_2 = -x_3$. A basis of $W^\perp$ is $\{(-3, -1, 1)\}$. \emph{Check:} $(-3, -1, 1) \cdot (1, -1, 2) = -3 + 1 + 2 = 0$ and $(-3, -1, 1) \cdot (0, 1, 1) = 0$.~\checkmark
+
+\ansitem{3.3}
+The equation says $(1, -2, 3) \cdot \vb{x} = 0$, so $W = (\Span\{(1, -2, 3)\})^\perp$, and $W^\perp = \Span\{(1, -2, 3)\}$ (Fact (3)). A basis of $W^\perp$ is $\{(1, -2, 3)\}$. For $W$, solve $x_1 = 2x_2 - 3x_3$ with $x_2$, $x_3$ free: a basis of $W$ is $\{(2, 1, 0), (-3, 0, 1)\}$.
+
+\ansitem{3.4}
+Every row is a multiple of $(1, 3)$, and every column is a multiple of $(1, 2, -1)$. So:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $\Row A$ has basis $\{(1, 3)\}$, and $\Nul A$ (solve $x_1 + 3x_2 = 0$) has basis $\{(-3, 1)\}$. Dimensions $1 + 1 = 2 = n$.
+\item $\Col A$ has basis $\{(1, 2, -1)\}$, and $\Nul A^T$ (solve $y_1 + 2y_2 - y_3 = 0$) has basis $\{(-2, 1, 0), (1, 0, 1)\}$. Dimensions $1 + 2 = 3 = m$.
+\end{itemize}
+\emph{Check:} $(1, 3) \cdot (-3, 1) = 0$, $(1, 2, -1) \cdot (-2, 1, 0) = 0$ and $(1, 2, -1) \cdot (1, 0, 1) = 0$.~\checkmark
+
+\ansitem{3.5}
+(a) If $\vb{z}$ is in $W$ and in $W^\perp$, then $\vb{z}$ is orthogonal to itself: $\vb{z} \cdot \vb{z} = 0$. By rule (d) of the dot product, $\vb{z} = \vb{0}$.
+
+(b) $A\vb{x} = \vb{b}$ has a solution exactly when $\vb{b}$ is in $\Col A$. Since $\Col A = (\Nul A^T)^\perp$ (take $\perp$ of both sides of $(\Col A)^\perp = \Nul A^T$, Fact (3)), this happens exactly when $\vb{b}$ is orthogonal to every $\vb{y}$ in $\Nul A^T$, that is, to every solution of $A^T\vb{y} = \vb{0}$.
+
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 4}
+
+\ansitem{4.1}
+(a) $(1, -2, 1) \cdot (0, 1, 2) = 0 - 2 + 2 = 0$, \ $(1, -2, 1) \cdot (-5, -2, 1) = -5 + 4 + 1 = 0$, \ $(0, 1, 2) \cdot (-5, -2, 1) = 0 - 2 + 2 = 0$. Orthogonal.
+
+(b) $(-6, -3, 9) \cdot (3, 1, -1) = -18 - 3 - 9 = -30 \neq 0$. Not orthogonal (although the other two pairs are).
+
+\ansitem{4.2}
+$(2, -3) \cdot (6, 4) = 12 - 12 = 0$, and two nonzero orthogonal vectors in $\R^2$ are independent, so they form a basis. Then
+\[
+c_1 = \frac{(9, -7) \cdot (2, -3)}{(2, -3) \cdot (2, -3)} = \frac{18 + 21}{13} = 3, \qquad
+c_2 = \frac{(9, -7) \cdot (6, 4)}{(6, 4) \cdot (6, 4)} = \frac{54 - 28}{52} = \frac{1}{2}.
+\]
+So $\vb{y} = 3(2, -3) + \frac{1}{2}(6, 4)$. \emph{Check:} $(6, -9) + (3, 2) = (9, -7)$.~\checkmark
+
+\ansitem{4.3}
+With $\vb{v}_1 = (1, -2, 1)$, $\vb{v}_2 = (0, 1, 2)$, $\vb{v}_3 = (-5, -2, 1)$:
+\[
+c_1 = \frac{-3 + 14 + 1}{6} = 2, \qquad c_2 = \frac{0 - 7 + 2}{5} = -1, \qquad c_3 = \frac{15 + 14 + 1}{30} = 1.
+\]
+So $\vb{y} = 2\vb{v}_1 - \vb{v}_2 + \vb{v}_3$. \emph{Check:} $(2, -4, 2) - (0, 1, 2) + (-5, -2, 1) = (-3, -7, 1)$.~\checkmark
+
+\ansitem{4.4}
+The lengths are $\sqrt{6}$, $\sqrt{5}$ and $\sqrt{30}$, so the orthonormal basis is
+\[
+\vb{q}_1 = \frac{1}{\sqrt{6}}(1, -2, 1), \qquad \vb{q}_2 = \frac{1}{\sqrt{5}}(0, 1, 2), \qquad \vb{q}_3 = \frac{1}{\sqrt{30}}(-5, -2, 1).
+\]
+The coordinates are $\vb{y} \cdot \vb{q}_j$:
+\[
+\vb{y} \cdot \vb{q}_1 = \frac{12}{\sqrt{6}} = 2\sqrt{6}, \qquad \vb{y} \cdot \vb{q}_2 = \frac{-5}{\sqrt{5}} = -\sqrt{5}, \qquad \vb{y} \cdot \vb{q}_3 = \frac{30}{\sqrt{30}} = \sqrt{30}.
+\]
+
+\ansitem{4.5}
+Expand $(c_1\vb{u}_1 + \cdots + c_p\vb{u}_p) \cdot (c_1\vb{u}_1 + \cdots + c_p\vb{u}_p)$. Each product $c_ic_j\,(\vb{u}_i \cdot \vb{u}_j)$ with $i \neq j$ is $0$, and only the terms $c_j^2\,(\vb{u}_j \cdot \vb{u}_j) = c_j^2\norm{\vb{u}_j}^2$ are left. In Example~\ref{ex:oset}, $\vb{y} = \vb{u}_1 - 2\vb{u}_2 - \vb{u}_3$ with $\norm{\vb{u}_1}^2 = 11$, $\norm{\vb{u}_2}^2 = 6$, $\norm{\vb{u}_3}^2 = 66$, so
+\[
+\norm{\vb{y}}^2 = 1 \cdot 11 + 4 \cdot 6 + 1 \cdot 66 = 101.
+\]
+Directly: $\norm{(6, 1, -8)}^2 = 36 + 1 + 64 = 101$.~\checkmark\ So $\norm{\vb{y}} = \sqrt{101}$.
+
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 5}
+
+\ansitem{5.1}
+(a) $\vb{y} \cdot \vb{u} = 3 + 2 = 5$ and $\vb{u} \cdot \vb{u} = 5$, so $\yh = 1 \cdot (1, 2) = (1, 2)$.
+
+(b) $\vb{y} \cdot \vb{u} = 14 + 6 = 20$ and $\vb{u} \cdot \vb{u} = 50$, so $\yh = \dfrac{2}{5}(7, 1) = \left(\dfrac{14}{5}, \dfrac{2}{5}\right)$. \emph{Check:} $(2, 6) - \left(\dfrac{14}{5}, \dfrac{2}{5}\right) = \left(-\dfrac{4}{5}, \dfrac{28}{5}\right)$, and its dot product with $(7, 1)$ is $-\dfrac{28}{5} + \dfrac{28}{5} = 0$.~\checkmark
+
+\ansitem{5.2}
+$\vb{y} \cdot \vb{u} = 8 - 21 = -13$ and $\vb{u} \cdot \vb{u} = 16 + 49 = 65$, so
+\[
+\yh = -\frac{13}{65}\cv{4\\ -7} = \cv{-\dfrac{4}{5}\\[10pt] \dfrac{7}{5}}, \qquad \vb{z} = \vb{y} - \yh = \cv{\dfrac{14}{5}\\[10pt] \dfrac{8}{5}}.
+\]
+So $\vb{y} = \yh + \vb{z}$. \emph{Check:} $\vb{z} \cdot \vb{u} = \dfrac{56}{5} - \dfrac{56}{5} = 0$.~\checkmark
+
+\ansitem{5.3}
+$\vb{y} \cdot \vb{u} = -3 + 18 = 15$ and $\vb{u} \cdot \vb{u} = 5$, so $\yh = 3(1, 2) = (3, 6)$ and $\vb{y} - \yh = (-6, 3)$. The distance is $\sqrt{36 + 9} = \sqrt{45} = 3\sqrt{5}$.
+
+\ansitem{5.4}
+(a) The line $x_2 = -x_1$ is spanned by $\vb{u} = (1, -1)$, with $\vb{u}^T\vb{u} = 2$:
+\[
+P = \frac{1}{2}\am{rr}{1 & -1\\ -1 & 1}, \qquad P^2 = \frac{1}{4}\am{rr}{2 & -2\\ -2 & 2} = P.
+\]
+(b) $\vb{u} = (3, 4)$, $\vb{u}^T\vb{u} = 25$:
+\[
+P = \frac{1}{25}\am{rr}{9 & 12\\ 12 & 16}, \qquad P^2 = \frac{1}{625}\am{rr}{81 + 144 & 108 + 192\\ 108 + 192 & 144 + 256} = \frac{1}{625}\am{rr}{225 & 300\\ 300 & 400} = P.
+\]
+
+\ansitem{5.5}
+(a) $P^2 = \dfrac{\vb{u}(\vb{u}^T\vb{u})\vb{u}^T}{(\vb{u}^T\vb{u})^2} = \dfrac{\vb{u}\vb{u}^T}{\vb{u}^T\vb{u}} = P$, because $\vb{u}^T\vb{u}$ is a number. And $(\vb{u}\vb{u}^T)^T = \vb{u}\vb{u}^T$, so $P^T = P$. Picture: once $\vb{y}$ has been projected onto the line, it is already on the line, and projecting again does not move it.
+
+(b) Vectors on the line are not moved: $P\vb{u} = \vb{u}$, so $\vb{u}$ is an eigenvector with eigenvalue $1$. Vectors orthogonal to $\vb{u}$ go to $\vb{0}$: any nonzero $\vb{v}$ with $\vb{v} \perp \vb{u}$ is an eigenvector with eigenvalue $0$.

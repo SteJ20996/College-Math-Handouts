@@ -1,0 +1,98 @@
+\section{Properties of Matrix Multiplication}\label{sec:props}
+
+\subsection{Rules that hold}
+
+Matrix products obey many of the rules of ordinary multiplication. Each rule can be checked with the definition, but it is easier to see it with transformations.
+
+\begin{keybox}[Rules for products]
+Let the sizes be such that each expression is defined, and let $r$ be a scalar.
+\[
+\begin{array}{@{}l@{\qquad}l@{}}
+A(BC) = (AB)C & \text{(associative: ``$C$, then $B$, then $A$'' either way)}\\[2pt]
+A(B + C) = AB + AC & \text{(left distributive)}\\[2pt]
+(B + C)A = BA + CA & \text{(right distributive)}\\[2pt]
+r(AB) = (rA)B = A(rB) &\\[2pt]
+I_mA = A = AI_n & \text{(for } A \text{ of size } m \times n\text{)}
+\end{array}
+\]
+\end{keybox}
+
+\emph{Why is the product associative?} Both $A(BC)$ and $(AB)C$ describe the same chain of moves: apply $C$, then $B$, then $A$. So we can write $ABC$ without brackets. The identity rule says that doing nothing before or after $A$ changes nothing.
+
+\subsection{Rules that fail}
+
+Three habits from ordinary numbers do \textbf{not} carry over to matrices.
+
+\textbf{1. Order matters: in general $AB \neq BA$.} Take $R$, the rotation by $90^\circ$, and $F$, the reflection in the $x_1$-axis. In Worked Example 9.3 we found $FR$. In the other order:
+\[
+FR = \am{rr}{0 & -1\\ -1 & 0}, \qquad RF = \am{rr}{0 & -1\\ 1 & 0}\am{rr}{1 & 0\\ 0 & -1} = \am{rr}{0 & 1\\ 1 & 0}.
+\]
+Rotating and then reflecting gives the reflection in the line $x_2 = -x_1$. Reflecting and then rotating gives the reflection in the line $x_2 = x_1$. Figure~\ref{fig:noncomm} shows that the two letters F end up in different places.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{ccc}
+\Tpic[0.5]{1}{0}{0}{1}{$\vb{e}_1$}{below right}{$\vb{e}_2$}{above left} &
+\Tpic[0.5]{0}{-1}{-1}{0}{}{right}{}{left} &
+\Tpic[0.5]{0}{1}{1}{0}{}{right}{}{left}\\[2pt]
+{\small start} & {\small $FR$: rotate, then reflect} & {\small $RF$: reflect, then rotate}
+\end{tabular}
+\caption{The same two moves in the two orders give different results, so $FR \neq RF$.}
+\label{fig:noncomm}
+\end{figure}
+
+When $AB = BA$ we say that $A$ and $B$ \textbf{commute}. Some pairs do: for example, any matrix commutes with $I$, and two rotations of the plane commute.
+
+\textbf{2. No cancelling: $AB = AC$ does not imply $B = C$.} For example, with
+\[
+A = \am{rr}{1 & 2\\ 2 & 4}, \quad B = \am{rr}{3 & 1\\ 0 & 2}, \quad C = \am{rr}{1 & 5\\ 1 & 0},
+\qquad AB = \am{rr}{3 & 5\\ 6 & 10} = AC,
+\]
+but $B \neq C$. The reason: the columns of $A$ are dependent, so $A$ squashes the plane onto a line, and $A\vb{v} = \vb{0}$ for $\vb{v} = (2, -1)$. The columns of $B - C = \sm{2 & -4\\ -1 & 2}$ are multiples of $\vb{v}$, so $A$ wipes out the difference between $B$ and $C$.
+
+\textbf{3. $AB = 0$ does not imply $A = 0$ or $B = 0$.} Let $P_1 = \sm{1 & 0\\ 0 & 0}$ be the projection onto the $x_1$-axis and $P_2 = \sm{0 & 0\\ 0 & 1}$ the projection onto the $x_2$-axis. Then
+\[
+P_1P_2 = \am{rr}{1 & 0\\ 0 & 0}\am{rr}{0 & 0\\ 0 & 1} = \am{rr}{0 & 0\\ 0 & 0}.
+\]
+First drop every point onto the $x_2$-axis, then drop it onto the $x_1$-axis: everything ends at the origin.
+
+\subsection{Powers}
+
+For a square matrix $A$ and a whole number $k \ge 1$, the \textbf{power} $A^k$ is the product of $k$ copies of $A$: apply $A$ a total of $k$ times. We also set $A^0 = I$.
+
+\begin{example}[Powers of a rotation and of a shear]
+Let $R = \am{rr}{0 & -1\\ 1 & 0}$ (rotation by $90^\circ$) and $S = \am{rr}{1 & 1\\ 0 & 1}$ (shear). Find $R^2$ and $R^4$, and find $S^2$, $S^3$ and $S^k$.
+
+\textbf{Solution.}
+\[
+R^2 = \am{rr}{0 & -1\\ 1 & 0}\am{rr}{0 & -1\\ 1 & 0} = \am{rr}{-1 & 0\\ 0 & -1} = -I, \qquad R^4 = R^2R^2 = (-I)(-I) = I.
+\]
+Two quarter turns make a half turn, and four quarter turns bring the plane back to the start. For the shear,
+\[
+S^2 = \am{rr}{1 & 1\\ 0 & 1}\am{rr}{1 & 1\\ 0 & 1} = \am{rr}{1 & 2\\ 0 & 1}, \qquad S^3 = S^2S = \am{rr}{1 & 3\\ 0 & 1}, \qquad S^k = \am{rr}{1 & k\\ 0 & 1}.
+\]
+Each shear slides a point at height $x_2$ sideways by $x_2$, so $k$ shears slide it by $kx_2$.
+\end{example}
+
+\begin{previewbox}
+Some moves can be undone (a rotation by $-90^\circ$ undoes $R$); others, like a projection, cannot. In Handout 4 we find the \textbf{inverse} of a matrix, the matrix that undoes it, and the \textbf{determinant}, a single number that tells us whether an inverse exists.
+\end{previewbox}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $(A + B)^2 = A^2 + AB + BA + B^2$. You may write $2AB$ only when $AB = BA$.
+\item $A^2$ means $AA$, not ``square every entry''.
+\item You cannot cancel $A$ from $AB = AC$, even if $A \neq 0$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{10}
+\begin{practice}{10}
+\item \lev1 Let $N = \am{rr}{0 & 1\\ 0 & 0}$. Find $N^2$. What does this show?
+\item \lev1 Let $D = \am{rr}{2 & 0\\ 0 & 3}$. Find $D^2$ and $D^3$. What do you notice?
+\item \lev2 Let $A = \am{rr}{1 & 2\\ 3 & 4}$ and $B = \am{rr}{0 & 1\\ 1 & 0}$. Find $AB$ and $BA$, and describe in words what multiplying by $B$ on the right and on the left does to $A$.
+\item \lev2 Let $A = \am{rr}{1 & 0\\ 0 & 0}$ and $B = \am{rr}{0 & 1\\ 0 & 0}$. Compute $(A + B)^2$ and $A^2 + 2AB + B^2$, and show that they differ. Then check that $(A + B)^2 = A^2 + AB + BA + B^2$.
+\item \lev2 Let $R$ be the rotation by $45^\circ$. Find $R^2$ by multiplying, and say which move it is. What is the smallest $k \ge 1$ with $R^k = I$?
+\item \lev3 Find all $2 \times 2$ matrices $X$ that commute with $S = \am{rr}{1 & 1\\ 0 & 1}$, that is, $SX = XS$.
+\end{practice}
+\end{checkpoint}

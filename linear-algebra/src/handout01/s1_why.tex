@@ -1,0 +1,180 @@
+\section{Why Matrices?}
+
+Linear algebra starts with one practical question:
+\begin{center}
+\emph{How do we solve many equations in many unknowns, quickly and without mistakes?}
+\end{center}
+You already know how to solve two equations in two unknowns. For example,
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}
+x & + & y & = & 3\\
+2x & - & y & = & 0
+\end{array}
+\]
+can be solved by substitution: the second equation gives $y = 2x$, so $x + 2x = 3$, which gives $x = 1$ and $y = 2$.
+
+Real problems are bigger. Planning traffic through a city grid gives one equation for every intersection. Balancing a chemical reaction gives one equation for every element. A computer drawing a 3D scene, or a weather model, works with thousands or even millions of equations. Substitution quickly becomes a mess. We need a method that is
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{systematic:} the same steps work for every system, so nothing depends on clever tricks;
+\item \textbf{economical:} we write as little as possible, so there are fewer places to make mistakes;
+\item \textbf{mechanical:} the steps are simple enough that a computer can carry them out.
+\end{itemize}
+Matrices give us exactly this. There are two reasons, one algebraic and one geometric.
+
+\subsection{The algebraic reason: only the numbers matter}
+
+Look at this system of three equations in three unknowns:
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x & + & y & + & z & = & 6\\
+2x & - & y & + & z & = & 3\\
+x & + & 2y & - & z & = & 2
+\end{array}
+\]
+When we solve it, the letters $x$, $y$, $z$, the plus signs and the equals signs never change. They only tell us \emph{where} each number sits. All of the real work is done with the numbers. So we keep only the numbers, in their places, and arrange them in a rectangular table:
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+\node (sys) at (0,0) {$\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+{\color{lA}1}x & + & {\color{lA}1}y & + & {\color{lA}1}z & = & {\color{lB}6}\\
+{\color{lA}2}x & - & {\color{lA}1}y & + & {\color{lA}1}z & = & {\color{lB}3}\\
+{\color{lA}1}x & + & {\color{lA}2}y & - & {\color{lA}1}z & = & {\color{lB}2}
+\end{array}$};
+\node (mat) at (7.2,0) {$\left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr|r}
+{\color{lA}1} & {\color{lA}1} & {\color{lA}1} & {\color{lB}6}\\
+{\color{lA}2} & {\color{lA}-1} & {\color{lA}1} & {\color{lB}3}\\
+{\color{lA}1} & {\color{lA}2} & {\color{lA}-1} & {\color{lB}2}
+\end{array}\right]$};
+\draw[->,thick] (sys.east) ++(0.2,0) -- node[above,font=\small]{keep only the numbers} ($(mat.west)+(-0.2,0)$);
+\node[font=\small,color=lA,below=2pt of mat.south,xshift=-8pt] {coefficients};
+\node[font=\small,color=lB,right=3pt of mat.east] {$\leftarrow$ right-hand sides};
+\end{tikzpicture}
+\end{center}
+
+A rectangular table of numbers like this is called a \textbf{matrix}. Each \textbf{row} of the matrix is one equation. Each \textbf{column} (left of the bar) belongs to one unknown: the first column holds every coefficient of $x$, the second every coefficient of $y$, and so on. The column after the bar holds the right-hand sides. Note the hidden 1's: $x$ means $1x$, and $-y$ means $-1y$.
+
+The steps you already use to solve systems, such as ``subtract twice the first equation from the second,'' become simple operations on the \emph{rows} of the matrix. In Section~\ref{sec:rowops} you will see the same solution written once with equations and once with a matrix. The arithmetic is identical; the matrix version simply needs far less writing.
+
+\subsection{The geometric reason: lines and planes}
+
+The second reason is that a matrix lets us \emph{see} what is going on.
+
+\textbf{Two unknowns.} Every equation of the form $ax + by = c$ (with $a$ and $b$ not both zero) has a straight line as its graph. A solution of a system of two such equations is a point that lies on \emph{both} lines. Two lines in the plane can meet in only three ways:
+
+\begin{center}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=3 by 1,horizontal sep=1.1cm},
+  width=5.1cm,height=5.1cm,axis lines=middle,xmin=-1,xmax=4,ymin=-1,ymax=4,
+  xtick={1,2,3},ytick={1,2,3},tick label style={font=\scriptsize},
+  xlabel={$x$},ylabel={$y$},xlabel style={at={(ticklabel* cs:1)},anchor=north west,font=\small},
+  ylabel style={at={(ticklabel* cs:1)},anchor=south east,font=\small},
+  title style={font=\small\bfseries,yshift=4pt},grid=major,grid style={black!10},clip=true]
+\nextgroupplot[title={(a) One solution}]
+  \addplot[lA,very thick,domain=-1:4] {3-x};
+  \addplot[lB,very thick,domain=-1:4] {2*x};
+  \addplot[only marks,mark=*,mark size=2.6pt] coordinates {(1,2)};
+  \node[font=\small,anchor=west] at (axis cs:1.15,2.25) {$(1,2)$};
+  \node[font=\scriptsize,color=lA,anchor=west,fill=white,inner sep=1pt] at (axis cs:2.3,0.25) {$x+y=3$};
+  \node[font=\scriptsize,color=lB,anchor=west,fill=white,inner sep=1pt] at (axis cs:1.75,3.6) {$2x-y=0$};
+\nextgroupplot[title={(b) No solution}]
+  \addplot[lA,very thick,domain=-1:4] {3-x};
+  \addplot[lB,very thick,domain=-1:4] {1-x};
+  \node[font=\scriptsize,color=lA,anchor=west,fill=white,inner sep=1pt] at (axis cs:1.8,1.6) {$x+y=3$};
+  \node[font=\scriptsize,color=lB,anchor=east,fill=white,inner sep=1pt] at (axis cs:0.6,-0.3) {$x+y=1$};
+\nextgroupplot[title={(c) Infinitely many}]
+  \addplot[lA,line width=3.2pt,domain=-1:4] {3-x};
+  \addplot[lB,very thick,dashed,domain=-1:4] {3-x};
+  \node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt,align=left] at (axis cs:1.6,2.6) {$x+y=3$\\ $2x+2y=6$};
+\end{groupplot}
+\end{tikzpicture}
+\end{center}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item (a) The lines cross at one point, so there is \textbf{exactly one solution}.
+\item (b) The lines are parallel and never meet, so there is \textbf{no solution}.
+\item (c) The two equations describe the \emph{same} line (the second is just twice the first), so every point on the line is a solution: \textbf{infinitely many solutions}.
+\end{itemize}
+
+\textbf{Three unknowns.} An equation $ax + by + cz = d$ (with $a, b, c$ not all zero) describes a flat \textbf{plane} in space. A solution of a system of three such equations is a point that lies on all three planes at once. Figure~\ref{fig:planes} shows some of the ways three planes can meet.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.82\textwidth]{fig/planes.pdf}
+\caption{Three planes in space. (a) They meet in a single point. (b) All three contain one common line, like the pages of an open book. (c) Each pair of planes meets in a line, but the three lines are parallel, so no point is on all three planes. (d) Two of the planes are parallel, so no point is on both.}
+\label{fig:planes}
+\end{figure}
+
+\begin{keybox}[Key idea: only three possible outcomes]
+Every system of linear equations has
+\begin{center}
+\textbf{no solution,} \quad or \quad \textbf{exactly one solution,} \quad or \quad \textbf{infinitely many solutions.}
+\end{center}
+It can never have exactly two (or exactly five) solutions. Geometrically: if two different points lie on a line or a plane, then the whole line through them does too. In this handout you will learn how a matrix tells us which of the three outcomes we have, even when there are far too many unknowns to draw.
+\end{keybox}
+
+\subsection{Where linear systems come from}
+
+Here are some places where large linear systems appear. You will solve small versions of the first three in Section~\ref{sec:apps}.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{@{}>{\bfseries}l >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+Field & Unknowns & Each equation says \\
+\midrule
+Traffic flow & number of cars per hour on each street & cars entering an intersection = cars leaving it\\
+Chemistry & how many molecules of each substance & each element has the same number of atoms on both sides\\
+Curve fitting & coefficients of a polynomial & the curve passes through a given data point\\
+Electric circuits & current in each wire & current into a junction = current out; voltage around a loop adds to zero\\
+Economics & output of each industry & what an industry produces = what the other industries and consumers use\\
+Computer graphics & new coordinates of each point & each new coordinate is a linear combination of the old ones\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{previewbox}
+In this handout a matrix is a \emph{table of coefficients}. Later handouts give a matrix a second, more powerful meaning: a \emph{machine that moves points in space} (for example, by rotating, stretching or reflecting). That is the idea behind computer graphics, and it is the subject of Handout 3.
+\end{previewbox}
+
+\begin{example}[Reading a system as a picture]
+How many solutions does the system $y = 2x + 1$, $\;y = 2x - 3$ have?
+
+\textbf{Solution.} Both lines have slope $2$, but their $y$-intercepts are different ($1$ and $-3$). So the lines are parallel and distinct, and they never meet. The system has \textbf{no solution}.
+
+\emph{Check with algebra:} setting $2x + 1 = 2x - 3$ gives $1 = -3$, which is false for every $x$.
+\end{example}
+
+\begin{example}[From a story to a system]
+A museum sells adult tickets for \$15 and student tickets for \$9. One group bought 10 tickets for \$120. How many of each did they buy?
+
+\textbf{Solution.} Let $a$ be the number of adult tickets and $s$ the number of student tickets. The two facts give two linear equations:
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r}
+a & + & s & = & 10 \qquad\text{(number of tickets)}\\
+15a & + & 9s & = & 120 \qquad\text{(total cost)}
+\end{array}
+\]
+From the first equation $s = 10 - a$. Then $15a + 9(10 - a) = 120$, so $6a = 30$ and $a = 5$, $s = 5$. Geometrically, the point $(5, 5)$ is where the two lines cross.
+\end{example}
+
+\begin{checkpoint}{1}
+\begin{practice}{1}
+\item \lev1 For each system, sketch both lines and decide whether there is one solution, no solution, or infinitely many. If there is one solution, find it.
+  \begin{probs}
+  \item $x + y = 4$, \quad $x - y = 2$
+  \item $2x + y = 3$, \quad $4x + 2y = 6$
+  \item $x - 2y = 1$, \quad $2x - 4y = 5$
+  \end{probs}
+\item \lev1 A theater sells adult tickets for \$12 and child tickets for \$7. A family buys 9 tickets for \$88. Write a system of two linear equations and solve it.
+\item \lev2 Without solving, use slopes and intercepts to decide how many solutions each system has.
+  \begin{probs}
+  \item $y = -3x + 2$, \quad $6x + 2y = 4$
+  \item $y = 2x + 1$, \quad $y = -x + 4$. Then find the solution.
+  \end{probs}
+\item \lev2 Each equation in $x, y, z$ describes a plane. Use Figure~\ref{fig:planes} to answer.
+  \begin{probs}
+  \item Can a system of three equations in three unknowns have no solution even though no two of the planes are parallel? Describe the picture.
+  \item Describe a picture of three planes whose common points form a line.
+  \end{probs}
+\item \lev3 Can a system of linear equations in two unknowns have exactly two solutions? Explain using a picture.
+\end{practice}
+\end{checkpoint}

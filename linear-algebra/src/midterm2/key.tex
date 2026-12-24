@@ -1,0 +1,305 @@
+\input{preamble}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{notegray} Linear Algebra \textperiodcentered{} Midterm Exam 2}
+\fancyhead[R]{\small\color{notegray} Answer Key and Marking Scheme}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\newcommand{\mk}[1]{\par\nopagebreak[4]\vspace{1pt}\nopagebreak[4]{\small\color{keyc}\textbf{Marking:} #1}\par}
+\newcommand{\sol}{\par\textbf{Solution.}\ }
+\setlist[parts]{label=\textbf{(\alph*)},leftmargin=2.2em,itemsep=10pt,topsep=4pt}
+\begin{document}
+\begin{center}
+{\color{defc}\rule{\linewidth}{1.2pt}}\\[8pt]
+{\LARGE\bfseries Linear Algebra \textperiodcentered{} Midterm Exam 2}\\[6pt]
+{\Large Answer Key and Marking Scheme}\\[4pt]
+{\large Handouts 5--8}\\[6pt]
+{\color{defc}\rule{\linewidth}{1.2pt}}
+\end{center}
+
+\section*{Overview}
+The exam has 11 questions worth 100 points in total, for 2 hours without a calculator. The time column is an estimate for a student who has studied Handouts 5--8; it adds up to 120 minutes and matches the suggested pace on the cover (25, 30, 25 and 40 minutes for Questions 1--3, 4--6, 7--8 and 9--11).
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{clccc}
+\toprule
+Q & Topic & Handout & Points & Minutes\\
+\midrule
+1 & True or false (concepts across all four handouts) & 5--8 & 8 & 7\\
+2 & Rank, and bases for $\Col A$, $\Row A$, $\Nul A$ & 5 (7) & 9 & 10\\
+3 & Change of basis in $\R^2$ & 5 & 7 & 8\\
+4 & Characteristic polynomial, diagonalization, powers & 6 & 11 & 13\\
+5 & Markov chain and steady state & 6 & 7 & 8\\
+6 & Complex eigenvalues, rotation and scaling & 6 & 8 & 9\\
+7 & Least-squares line & 7 & 9 & 10\\
+8 & Gram--Schmidt, QR, least squares & 7 & 12 & 15\\
+9 & Orthogonal diagonalization, quadratic forms, max/min & 8 & 12 & 15\\
+10 & SVD, largest stretch, pseudoinverse & 8 & 12 & 17\\
+11 & Two short proofs (eigenvalues, $A^TA$) & 6, 8 & 5 & 8\\
+\midrule
+ & \textbf{Total} & & \textbf{100} & \textbf{120}\\
+\bottomrule
+\end{tabular}
+\end{center}
+By handout, roughly: Handout 5 about 18 points, Handout 6 about 30, Handout 7 about 23, Handout 8 about 29 (the true-or-false points are shared out).
+
+\textbf{General marking rules.}
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Accept any nonzero multiple of an eigenvector or a null-space vector, and any correct basis, unless the question asks for unit vectors.
+\item Follow through: if an early part is wrong but later parts use it correctly, give full credit for the later parts, unless the error makes the later part much easier.
+\item Arithmetic slips cost half a point each at most when the method is clear and correct.
+\item Exact answers are expected; a correct decimal answer loses at most half a point once in the whole exam.
+\end{itemize}
+\newpage
+
+%=============== Q1
+\question{True or false}{8}
+Each statement: $\dfrac{1}{2}$ point for True/False, $\dfrac{1}{2}$ point for a correct reason. No reason point for a correct answer with a wrong reason.
+\begin{parts}
+\item \textbf{True.} The zero polynomial has value $0$ at $2$; if $p(2) = q(2) = 0$ then $(p + q)(2) = 0$ and $(cp)(2) = cp(2) = 0$. (It is also the kernel of the linear map $p \mapsto p(2)$.)
+\item \textbf{True.} $\rank A \le 6$ (at most one pivot per row), so $\dim\Nul A = 9 - \rank A \ge 3$ by the Rank Theorem.
+\item \textbf{False.} $\operatorname{diag}(2, 2, 7)$ has these eigenvalues and is already diagonal. A matrix with a repeated eigenvalue is diagonalizable when the eigenspace for $2$ has dimension $2$.
+\item \textbf{True.} $A\vb{v} = 0\vb{v} = \vb{0}$ for some $\vb{v} \neq \vb{0}$, so $A\vb{x} = \vb{0}$ has a nontrivial solution (equivalently, $\det A = 0$).
+\item \textbf{False.} $U^TU = I_3$, but $UU^T$ is the $5 \times 5$ matrix of the projection onto $\Col U$, which has rank $3$, so it cannot be $I_5$.
+\item \textbf{False.} A square orthogonal matrix $U$ has $U^TU = I$, so its columns are orthonormal: orthogonal to each other \emph{and} of length $1$. (A square matrix with orthogonal columns that are not unit vectors is not called orthogonal.)
+\item \textbf{False.} The singular values are the \emph{absolute values} of the eigenvalues. Example: $\am{rr}{-1 & 0\\ 0 & 2}$ has eigenvalues $-1, 2$ but singular values $2, 1$. (True only when all eigenvalues are $\ge 0$.)
+\item \textbf{True.} $A = \sigma_1\vb{u}_1\vb{v}_1^T + \sigma_2\vb{u}_2\vb{v}_2^T + \cdots$, and keeping only the largest piece gives the best rank-1 approximation (the error is the part with the smaller singular values).
+\end{parts}
+
+%=============== Q2
+\question{Three bases from one matrix}{9}
+\begin{parts}
+\item $R$ has 3 pivots (columns 1, 3, 5), so $\rank A = 3$. There are 2 free variables ($x_2$, $x_4$), so $\dim\Nul A = 2$. Rank Theorem: $\rank A + \dim\Nul A = 3 + 2 = 5 = $ number of columns.
+\mk{1 for the rank, 1 for $\dim\Nul A$ with the check $3 + 2 = 5$.}
+\item The pivot columns \textbf{of $A$} (not of $R$): 
+\[\left\{\cv{1\\ 2\\ -1\\ 3},\ \cv{0\\ 1\\ 1\\ -1},\ \cv{2\\ 3\\ 0\\ 4}\right\}.\]
+$\Col A$ is 3-dimensional, so it is not all of $\R^4$.
+\mk{1.5 for the basis (0 if the columns of $R$ are used), 0.5 for ``no'' with the reason.}
+\item The nonzero rows of $R$: $\{(1, 2, 0, 1, 0),\ (0, 0, 1, -2, 0),\ (0, 0, 0, 0, 1)\}$. (The first three rows of $A$ are also a correct answer here only if the student checks they are independent; the rows of $R$ are the standard answer.)
+\mk{1 for a correct basis.}
+\item From $R$: $x_1 = -2x_2 - x_4$, $x_3 = 2x_4$, $x_5 = 0$, with $x_2 = s$, $x_4 = t$ free:
+\[
+\vb{x} = s\cv{-2\\ 1\\ 0\\ 0\\ 0} + t\cv{-1\\ 0\\ 2\\ 1\\ 0},\qquad \text{basis } \left\{\cv{-2\\ 1\\ 0\\ 0\\ 0},\ \cv{-1\\ 0\\ 2\\ 1\\ 0}\right\}.
+\]
+\mk{1 for the equations with free variables, 1 for the two basis vectors.}
+\item No. $\dim\Nul A = 2 > 0$, so $A\vb{x} = \vb{0}$ has nonzero solutions, and two different vectors (for example $\vb{0}$ and $(-2, 1, 0, 0, 0)$) have the same image $\vb{0}$. (Also: $5$ columns but only $3$ pivots.)
+\mk{1 for ``no'' with a reason based on the null space or the free variables.}
+\item $(1, 2, 0, 1, 0)\ip(-2, 1, 0, 0, 0) = -2 + 2 = 0$ and $(1, 2, 0, 1, 0)\ip(-1, 0, 2, 1, 0) = -1 + 1 = 0$. This shows $\Nul A = (\Row A)^\perp$: every vector in the null space is orthogonal to every row of $A$, since $A\vb{x} = \vb{0}$ says each row dotted with $\vb{x}$ is $0$.
+\mk{0.5 for the two dot products, 0.5 for naming $\Nul A = (\Row A)^\perp$.}
+\end{parts}
+
+%=============== Q3
+\question{Two grids on the plane}{7}
+\begin{parts}
+\item The columns of $\PCB$ are $\crd{\vb{b}_1}{\cC}$ and $\crd{\vb{b}_2}{\cC}$. Row reduce $[\,\vb{c}_1\ \vb{c}_2 \mid \vb{b}_1\ \vb{b}_2\,]$:
+\[
+\am{rr|rr}{1 & 2 & 1 & 1\\ 1 & 1 & 2 & 3} \sim \am{rr|rr}{1 & 2 & 1 & 1\\ 0 & -1 & 1 & 2} \sim \am{rr|rr}{1 & 0 & 3 & 5\\ 0 & 1 & -1 & -2},
+\qquad
+\PCB = \am{rr}{3 & 5\\ -1 & -2}.
+\]
+Check: $3\vb{c}_1 - \vb{c}_2 = (1, 2) = \vb{b}_1$ and $5\vb{c}_1 - 2\vb{c}_2 = (1, 3) = \vb{b}_2$.
+\mk{1 for the right set-up ($[\,C \mid B\,]$ or $C^{-1}B$), 1 for the row reduction, 1 for the matrix. A student who gives $B^{-1}C$ (the matrix in the wrong direction) gets 1 point.}
+\item $\crd{\vb{x}}{\cC} = \PCB\cv{3\\ -1} = \cv{9 - 5\\ -3 + 2} = \cv{4\\ -1}$. In standard coordinates $\vb{x} = 3\vb{b}_1 - \vb{b}_2 = (3, 6) - (1, 3) = (2, 3)$, and also $4\vb{c}_1 - \vb{c}_2 = (4, 4) - (2, 1) = (2, 3)$. Same point.
+\mk{1 for $\crd{\vb{x}}{\cC}$, 1 for $\vb{x} = (2, 3)$ with the check.}
+\item $\PBC = (\PCB)^{-1}$. $\det\PCB = -6 + 5 = -1$, so
+\[
+\PBC = \frac{1}{-1}\am{rr}{-2 & -5\\ 1 & 3} = \am{rr}{2 & 5\\ -1 & -3},
+\qquad
+\PBC\PCB = \am{rr}{6 - 5 & 10 - 10\\ -3 + 3 & -5 + 6} = I.
+\]
+\mk{1 for $\PBC$, 1 for the product check.}
+\end{parts}
+
+%=============== Q4
+\question{Diagonalization and powers}{11}
+\begin{parts}
+\item Expand $\det(A - \lambda I)$ along the third row:
+\[
+\det\am{ccc}{3 - \lambda & 0 & -2\\ -2 & 1 - \lambda & 2\\ 0 & 0 & 1 - \lambda}
+= (1 - \lambda)\det\am{cc}{3 - \lambda & 0\\ -2 & 1 - \lambda} = (1 - \lambda)^2(3 - \lambda).
+\]
+Eigenvalues: $\lambda = 1$ (algebraic multiplicity 2) and $\lambda = 3$ (multiplicity 1).
+\mk{2 for the polynomial (1 for a good expansion, 1 for the factored result), 1 for the eigenvalues with multiplicities.}
+\item $\lambda = 1$: \[A - I = \am{rrr}{2 & 0 & -2\\ -2 & 0 & 2\\ 0 & 0 & 0} \sim \am{rrr}{1 & 0 & -1\\ 0 & 0 & 0\\ 0 & 0 & 0},\]
+so $x_1 = x_3$ with $x_2$, $x_3$ free. Basis $\left\{\cv{0\\ 1\\ 0},\ \cv{1\\ 0\\ 1}\right\}$.
+
+$\lambda = 3$: $A - 3I = \am{rrr}{0 & 0 & -2\\ -2 & -2 & 2\\ 0 & 0 & -2} \sim \am{rrr}{1 & 1 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0}$, so $x_3 = 0$, $x_1 = -x_2$. Basis $\left\{\cv{1\\ -1\\ 0}\right\}$.
+\mk{2 for the eigenspace of $\lambda = 1$ (two independent vectors), 1 for the eigenspace of $\lambda = 3$.}
+\item Yes. For $\lambda = 1$ the geometric multiplicity (2) equals the algebraic multiplicity (2), and for $\lambda = 3$ both are 1; so there are $3$ independent eigenvectors.
+\[
+P = \am{rrr}{0 & 1 & 1\\ 1 & 0 & -1\\ 0 & 1 & 0},\qquad D = \am{ccc}{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 3}.
+\]
+(Any order works if the columns of $P$ match the entries of $D$.)
+\mk{1 for ``yes'' with the multiplicity reason, 1 for matching $P$ and $D$.}
+\item Solve $\vb{x}_0 = c_1(0, 1, 0) + c_2(1, 0, 1) + c_3(1, -1, 0)$: the third entry gives $c_2 = 1$, the first $c_2 + c_3 = 3$ so $c_3 = 2$, the second $c_1 - c_3 = 1$ so $c_1 = 3$. Then
+\[
+A^k\vb{x}_0 = 3\cdot 1^k\cv{0\\ 1\\ 0} + 1^k\cv{1\\ 0\\ 1} + 2\cdot 3^k\cv{1\\ -1\\ 0} = \cv{1 + 2\cdot 3^k\\ 3 - 2\cdot 3^k\\ 1}.
+\]
+Check $k = 1$: the formula gives $(7, -3, 1)$, and directly $A\vb{x}_0 = (9 - 2,\ -6 + 1 + 2,\ 1) = (7, -3, 1)$.
+\mk{1 for the coefficients, 1 for the formula, 1 for the check.}
+\end{parts}
+
+%=============== Q5
+\question{Where do the bikes end up?}{7}
+\begin{parts}
+\item $M = \am{ccc}{0.7 & 0.1 & 0.2\\ 0.2 & 0.8 & 0.2\\ 0.1 & 0.1 & 0.6}$. It is stochastic: the entries are $\ge 0$ and each column adds up to $1$ (every bike at a station is somewhere the next day).
+\mk{0.5 for $M$ (0 if the transpose is given), 0.5 for the reason.}
+\item Tuesday: \[\vb{x}_1 = M\cv{100\\ 100\\ 100} = \cv{70 + 10 + 20\\ 20 + 80 + 20\\ 10 + 10 + 60} = \cv{100\\ 120\\ 80}.\]
+Wednesday: \[\vb{x}_2 = M\vb{x}_1 = \cv{70 + 12 + 16\\ 20 + 96 + 16\\ 10 + 12 + 48} = \cv{98\\ 132\\ 70}.\]
+\mk{1 for each day. Both totals are 300, a quick check.}
+\item Solve $(M - I)\vb{x} = \vb{0}$:
+\[
+M - I = \am{rrr}{-0.3 & 0.1 & 0.2\\ 0.2 & -0.2 & 0.2\\ 0.1 & 0.1 & -0.4} \sim \am{rrr}{1 & 0 & -\dfrac{3}{2}\rule[-2ex]{0pt}{5.4ex}\\ 0 & 1 & -\dfrac{5}{2}\rule[-2ex]{0pt}{5.4ex}\\ 0 & 0 & 0},
+\]
+so $\vb{x} = x_3\left(\dfrac{3}{2}, \dfrac{5}{2}, 1\right)$; take $(3, 5, 2)$ and divide by the sum $10$: $\vb{q} = (0.3,\ 0.5,\ 0.2)$. Check: $M\vb{q} = (0.21 + 0.05 + 0.04,\ 0.06 + 0.40 + 0.04,\ 0.03 + 0.05 + 0.12) = (0.3, 0.5, 0.2)$.
+\mk{1 for setting up $(M - I)\vb{x} = \vb{0}$, 1 for the null space, 1 for scaling to a probability vector.}
+\item About $0.3 \cdot 300 = 90$ at North, $150$ at Park and $60$ at Market. No: all entries of $M$ are positive, so $M$ is regular and $\vb{x}_k$ goes to the same steady state from every start.
+\mk{0.5 for the numbers, 0.5 for ``no'' with the regular-matrix reason.}
+\end{parts}
+
+%=============== Q6
+\question{A turn and a stretch}{8}
+\begin{parts}
+\item $\operatorname{tr}A = 4$, $\det A = 3 + 10 = 13$, so $\lambda^2 - 4\lambda + 13 = 0$ and
+\[\lambda = \frac{4 \pm \sqrt{16 - 52}}{2} = \frac{4 \pm 6i}{2} = 2 \pm 3i.\]
+\mk{1 for the characteristic equation, 1 for the eigenvalues.}
+\item $\lambda = 2 - 3i$: $A - \lambda I = \am{cc}{1 + 3i & -5\\ 2 & -1 + 3i}$. The second row gives $2x_1 + (-1 + 3i)x_2 = 0$; with $x_2 = 2$, $x_1 = 1 - 3i$:
+\[\vb{v} = \cv{1 - 3i\\ 2}.\]
+Check with row 1: $(1 + 3i)(1 - 3i) - 5\cdot 2 = 10 - 10 = 0$.
+\mk{1 for $A - \lambda I$, 1 for a correct eigenvector (any complex multiple).}
+\item $\vb{v} = \cv{1\\ 2} + i\cv{-3\\ 0}$, so
+\[
+P = \am{rr}{1 & -3\\ 2 & 0},\qquad C = \am{rr}{2 & -3\\ 3 & 2}.
+\]
+$AP = \am{rr}{3 - 10 & -9\\ 2 + 2 & -6} = \am{rr}{-7 & -9\\ 4 & -6}$ and $PC = \am{rr}{2 - 9 & -3 - 6\\ 4 & -6} = \am{rr}{-7 & -9\\ 4 & -6}$. Equal.
+\mk{1 for $P$ and $C$ (columns $\Re\vb{v}$, $\Im\vb{v}$, and $a = 2$, $b = 3$), 1 for the check. If a different eigenvector was used in (b), its own $P$ is accepted if $AP = PC$ holds.}
+\item $r = |\lambda| = \sqrt{2^2 + 3^2} = \sqrt{13}$ and $\tan\varphi = \dfrac{3}{2}$ (so $\varphi \approx 56^\circ$, not needed). In the grid of the columns of $P$, each step turns by $\varphi$ and stretches by $\sqrt{13} > 1$. So the points $\vb{x}_k$ turn around the origin and move away from it: they spiral outward (on an ellipse-shaped spiral in standard coordinates), and their length grows without bound.
+\mk{0.5 for $r$, 0.5 for $\tan\varphi$, 1 for ``spiral outward'' because $r > 1$ (a description in the tilted grid or in standard coordinates is fine).}
+\end{parts}
+
+%=============== Q7
+\question{A line through plant data}{9}
+\begin{parts}
+\item $X = \am{cc}{1 & 0\\ 1 & 1\\ 1 & 2\\ 1 & 3\\ 1 & 4}$, $\vb{y} = \cv{1\\ 3\\ 4\\ 4\\ 8}$.
+\mk{1 for both.}
+\item $X^TX = \am{cc}{5 & 10\\ 10 & 30}$, $X^T\vb{y} = \cv{20\\ 55}$ (since $\sum y = 20$ and $\sum xy = 3 + 8 + 12 + 32 = 55$). Normal equations:
+\[
+5\beta_0 + 10\beta_1 = 20,\qquad 10\beta_0 + 30\beta_1 = 55.
+\]
+Subtract twice the first from the second: $10\beta_1 = 15$, so $\beta_1 = \dfrac{3}{2}$ and $\beta_0 = 4 - 2\cdot\dfrac{3}{2} = 1$. The line is $y = 1 + \dfrac{3}{2}x$.
+\mk{1 for $X^TX$ and $X^T\vb{y}$, 1 for the equations, 1 for $\beta_0 = 1$, $\beta_1 = \dfrac{3}{2}$.}
+\item $X\hat{\boldsymbol{\beta}} = \left(1, \dfrac{5}{2}, 4, \dfrac{11}{2}, 7\right)$, so $\boldsymbol{\epsilon} = \left(0,\ \dfrac{1}{2},\ 0,\ -\dfrac{3}{2},\ 1\right)$ and
+\[
+\|\boldsymbol{\epsilon}\| = \sqrt{0 + \frac{1}{4} + 0 + \frac{9}{4} + 1} = \sqrt{\frac{7}{2}} = \frac{\sqrt{14}}{2}.
+\]
+\mk{1 for $\boldsymbol{\epsilon}$, 1 for its length.}
+\item Column 1: $0 + \dfrac{1}{2} + 0 - \dfrac{3}{2} + 1 = 0$. Column 2: $0 + \dfrac{1}{2} + 0 - \dfrac{9}{2} + 4 = 0$. This must happen because $X\hat{\boldsymbol{\beta}}$ is the orthogonal projection of $\vb{y}$ onto $\Col X$, so $\vb{y} - X\hat{\boldsymbol{\beta}}$ lies in $(\Col X)^\perp$ (the normal equations say $X^T\boldsymbol{\epsilon} = \vb{0}$).
+\mk{1 for the two dot products, 1 for the reason.}
+\item $y = 1 + \dfrac{3}{2}\cdot 6 = 10$ cm.
+\mk{1.}
+\end{parts}
+
+%=============== Q8
+\question{Gram--Schmidt, QR and a best approximation}{12}
+\begin{parts}
+\item $\vb{v}_1 = \vb{x}_1 = (1, 1, 1, 1)$, $\|\vb{v}_1\|^2 = 4$.
+
+$\vb{v}_2 = \vb{x}_2 - \dfrac{\vb{x}_2\ip\vb{v}_1}{\vb{v}_1\ip\vb{v}_1}\vb{v}_1 = (3, 3, 1, 1) - \dfrac{8}{4}(1, 1, 1, 1) = (1, 1, -1, -1)$, $\|\vb{v}_2\|^2 = 4$.
+
+$\vb{v}_3 = \vb{x}_3 - \dfrac{\vb{x}_3\ip\vb{v}_1}{4}\vb{v}_1 - \dfrac{\vb{x}_3\ip\vb{v}_2}{4}\vb{v}_2 = (1, -1, 3, 1) - \dfrac{4}{4}(1, 1, 1, 1) - \dfrac{-4}{4}(1, 1, -1, -1) = (1, -1, 1, -1)$.
+
+Check: $\vb{v}_1\ip\vb{v}_2 = \vb{v}_1\ip\vb{v}_3 = \vb{v}_2\ip\vb{v}_3 = 0$.
+\mk{1 for $\vb{v}_1$ and the formula, 1.5 for $\vb{v}_2$, 1.5 for $\vb{v}_3$. Accept nonzero multiples of $\vb{v}_2$, $\vb{v}_3$.}
+\item Normalize (each $\|\vb{v}_i\| = 2$):
+\[
+Q = \frac{1}{2}\am{rrr}{1 & 1 & 1\\ 1 & 1 & -1\\ 1 & -1 & 1\\ 1 & -1 & -1},\qquad
+R = Q^TA = \am{rrr}{2 & 4 & 2\\ 0 & 2 & -2\\ 0 & 0 & 2}.
+\]
+For example $r_{12} = \vb{q}_1\ip\vb{x}_2 = \dfrac{8}{2} = 4$, $r_{23} = \vb{q}_2\ip\vb{x}_3 = \dfrac{1 - 1 - 3 - 1}{2} = -2$.
+\mk{1 for $Q$, 2 for $R$ (subtract 0.5 per wrong entry). The diagonal of $R$ must be positive.}
+\item $Q^T\vb{b} = \dfrac{1}{2}\left(\vb{v}_1\ip\vb{b},\ \vb{v}_2\ip\vb{b},\ \vb{v}_3\ip\vb{b}\right) = \dfrac{1}{2}(0,\ -8,\ 4) = (0, -4, 2)$. Back-substitute in $R\hat{\vb{x}} = Q^T\vb{b}$:
+\[
+2\hat{x}_3 = 2 \Rightarrow \hat{x}_3 = 1,\qquad 2\hat{x}_2 - 2 = -4 \Rightarrow \hat{x}_2 = -1,\qquad 2\hat{x}_1 - 4 + 2 = 0 \Rightarrow \hat{x}_1 = 1.
+\]
+$\hat{\vb{x}} = (1, -1, 1)$. (The normal equations $A^TA\vb{x} = A^T\vb{b}$ give the same answer.)
+\mk{1 for $Q^T\vb{b}$, 2 for the back substitution. Full credit for a correct answer from the normal equations.}
+\item $\hat{\vb{b}} = A\hat{\vb{x}} = \vb{x}_1 - \vb{x}_2 + \vb{x}_3 = (-1, -3, 3, 1)$. Then $\vb{b} - \hat{\vb{b}} = (2, -2, -2, 2)$ and the distance is $\sqrt{4 + 4 + 4 + 4} = 4$.
+\mk{1 for $\hat{\vb{b}}$, 1 for the distance.}
+\end{parts}
+
+%=============== Q9
+\question{A quadratic form on the unit sphere}{12}
+\begin{parts}
+\item $A = \am{rrr}{3 & 0 & 2\\ 0 & 3 & 2\\ 2 & 2 & 1}$ (each cross-term coefficient is split in half; there is no $x_1x_2$ term).
+\mk{1 (0 if $4$ is put off the diagonal instead of $2$).}
+\item $\lambda = 5$: $A - 5I = \am{rrr}{-2 & 0 & 2\\ 0 & -2 & 2\\ 2 & 2 & -4} \sim \am{rrr}{1 & 0 & -1\\ 0 & 1 & -1\\ 0 & 0 & 0}$, eigenvector $(1, 1, 1)$.
+
+$\lambda = 3$: $A - 3I = \am{rrr}{0 & 0 & 2\\ 0 & 0 & 2\\ 2 & 2 & -2} \sim \am{rrr}{1 & 1 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0}$, eigenvector $(1, -1, 0)$.
+
+$\lambda = -1$: $A + I = \am{rrr}{4 & 0 & 2\\ 0 & 4 & 2\\ 2 & 2 & 2} \sim \am{rrr}{2 & 0 & 1\\ 0 & 2 & 1\\ 0 & 0 & 0}$, eigenvector $(1, 1, -2)$.
+
+They are orthogonal (as they must be, since $A$ is symmetric), with lengths $\sqrt{3}$, $\sqrt{2}$ and $\sqrt{6}$. So
+\[
+P = \am{ccc}{\dfrac{1}{\sqrt{3}} & \dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{6}}\rule[-2.4ex]{0pt}{6.2ex}\\ \dfrac{1}{\sqrt{3}} & -\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{6}}\rule[-2.4ex]{0pt}{6.2ex}\\ \dfrac{1}{\sqrt{3}} & 0 & -\dfrac{2}{\sqrt{6}}\rule[-2.4ex]{0pt}{6.2ex}},\qquad D = \am{rrr}{5 & 0 & 0\\ 0 & 3 & 0\\ 0 & 0 & -1}.
+\]
+Check one: $A(1, 1, -2) = (3 - 4,\ 3 - 4,\ 2 + 2 - 2) = (-1, -1, 2) = -1\cdot(1, 1, -2)$.
+\mk{1 for each eigenvector (3), 1 for normalizing and writing $P$ and $D$ in the right order. Any sign of each column of $P$ is fine.}
+\item $Q = 5y_1^2 + 3y_2^2 - y_3^2$.
+\mk{1.}
+\item Indefinite: the eigenvalues $5$ and $3$ are positive and $-1$ is negative, so $Q$ takes both signs. For example $Q(1, 1, 1) = 15 > 0$ and $Q(1, 1, -2) = -6 < 0$.
+\mk{1 with the eigenvalue reason.}
+\item Largest value $5$, at $\vb{u}_1 = \pm\dfrac{1}{\sqrt{3}}(1, 1, 1)$. Smallest value $-1$, at $\pm\dfrac{1}{\sqrt{6}}(1, 1, -2)$.
+\mk{1 for each value, 1 for both unit vectors (0.5 each). Vectors that are not unit length lose 0.5.}
+\item On unit vectors orthogonal to $\vb{u}_1$ the largest value is the next eigenvalue, $3$. It is reached at $\pm\dfrac{1}{\sqrt{2}}(1, -1, 0)$. Check: $Q$ at that vector is $3\cdot\dfrac{1}{2} + 3\cdot\dfrac{1}{2} + 0 = 3$.
+\mk{1 for the value 3, 1 for the vector.}
+\end{parts}
+
+%=============== Q10
+\question{A singular value decomposition}{12}
+\begin{parts}
+\item $AA^T = \am{cc}{25 + 25 + 25 & 5 + 35 - 25\\ 5 + 35 - 25 & 1 + 49 + 25} = \am{cc}{75 & 15\\ 15 & 75}$. Then $(75 - \lambda)^2 = 15^2$, so $\lambda = 75 \pm 15$: the eigenvalues are $90$ and $60$.
+$\sigma_1 = \sqrt{90} = 3\sqrt{10}$, $\sigma_2 = \sqrt{60} = 2\sqrt{15}$.
+\mk{1 for $AA^T$, 1 for the eigenvalues, 1 for the singular values (simplified roots).}
+\item $\lambda = 90$: $AA^T - 90I = \am{rr}{-15 & 15\\ 15 & -15}$, so $\vb{u}_1 = \dfrac{1}{\sqrt{2}}\cv{1\\ 1}$. $\lambda = 60$: $AA^T - 60I = \am{rr}{15 & 15\\ 15 & 15}$, so $\vb{u}_2 = \dfrac{1}{\sqrt{2}}\cv{1\\ -1}$. Then
+\[
+\vb{v}_1 = \frac{1}{3\sqrt{10}}\cdot\frac{1}{\sqrt{2}}\cv{6\\ 12\\ 0} = \frac{1}{\sqrt{5}}\cv{1\\ 2\\ 0},\qquad
+\vb{v}_2 = \frac{1}{2\sqrt{15}}\cdot\frac{1}{\sqrt{2}}\cv{4\\ -2\\ 10} = \frac{1}{\sqrt{30}}\cv{2\\ -1\\ 5}.
+\]
+(Here $3\sqrt{10}\,\sqrt{2} = 6\sqrt{5}$ and $2\sqrt{15}\,\sqrt{2} = 2\sqrt{30}$.)
+\mk{1 for $\vb{u}_1$ and $\vb{u}_2$ together, 1 for each $\vb{v}_i$. If $\vb{u}_i$ has the other sign, $\vb{v}_i$ flips too; both are correct.}
+\item $\vb{v}_3$ is a unit vector orthogonal to $\vb{v}_1$ and $\vb{v}_2$ (it spans $\Nul A$). From $x_1 + 2x_2 = 0$ and $2x_1 - x_2 + 5x_3 = 0$: $\vb{v}_3 = \dfrac{1}{\sqrt{6}}(2, -1, -1)$ (or its negative). Check $A(2, -1, -1) = (10 - 5 - 5,\ 2 - 7 + 5) = (0, 0)$.
+\[
+A = U\Sigma V^T,\quad U = \frac{1}{\sqrt{2}}\am{rr}{1 & 1\\ 1 & -1},\quad \Sigma = \am{ccc}{3\sqrt{10} & 0 & 0\\ 0 & 2\sqrt{15} & 0},
+\]
+\[
+V = \am{ccc}{\dfrac{1}{\sqrt{5}} & \dfrac{2}{\sqrt{30}} & \dfrac{2}{\sqrt{6}}\rule[-2.4ex]{0pt}{6.2ex}\\ \dfrac{2}{\sqrt{5}} & -\dfrac{1}{\sqrt{30}} & -\dfrac{1}{\sqrt{6}}\rule[-2.4ex]{0pt}{6.2ex}\\ 0 & \dfrac{5}{\sqrt{30}} & -\dfrac{1}{\sqrt{6}}\rule[-2.4ex]{0pt}{6.2ex}}.
+\]
+\mk{1 for $\vb{v}_3$, 1 for the three matrices with the right sizes ($2 \times 2$, $2 \times 3$, $3 \times 3$).}
+\item The largest value is $\sigma_1 = 3\sqrt{10}$, reached at $\vb{x} = \pm\vb{v}_1 = \pm\dfrac{1}{\sqrt{5}}(1, 2, 0)$.
+\mk{0.5 for the value, 0.5 for the vector.}
+\item Here $r = 2$. Since $\sigma_1\sqrt{5}\sqrt{2} = 3\sqrt{100} = 30$ and $\sigma_2\sqrt{30}\sqrt{2} = 2\sqrt{900} = 60$,
+\[
+A^{+} = \frac{1}{\sigma_1}\vb{v}_1\vb{u}_1^T + \frac{1}{\sigma_2}\vb{v}_2\vb{u}_2^T
+= \frac{1}{30}\am{rr}{1 & 1\\ 2 & 2\\ 0 & 0} + \frac{1}{60}\am{rr}{2 & -2\\ -1 & 1\\ 5 & -5}
+= \frac{1}{60}\am{rr}{4 & 0\\ 3 & 5\\ 5 & -5}.
+\]
+\[
+\vb{x}^{+} = A^{+}\cv{0\\ 12} = \frac{1}{60}\cv{0\\ 60\\ -60} = \cv{0\\ 1\\ -1},\qquad
+A\vb{x}^{+} = \cv{0 + 5 - 5\\ 0 + 7 + 5} = \cv{0\\ 12}.
+\]
+$\vb{x}^{+}$ is orthogonal to $\vb{v}_3$, so it lies in $\Row A$ and is the solution of smallest length ($\|\vb{x}^{+}\| = \sqrt{2}$); every other solution is $\vb{x}^{+} + t\vb{v}_3$. (Since $AA^T$ is invertible, $A^{+} = A^T(AA^T)^{-1}$ also works.)
+\mk{1.5 for $A^{+}$, 1 for $\vb{x}^{+}$, 0.5 for the check.}
+\end{parts}
+
+%=============== Q11
+\question{Two short proofs}{5}
+\begin{parts}
+\item Let $A\vb{v} = \lambda\vb{v}$ with $\vb{v} \neq \vb{0}$. Then $A^2\vb{v} = A(\lambda\vb{v}) = \lambda A\vb{v} = \lambda^2\vb{v}$. But $A^2 = A$, so $A^2\vb{v} = A\vb{v} = \lambda\vb{v}$. Hence $(\lambda^2 - \lambda)\vb{v} = \vb{0}$, and since $\vb{v} \neq \vb{0}$, $\lambda(\lambda - 1) = 0$: $\lambda = 0$ or $\lambda = 1$.
+\mk{1 for $A^2\vb{v} = \lambda^2\vb{v}$, 1 for using $\vb{v} \neq \vb{0}$ to conclude.}
+\item $(A^TA)^T = A^T(A^T)^T = A^TA$, so $A^TA$ is symmetric. Being symmetric, it has real eigenvalues and real eigenvectors. Let $A^TA\vb{v} = \lambda\vb{v}$ with $\vb{v} \neq \vb{0}$. Then
+\[
+\|A\vb{v}\|^2 = (A\vb{v})^T(A\vb{v}) = \vb{v}^TA^TA\vb{v} = \vb{v}^T(\lambda\vb{v}) = \lambda\|\vb{v}\|^2.
+\]
+So $\lambda = \dfrac{\|A\vb{v}\|^2}{\|\vb{v}\|^2} \ge 0$, because $\|\vb{v}\|^2 > 0$.
+\mk{1 for symmetry, 1.5 for the chain of equalities, 0.5 for the conclusion (dividing by $\|\vb{v}\|^2 > 0$).}
+\end{parts}
+\end{document}

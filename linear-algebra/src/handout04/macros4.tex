@@ -1,0 +1,26 @@
+% ---- Handout 4 pictures ----
+% \Dpic[scale]{a}{b}{c}{d}{text in the middle}
+% matrix [[a,b],[c,d]]: blue arrow = column 1 = (a,c), orange arrow = column 2 = (b,d).
+% dashed: the unit square; green: its image; red arc: turning from column 1 to column 2.
+\newcommand{\Dfloor}{0}
+\newcommand{\Dpic}[6][0.6]{%
+\begin{tikzpicture}[scale=#1,>={Stealth[length=2.2mm]},baseline=(current bounding box.center)]
+\pgfmathsetmacro{\xa}{#2}\pgfmathsetmacro{\ya}{#4}\pgfmathsetmacro{\xb}{#3}\pgfmathsetmacro{\yb}{#5}
+\pgfmathsetmacro{\xmin}{floor(min(0,\xa,\xb,\xa+\xb))-0.6}
+\pgfmathsetmacro{\xmax}{max(ceil(max(1,\xa,\xb,\xa+\xb))+0.6,\Dfloor)}
+\pgfmathsetmacro{\ymin}{floor(min(0,\ya,\yb,\ya+\yb))-0.6}
+\pgfmathsetmacro{\ymax}{max(ceil(max(1,\ya,\yb,\ya+\yb))+0.6,\Dfloor)}
+\draw[black!10] (\xmin,\ymin) grid (\xmax,\ymax);
+\draw[->,black!70] (\xmin,0) -- (\xmax,0);
+\draw[->,black!70] (0,\ymin) -- (0,\ymax);
+\fill[lC!30,draw=lC!80!black,thick] (0,0) -- (\xa,\ya) -- ({\xa+\xb},{\ya+\yb}) -- (\xb,\yb) -- cycle;
+\draw[dashed,black!60,thick] (0,0) rectangle (1,1);
+\draw[->,line width=1.7pt,lB] (0,0) -- (\xb,\yb);
+\draw[->,line width=1.7pt,lA!80!black] (0,0) -- (\xa,\ya);
+\pgfmathsetmacro{\dd}{abs(\xa*\yb-\xb*\ya)}
+\ifdim\dd pt>0.01pt
+\pgfmathsetmacro{\ta}{atan2(\ya,\xa)}\pgfmathsetmacro{\tb}{atan2(\yb,\xb)}
+\pgfmathsetmacro{\dt}{mod(\tb-\ta+540,360)-180}
+\draw[->,warnc,line width=1.1pt,>={Stealth[length=2.6mm]}] (\ta:0.8) arc[start angle=\ta, delta angle=\dt, radius=0.8];
+\fi
+\end{tikzpicture}}

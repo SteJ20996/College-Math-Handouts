@@ -1,0 +1,130 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Mixed Review}
+
+\ansitem{M.1}
+$A(1, -1) = (1, -1)$: an eigenvector with eigenvalue $1$. $A(1, 1) = (3, 3)$: an eigenvector with eigenvalue $3$. $A(1, 2) = (4, 5)$ is not a multiple of $(1, 2)$, so $(1, 2)$ is not an eigenvector.
+
+\ansitem{M.2}
+$A$ is triangular, so the eigenvalues are $3$, $-1$ and $3$. Since $0$ is not an eigenvalue, $A$ is invertible ($\det A = 3 \cdot (-1) \cdot 3 = -9$).
+
+\ansitem{M.3}
+$\det(A - \lambda I) = (6 - \lambda)(1 - \lambda) + 4 = \lambda^2 - 7\lambda + 10 = (\lambda - 2)(\lambda - 5)$.
+
+For $\lambda = 2$: $A - 2I = \sm{4 & -2\\ 2 & -1}$, one equation $2x_1 = x_2$, eigenvector $(1, 2)$.
+
+For $\lambda = 5$: $A - 5I = \sm{1 & -2\\ 2 & -4}$, one equation $x_1 = 2x_2$, eigenvector $(2, 1)$.
+
+\emph{Check:} $A(1, 2) = (2, 4)$ and $A(2, 1) = (10, 5)$.~\checkmark
+
+\ansitem{M.4}
+$\det A = 2 \cdot (-1) \cdot 4 = -8$ and $\tr A = 2 - 1 + 4 = 5$. $A$ is invertible, because $0$ is not an eigenvalue. $A$ is diagonalizable, because it has three different eigenvalues.
+
+\ansitem{M.5}
+$\det(A - \lambda I) = (1 - \lambda)^2 - 9 = \lambda^2 - 2\lambda - 8 = (\lambda - 4)(\lambda + 2)$. For $\lambda = 4$: $A - 4I = \sm{-3 & 3\\ 3 & -3}$ gives $(1, 1)$. For $\lambda = -2$: $A + 2I = \sm{3 & 3\\ 3 & 3}$ gives $(1, -1)$. So
+\[
+P = \am{rr}{1 & 1\\ 1 & -1}, \qquad D = \am{rr}{4 & 0\\ 0 & -2}, \qquad AP = \am{rr}{4 & -2\\ 4 & 2} = PD.~\checkmark
+\]
+
+\ansitem{M.6}
+$\det P = -2$, so $P^{-1} = \dfrac{1}{2}\sm{1 & 1\\ 1 & -1}$. Then
+\[
+A^k = PD^kP^{-1} = \am{cc}{4^k & (-2)^k\\ 4^k & -(-2)^k}\cdot\frac{1}{2}\am{rr}{1 & 1\\ 1 & -1}
+= \frac{1}{2}\am{cc}{4^k + (-2)^k & 4^k - (-2)^k\\ 4^k - (-2)^k & 4^k + (-2)^k}.
+\]
+For $k = 3$: $4^3 = 64$ and $(-2)^3 = -8$, so
+\[
+A^3 = \frac{1}{2}\am{rr}{56 & 72\\ 72 & 56} = \am{rr}{28 & 36\\ 36 & 28}.
+\]
+\emph{Check:} $A^2 = \sm{10 & 6\\ 6 & 10}$ and
+\[ A^2A = \begin{bmatrix}10 + 18 & 30 + 6\\ 6 + 30 & 18 + 10\end{bmatrix} = \begin{bmatrix}28 & 36\\ 36 & 28\end{bmatrix}.~\checkmark \]
+
+\begin{keep}
+\ansitem{M.7}
+$A$ is triangular with eigenvalues $1$ (algebraic multiplicity $2$) and $2$.
+
+\begin{minipage}[t]{0.47\linewidth}
+For $\lambda = 1$:
+\gen{aM_7a}
+One equation is left, $x_2 = -x_3$, with $x_1$ and $x_3$ free: a basis of $\Ev{1}$ is $(1, 0, 0)$, $(0, -1, 1)$. The geometric multiplicity is $2$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+For $\lambda = 2$:
+\gen{aM_7b}
+$x_1 = x_2$ and $x_3 = 0$: eigenvector $(1, 1, 0)$.
+\end{minipage}
+
+The multiplicities match, so $A$ is diagonalizable:
+\[
+P = \am{rrr}{1 & 0 & 1\\ 0 & -1 & 1\\ 0 & 1 & 0}, \qquad D = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 2}.
+\]
+\emph{Check:} $A(0, -1, 1) = (0, -1, 1)$ and $A(1, 1, 0) = (2, 2, 0)$.~\checkmark
+\end{keep}
+
+\begin{keep}
+\ansitem{M.8}
+$\tr A = 8$ and $\det A = 15 + 2 = 17$, so $\det(A - \lambda I) = \lambda^2 - 8\lambda + 17$ and
+\[
+\lambda = \frac{8 \pm \sqrt{64 - 68}}{2} = 4 \pm i.
+\]
+Take $\lambda = 4 - i$: $A - (4 - i)I = \sm{1 + i & -2\\ 1 & -1 + i}$. Row 2 gives $x_1 = (1 - i)x_2$, so $\vb{v} = (1 - i,\; 1)$. (Row 1 agrees: $(1 + i)(1 - i) - 2 = 2 - 2 = 0$.) So
+\[
+P = \am{rr}{1 & -1\\ 1 & 0}, \qquad C = \am{rr}{4 & -1\\ 1 & 4}.
+\]
+\emph{Check:}
+\[ AP = \begin{bmatrix}5 - 2 & -5\\ 1 + 3 & -1\end{bmatrix} = \begin{bmatrix}3 & -5\\ 4 & -1\end{bmatrix}, \qquad PC = \begin{bmatrix}4 - 1 & -1 - 4\\ 4 & -1\end{bmatrix} = \begin{bmatrix}3 & -5\\ 4 & -1\end{bmatrix}.~\checkmark \]
+
+$r = |4 + i| = \sqrt{17} \approx 4.12$, and $\varphi$ is the angle with $\tan\varphi = \dfrac{1}{4}$, so $\varphi \approx 14.04^\circ$.
+\end{keep}
+
+\ansitem{M.9}
+Yes. Both matrices are triangular with the two different eigenvalues $1$ and $3$, so both are diagonalizable and similar to $D = \sm{1 & 0\\ 0 & 3}$. By Problem~4.5(b), $A$ and $B$ are similar to each other.
+
+\ansitem{M.10}
+State 1 is $X$, state 2 is $Y$. Column 1 is where an $X$ buyer goes, column 2 where a $Y$ buyer goes:
+\[
+M = \am{cc}{0.9 & 0.3\\ 0.1 & 0.7}.
+\]
+$M - I = \sm{-0.1 & 0.3\\ 0.1 & -0.3}$ gives $x_1 = 3x_2$, so $(3, 1)$ and $\vb{q} = (3/4, 1/4)$. In the long run brand $X$ has $75\%$ of the market and brand $Y$ has $25\%$.
+
+\ansitem{M.11}
+$\tr A = 2.1$ and $\det A = 1.04 + 0.04 = 1.08$, so $\lambda^2 - 2.1\lambda + 1.08 = (\lambda - 1.2)(\lambda - 0.9) = 0$.
+
+For $\lambda = 1.2$: $A - 1.2I = \sm{-0.4 & 0.4\\ -0.1 & 0.1}$ gives $x_1 = x_2$, eigenvector $(1, 1)$.
+
+For $\lambda = 0.9$: $A - 0.9I = \sm{-0.1 & 0.4\\ -0.1 & 0.4}$ gives $x_1 = 4x_2$, eigenvector $(4, 1)$.
+
+$\vb{x}_0 = (5, 2) = (1, 1) + (4, 1)$, so
+\[
+\vb{x}_k = (1.2)^k\cv{1\\ 1} + (0.9)^k\cv{4\\ 1}.
+\]
+Since $0.9 < 1 < 1.2$, the origin is a \textbf{saddle}. The second term dies out, so in the long run $\vb{x}_k$ lies close to the line $y = x$, and both entries grow by about $20\%$ each step.
+
+\ansitem{M.12}
+From Example~\ref{ex:cp2}, $(1, 1)$ is an eigenvector for $7$ and $(6, -5)$ is an eigenvector for $-4$. Take $\cB = \{(1, 1),\, (6, -5)\}$. Then $T(\vb{b}_1) = 7\vb{b}_1$ and $T(\vb{b}_2) = -4\vb{b}_2$, so
+\[
+\crd{T}{\cB} = \am{rr}{7 & 0\\ 0 & -4}.
+\]
+
+\ansitem{M.13}
+Let $A\vb{x} = \lambda\vb{x}$ with $\vb{x} \neq \vb{0}$. Then $A^2\vb{x} = \lambda^2\vb{x}$ (Problem 1.5), and $A^2\vb{x} = A\vb{x} = \lambda\vb{x}$. So $(\lambda^2 - \lambda)\vb{x} = \vb{0}$, and since $\vb{x} \neq \vb{0}$, $\lambda^2 - \lambda = \lambda(\lambda - 1) = 0$: $\lambda = 0$ or $\lambda = 1$. A projection onto a line has this property (Problems 5.6 and 8.3): projecting twice is the same as projecting once.
+
+\ansitem{M.14}
+Put the eigenvectors in $P$ and the eigenvalues in $D$: $P = \sm{1 & 1\\ 1 & -1}$, $D = \sm{3 & 0\\ 0 & 1}$ and $P^{-1} = \dfrac{1}{2}\sm{1 & 1\\ 1 & -1}$:
+\[
+A = PDP^{-1} = \am{rr}{3 & 1\\ 3 & -1}\cdot\frac{1}{2}\am{rr}{1 & 1\\ 1 & -1} = \am{rr}{2 & 1\\ 1 & 2}.
+\]
+Now $\vb{x} = (2, 0) = (1, 1) + (1, -1)$, so
+\[
+A^{10}\vb{x} = 3^{10}\cv{1\\ 1} + 1^{10}\cv{1\\ -1} = \cv{59{,}049 + 1\\ 59{,}049 - 1} = \cv{59{,}050\\ 59{,}048}.
+\]
+
+\ansitem{M.15}
+(a) True. If $A = PDP^{-1}$, then $A^2 = PD^2P^{-1}$, and $D^2$ is diagonal.
+
+(b) False. $A = \sm{0 & 1\\ 0 & 0}$ and $B = \sm{0 & 0\\ 1 & 0}$ have only the eigenvalue $0$, but $A + B = \sm{0 & 1\\ 1 & 0}$ has eigenvalues $1$ and $-1$.
+
+(c) True. The characteristic polynomial is $\lambda^2 - t\lambda + d$ with $d = \det A < 0$. Its discriminant $t^2 - 4d$ is positive, so there are two different real roots. (Their product is $d < 0$, so one is positive and one is negative.)
+
+(d) True. If $A\vb{x} = \lambda\vb{x}$ and $B\vb{x} = \mu\vb{x}$, then $AB\vb{x} = A(\mu\vb{x}) = \mu\lambda\vb{x}$.
+
+(e) True. Write $M = \sm{1 - a & b\\ a & 1 - b}$ with $a$, $b$ between $0$ and $1$. The computation of Problem 11.5 works for all such $a$, $b$: the eigenvalues are $1$ and $1 - a - b$. If $a + b \neq 0$, they are different, so $M$ is diagonalizable. If $a + b = 0$, then $a = b = 0$ and $M = I$, which is diagonal.

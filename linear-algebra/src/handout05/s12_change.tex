@@ -1,0 +1,156 @@
+\section{Change of Basis}\label{sec:change}
+
+\subsection{The picture: one point, two addresses}
+
+Section~\ref{sec:coords} gave every point an address on a grid made from a basis. Now take two bases of $\R^2$ at once:
+\[
+\cB = \{\vb{b}_1, \vb{b}_2\} \text{ with } \vb{b}_1 = (1, 3),\; \vb{b}_2 = (0, 2), \qquad
+\cC = \{\vb{c}_1, \vb{c}_2\} \text{ with } \vb{c}_1 = (1, 1),\; \vb{c}_2 = (-1, 1).
+\]
+Each basis draws its own grid (Figure~\ref{fig:change}). The point $\vb{x} = (2, 4)$ is a crossing point of both grids, but its two addresses are different:
+\[
+\vb{x} = 2\vb{b}_1 - 1\vb{b}_2 = (2, 6) - (0, 2), \qquad \vb{x} = 3\vb{c}_1 + 1\vb{c}_2 = (3, 3) + (-1, 1).
+\]
+So $\crd{\vb{x}}{\cB} = (2, -1)$ and $\crd{\vb{x}}{\cC} = (3, 1)$. The question of this section: \emph{if we know the $\cB$-address of a point, how do we get its $\cC$-address directly?} The answer is one matrix.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{3em}}c@{}}
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]},baseline=(current bounding box.center)]
+\begin{scope}\clip (-2.5,-2.5) rectangle (4.5,5.5);
+\draw[black!8] (-2.5,-2.5) grid (4.5,5.5);
+\begin{scope}[cm={1,3,0,2,(0,0)}]\draw[lC!55] (-8,-8) grid (8,8);\end{scope}
+\end{scope}
+\draw[->,black!60] (-2.6,0) -- (4.7,0);
+\draw[->,black!60] (0,-2.6) -- (0,5.7);
+\draw[dashed,very thick,lB] (0,0) -- (0,-2);
+\draw[dashed,thick,black!60] (0,-2) -- (2,4);
+\draw[vec,lA!80!black] (0,0) -- (1,3) node[left,font=\footnotesize,text=black] {$\vb{b}_1$};
+\draw[vec,lB] (0,0) -- (0,2) node[left,font=\footnotesize,text=black] {$\vb{b}_2$};
+\node[dot,warnc,inner sep=2pt] at (2,4) {};
+\node[font=\footnotesize,anchor=south west,inner sep=1pt] at (2.05,4.05) {$\vb{x}$};
+\end{tikzpicture} &
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]},baseline=(current bounding box.center)]
+\begin{scope}\clip (-2.5,-2.5) rectangle (4.5,5.5);
+\draw[black!8] (-2.5,-2.5) grid (4.5,5.5);
+\begin{scope}[cm={1,1,-1,1,(0,0)}]\draw[keyc!40] (-8,-8) grid (8,8);\end{scope}
+\end{scope}
+\draw[->,black!60] (-2.6,0) -- (4.7,0);
+\draw[->,black!60] (0,-2.6) -- (0,5.7);
+\draw[dashed,thick,black!60] (0,0) -- (3,3) -- (2,4);
+\draw[vec,lA!80!black] (0,0) -- (1,1) node[below right,font=\footnotesize,text=black] {$\vb{c}_1$};
+\draw[vec,lB] (0,0) -- (-1,1) node[left,font=\footnotesize,text=black] {$\vb{c}_2$};
+\node[dot,warnc,inner sep=2pt] at (2,4) {};
+\node[font=\footnotesize,anchor=south west,inner sep=1pt] at (2.05,4.05) {$\vb{x}$};
+\end{tikzpicture}\\[4pt]
+{\small (a) $\cB$-grid: $\crd{\vb{x}}{\cB} = (2, -1)$} & {\small (b) $\cC$-grid: $\crd{\vb{x}}{\cC} = (3, 1)$}
+\end{tabular}
+\caption{The point $\vb{x} = (2, 4)$ on the $\cB$-grid and on the $\cC$-grid. The dashed paths show the steps: $-1$ step of $\vb{b}_2$ then $2$ steps of $\vb{b}_1$; or $3$ steps of $\vb{c}_1$ then $1$ step of $\vb{c}_2$.}
+\label{fig:change}
+\end{figure}
+
+\textbf{The idea.} The address $\crd{\vb{x}}{\cB} = (2, -1)$ says ``$2\vb{b}_1 - \vb{b}_2$''. If we know the $\cC$-address of each $\vb{b}_i$, we can add them up in $\cC$-language. Here $\vb{b}_1 = 2\vb{c}_1 + \vb{c}_2$ and $\vb{b}_2 = \vb{c}_1 + \vb{c}_2$ (check: $(2, 2) + (-1, 1) = (1, 3)$ and $(1, 1) + (-1, 1) = (0, 2)$). So
+\[
+\vb{x} = 2\vb{b}_1 - \vb{b}_2 = 2(2\vb{c}_1 + \vb{c}_2) - (\vb{c}_1 + \vb{c}_2) = 3\vb{c}_1 + \vb{c}_2,
+\]
+which is the address $(3, 1)$ that Figure~\ref{fig:change}b shows. This bookkeeping is exactly a matrix times a vector:
+\[
+\crd{\vb{x}}{\cC} = \am{rr}{2 & 1\\ 1 & 1}\cv{2\\ -1} = \cv{3\\ 1}.
+\]
+The columns of this matrix are $\crd{\vb{b}_1}{\cC} = (2, 1)$ and $\crd{\vb{b}_2}{\cC} = (1, 1)$.
+
+\subsection{The change-of-coordinates matrix}
+
+\begin{thmbox}{Change of basis}
+Let $\cB = \{\vb{b}_1, \dots, \vb{b}_n\}$ and $\cC = \{\vb{c}_1, \dots, \vb{c}_n\}$ be bases of a vector space $V$. There is exactly one $n \times n$ matrix $\PCB$ such that
+\[
+\crd{\vb{x}}{\cC} = \PCB\,\crd{\vb{x}}{\cB} \quad \text{for every } \vb{x} \text{ in } V.
+\]
+Its columns are the $\cC$-coordinate vectors of the vectors in $\cB$:
+\[
+\PCB = \left[\, \crd{\vb{b}_1}{\cC} \;\; \crd{\vb{b}_2}{\cC} \;\; \cdots \;\; \crd{\vb{b}_n}{\cC} \,\right].
+\]
+$\PCB$ is invertible, and its inverse goes the other way: $\left(\PCB\right)^{-1} = \PBC$.
+\end{thmbox}
+
+\emph{Why.} If $\crd{\vb{x}}{\cB} = (x_1, \dots, x_n)$, then $\vb{x} = x_1\vb{b}_1 + \dots + x_n\vb{b}_n$. Taking $\cC$-coordinates is a linear map (Section~\ref{sec:coords}), so
+\[
+\crd{\vb{x}}{\cC} = x_1\crd{\vb{b}_1}{\cC} + \dots + x_n\crd{\vb{b}_n}{\cC},
+\]
+which is the matrix $\left[\, \crd{\vb{b}_1}{\cC} \; \cdots \; \crd{\vb{b}_n}{\cC} \,\right]$ times the vector $(x_1, \dots, x_n)$ (Handout 2, Section 5.1). The columns of $\PCB$ are independent: if $\PCB\vb{y} = \vb{0}$, then the vector with $\cB$-coordinates $\vb{y}$ has $\cC$-coordinates $\vb{0}$, so it is $\vb{0}$, and $\vb{y} = \vb{0}$. A square matrix with independent columns is invertible (Handout 4, Section 6). Going from $\cB$ to $\cC$ and then back must give the same address, so the inverse is $\PBC$.
+
+Read the subscript from right to left: $\PCB$ takes a $\cB$-address in on the right and gives a $\cC$-address out on the left. The subscripts ``chain'':
+\[
+\crd{\vb{x}}{\cC} = P_{\cC \leftarrow \cB}\,\crd{\vb{x}}{\cB}.
+\]
+
+\begin{example}[Using the columns]
+$\cB = \{\vb{b}_1, \vb{b}_2\}$ and $\cC = \{\vb{c}_1, \vb{c}_2\}$ are bases of a vector space $V$, with $\vb{b}_1 = \vb{c}_1 + 2\vb{c}_2$ and $\vb{b}_2 = 3\vb{c}_1 - \vb{c}_2$. Find $\PCB$, and find $\crd{\vb{x}}{\cC}$ for $\vb{x} = 2\vb{b}_1 + \vb{b}_2$.
+
+\textbf{Solution.} The columns are $\crd{\vb{b}_1}{\cC} = (1, 2)$ and $\crd{\vb{b}_2}{\cC} = (3, -1)$, so
+\[
+\PCB = \am{rr}{1 & 3\\ 2 & -1}, \qquad
+\crd{\vb{x}}{\cC} = \am{rr}{1 & 3\\ 2 & -1}\cv{2\\ 1} = \cv{2 + 3\\ 4 - 1} = \cv{5\\ 3}.
+\]
+\emph{Check:} $2\vb{b}_1 + \vb{b}_2 = 2(\vb{c}_1 + 2\vb{c}_2) + (3\vb{c}_1 - \vb{c}_2) = 5\vb{c}_1 + 3\vb{c}_2$.~\checkmark
+\end{example}
+
+\subsection{Finding $\PCB$ in $\R^n$}
+
+In $\R^n$ the vectors are given as lists of numbers, and we must first \emph{find} $\crd{\vb{b}_i}{\cC}$. Finding $\crd{\vb{b}_1}{\cC}$ means solving $\left[\, \vb{c}_1 \; \cdots \; \vb{c}_n \,\right]\vb{y} = \vb{b}_1$, and the same coefficient matrix appears for every $\vb{b}_i$. So we solve all $n$ systems at once, as we did for $A^{-1}$ in Handout 4:
+
+\begin{keybox}[Recipe: change of basis in $\R^n$]
+Row reduce the big matrix $\left[\, \vb{c}_1 \; \cdots \; \vb{c}_n \mid \vb{b}_1 \; \cdots \; \vb{b}_n \,\right]$:
+\[
+\left[\, P_\cC \mid P_\cB \,\right] \;\sim\; \left[\, I \mid \PCB \,\right].
+\]
+The left half becomes $I$ (because $\cC$ is a basis), and the right half is $\PCB$. In symbols,
+\[
+\PCB = P_\cC^{-1}P_\cB.
+\]
+\end{keybox}
+
+The formula $\PCB = P_\cC^{-1}P_\cB$ also has a clear meaning. $P_\cB$ turns a $\cB$-address into standard coordinates (Section~\ref{sec:coords}), and $P_\cC^{-1}$ turns standard coordinates into a $\cC$-address. Doing one after the other turns a $\cB$-address into a $\cC$-address.
+
+\begin{example}[The bases of Figure~\ref{fig:change}]
+Find $\PCB$ and $\PBC$ for $\vb{b}_1 = (1, 3)$, $\vb{b}_2 = (0, 2)$, $\vb{c}_1 = (1, 1)$, $\vb{c}_2 = (-1, 1)$. Check with the point $\vb{x}$ of Figure~\ref{fig:change}.
+
+\textbf{Solution.} Row reduce $\left[\, \vb{c}_1 \;\, \vb{c}_2 \mid \vb{b}_1 \;\, \vb{b}_2 \,\right]$:
+\gen{ex12_2}
+So $\PCB = \am{rr}{2 & 1\\ 1 & 1}$, the matrix we found from the picture. Its determinant is $2 - 1 = 1$, so
+\[
+\PBC = \left(\PCB\right)^{-1} = \am{rr}{1 & -1\\ -1 & 2}.
+\]
+\emph{Check:} $\PCB(2, -1) = (4 - 1,\; 2 - 1) = (3, 1)$, and $\PBC(3, 1) = (3 - 1,\; -3 + 2) = (2, -1)$, the two addresses in Figure~\ref{fig:change}.~\checkmark
+\end{example}
+
+\begin{example}[Change of basis in $\R^3$]
+Let $\cB = \{(2, 1, 1),\; (0, 1, 2),\; (1, 0, 1)\}$ and $\cC = \{(1, 0, 0),\; (1, 1, 0),\; (1, 1, 1)\}$. Find $\PCB$, and use it to find $\crd{\vb{x}}{\cC}$ when $\crd{\vb{x}}{\cB} = (1, 1, -1)$.
+
+\textbf{Solution.} Row reduce $\left[\, P_\cC \mid P_\cB \,\right]$. The left half is already upper triangular, so three row operations in two steps finish the job:
+\gen{ex12_3}
+So
+\[
+\PCB = \am{rrr}{1 & -1 & 1\\ 0 & -1 & -1\\ 1 & 2 & 1}, \qquad
+\crd{\vb{x}}{\cC} = \PCB\cv{1\\ 1\\ -1} = \cv{1 - 1 - 1\\ 0 - 1 + 1\\ 1 + 2 - 1} = \cv{-1\\ 0\\ 2}.
+\]
+\emph{Check} in standard coordinates: from $\cB$, $\vb{x} = (2, 1, 1) + (0, 1, 2) - (1, 0, 1) = (1, 2, 2)$; from $\cC$, $\vb{x} = -(1, 0, 0) + 2(1, 1, 1) = (1, 2, 2)$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The columns of $\PCB$ are the \emph{old} basis vectors $\vb{b}_i$ written in the \emph{new} basis $\cC$, not the $\vb{c}_i$ written in $\cB$.
+\item In the big matrix, the basis you want to land in ($\cC$) goes on the \emph{left}. Putting $\cB$ on the left gives $\PBC$ instead.
+\item $\PCB$ changes addresses; it does not move points. $\vb{x}$ stays where it is in Figure~\ref{fig:change}; only its name changes.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{12}
+\begin{practice}{12}
+\item \lev1 $\cB = \{\vb{b}_1, \vb{b}_2\}$ and $\cC = \{\vb{c}_1, \vb{c}_2\}$ are bases of $V$ with $\vb{b}_1 = 2\vb{c}_1 - \vb{c}_2$ and $\vb{b}_2 = \vb{c}_1 + 3\vb{c}_2$. Find $\PCB$, and find $\crd{\vb{x}}{\cC}$ for $\vb{x} = \vb{b}_1 - \vb{b}_2$.
+\item \lev2 In $\R^2$ let $\cB = \{(3, 1),\, (5, 2)\}$ and $\cC = \{(1, 2),\, (1, 1)\}$. Find $\PCB$ and $\PBC$. Then find $\crd{\vb{x}}{\cC}$ for the point $\vb{x}$ with $\crd{\vb{x}}{\cB} = (1, 1)$, and check your answer in standard coordinates.
+\item \lev2 $\PCB = \am{rr}{3 & 1\\ 5 & 2}$ and $\crd{\vb{x}}{\cC} = (4, 7)$. Find $\crd{\vb{x}}{\cB}$.
+\item \lev2 In $\Pn{2}$ let $\cE = \{1, t, t^2\}$ and $\cC = \{1,\; 1 + t,\; 1 + t + t^2\}$ (Example~6.4). Find $P_{\cC \leftarrow \cE}$ by writing $1$, $t$ and $t^2$ in the basis $\cC$. Use it to find $\crd{\vb{p}}{\cC}$ for $\vb{p} = 3 + t - t^2$, and compare with Problem~8.4.
+\item \lev3 $\cB$, $\cC$ and $\mathcal{D}$ are three bases of $V$. Explain why $P_{\mathcal{D} \leftarrow \cB} = P_{\mathcal{D} \leftarrow \cC}\,\PCB$. Use this to explain again why $\PBC\,\PCB = I$.
+\end{practice}
+\end{checkpoint}

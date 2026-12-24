@@ -1,0 +1,102 @@
+\section{The Standard Matrix of a Linear Transformation}\label{sec:std}
+
+Problem 3.5 showed something surprising: once we know where a linear transformation sends $\vb{e}_1$ and $\vb{e}_2$, we know where it sends \emph{every} vector. In this section we turn that into a recipe for the matrix of $T$.
+
+\subsection{The picture: follow the unit square}
+
+Every vector in the plane is a combination of $\vb{e}_1$ and $\vb{e}_2$:
+\[
+\vb{x} = \cv{x_1\\x_2} = x_1\vb{e}_1 + x_2\vb{e}_2.
+\]
+So if $T$ is linear, $T(\vb{x}) = x_1T(\vb{e}_1) + x_2T(\vb{e}_2)$. The unit square, with sides $\vb{e}_1$ and $\vb{e}_2$, goes to the parallelogram with sides $T(\vb{e}_1)$ and $T(\vb{e}_2)$, and the whole grid follows (Figure~\ref{fig:std}).
+
+\begin{figure}[ht]
+\centering
+\Tstd \Tarrow{$T$} \Tpic{2}{-1}{1}{1}{$T(\vb{e}_1)$}{below right}{$T(\vb{e}_2)$}{left}
+\caption[The unit square goes to a parallelogram]{If $T(\vb{e}_1) = (2, 1)$ and $T(\vb{e}_2) = (-1, 1)$, the unit square goes to the parallelogram with these two sides, and the grid of squares goes to a grid of copies of that parallelogram. The matrix of $T$ is $\sm{2 & -1\\ 1 & 1}$.}
+\label{fig:std}
+\end{figure}
+
+\subsection{The theorem}
+
+\begin{thmbox}{The standard matrix}
+Let $T: \R^n \to \R^m$ be linear. Then there is exactly one $m \times n$ matrix $A$ with $T(\vb{x}) = A\vb{x}$ for every $\vb{x}$ in $\R^n$, namely
+\[
+A = \left[\begin{array}{cccc} T(\vb{e}_1) & T(\vb{e}_2) & \cdots & T(\vb{e}_n)\end{array}\right].
+\]
+$A$ is called the \textbf{standard matrix} of $T$. In words: \textbf{column $j$ of $A$ is where $\vb{e}_j$ lands.}
+\end{thmbox}
+
+\textbf{Why it works.} Write $\vb{x} = x_1\vb{e}_1 + \cdots + x_n\vb{e}_n$. Since $T$ is linear,
+\[
+T(\vb{x}) = x_1T(\vb{e}_1) + \cdots + x_nT(\vb{e}_n) = \left[\begin{array}{ccc} T(\vb{e}_1) & \cdots & T(\vb{e}_n)\end{array}\right]\cv{x_1\\ \vdots\\ x_n} = A\vb{x},
+\]
+using the column view of $A\vb{x}$ from Handout 2. So ``linear transformation'' and ``matrix transformation'' are two names for the same thing: one describes what $T$ \emph{does}, the other gives a table of numbers that \emph{computes} it.
+
+\begin{example}[From the images of $\vb{e}_1$ and $\vb{e}_2$]
+A linear transformation $T: \R^2 \to \R^3$ satisfies
+\[
+T(\vb{e}_1) = \cv{1\\4\\-2}, \qquad T(\vb{e}_2) = \cv{3\\0\\1}.
+\]
+Find the standard matrix of $T$ and compute $T(2, -1)$.
+
+\textbf{Solution.} The images are the columns:
+\[
+A = \am{rr}{1 & 3\\ 4 & 0\\ -2 & 1}, \qquad
+T\cv{2\\-1} = A\cv{2\\-1} = \cv{2 - 3\\ 8 + 0\\ -4 - 1} = \cv{-1\\8\\-5}.
+\]
+\end{example}
+
+\begin{example}[From a formula]
+Find the standard matrix of $T(x_1, x_2, x_3) = (x_1 - 2x_2 + 4x_3,\; 3x_2 - x_3)$.
+
+\textbf{Solution.} Put in $\vb{e}_1$, $\vb{e}_2$, $\vb{e}_3$:
+\[
+T(\vb{e}_1) = T(1, 0, 0) = \cv{1\\0}, \qquad T(\vb{e}_2) = T(0, 1, 0) = \cv{-2\\3}, \qquad T(\vb{e}_3) = T(0, 0, 1) = \cv{4\\-1}.
+\]
+\[
+A = \am{rrr}{1 & -2 & 4\\ 0 & 3 & -1}.
+\]
+\emph{Shortcut:} row $i$ of $A$ holds the coefficients of $x_1, x_2, x_3$ in entry $i$ of the formula. A missing variable has coefficient $0$.
+\end{example}
+
+\begin{example}[When we know $T$ on other vectors]
+A linear transformation $T: \R^2 \to \R^2$ satisfies $T(1, 1) = (3, 1)$ and $T(1, -1) = (1, 5)$. Find its standard matrix.
+
+\textbf{Solution.} We need $T(\vb{e}_1)$ and $T(\vb{e}_2)$. Write $\vb{e}_1$ and $\vb{e}_2$ as combinations of $(1, 1)$ and $(1, -1)$:
+\[
+\vb{e}_1 = \frac{1}{2}\cv{1\\1} + \frac{1}{2}\cv{1\\-1}, \qquad
+\vb{e}_2 = \frac{1}{2}\cv{1\\1} - \frac{1}{2}\cv{1\\-1}.
+\]
+By linearity,
+\[
+T(\vb{e}_1) = \frac{1}{2}\cv{3\\1} + \frac{1}{2}\cv{1\\5} = \cv{2\\3}, \qquad
+T(\vb{e}_2) = \frac{1}{2}\cv{3\\1} - \frac{1}{2}\cv{1\\5} = \cv{1\\-2}.
+\]
+So the standard matrix is
+\[
+A = \am{rr}{2 & 1\\ 3 & -2}.
+\]
+\emph{Check:} $A(1, 1) = (3, 1)$ and $A(1, -1) = (1, 5)$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The images $T(\vb{e}_j)$ go in as \textbf{columns}, not rows.
+\item The size is (number of output entries) $\times$ (number of input entries): $T: \R^n \to \R^m$ gives an $m \times n$ matrix.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{4}
+\begin{practice}{4}
+\item \lev1 A linear transformation $T: \R^2 \to \R^2$ has $T(\vb{e}_1) = (3, 1)$ and $T(\vb{e}_2) = (-2, 4)$. Find its standard matrix and $T(1, 2)$.
+\item \lev1 Find the standard matrix of $T(x_1, x_2) = (x_1 + 4x_2,\; -x_2,\; 2x_1 - x_2)$.
+\item \lev2 A linear transformation $T: \R^3 \to \R^2$ has $T(\vb{e}_1) = (1, 0)$, $T(\vb{e}_2) = (2, -1)$ and $T(\vb{e}_3) = (0, 3)$.
+  \begin{probs}
+  \item Find the standard matrix $A$ and compute $T(1, 1, 1)$.
+  \item Find all $\vb{x}$ with $T(\vb{x}) = \vb{0}$.
+  \end{probs}
+\item \lev2 A linear transformation $T: \R^2 \to \R^2$ satisfies $T(2\vb{e}_1) = (4, -2)$ and $T(\vb{e}_1 + \vb{e}_2) = (5, 1)$. Find its standard matrix.
+\item \lev3 A linear transformation $T: \R^2 \to \R^2$ satisfies $T(1, 2) = (5, 0)$ and $T(1, 3) = (7, 1)$. Find its standard matrix. (Hint: call the unknown columns $\vb{a}_1 = T(\vb{e}_1)$ and $\vb{a}_2 = T(\vb{e}_2)$, and write two vector equations.)
+\end{practice}
+\end{checkpoint}

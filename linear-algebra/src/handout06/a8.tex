@@ -1,0 +1,52 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 8}
+
+\ansitem{8.1}
+Both vectors of $\cB$ are eigenvectors of $A$ (Problem 5.1): $T(\vb{b}_1) = 5\vb{b}_1$ and $T(\vb{b}_2) = -2\vb{b}_2$. So the $\cB$-coordinates of $T(\vb{b}_1)$ and $T(\vb{b}_2)$ are $(5, 0)$ and $(0, -2)$, and
+\[
+\crd{T}{\cB} = \am{rr}{5 & 0\\ 0 & -2}.
+\]
+
+\ansitem{8.2}
+Column 1: $T(\vb{b}_1) = A(1, 1) = (2, 2) = 2\vb{b}_1 + 0\vb{b}_2$, so the coordinates are $(2, 0)$.
+
+Column 2: $T(\vb{b}_2) = A(1, 0) = (4, 1)$. Solve $(4, 1) = c_1(1, 1) + c_2(1, 0)$: the second entry gives $c_1 = 1$, then $c_2 = 3$. So the coordinates are $(1, 3)$, and
+\[
+\crd{T}{\cB} = \am{rr}{2 & 1\\ 0 & 3}.
+\]
+\emph{Check:} $P = \sm{1 & 1\\ 1 & 0}$, $\det P = -1$, $P^{-1} = \sm{0 & 1\\ 1 & -1}$, and
+\[
+P^{-1}AP = \am{rr}{0 & 1\\ 1 & -1}\am{rr}{2 & 4\\ 2 & 1} = \am{rr}{2 & 1\\ 0 & 3}.~\checkmark
+\]
+
+\ansitem{8.3}
+$\vb{b}_1 = (1, -1)$ lies on the line $y = -x$, so it does not move: $T(\vb{b}_1) = \vb{b}_1$. $\vb{b}_2 = (1, 1)$ is perpendicular to the line, so it is sent to $\vb{0}$. So
+\[
+\crd{T}{\cB} = \am{rr}{1 & 0\\ 0 & 0}.
+\]
+With $P = \sm{1 & 1\\ -1 & 1}$ and $P^{-1} = \dfrac{1}{2}\sm{1 & -1\\ 1 & 1}$, the standard matrix is
+\[
+A = P\crd{T}{\cB}P^{-1} = \am{rr}{1 & 0\\ -1 & 0}\cdot\frac{1}{2}\am{rr}{1 & -1\\ 1 & 1} = \frac{1}{2}\am{rr}{1 & -1\\ -1 & 1}.
+\]
+\emph{Check:} $A(1, -1) = \frac{1}{2}(2, -2) = (1, -1)$ and $A(1, 1) = (0, 0)$.~\checkmark
+
+\ansitem{8.4}
+$T(1) = 1$, $T(t) = t + 1 = 1 + t$, and $T(t^2) = (t + 1)^2 = 1 + 2t + t^2$. The coordinate vectors are the columns:
+\[
+\crd{T}{\cB} = \am{rrr}{1 & 1 & 1\\ 0 & 1 & 2\\ 0 & 0 & 1}.
+\]
+This matrix is triangular, so the only eigenvalue is $1$ (algebraic multiplicity $3$). $\crd{T}{\cB} - I = \sm{0 & 1 & 1\\ 0 & 0 & 2\\ 0 & 0 & 0}$ has rank $2$, so the eigenspace has dimension $1$: the coordinate vectors $(c, 0, 0)$. These are the \textbf{constant} polynomials $\vb{p}(t) = c$. Indeed, shifting the graph of $\vb{p}$ one unit to the left leaves it unchanged only when the graph is flat. There is only a one-dimensional eigenspace, so there is \textbf{no} basis of $\Pn{2}$ made of eigenvectors of $T$.
+
+\begin{keep}
+\ansitem{8.5}
+If $T(X) = \lambda X$ with $X \neq 0$, then $X = (X^T)^T = T(T(X)) = \lambda^2X$, so $\lambda^2 = 1$ and $\lambda = \pm 1$.
+
+$\lambda = 1$: $X^T = X$ means $X = \sm{a & b\\ b & d}$, the symmetric matrices. A basis is
+\[
+\am{rr}{1 & 0\\ 0 & 0}, \quad \am{rr}{0 & 0\\ 0 & 1}, \quad \am{rr}{0 & 1\\ 1 & 0} \qquad (\text{dimension } 3).
+\]
+$\lambda = -1$: $X^T = -X$ forces zeros on the diagonal and $X = \sm{0 & b\\ -b & 0}$. A basis is $\sm{0 & 1\\ -1 & 0}$ (dimension $1$).
+
+Together these four matrices form a basis $\cB$ of $\M{2}{2}$ (dimensions $3 + 1 = 4$), and
+\[ \crd{T}{\cB} = \begin{bmatrix}1 & 0 & 0 & 0\\ 0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0\\ 0 & 0 & 0 & -1\end{bmatrix}. \]
+\end{keep}

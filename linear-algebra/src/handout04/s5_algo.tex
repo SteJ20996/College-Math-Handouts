@@ -1,0 +1,78 @@
+\section{Finding $A^{-1}$ by Row Reduction}\label{sec:algo}
+
+The formula of Section~\ref{sec:inv2} works only for $2 \times 2$ matrices. For larger matrices we use row reduction.
+
+\subsection{The idea}
+
+We want a matrix $X$ with $AX = I$. Column by column, this says
+\[
+A\vb{x}_1 = \vb{e}_1, \quad A\vb{x}_2 = \vb{e}_2, \quad \ldots, \quad A\vb{x}_n = \vb{e}_n,
+\]
+where $\vb{x}_j$ is column $j$ of $X$. In the picture: column $j$ of $A^{-1}$ is \textbf{the point that $A$ sends to $\vb{e}_j$}.
+
+These are $n$ systems with the \emph{same} coefficient matrix $A$. The row operations that solve one of them solve all of them, so we solve them all at once: write the $n$ right sides next to $A$ and row reduce the wide matrix $\left[\, A \mid I \,\right]$.
+
+The algebra of Section~\ref{sec:elem} says the same thing in one line. If $E_k \cdots E_1A = I$, then the same operations turn $I$ into $E_k \cdots E_1 I = A^{-1}$:
+\[
+E_k \cdots E_1 \left[\, A \mid I \,\right] = \left[\, I \mid A^{-1} \,\right].
+\]
+
+\begin{keybox}[Algorithm for finding $A^{-1}$]
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item Write the $n \times 2n$ matrix $\left[\, A \mid I \,\right]$.
+\item Row reduce it to reduced echelon form.
+\item If the left half becomes $I$, the right half is $A^{-1}$: you have $\left[\, I \mid A^{-1} \,\right]$.
+\item If the left half gets a row of zeros (fewer than $n$ pivots), then $A$ is \textbf{not invertible}. Stop.
+\end{enumerate}
+Always check your answer by computing $AA^{-1}$.
+\end{keybox}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Do each row operation on the \textbf{whole} row of $\left[\, A \mid I \,\right]$, both halves.
+\item Only \textbf{row} operations are allowed. Never mix in column operations.
+\item The answer is the \textbf{right} half, read only once the left half is exactly $I$.
+\end{itemize}
+\end{warnbox}
+
+\begin{example}[A $3 \times 3$ inverse]
+Find the inverse of $A = \am{rrr}{1 & 2 & 0\\ 2 & 5 & -1\\ 4 & 10 & -1}$.
+
+\textbf{Solution.} Row reduce $\left[\, A \mid I \,\right]$:
+\gen{ex5_1}
+The left half is $I$, so
+\[
+A^{-1} = \am{rrr}{5 & 2 & -2\\ -2 & -1 & 1\\ 0 & -2 & 1}.
+\]
+\emph{Check} (first column of $AA^{-1}$): $A\cv{5\\-2\\0} = \cv{5 - 4 + 0\\ 10 - 10 + 0\\ 20 - 20 + 0} = \cv{1\\0\\0}$. The other two columns check the same way.
+\end{example}
+
+\begin{example}[When the algorithm stops]
+Try to find the inverse of $A = \am{rrr}{1 & 2 & 3\\ 2 & 5 & 7\\ 1 & 3 & 4}$.
+
+\textbf{Solution.} Row reduce $\left[\, A \mid I \,\right]$:
+\gen{ex5_2}
+The left half has a row of zeros, so it can never become $I$: $A$ has only two pivots and is \textbf{not invertible}. Notice that row 3 of $A$ is row 2 minus row 1. The three columns lie in one plane, so $A$ squashes $\R^3$ flat onto that plane.
+\end{example}
+
+\begin{example}[Using the inverse]
+Use Example~5.1 to solve $A\vb{x} = \vb{b}$ for $\vb{b} = (3, 7, 15)$.
+
+\textbf{Solution.}
+\[
+\vb{x} = A^{-1}\vb{b} = \am{rrr}{5 & 2 & -2\\ -2 & -1 & 1\\ 0 & -2 & 1}\cv{3\\7\\15} = \cv{15 + 14 - 30\\ -6 - 7 + 15\\ 0 - 14 + 15} = \cv{-1\\2\\1}.
+\]
+\emph{Check:} $A\cv{-1\\2\\1} = \cv{-1 + 4 + 0\\ -2 + 10 - 1\\ -4 + 20 - 1} = \cv{3\\7\\15}$.~\checkmark
+\end{example}
+
+
+
+\begin{checkpoint}{5}
+\begin{practice}{5}
+\item \lev1 Find the inverse of $\am{rr}{1 & 3\\ 2 & 5}$ by row reducing $\left[\, A \mid I \,\right]$. Compare with the formula of Section~\ref{sec:inv2}.
+\item \lev2 Find the inverse of $\am{rrr}{1 & 0 & 2\\ 0 & 1 & 0\\ 1 & 0 & 3}$.
+\item \lev2 Find the inverse of $\am{rrr}{2 & 1 & 0\\ 1 & 1 & 1\\ 0 & 1 & 3}$.
+\item \lev2 Show that $\am{rrr}{1 & 2 & -1\\ 2 & 5 & 0\\ 3 & 7 & -1}$ is not invertible. Which row is a combination of the others?
+\item \lev3 Find the inverse of $\am{rrr}{1 & 1 & 1\\ 0 & 1 & 1\\ 0 & 0 & 1}$. Then guess the inverse of the $4 \times 4$ matrix of the same pattern (ones on and above the diagonal, zeros below), and check your guess by multiplying.
+\end{practice}
+\end{checkpoint}

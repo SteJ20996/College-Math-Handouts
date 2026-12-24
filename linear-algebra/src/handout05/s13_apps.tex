@@ -1,0 +1,89 @@
+\section{Applications: Counting the Free Choices}\label{sec:apps}
+
+In many problems the answer is not one vector but a whole subspace. The dimension of that subspace tells us how many free choices there really are, and a basis gives a short list from which every answer can be built.
+
+\subsection{Balancing chemical equations}
+
+In Handout 1 (Section 10) we balanced chemical equations by solving a homogeneous system. The set of all solutions is a null space. Its dimension says how many \emph{independent} balanced equations there are.
+
+\begin{example}[Burning propane]
+Balance $x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \longrightarrow x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}$, and find the dimension of the solution space.
+
+\textbf{Solution.} Write one equation per element, with the right-hand side moved to the left:
+\[
+\text{C: } 3x_1 - x_3 = 0, \qquad \text{H: } 8x_1 - 2x_4 = 0, \qquad \text{O: } 2x_2 - 2x_3 - x_4 = 0.
+\]
+Here the equations are simple enough to solve directly, with $x_1$ as the free choice. The C equation gives $x_3 = 3x_1$, the H equation gives $x_4 = 4x_1$, and then the O equation gives $2x_2 = 2x_3 + x_4 = 6x_1 + 4x_1$, so $x_2 = 5x_1$. So
+\[
+\vb{x} = x_1(1, 5, 3, 4).
+\]
+One free choice fixes everything, so the null space of the $3 \times 4$ coefficient matrix $A$ has $\dim \Nul A = 1$, and by the Rank Theorem $\rank A = 4 - 1 = 3$. Every balanced equation is a multiple of a single one. Taking $x_1 = 1$:
+\[
+\mathrm{C_3H_8} + 5\,\mathrm{O_2} \longrightarrow 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}, \qquad \Nul A = \Span\{(1, 5, 3, 4)\}.
+\]
+\emph{Check:} C: $3 = 3$; H: $8 = 8$; O: $10 = 6 + 4$.~\checkmark
+\end{example}
+
+If $\dim \Nul A = 2$, the reaction can be balanced in two independent ways, and every balanced equation is a combination of two basic ones (Problem~13.2).
+
+\subsection{Loops in a network}
+
+Figure~\ref{fig:net} shows three towns $A$, $B$, $C$ joined by four one-way roads. A \textbf{circulation} is a traffic flow in which, at every town, the cars that arrive equal the cars that leave (nobody parks; nobody starts a trip). A negative flow means cars drive against the arrow.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15,>={Stealth[length=2.6mm]},node distance=1cm]
+\node[circle,draw,thick,minimum size=7mm,font=\small] (A) at (0,0) {$A$};
+\node[circle,draw,thick,minimum size=7mm,font=\small] (B) at (4,0) {$B$};
+\node[circle,draw,thick,minimum size=7mm,font=\small] (C) at (2,2.6) {$C$};
+\draw[->,thick,lA] (A) -- node[below,font=\small,text=black] {$x_1$} (B);
+\draw[->,thick,lA] (B) -- node[right,font=\small,text=black] {$x_2$} (C);
+\draw[->,thick,lA] (C) to[bend right=25] node[left,font=\small,text=black] {$x_3$} (A);
+\draw[->,thick,lB] (A) to[bend right=25] node[right,font=\small,text=black,pos=0.45] {$x_4$} (C);
+\end{tikzpicture}
+\caption{A network with $3$ towns and $4$ one-way roads. Road $x_3$ runs from $C$ to $A$; road $x_4$ runs from $A$ to $C$.}
+\label{fig:net}
+\end{figure}
+
+\begin{example}[The circulations form a subspace]
+Find all circulations in the network of Figure~\ref{fig:net}. What is the dimension of the set of circulations, and what does a basis look like in the picture?
+
+\textbf{Solution.} ``In $=$ out'' at each town:
+\[
+B\!: \; x_1 = x_2, \qquad A\!: \; x_3 = x_1 + x_4, \qquad C\!: \; x_2 + x_4 = x_3.
+\]
+Move everything to the left. The coefficient matrix and its reduced echelon form are
+\gen{ex13_2}
+The free variables are $x_3$ and $x_4$, with $x_1 = x_3 - x_4$ and $x_2 = x_3 - x_4$:
+\[
+\vb{x} = x_3\cv{1\\ 1\\ 1\\ 0} + x_4\cv{-1\\ -1\\ 0\\ 1}.
+\]
+So the circulations form $\Nul A$, a subspace of $\R^4$ of dimension $2$ (and $\rank A = 2$: the equation for $C$ is minus the sum of the other two, so it says nothing new). The two basis vectors are \emph{loops}. The first, $(1, 1, 1, 0)$, sends one car around $A \to B \to C \to A$. The second, $(-1, -1, 0, 1)$, sends one car around $A \to C \to B \to A$ (it drives on roads $x_1$ and $x_2$ against the arrows). Every circulation is a mix of these two loops. Another basis is $\{(1, 1, 1, 0),\; (0, 0, 1, 1)\}$; the second vector here is the short loop $A \to C \to A$, and it equals the sum of the two loops above.
+\end{example}
+
+\subsection{Polynomials around a point}
+
+In calculus a polynomial is often written in powers of $(t - a)$ instead of powers of $t$. In our language this is simply a change of basis in $\Pn{n}$.
+
+\begin{example}[Powers of $(t - 1)$]
+The polynomials $1$, $t - 1$, $(t - 1)^2$ form a basis $\cB$ of $\Pn{2}$ (each has a different degree, so none is a combination of the others). Find $\crd{\vb{p}}{\cB}$ for $\vb{p} = 2 + 3t + t^2$.
+
+\textbf{Solution.} We need $a$, $b$, $c$ with
+\[
+2 + 3t + t^2 = a + b(t - 1) + c(t - 1)^2 = (a - b + c) + (b - 2c)t + ct^2.
+\]
+Match the coefficients from the top: $c = 1$; then $b - 2 = 3$, so $b = 5$; then $a - 5 + 1 = 2$, so $a = 6$. Thus $\crd{\vb{p}}{\cB} = (6, 5, 1)$ and
+\[
+2 + 3t + t^2 = 6 + 5(t - 1) + (t - 1)^2.
+\]
+\emph{Check} at $t = 2$: left $2 + 6 + 4 = 12$, right $6 + 5 + 1 = 12$.~\checkmark\ The first coordinate is $\vb{p}(1) = 6$, and the second is the slope $\vb{p}'(1) = 3 + 2 = 5$.
+\end{example}
+
+\begin{checkpoint}{13}
+\begin{practice}{13}
+\item \lev2 Balance $x_1\,\mathrm{CH_4} + x_2\,\mathrm{O_2} \longrightarrow x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}$ by finding a basis of the null space of the element matrix. What is its dimension?
+\item \lev2 Carbon can burn to carbon monoxide or to carbon dioxide: $x_1\,\mathrm{C} + x_2\,\mathrm{O_2} \longrightarrow x_3\,\mathrm{CO} + x_4\,\mathrm{CO_2}$. Find the dimension of the null space of the element matrix and a basis with whole-number entries. What two basic reactions does the basis describe?
+\item \lev2 A network has towns $A$, $B$, $C$, $D$ and five one-way roads: $x_1$ from $A$ to $B$, $x_2$ from $B$ to $C$, $x_3$ from $C$ to $D$, $x_4$ from $D$ to $A$, and $x_5$ from $A$ to $C$. Find the rank of the ``in $=$ out'' system, the dimension of the set of circulations, and a basis made of loops. Describe each loop in words.
+\item \lev2 Find the coordinates of $\vb{p} = 1 - t + 2t^2$ relative to the basis $\{1,\; t - 2,\; (t - 2)^2\}$ of $\Pn{2}$. Check that the first coordinate is $\vb{p}(2)$.
+\end{practice}
+\end{checkpoint}

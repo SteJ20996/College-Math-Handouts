@@ -1,0 +1,40 @@
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.6in}
+{\color{notegray}\large Introductory Linear Algebra}\\[10pt]
+{\Huge\bfseries Handout 7}\\[10pt]
+{\LARGE Orthogonality and Least Squares}\\[18pt]
+{\large Dot product \textperiodcentered{} Length and angle \textperiodcentered{} Orthogonal complements \textperiodcentered{} Orthogonal bases \textperiodcentered{} Projections \textperiodcentered{} \mbox{Orthogonal matrices} \textperiodcentered{} \mbox{Gram--Schmidt} \textperiodcentered{} \mbox{QR factorization} \textperiodcentered{} \mbox{Least squares}}
+\vspace{0.4in}
+\end{center}
+
+\begin{tcolorbox}[base,colback=defc!4,colframe=defc,title={What you will be able to do after this handout}]
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Compute dot products, lengths, distances and angles in $\R^n$, and explain each one with a picture.
+\item Decide when two vectors are orthogonal (perpendicular), and find the orthogonal complement of a subspace, including the links $(\Row A)^{\perp} = \Nul A$ and $(\Col A)^{\perp} = \Nul A^T$.
+\item Use an orthogonal basis to find coordinates with dot products only, without row reduction.
+\item Project a vector onto a line or a subspace, and explain why the projection is the \emph{closest point}.
+\item Recognize orthogonal matrices (rotations and reflections) and explain why they keep lengths and angles.
+\item Turn any basis into an orthogonal basis with the Gram--Schmidt process, and factor a matrix as $A = QR$.
+\item Find the \emph{best} approximate solution of a system $A\vb{x} = \vb{b}$ that has no solution (least squares), and fit lines and curves to data.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=black!3,colframe=black!45,title={How to use this handout}]
+As in Handouts 1 to 6, each section follows the same pattern: a \textbf{picture first} (the geometric idea), then the \textbf{definition} (the algebra), then \textbf{worked examples}, and then a \textbf{Checkpoint} with practice problems. Stop at every Checkpoint and try the problems before reading on. Problems are marked by difficulty:
+\[
+\lev1 \text{warm-up} \qquad \lev2 \text{core skill} \qquad \lev3 \text{challenge}
+\]
+Answers and full worked solutions are in the back half of the handout. Row operations are written in {\color{opblue}blue}, for example \op{R_2 \leftarrow R_2 - 3R_1}.
+\end{tcolorbox}
+
+\newpage
+\begin{tcolorbox}[base,colback=black!3,colframe=black!45,title={Before you start}]
+\textbf{What you need from earlier handouts.} Row reduction (Handout 1). Vectors, the product $A\vb{x}$, the row-vector rule and linear independence (Handout 2). Rotations, reflections and projections of the plane, and the transpose $A^T$ (Handout 3). Inverses and determinants (Handout 4). Subspaces, $\Nul A$, $\Col A$, $\Row A$, bases, coordinates, dimension and rank (Handout 5). Eigenvalues are used only in a few problems (Handout 6).
+
+\textbf{Why this handout?} So far we have added vectors and stretched them, but we have never asked how \emph{long} a vector is, or whether two vectors are \emph{perpendicular}. These two ideas, length and right angles, come from one simple operation, the dot product. They lead to one of the most useful ideas in all of applied mathematics. Very often a system $A\vb{x} = \vb{b}$ has \textbf{no} solution, for example when we try to put one straight line through many measured data points. We cannot give up, so we ask for the next best thing: the $\vb{x}$ that makes $A\vb{x}$ as \emph{close} to $\vb{b}$ as possible. The answer is a right angle: drop a perpendicular from $\vb{b}$ to the column space of $A$.
+\end{tcolorbox}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\newpage

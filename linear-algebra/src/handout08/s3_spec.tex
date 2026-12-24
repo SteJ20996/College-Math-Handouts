@@ -1,0 +1,96 @@
+\section{The Spectral Decomposition}\label{sec:spec}
+
+\subsection{The picture: split, stretch, add}
+
+Take $A = \am{rr}{2 & 1\\ 1 & 2}$, whose unit eigenvectors are $\vb{u}_1 = \frac{1}{\sqrt{2}}(1, 1)$ for $\lambda_1 = 3$ and $\vb{u}_2 = \frac{1}{\sqrt{2}}(1, -1)$ for $\lambda_2 = 1$. To find $A\vb{x}$ for $\vb{x} = (2, 0)$, we can avoid multiplying by $A$ at all (Figure~\ref{fig:spec}).
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item \textbf{Split} $\vb{x}$ into its projections onto the two eigenvector lines (Handout 7, Section 5): $\vb{x} = (1, 1) + (1, -1)$.
+\item \textbf{Stretch} each piece by its eigenvalue: $3(1, 1) = (3, 3)$ and $1(1, -1) = (1, -1)$.
+\item \textbf{Add}: $A\vb{x} = (3, 3) + (1, -1) = (4, 2)$. Indeed $A\vb{x} = (2 \cdot 2 + 0, 2 + 0) = (4, 2)$.~\checkmark
+\end{enumerate}
+Each piece of step 1 is a projection, and Handout 7, Section 5.3 gave the matrix of the projection onto the line through a unit vector $\vb{u}$: it is $\vb{u}\vb{u}^T$. So the three steps say $A\vb{x} = 3\,\vb{u}_1\vb{u}_1^T\vb{x} + 1\,\vb{u}_2\vb{u}_2^T\vb{x}$ for every $\vb{x}$, that is,
+\[
+A = 3\,\vb{u}_1\vb{u}_1^T + 1\,\vb{u}_2\vb{u}_2^T.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.85,>={Stealth[length=2.2mm]}]
+\draw[black!8] (-1,-2) grid (5,4);
+\draw[->,black!55] (-1.2,0) -- (5.3,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!55] (0,-2.2) -- (0,4.3) node[above,font=\footnotesize] {$x_2$};
+\draw[eigl] (-1,-1) -- (4,4) node[above right,font=\footnotesize,text=keyc] {$\lambda_1 = 3$};
+\draw[eigl] (-1,1) -- (2.2,-2.2) node[below right,font=\footnotesize,text=keyc] {$\lambda_2 = 1$};
+\draw[black!40,dashed] (2,0) -- (1,1);
+\draw[black!40,dashed] (2,0) -- (1,-1);
+\draw[black!40,dashed] (4,2) -- (3,3);
+\draw[black!40,dashed] (4,2) -- (1,-1);
+\draw[vec,lB] (0,0) -- (1,1) node[above left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$(1, 1)$};
+\draw[vec,lC] (0,0) -- (1,-1) node[below left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$(1, -1)$};
+\draw[vec,lB!70!black,dashed] (1,1) -- (3,3) node[above left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$(3, 3)$};
+\draw[vec,black] (0,0) -- (2,0) node[below,font=\footnotesize,fill=white,inner sep=1pt] {$\vb{x} = (2, 0)$};
+\draw[vec,lA!80!black] (0,0) -- (4,2) node[right,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$A\vb{x} = (4, 2)$};
+\end{tikzpicture}
+\caption[]{The spectral decomposition at work for $A = \sm{2 & 1\\ 1 & 2}$. The black vector $\vb{x} = (2, 0)$ splits into the orange piece $(1, 1)$ on the line for $\lambda_1 = 3$ and the green piece $(1, -1)$ on the line for $\lambda_2 = 1$. Stretching the orange piece by $3$ gives $(3, 3)$; the green piece stays. Adding $(3, 3)$ and $(1, -1)$ gives the blue vector $A\vb{x} = (4, 2)$, the corner of the dashed parallelogram.}
+\label{fig:spec}
+\end{figure}
+
+\subsection{The formula}
+
+\begin{thmbox}{Spectral decomposition}
+Let $A$ be symmetric with $A = PDP^T$, where $P = [\,\vb{u}_1 \ \cdots \ \vb{u}_n\,]$ has orthonormal columns and $D$ has diagonal entries $\lambda_1, \dots, \lambda_n$. Then
+\[
+A = \lambda_1\vb{u}_1\vb{u}_1^T + \lambda_2\vb{u}_2\vb{u}_2^T + \cdots + \lambda_n\vb{u}_n\vb{u}_n^T.
+\]
+Each $\vb{u}_j\vb{u}_j^T$ is an $n \times n$ matrix of rank $1$: the projection onto the line through $\vb{u}_j$.
+\end{thmbox}
+
+\emph{Why.} Multiply out $PDP^T$ by columns: $PD = [\,\lambda_1\vb{u}_1 \ \cdots \ \lambda_n\vb{u}_n\,]$, and a matrix with columns $\vb{a}_j$ times a matrix with rows $\vb{u}_j^T$ is the sum $\sum \vb{a}_j\vb{u}_j^T$ of columns times rows.
+
+The formula says: \emph{a symmetric matrix is a weighted sum of projections onto perpendicular lines, and the weights are the eigenvalues.} When an eigenvalue repeats, the terms for its eigenvectors add up to the projection onto its whole eigenspace (Handout 7, Section 6.4).
+
+\begin{example}[A $2 \times 2$ spectral decomposition]\label{ex:sd1}
+Write the spectral decomposition of $A = \am{rr}{6 & -2\\ -2 & 9}$ from Example~\ref{ex:od1}.
+
+\textbf{Solution.} With $\vb{u}_1 = \frac{1}{\sqrt{5}}(2, 1)$ and $\vb{u}_2 = \frac{1}{\sqrt{5}}(1, -2)$,
+\[
+\vb{u}_1\vb{u}_1^T = \frac{1}{5}\am{rr}{4 & 2\\ 2 & 1}, \qquad \vb{u}_2\vb{u}_2^T = \frac{1}{5}\am{rr}{1 & -2\\ -2 & 4}.
+\]
+So
+\[
+A = 5 \cdot \frac{1}{5}\am{rr}{4 & 2\\ 2 & 1} + 10 \cdot \frac{1}{5}\am{rr}{1 & -2\\ -2 & 4} = \am{rr}{4 & 2\\ 2 & 1} + \am{rr}{2 & -4\\ -4 & 8} = \am{rr}{6 & -2\\ -2 & 9}.~\checkmark
+\]
+\end{example}
+
+\begin{example}[A repeated eigenvalue]\label{ex:sd2}
+Write the spectral decomposition of $A = \sm{2 & 1 & 1\\ 1 & 2 & 1\\ 1 & 1 & 2}$ from Example~\ref{ex:od3}, grouping the two terms for $\lambda = 1$.
+
+\textbf{Solution.} With $\vb{u}_1 = \frac{1}{\sqrt{3}}(1, 1, 1)$, the first term is $4\,\vb{u}_1\vb{u}_1^T = \dfrac{4}{3}J$, where $J$ is the $3 \times 3$ matrix of all ones. The two eigenvectors for $\lambda = 1$ span the plane orthogonal to $\vb{u}_1$, and $\vb{u}_1\vb{u}_1^T + \vb{u}_2\vb{u}_2^T + \vb{u}_3\vb{u}_3^T = PP^T = I$, so $\vb{u}_2\vb{u}_2^T + \vb{u}_3\vb{u}_3^T = I - \dfrac{1}{3}J$, the projection onto that plane. Therefore
+\[
+A = 4 \cdot \frac{1}{3}J + 1 \cdot \Bigl(I - \frac{1}{3}J\Bigr) = I + J,
+\]
+which is exactly the given matrix: $2$ on the diagonal and $1$ elsewhere.~\checkmark
+\end{example}
+
+\begin{example}[Building a matrix from its eigenvectors]\label{ex:sd3}
+Find the symmetric matrix $A$ with eigenvalue $4$ for the eigenvector $(3, 4)$ and eigenvalue $-1$ for the eigenvector $(4, -3)$. Then find $A^3$.
+
+\textbf{Solution.} Both vectors have length $5$, so $\vb{u}_1 = \frac{1}{5}(3, 4)$ and $\vb{u}_2 = \frac{1}{5}(4, -3)$. Then
+\[
+A = 4 \cdot \frac{1}{25}\am{rr}{9 & 12\\ 12 & 16} - 1 \cdot \frac{1}{25}\am{rr}{16 & -12\\ -12 & 9} = \frac{1}{25}\am{rr}{20 & 60\\ 60 & 55} = \frac{1}{5}\am{rr}{4 & 12\\ 12 & 11}.
+\]
+For powers, the projections do not change: $A^k = \lambda_1^k\vb{u}_1\vb{u}_1^T + \lambda_2^k\vb{u}_2\vb{u}_2^T$, because $PD^kP^T = A^k$ (Handout 6, Section 7). So
+\[
+A^3 = \frac{64}{25}\am{rr}{9 & 12\\ 12 & 16} - \frac{1}{25}\am{rr}{16 & -12\\ -12 & 9} = \frac{1}{25}\am{rr}{560 & 780\\ 780 & 1015} = \frac{1}{5}\am{rr}{112 & 156\\ 156 & 203}.
+\]
+\end{example}
+
+\begin{checkpoint}{3}
+\begin{practice}{3}
+\item \lev1 Write the spectral decomposition of $A = \am{rr}{4 & -2\\ -2 & 1}$. (Its eigenvalues are $5$ and $0$.) What does the $0$ tell you about $\rank A$?
+\item \lev2 Write the spectral decomposition of $A = \sm{0 & 1 & 1\\ 1 & 0 & 1\\ 1 & 1 & 0}$ from Problem~2.4, grouping the terms for the repeated eigenvalue as in Example~\ref{ex:sd2}.
+\item \lev2 Find the symmetric matrix with eigenvalue $3$ for the eigenvector $(1, 2)$ and eigenvalue $-2$ for the eigenvector $(2, -1)$.
+\item \lev2 Let $A = \am{rr}{2 & 1\\ 1 & 2}$. Use the spectral decomposition to find a formula for $A^k$, and check it for $k = 2$.
+\item \lev3 Let $\vb{u}_1, \dots, \vb{u}_n$ be an orthonormal basis of $\mathbb{R}^n$ and $P_j = \vb{u}_j\vb{u}_j^T$. Show that $P_j^2 = P_j$, that $P_iP_j = 0$ when $i \neq j$, and that $P_1 + \cdots + P_n = I$. Explain each fact with a picture in words.
+\end{practice}
+\end{checkpoint}

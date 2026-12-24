@@ -1,0 +1,121 @@
+\section{Geometry of the Plane I: Rotations and Reflections}\label{sec:rotref}
+
+The recipe ``column $j$ = where $\vb{e}_j$ lands'' lets us write down the matrix of a geometric move of the plane just by looking at where it sends $\vb{e}_1$ and $\vb{e}_2$. In this section and the next we build a small library of such moves. These are the building blocks of computer graphics.
+
+\subsection{Rotations}
+
+Rotate the plane about the origin by an angle $\theta$, counterclockwise. A rotation keeps lengths, so $\vb{e}_1$ (length $1$) goes to the point on the unit circle at angle $\theta$, and $\vb{e}_2$ (at angle $90^\circ$) goes to the point at angle $\theta + 90^\circ$.
+
+\begin{center}
+\begin{tikzpicture}[scale=2.1,>={Stealth[length=2.4mm]}]
+\draw[black!25] (0,0) circle (1);
+\draw[->,black!60] (-1.25,0) -- (1.35,0) node[right,font=\small] {$x_1$};
+\draw[->,black!60] (0,-0.35) -- (0,1.3) node[above,font=\small] {$x_2$};
+\def\t{32}
+\draw[->,thick,black!45] (0,0) -- (1,0) node[below,font=\small,text=black] {$\vb{e}_1$};
+\draw[->,thick,black!45] (0,0) -- (0,1) node[right,font=\small,text=black] {$\vb{e}_2$};
+\draw[->,very thick,lA] (0,0) -- ({cos(\t)},{sin(\t)}) node[above right,font=\small,text=black] {$(\cos\theta, \sin\theta)$};
+\draw[->,very thick,lB] (0,0) -- ({-sin(\t)},{cos(\t)}) node[above left,font=\small,text=black] {$(-\sin\theta, \cos\theta)$};
+\draw[dashed,lA] ({cos(\t)},0) -- ({cos(\t)},{sin(\t)});
+\draw[dashed,lB] ({-sin(\t)},0) -- ({-sin(\t)},{cos(\t)});
+\draw[->,black!70] (0.32,0) arc (0:\t:0.32); \node[font=\footnotesize] at (16:0.45) {$\theta$};
+\draw[->,black!70] (0,0.3) arc (90:90+\t:0.3); \node[font=\footnotesize] at (106:0.43) {$\theta$};
+\end{tikzpicture}
+\end{center}
+
+\begin{thmbox}{Rotation matrix}
+The rotation of the plane about the origin through the angle $\theta$ (counterclockwise) is linear, with standard matrix
+\[
+A = \am{rr}{\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta}.
+\]
+A negative angle $\theta$ means a clockwise rotation.
+\end{thmbox}
+
+The first column is $T(\vb{e}_1) = (\cos\theta, \sin\theta)$ and the second is $T(\vb{e}_2) = (-\sin\theta, \cos\theta)$, read off the picture. For $\theta = 90^\circ$ we get $A = \sm{0 & -1\\ 1 & 0}$: $\vb{e}_1$ goes to $\vb{e}_2$, and $\vb{e}_2$ goes to $-\vb{e}_1$.
+
+\begin{example}[Rotation by $45^\circ$]
+Find the matrix of the rotation by $45^\circ$, and the images of $\cv{2\\0}$, $\cv{1\\1}$ and $\cv{3\\1}$.
+
+\textbf{Solution.} $\cos 45^\circ = \sin 45^\circ = \dfrac{\sqrt{2}}{2}$, so
+\[
+A = \am{rr}{\dfrac{\sqrt{2}}{2} & -\dfrac{\sqrt{2}}{2}\rule[-2.2ex]{0pt}{5.6ex}\\ \dfrac{\sqrt{2}}{2} & \dfrac{\sqrt{2}}{2}\rule[-2.2ex]{0pt}{5.6ex}}.
+\]
+\[
+A\cv{2\\0} = \cv{\sqrt{2}\\ \sqrt{2}}, \qquad
+A\cv{1\\1} = \cv{\dfrac{\sqrt{2}}{2} - \dfrac{\sqrt{2}}{2}\rule[-2.2ex]{0pt}{5.6ex}\\ \dfrac{\sqrt{2}}{2} + \dfrac{\sqrt{2}}{2}\rule[-2.2ex]{0pt}{5.6ex}} = \cv{0\\ \sqrt{2}}, \qquad
+A\cv{3\\1} = \cv{\dfrac{3\sqrt{2}}{2} - \dfrac{\sqrt{2}}{2}\rule[-2.2ex]{0pt}{5.6ex}\\ \dfrac{3\sqrt{2}}{2} + \dfrac{\sqrt{2}}{2}\rule[-2.2ex]{0pt}{5.6ex}} = \cv{\sqrt{2}\\ 2\sqrt{2}}.
+\]
+\emph{Check with the picture:} $(1, 1)$ points at $45^\circ$ and has length $\sqrt{2}$. Turning it by $45^\circ$ more makes it point straight up, still with length $\sqrt{2}$: that is $(0, \sqrt{2})$.~\checkmark
+\end{example}
+
+Compare this with the matrix $\sm{1 & -1\\ 1 & 1}$ of Figure~\ref{fig:moves}. Its entries are $\sqrt{2}$ times those of $A$, so it rotates by $45^\circ$ \emph{and} stretches every length by $\sqrt{2}$, as the picture showed.
+
+\subsection{Reflections}
+
+A reflection flips the plane over a line through the origin, like a mirror. Points on the mirror line stay where they are. In the pictures below, look at the letter F: a reflection turns it into its mirror image, which no rotation can do.
+
+\begin{figure}[ht]
+\centering
+\begin{tabular}{@{}c@{\hspace{1.4em}}c@{\hspace{1.4em}}c@{}}
+\Tpic[0.5]{1}{0}{0}{-1}{}{right}{}{left} &
+\Tpic[0.5]{-1}{0}{0}{1}{}{right}{}{left} &
+\Tpic[0.5]{0}{1}{1}{0}{}{right}{}{left}\\[2pt]
+{\small (a) in the $x_1$-axis} & {\small (b) in the $x_2$-axis} & {\small (c) in the line $x_2 = x_1$}
+\end{tabular}
+\caption{Three reflections, applied to the picture on the left of Figure~\ref{fig:moves}. The blue arrow is the image of $\vb{e}_1$ and the orange arrow is the image of $\vb{e}_2$.}
+\label{fig:refl}
+\end{figure}
+
+To find the matrix, just ask where $\vb{e}_1$ and $\vb{e}_2$ land. For example, the reflection in the $x_1$-axis keeps $\vb{e}_1$ and sends $\vb{e}_2$ to $-\vb{e}_2$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\hspace{2em}}c@{\hspace{2em}}c@{\hspace{2em}}c@{}}
+\toprule
+\textbf{Reflection in} & $T(\vb{e}_1)$ & $T(\vb{e}_2)$ & \textbf{Standard matrix}\\
+\midrule
+the $x_1$-axis & $(1, 0)$ & $(0, -1)$ & $\am{rr}{1 & 0\\ 0 & -1}$\rule[-4.2ex]{0pt}{9.6ex}\\
+the $x_2$-axis & $(-1, 0)$ & $(0, 1)$ & $\am{rr}{-1 & 0\\ 0 & 1}$\rule[-4.2ex]{0pt}{9.6ex}\\
+the line $x_2 = x_1$ & $(0, 1)$ & $(1, 0)$ & $\am{rr}{0 & 1\\ 1 & 0}$\rule[-4.2ex]{0pt}{9.6ex}\\
+the line $x_2 = -x_1$ & $(0, -1)$ & $(-1, 0)$ & $\am{rr}{0 & -1\\ -1 & 0}$\rule[-4.2ex]{0pt}{9.6ex}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The map $\vb{x} \mapsto -\vb{x}$, with matrix $\sm{-1 & 0\\ 0 & -1}$, sends each point to the opposite side of the origin. It is sometimes called a ``reflection in the origin'', but it is \emph{not} a mirror flip over a line: it is the rotation by $180^\circ$ (put $\theta = 180^\circ$ in the rotation matrix), and it turns the letter F around without mirroring it.
+
+\begin{example}[Reflection in the line $x_2 = x_1$]
+Explain the matrix of the reflection in the line $x_2 = x_1$, and find the image of $(3, 1)$ and of $(2, 2)$.
+
+\textbf{Solution.} The line $x_2 = x_1$ makes a $45^\circ$ angle with each axis, so the mirror swaps the two axes: $\vb{e}_1 \mapsto \vb{e}_2$ and $\vb{e}_2 \mapsto \vb{e}_1$. The columns are $\vb{e}_2$ and $\vb{e}_1$:
+\[
+A = \am{rr}{0 & 1\\ 1 & 0}, \qquad A\cv{3\\1} = \cv{1\\3}, \qquad A\cv{2\\2} = \cv{2\\2}.
+\]
+The reflection simply \textbf{swaps the two entries}. The point $(2, 2)$ lies on the mirror, so it does not move. The segment from $(3, 1)$ to $(1, 3)$ is perpendicular to the mirror, and its midpoint $(2, 2)$ lies on it, as a reflection should.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Positive angles turn \textbf{counterclockwise}. The minus sign in the rotation matrix sits in the \textbf{top right} entry.
+\item ``Reflection in the $x_1$-axis'' changes the sign of $x_2$, not of $x_1$: the points on the $x_1$-axis are the ones that stay.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{5}
+\begin{practice}{5}
+\item \lev1 Write the standard matrix of each transformation of the plane.
+  \begin{probs}
+  \item the reflection in the $x_2$-axis
+  \item the rotation by $180^\circ$
+  \item the reflection in the line $x_2 = -x_1$
+  \end{probs}
+\item \lev1 Find the matrix of the rotation by $90^\circ$ \emph{clockwise}, and the image of $(2, 5)$.
+\item \lev2 Find the matrix of the rotation by $60^\circ$ (counterclockwise). Use it to find the images of $(2, 0)$ and $(0, 4)$.
+\item \lev2 Reflect the triangle with corners $(1, 0)$, $(2, 0)$ and $(2, 1)$ in the line $x_2 = -x_1$. Give the corners of the image.
+\item \lev3 A rotation about the origin sends $\vb{e}_1$ to $\left(\dfrac{3}{5}, \dfrac{4}{5}\right)$.
+  \begin{probs}
+  \item Find its standard matrix. (Hint: $\cos\theta = \dfrac{3}{5}$ and $\sin\theta = \dfrac{4}{5}$.)
+  \item Find the images of $(0, 5)$ and $(5, 5)$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,19 @@
+%==================================================
+\needspace{9\baselineskip}\subsection*{Checkpoint 7}
+
+\ansitem{7.1}
+The matrix is $\diagm(3, 5)$. The largest value is $5$, at $\pm(0, 1)$; the smallest is $3$, at $\pm(1, 0)$.
+
+\ansitem{7.2}
+The eigenvalues are $3$ and $-1$ with unit eigenvectors $\frac{1}{\sqrt{2}}(1, 1)$ and $\frac{1}{\sqrt{2}}(1, -1)$. The largest value is $3$, at $\pm\frac{1}{\sqrt{2}}(1, 1)$; the smallest is $-1$, at $\pm\frac{1}{\sqrt{2}}(1, -1)$.
+
+\ansitem{7.3}
+(a) $A(1, 1, 1) = (7, 7, 7)$, $A(1, -1, 0) = (3, -3, 0)$, $A(1, 1, -2) = (1, 1, -2)$, so the eigenvalues are $7$, $3$, $1$.
+(b) The largest value is $7$, at $\pm\frac{1}{\sqrt{3}}(1, 1, 1)$; the smallest is $1$, at $\pm\frac{1}{\sqrt{6}}(1, 1, -2)$.
+(c) Here $\vb{u}_1 = \frac{1}{\sqrt{3}}(1, 1, 1)$, so by part (c) of the theorem the largest value is $\lambda_2 = 3$, at $\pm\frac{1}{\sqrt{2}}(1, -1, 0)$.
+
+\ansitem{7.4}
+Write $\vb{x} = 2\vb{w}$ with $\norm{\vb{w}} = 1$. Then $Q(\vb{x}) = 4Q(\vb{w}) \leq 4 \cdot 10 = 40$. The largest value is $40$, at $\vb{x} = \pm\frac{2}{\sqrt{5}}(1, -2)$.
+
+\ansitem{7.5}
+For $\vb{x} = \vb{0}$ all three parts are $0$. For $\vb{x} \neq \vb{0}$, write $\vb{x} = \norm{\vb{x}}\,\vb{w}$ with $\vb{w}$ a unit vector. Then $\vb{x}^TA\vb{x} = \norm{\vb{x}}^2\,\vb{w}^TA\vb{w}$, and $\lambda_n \leq \vb{w}^TA\vb{w} \leq \lambda_1$ by the theorem. Multiply by $\norm{\vb{x}}^2$. If every eigenvalue is positive, then $\lambda_n > 0$, so $\vb{x}^TA\vb{x} \geq \lambda_n\norm{\vb{x}}^2 > 0$ for every $\vb{x} \neq \vb{0}$: $A$ is positive definite.

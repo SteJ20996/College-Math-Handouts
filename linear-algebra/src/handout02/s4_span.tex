@@ -1,0 +1,131 @@
+\section{Span}\label{sec:span}
+
+In Section~\ref{sec:lincomb} we asked whether \emph{one} vector $\vb{b}$ is a combination of given vectors. Now we ask for \emph{all} of them at once: which vectors can we reach?
+
+\subsection{The picture: a point, a line, a plane or everything}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item The only combination of the zero vector is $c\vb{0} = \vb{0}$. We reach a single \textbf{point}, the origin.
+\item With one nonzero vector $\vb{v}$, the combinations $c\vb{v}$ are all the stretched and flipped copies of $\vb{v}$. They fill the \textbf{line through the origin} in the direction of $\vb{v}$ (Figure~\ref{fig:span}(a)).
+\item With two vectors $\vb{u}$ and $\vb{v}$ in $\R^3$ that do not lie on one line, the combinations $c\vb{u} + d\vb{v}$ fill a \textbf{plane through the origin} (Figure~\ref{fig:span}(b)). In $\R^2$, two such vectors reach the \textbf{whole plane} $\R^2$, as the slanted grid in Section~\ref{sec:lincomb} suggested.
+\end{itemize}
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering\includegraphics[height=4.3cm,width=\linewidth,keepaspectratio]{fig/span_a.pdf}\\[2pt]{\small\bfseries (a) $\Span\{\vb{v}\}$: a line}\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering\includegraphics[height=4.3cm,width=\linewidth,keepaspectratio]{fig/span_b.pdf}\\[2pt]{\small\bfseries (b) $\Span\{\vb{u}, \vb{v}\}$: a plane}\end{minipage}
+\caption{(a) $\Span\{\vb{v}\}$ is the line through the origin in the direction of $\vb{v}$. (b) $\Span\{\vb{u}, \vb{v}\}$ is the plane through the origin that contains $\vb{u}$ and $\vb{v}$. The black arrow is the combination $2\vb{u} + \vb{v}$, which lies in the plane.}
+\label{fig:span}
+\end{figure}
+
+\subsection{The definition}
+
+\begin{defbox}{Span}
+The set of \emph{all} linear combinations of $\vb{v}_1, \ldots, \vb{v}_p$ is called the \textbf{span} of $\vb{v}_1, \ldots, \vb{v}_p$, written
+\[
+\Span\{\vb{v}_1, \ldots, \vb{v}_p\} = \{\, c_1\vb{v}_1 + c_2\vb{v}_2 + \cdots + c_p\vb{v}_p \;:\; c_1, \ldots, c_p \text{ any real numbers}\,\}.
+\]
+We also say that $\Span\{\vb{v}_1, \ldots, \vb{v}_p\}$ is the subset of $\R^n$ \textbf{spanned} (or generated) by $\vb{v}_1, \ldots, \vb{v}_p$.
+\end{defbox}
+
+Two facts follow at once. The zero vector is in every span (take all weights $0$). And each $\vb{v}_i$ is in the span (take weight $1$ on $\vb{v}_i$ and $0$ on the others).
+
+By the key idea of Section~\ref{sec:lincomb}, the question ``Is $\vb{b}$ in a span?'' becomes a question about a linear system:
+
+\begin{keybox}[Key idea: testing membership in a span]
+$\vb{b}$ is in $\Span\{\vb{a}_1, \ldots, \vb{a}_n\}$ \quad$\Longleftrightarrow$\quad the system with augmented matrix $\left[\begin{array}{ccc|c} \vb{a}_1 & \cdots & \vb{a}_n & \vb{b}\end{array}\right]$ is consistent.
+\end{keybox}
+
+So Example 3.2 showed that $(5, 0, 5)$ is in $\Span\{\vb{a}_1, \vb{a}_2\}$, and Example 3.3 showed that $(5, 0, 4)$ is not: it lies off the plane.
+
+\begin{example}[Describing spans in $\R^2$]
+Describe each span geometrically.
+\[
+\text{(a) } \Span\left\{\cv{1\\2}\right\} \qquad
+\text{(b) } \Span\left\{\cv{1\\2}, \cv{-2\\-4}\right\} \qquad
+\text{(c) } \Span\left\{\cv{1\\2}, \cv{3\\1}\right\}
+\]
+
+\textbf{Solution.}
+(a) All vectors $c\cv{1\\2} = \cv{c\\2c}$: the line $x_2 = 2x_1$ through the origin.
+
+(b) The second vector is $-2$ times the first, so it adds no new direction. Every combination $c\cv{1\\2} + d\cv{-2\\-4} = (c - 2d)\cv{1\\2}$ lies on the same line $x_2 = 2x_1$. The span is still that \textbf{line}.
+
+(c) The two vectors point in different directions. To check that every $\vb{b} = \cv{b_1\\b_2}$ can be reached, row reduce with a general right-hand side:
+\[
+\am{rr|c}{1 & 3 & b_1\\ 2 & 1 & b_2}
+\;\sim\;
+\am{rr|c}{1 & 3 & b_1\\ 0 & -5 & b_2 - 2b_1}
+\qquad \op{R_2 \leftarrow R_2 - 2R_1}
+\]
+There is a pivot in every row, so the system is consistent for \emph{every} $b_1$ and $b_2$. The span is \textbf{all of $\R^2$}.
+\end{example}
+
+\begin{example}[The equation of a spanned plane]
+Let $\vb{a}_1 = \cv{1\\0\\1}$ and $\vb{a}_2 = \cv{0\\1\\1}$. Find the condition on $\vb{b} = \cv{b_1\\b_2\\b_3}$ for $\vb{b}$ to be in $\Span\{\vb{a}_1, \vb{a}_2\}$. Then decide whether $\cv{2\\3\\5}$ and $\cv{2\\3\\4}$ are in the span.
+
+\textbf{Solution.} Row reduce with a general right-hand side:
+\[
+\am{rr|c}{1 & 0 & b_1\\ 0 & 1 & b_2\\ 1 & 1 & b_3}
+\;\sim\;
+\am{rr|c}{1 & 0 & b_1\\ 0 & 1 & b_2\\ 0 & 1 & b_3 - b_1}
+\;\sim\;
+\am{rr|c}{1 & 0 & b_1\\ 0 & 1 & b_2\\ 0 & 0 & b_3 - b_1 - b_2}
+\]
+using \op{R_3 \leftarrow R_3 - R_1} and then \op{R_3 \leftarrow R_3 - R_2}. The system is consistent exactly when $b_3 - b_1 - b_2 = 0$. So
+\[
+\Span\{\vb{a}_1, \vb{a}_2\} \text{ is the plane } x_3 = x_1 + x_2.
+\]
+For $(2, 3, 5)$: \;$5 = 2 + 3$, so it is in the span (in fact it equals $2\vb{a}_1 + 3\vb{a}_2$). For $(2, 3, 4)$: \;$4 \neq 5$, so it is \textbf{not} in the span.
+\end{example}
+
+\begin{example}[A span question with a parameter]
+For what value of $h$ is $\vb{b} = \cv{3\\h\\6}$ in $\Span\{\vb{a}_1, \vb{a}_2\}$, where $\vb{a}_1 = \cv{1\\2\\-1}$ and $\vb{a}_2 = \cv{2\\5\\1}$?
+
+\textbf{Solution.}
+\[
+\am{rr|c}{1 & 2 & 3\\ 2 & 5 & h\\ -1 & 1 & 6}
+\;\sim\;
+\am{rr|c}{1 & 2 & 3\\ 0 & 1 & h - 6\\ 0 & 3 & 9}
+\;\sim\;
+\am{rr|c}{1 & 2 & 3\\ 0 & 1 & h - 6\\ 0 & 0 & 27 - 3h}
+\]
+using \op{R_2 \leftarrow R_2 - 2R_1}, \op{R_3 \leftarrow R_3 + R_1}, and then \op{R_3 \leftarrow R_3 - 3R_2} (the last entry is $9 - 3(h - 6) = 27 - 3h$). The system is consistent exactly when $27 - 3h = 0$, that is, $\mathbf{h = 9}$. Then $x_2 = 3$ and $x_1 = 3 - 2(3) = -3$, so $\vb{b} = -3\vb{a}_1 + 3\vb{a}_2$. \emph{Check:}
+\[
+\cv{-3 + 6\\ -6 + 15\\ 3 + 3} = \cv{3\\9\\6} \;\checkmark
+\]
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item ``Two vectors span a plane'' is only true when they are \emph{not} multiples of each other. Two vectors on the same line span only that line (Example 4.1(b)).
+\item A span always contains $\vb{0}$, so it always passes through the origin. A line or plane that misses the origin is never a span.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{4}
+\begin{practice}{4}
+\item \lev1 Describe each set geometrically (a point, a line, a plane, or all of $\R^2$ or $\R^3$).
+\[
+\text{(a) } \Span\left\{\cv{0\\0}\right\} \quad
+\text{(b) } \Span\left\{\cv{3\\-1}\right\} \quad
+\text{(c) } \Span\left\{\cv{1\\1}, \cv{-2\\-2}\right\} \quad
+\text{(d) } \Span\left\{\cv{1\\0}, \cv{1\\1}\right\}
+\]
+\[
+\text{(e) } \Span\left\{\cv{1\\0\\0}, \cv{0\\1\\0}\right\} \qquad
+\text{(f) } \Span\left\{\cv{1\\2\\3}\right\}
+\]
+\item \lev2 Let $\vb{a}_1 = \cv{1\\1\\2}$ and $\vb{a}_2 = \cv{2\\3\\3}$. Is $\vb{b} = \cv{1\\-1\\4}$ in $\Span\{\vb{a}_1, \vb{a}_2\}$? Is $\vb{c} = \cv{0\\1\\1}$?
+\item \lev2 For what value of $h$ is $\cv{0\\h\\6}$ in $\Span\left\{\cv{1\\-1\\3}, \cv{-2\\3\\-4}\right\}$?
+\item \lev2 Find the condition on $b_1, b_2, b_3$ for $\vb{b}$ to be in $\Span\left\{\cv{1\\-1\\0}, \cv{0\\1\\-1}\right\}$. Describe this span geometrically.
+\item \lev3 True or false? Give a reason or an example.
+  \begin{probs}
+  \item $\vb{0}$ is in $\Span\{\vb{v}_1, \vb{v}_2\}$ for any vectors $\vb{v}_1$, $\vb{v}_2$.
+  \item $\vb{v}_1$ is in $\Span\{\vb{v}_1, \vb{v}_2\}$.
+  \item The span of any two nonzero vectors in $\R^3$ is a plane.
+  \item If $\vb{b}$ is in $\Span\{\vb{u}, \vb{v}\}$, then $\Span\{\vb{u}, \vb{v}, \vb{b}\} = \Span\{\vb{u}, \vb{v}\}$.
+  \item Any two nonzero vectors in $\R^2$ span all of $\R^2$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

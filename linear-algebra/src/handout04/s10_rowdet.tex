@@ -1,0 +1,100 @@
+\section{Row Operations and Determinants}\label{sec:rowdet}
+
+\subsection{The picture: what each row operation does to area}
+
+In Section~\ref{sec:elem} we saw that each row operation is a simple move (Figure~\ref{fig:elem}). Now ask how each move changes area and orientation.
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item A \textbf{replacement} is a \textbf{shear}. A shear slides layers of the plane past each other, like pushing a deck of cards sideways. Areas do not change, and nothing is flipped. So the determinant should \textbf{not change}.
+\item \textbf{Scaling} a row by $k$ is a \textbf{stretch} by $k$ in one direction. Areas are multiplied by $|k|$, and if $k < 0$ the plane is also flipped. So the determinant should be \textbf{multiplied by $k$}.
+\item An \textbf{interchange} is a \textbf{reflection}. Areas do not change, but the plane is flipped. So the determinant should \textbf{change sign}.
+\end{itemize}
+Indeed, the three elementary matrices of Figure~\ref{fig:elem} have determinants $1$, $2$ and $-1$.
+
+\subsection{The rules}
+
+\begin{thmbox}{Row operations and determinants}
+Let $A$ be a square matrix.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item If a multiple of one row of $A$ is added to another row to give $B$, then $\det B = \det A$.
+\item If two rows of $A$ are swapped to give $B$, then $\det B = -\det A$.
+\item If one row of $A$ is multiplied by $k$ to give $B$, then $\det B = k \det A$.
+\end{enumerate}
+\end{thmbox}
+
+Rule (c) also works backwards: a common factor of one row can be \textbf{taken out} of the determinant. For example,
+\[
+\left|\begin{array}{rr} 2 & 6\\ 1 & 5 \end{array}\right| = 2\left|\begin{array}{rr} 1 & 3\\ 1 & 5 \end{array}\right| = 2(5 - 3) = 4.
+\]
+\emph{Check:} $2(5) - 6(1) = 4$.~\checkmark
+
+\subsection{A fast method: reduce to a triangular matrix}
+
+Row reduce $A$ to an echelon form $U$ using only \textbf{replacements and swaps}. Replacements do not change the determinant and each swap changes its sign. The echelon form $U$ of a square matrix is upper triangular, so its determinant is the product of its diagonal. Therefore
+\[
+\det A = (-1)^r \cdot \bigl(\text{product of the diagonal entries of } U\bigr),
+\]
+where $r$ is the number of swaps.
+
+\begin{example}[Determinant by row reduction]
+Find $\det A$ for $A = \am{rrr}{1 & -4 & 2\\ -2 & 8 & -9\\ -1 & 7 & 0}$.
+
+\textbf{Solution.}
+\gen{ex10_1}
+One swap was used, so $\det A = (-1)^1 \cdot 1 \cdot 3 \cdot (-5) = 15$.
+\end{example}
+
+\begin{example}[A $4 \times 4$ determinant by row reduction]
+Find $\det A$ for $A = \am{rrrr}{1 & 2 & -1 & 3\\ 2 & 5 & 0 & 4\\ -1 & -1 & 5 & -4\\ 3 & 6 & 1 & 8}$.
+
+\textbf{Solution.} Only replacements are needed:
+\gen{ex10_2}
+No swaps, so $\det A = 1 \cdot 1 \cdot 2 \cdot (-3) = -6$. Cofactor expansion of this matrix (it has only one zero) would need three $3 \times 3$ determinants, each needing three $2 \times 2$ ones.
+\end{example}
+
+\subsection{The determinant decides invertibility}
+
+If $A$ is invertible, its echelon form $U$ has $n$ pivots on the diagonal, all nonzero, so $\det A \neq 0$. If $A$ is singular, $U$ has fewer than $n$ pivots, so its last row is zero and $\det A = 0$. This is the algebra behind the picture ``$\det A = 0$ means $A$ squashes space''.
+
+\begin{thmbox}{Invertibility and the determinant}
+A square matrix $A$ is invertible if and only if $\det A \neq 0$.
+
+This adds one more statement to the Invertible Matrix Theorem:
+\quad (m) $\det A \neq 0$.
+\end{thmbox}
+
+\begin{example}[A singular matrix]
+Find $\det A$ for $A = \am{rrr}{1 & 2 & 3\\ 4 & 5 & 6\\ 7 & 8 & 9}$. Is $A$ invertible?
+
+\textbf{Solution.}
+\gen{ex10_3}
+A row of zeros appeared, so $\det A = 1 \cdot (-3) \cdot 0 = 0$, and $A$ is \textbf{not} invertible. In fact \mbox{column 1 $-\, 2\,$(column 2) $+$ column 3 $= \vb{0}$}, so the columns are dependent and $A$ squashes $\R^3$ onto a plane.
+\end{example}
+
+\textbf{Two quick tests for $\det A = 0$.} If $A$ has a row of zeros, or two equal rows, then $\det A = 0$. (For equal rows: swapping them changes nothing, but rule (b) says it changes the sign, so $\det A = -\det A$, which forces $\det A = 0$.)
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item \textbf{Scaling} a row changes the determinant. When you row reduce to find a determinant, either avoid scaling or keep track of the factors.
+\item Count your \textbf{swaps}: each one changes the sign.
+\item $\det(kA)$ is \textbf{not} $k \det A$. Multiplying the whole $n \times n$ matrix by $k$ scales \emph{each} of the $n$ rows, so $\det(kA) = k^n \det A$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{10}
+\begin{practice}{10}
+\item \lev1 $A$ is a $3 \times 3$ matrix with $\det A = 5$. Find the determinant of the matrix you get when you
+  \begin{probs}
+  \item swap rows 1 and 2 of $A$;
+  \item multiply row 2 of $A$ by $3$;
+  \item add $4$ times row 1 to row 3;
+  \item multiply the whole matrix by $2$.
+  \end{probs}
+\item \lev2 Find $\det\am{rrr}{1 & 3 & 0\\ -2 & -4 & 1\\ 5 & 13 & 2}$ by row reduction.
+\item \lev2 Find $\det\am{rrr}{0 & 2 & 1\\ 1 & -1 & 3\\ 2 & 1 & 4}$ by row reduction. (Start with a swap.)
+\item \lev2 Find $\det A$ by row reduction, where
+\[
+A = \am{rrrr}{1 & -1 & 2 & 0\\ -2 & 4 & -3 & 1\\ 0 & 2 & 2 & 4\\ 1 & -3 & 3 & 7}.
+\]
+\item \lev3 For which values of $h$ is $\am{rrr}{1 & 2 & h\\ 2 & 5 & 1\\ 0 & 1 & 3}$ invertible?
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,98 @@
+\section{Orthogonal Complements}\label{sec:comp}
+
+\subsection{The picture: a pole and a floor}
+
+Stand a pole straight up on a flat floor. Every direction along the floor is perpendicular to the pole, and the pole is the only line that is perpendicular to the whole floor. In $\R^3$, take the floor to be the plane $W$ spanned by $\vb{e}_1$ and $\vb{e}_2$. A vector $\vb{z} = (z_1, z_2, z_3)$ is orthogonal to every vector of the floor exactly when $\vb{z} \cdot \vb{e}_1 = z_1 = 0$ and $\vb{z} \cdot \vb{e}_2 = z_2 = 0$, that is, when $\vb{z}$ lies on the $x_3$-axis. So the vectors orthogonal to the floor make up the pole, and the vectors orthogonal to the pole make up the floor. Each of the two subspaces is the \emph{orthogonal complement} of the other.
+
+\subsection{The definition}
+
+\begin{defbox}{Orthogonal complement}
+Let $W$ be a subspace of $\R^n$. A vector $\vb{z}$ is \textbf{orthogonal to $W$} if $\vb{z}$ is orthogonal to every vector in $W$. The set of all such vectors is the \textbf{orthogonal complement} of $W$, written $W^{\perp}$ (read ``$W$ perp''):
+\[
+W^{\perp} = \{\vb{z} \text{ in } \R^n : \vb{z} \cdot \vb{w} = 0 \text{ for every } \vb{w} \text{ in } W\}.
+\]
+\end{defbox}
+
+\begin{keybox}[Facts about $W^{\perp}$]
+\begin{enumerate}[label=(\arabic*),itemsep=1pt,topsep=2pt]
+\item To test whether $\vb{z}$ is in $W^{\perp}$, it is enough to check that $\vb{z}$ is orthogonal to each vector in a \textbf{spanning set} (for example a basis) of $W$. (If $\vb{z}$ is orthogonal to $\vb{v}$ and $\vb{w}$, it is orthogonal to every $c\vb{v} + d\vb{w}$, by Problem 2.6.)
+\item $W^{\perp}$ is a subspace of $\R^n$.
+\item $\dim W + \dim W^{\perp} = n$, and $(W^{\perp})^{\perp} = W$. The only vector in both $W$ and $W^{\perp}$ is $\vb{0}$.
+\end{enumerate}
+\end{keybox}
+
+Fact (1) turns ``find $W^{\perp}$'' into a homogeneous system: if $W = \Span\{\vb{w}_1, \ldots, \vb{w}_p\}$, then $\vb{z}$ is in $W^{\perp}$ exactly when $\vb{w}_1 \cdot \vb{z} = 0, \ldots, \vb{w}_p \cdot \vb{z} = 0$. Put $\vb{w}_1, \ldots, \vb{w}_p$ in the \emph{rows} of a matrix and find its null space (Handout 5, Section 3).
+
+\begin{example}[The complement of a line and of a plane]\label{ex:comp}
+(a) Let $W = \Span\{(1, 1, 1)\}$ in $\R^3$. Find a basis for $W^{\perp}$.\quad
+(b) Let $W = \Span\{(1, 2, 1),\; (2, 4, 3)\}$. Find a basis for $W^{\perp}$.
+
+\textbf{Solution.} (a) $\vb{z}$ is in $W^{\perp}$ exactly when $z_1 + z_2 + z_3 = 0$. Here $z_2$ and $z_3$ are free and $z_1 = -z_2 - z_3$:
+\[
+\vb{z} = z_2\cv{-1\\ 1\\ 0} + z_3\cv{-1\\ 0\\ 1}, \qquad \text{basis of } W^{\perp}: \left\{\cv{-1\\ 1\\ 0},\, \cv{-1\\ 0\\ 1}\right\}.
+\]
+$W$ is a line and $W^{\perp}$ is the plane $z_1 + z_2 + z_3 = 0$ through the origin: $1 + 2 = 3$.
+
+(b) Put the spanning vectors in the rows and row reduce $\left[\, A \mid \vb{0} \,\right]$:
+\gen{ex3_1}
+So $z_1 = -2z_2$ and $z_3 = 0$, with $z_2$ free: $W^{\perp} = \Span\{(-2, 1, 0)\}$, a line. \emph{Check:} $(-2, 1, 0) \cdot (1, 2, 1) = -2 + 2 + 0 = 0$ and $(-2, 1, 0) \cdot (2, 4, 3) = -4 + 4 + 0 = 0$.~\checkmark
+\end{example}
+
+\subsection{The four subspaces of a matrix}
+
+Example~\ref{ex:comp}(b) found the null space of the matrix whose rows span $W$. This is true for every matrix, and it gives a beautiful link between the subspaces of Handout 5.
+
+\begin{thmbox}{Row space, column space and null spaces}
+Let $A$ be an $m \times n$ matrix. Then
+\[
+(\Row A)^{\perp} = \Nul A \qquad\text{and}\qquad (\Col A)^{\perp} = \Nul A^T.
+\]
+\end{thmbox}
+\emph{Why.} By the row-vector rule, $A\vb{x} = \vb{0}$ says exactly that every row of $A$ has dot product $0$ with $\vb{x}$. So $\vb{x}$ is in $\Nul A$ exactly when $\vb{x}$ is orthogonal to every row, that is (Fact (1)) to all of $\Row A$. For the second statement, apply the first to $A^T$: the rows of $A^T$ are the columns of $A$, so $\Row A^T = \Col A$.
+
+So a matrix splits its input space $\R^n$ into two perpendicular pieces, $\Row A$ and $\Nul A$, and its output space $\R^m$ into two perpendicular pieces, $\Col A$ and $\Nul A^T$. The dimensions fit Fact (3) because of the Rank Theorem (Handout 5, Section 10): $\dim \Row A + \dim \Nul A = \rank A + (n - \rank A) = n$.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{2em}}c@{}}
+\includegraphics[width=0.42\textwidth]{fig/rownul.pdf} &
+\includegraphics[width=0.42\textwidth]{fig/colnul.pdf}\\
+{\small (a) Input space $\R^3$: $\Row A$ and $\Nul A$} & {\small (b) Output space $\R^3$: $\Col A$ and $\Nul A^T$}
+\end{tabular}
+\caption{The four subspaces of $A = \sm{1 & 0 & -1\\ 0 & 1 & 1\\ 1 & 1 & 0}$ (Example~\ref{ex:four}). In each picture the line (purple) is perpendicular to the plane (blue), like a pole on a floor.}
+\label{fig:four}
+\end{figure}
+
+\begin{example}[Four subspaces]\label{ex:four}
+Let $A = \am{rrr}{1 & 0 & -1\\ 0 & 1 & 1\\ 1 & 1 & 0}$. Find bases for $\Row A$, $\Nul A$, $\Col A$ and $\Nul A^T$, and check that $\Row A \perp \Nul A$ and $\Col A \perp \Nul A^T$.
+
+\textbf{Solution.} Row reduce $\left[\, A \mid \vb{0} \,\right]$:
+\gen{ex3_2a}
+The nonzero rows of the echelon form give a basis of $\Row A$: $(1, 0, -1)$ and $(0, 1, 1)$. $x_3$ is free, with $x_1 = x_3$ and $x_2 = -x_3$, so $\Nul A = \Span\{(1, -1, 1)\}$. The pivot columns are columns $1$ and $2$, so $\Col A$ has basis $(1, 0, 1)$, $(0, 1, 1)$ (columns of $A$ itself). For $\Nul A^T$, row reduce $\left[\, A^T \mid \vb{0} \,\right]$:
+\gen{ex3_2b}
+So $y_1 = -y_3$ and $y_2 = -y_3$: $\Nul A^T = \Span\{(-1, -1, 1)\}$.
+
+\emph{Check:} $(1, -1, 1) \cdot (1, 0, -1) = 0$ and $(1, -1, 1) \cdot (0, 1, 1) = 0$, so $\Nul A \perp \Row A$. Also $(-1, -1, 1) \cdot (1, 0, 1) = 0$ and $(-1, -1, 1) \cdot (0, 1, 1) = 0$, so $\Nul A^T \perp \Col A$.~\checkmark\ In each space, a plane ($\dim 2$) and a line ($\dim 1$) fill up $\R^3$: $2 + 1 = 3$.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $W^{\perp}$ is \textbf{not} ``everything outside $W$''. It is a subspace, so it always contains $\vb{0}$. For a plane $W$ in $\R^3$, $W^{\perp}$ is a single line, not all the points off the plane.
+\item To find $W^{\perp}$, put the spanning vectors of $W$ into the \textbf{rows} of the matrix, not the columns.
+\item $\Nul A$ is orthogonal to the \textbf{row} space, not to the column space. (For a non-square $A$ they do not even live in the same $\R^n$.)
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{3}
+\begin{practice}{3}
+\item \lev1 Let $W = \Span\{(3, -4)\}$ in $\R^2$. Find a basis for $W^{\perp}$ and draw $W$ and $W^{\perp}$.
+\item \lev2 Let $W = \Span\{(1, -1, 2),\; (0, 1, 1)\}$. Find a basis for $W^{\perp}$.
+\item \lev2 Let $W$ be the plane $x_1 - 2x_2 + 3x_3 = 0$ in $\R^3$. Find a basis for $W^{\perp}$ and a basis for $W$.
+\item \lev2 Let $A = \am{rr}{1 & 3\\ 2 & 6\\ -1 & -3}$. Find bases for $\Row A$, $\Nul A$, $\Col A$ and $\Nul A^T$. Check that the dimensions add up correctly and that the right pairs are orthogonal.
+\item \lev3
+  \begin{probs}
+  \item Show that the only vector in both $W$ and $W^{\perp}$ is $\vb{0}$.
+  \item Let $A$ be an $m \times n$ matrix and $\vb{b}$ in $\R^m$. Explain why $A\vb{x} = \vb{b}$ has a solution exactly when $\vb{b}$ is orthogonal to every solution $\vb{y}$ of $A^T\vb{y} = \vb{0}$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,123 @@
+\section{Vectors in \texorpdfstring{$\R^2$, $\R^3$ and $\R^n$}{R2, R3 and Rn}}\label{sec:vectors}
+
+In Handout 1 a solution of a system was a \emph{list of numbers}, such as $(x, y, z) = (1, 2, 3)$. In this handout we treat such lists as objects in their own right, called \textbf{vectors}. Vectors let us see a whole system at once: the columns of a matrix become arrows, and solving a system becomes a question about reaching a target arrow by combining other arrows.
+
+\subsection{The picture: a vector is an arrow}
+
+In the plane, a \textbf{vector} is an arrow: it has a length and a direction. The vector $\vb{u}$ below starts at the origin and ends at the point $(3, 2)$. It tells us ``move 3 units right and 2 units up.''
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>={Stealth[length=3mm]}]
+\draw[black!12] (-1,-1) grid (9,5);
+\draw[->,thick] (-1,0) -- (9.4,0) node[right] {$x_1$};
+\draw[->,thick] (0,-1) -- (0,5.4) node[above] {$x_2$};
+\foreach \x in {1,...,8} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+\foreach \y in {1,...,4} \node[left,font=\scriptsize] at (0,\y) {$\y$};
+\draw[->,very thick,lA] (0,0) -- (3,2) node[above left,font=\small] {$\vb{u}$};
+\fill (3,2) circle (2pt) node[right,font=\small] {$(3,2)$};
+\draw[->,very thick,lA!70] (4,1) -- (7,3);
+\draw[->,very thick,lA!70] (5,-0.6) -- (8,1.4);
+\draw[dashed,black!50] (3,0) -- (3,2) -- (0,2);
+\node[font=\small,align=left,anchor=west] at (5.3,3.9) {the same vector $\vb{u}$,\\ drawn from other starting points};
+\end{tikzpicture}
+\end{center}
+
+An arrow with the same length and the same direction is the \emph{same vector}, wherever it starts: all three blue arrows above are the vector $\vb{u}$. In this handout we almost always draw vectors starting at the origin. Then the arrow is completely described by the point where it ends, so we can think of a vector either as an \textbf{arrow from the origin} or simply as a \textbf{point}.
+
+\subsection{The algebra: a vector is a column of numbers}
+
+\begin{defbox}{Vectors in $\R^2$}
+A vector in $\R^2$ is an ordered pair of real numbers written as a column:
+\[
+\vb{u} = \cv{3\\2}, \qquad \vb{v} = \cv{-1\\4}, \qquad \vb{w} = \cv{w_1\\w_2}.
+\]
+The numbers are the \textbf{entries} (or components) of the vector. The symbol $\R^2$ (read ``R-two'') means the set of \emph{all} such vectors. Two vectors are \textbf{equal} when their corresponding entries are equal.
+\end{defbox}
+
+The vector $\cv{3\\2}$ is the arrow from $(0,0)$ to $(3,2)$. Order matters: $\cv{3\\2}$ and $\cv{2\\3}$ are different vectors (different arrows). To save space we sometimes write a column vector on one line as $(3, 2)$, but it still means the column $\cv{3\\2}$.
+
+Why columns and not rows? Because the vectors we care about most are the \emph{columns of a matrix}. Writing every vector as a column keeps that link visible.
+
+\textbf{The zero vector.} The vector $\vb{0} = \cv{0\\0}$ has length zero and no direction. It is the arrow that ``goes nowhere,'' and it sits at the origin.
+
+\subsection{Vectors in \texorpdfstring{$\R^3$}{R3}}
+
+A vector in $\R^3$ has three entries. Geometrically it is an arrow in space from the origin to the point with those three coordinates.
+
+\begin{center}
+\begin{tikzpicture}[x={(-0.55cm,-0.45cm)},y={(1cm,0cm)},z={(0cm,1cm)},scale=1.05,>={Stealth[length=3mm]}]
+\draw[->,thick] (0,0,0) -- (3.6,0,0) node[below left] {$x_1$};
+\draw[->,thick] (0,0,0) -- (0,4.6,0) node[right] {$x_2$};
+\draw[->,thick] (0,0,0) -- (0,0,3.4) node[above] {$x_3$};
+\draw[dashed,black!50] (2,0,0) -- (2,3,0) -- (0,3,0);
+\draw[dashed,black!50] (2,3,0) -- (2,3,2.5);
+\fill[black!50] (2,3,0) circle (1.3pt);
+\draw[->,very thick,lA] (0,0,0) -- (2,3,2.5) node[above right,font=\small] {$\vb{v} = \cv{2\\3\\2.5}$};
+\node[font=\scriptsize,below] at (2,0,0) {$2$};
+\node[font=\scriptsize,below] at (0,3,0) {$3$};
+\node[font=\scriptsize,left] at (2,3,1.25) {$2.5$};
+\end{tikzpicture}
+\end{center}
+
+To reach the tip of $\vb{v}$, move 2 units along the $x_1$-axis, then 3 units in the $x_2$-direction, then 2.5 units up. The set of all such vectors is $\R^3$, ordinary three-dimensional space.
+
+\subsection{Vectors in \texorpdfstring{$\R^n$}{Rn}}
+
+\begin{defbox}{Vectors in $\R^n$}
+For any positive integer $n$, a vector in $\R^n$ is a column of $n$ real numbers:
+\[
+\vb{x} = \cv{x_1\\x_2\\ \vdots\\ x_n}.
+\]
+The set of all such vectors is $\R^n$. The \textbf{zero vector} $\vb{0}$ in $\R^n$ has all $n$ entries equal to $0$.
+\end{defbox}
+
+We cannot draw an arrow in $\R^4$ or $\R^{100}$, but the algebra works in exactly the same way as in $\R^2$ and $\R^3$. This is the great advantage of the algebraic view: pictures in $\R^2$ and $\R^3$ give us intuition, and the same rules then work in any number of dimensions. Vectors with many entries appear everywhere. A solution of a system with 5 unknowns is a vector in $\R^5$. A shop that records daily sales of 4 products uses a vector in $\R^4$ for each day.
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $\cv{1\\2}$ is in $\R^2$ and $\cv{1\\2\\0}$ is in $\R^3$. They are \emph{not} equal: vectors can only be equal if they have the same number of entries.
+\item The point $(3, 2)$ and the vector $\cv{3\\2}$ carry the same information. Mixing the two views is fine, and very useful, as long as the vector starts at the origin.
+\end{itemize}
+\end{warnbox}
+
+\begin{example}[Reading and drawing vectors]
+(a) Write the vector from the origin to the point $(-2, 5)$ as a column. \quad (b) An arrow starts at $P = (1, 1)$ and ends at $Q = (4, -1)$. Which vector does it represent?
+
+\textbf{Solution.} (a) $\cv{-2\\5}$. \quad (b) Going from $P$ to $Q$ we move $4 - 1 = 3$ units right and $-1 - 1 = -2$ units up (that is, 2 units down). So the arrow represents $\cv{3\\-2}$, the same vector as the arrow from $(0,0)$ to $(3,-2)$.
+\end{example}
+
+\begin{example}[Equal vectors]
+Find $a$ and $b$ such that $\cv{a + b\\ 2a - b} = \cv{4\\5}$.
+
+\textbf{Solution.} Equal vectors have equal entries, so $a + b = 4$ and $2a - b = 5$. This is a linear system. Adding the two equations gives $3a = 9$, so $a = 3$ and then $b = 1$. \emph{Check:}
+\[
+\cv{3 + 1\\ 6 - 1} = \cv{4\\5} \;\checkmark
+\]
+\end{example}
+
+\begin{checkpoint}{1}
+\begin{practice}{1}
+\item \lev1 Write each vector in the figure as a column vector. (The arrow $\vb{d}$ does not start at the origin.)
+\begin{center}
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.6mm]}]
+\draw[black!12] (-3,-3) grid (5,4);
+\draw[->,thick] (-3,0) -- (5.4,0) node[right] {$x_1$};
+\draw[->,thick] (0,-3) -- (0,4.4) node[above] {$x_2$};
+\foreach \x in {-2,-1,1,2,3,4} \node[below,font=\scriptsize] at (\x,0) {$\x$};
+\foreach \y in {-2,1,2,3} \node[left,font=\scriptsize] at (0,\y) {$\y$};
+\draw[->,very thick,lA] (0,0) -- (3,1) node[right,font=\small] {$\vb{a}$};
+\draw[->,very thick,lB] (0,0) -- (-2,3) node[left,font=\small] {$\vb{b}$};
+\draw[->,very thick,lC] (0,0) -- (-1,-2) node[left,font=\small] {$\vb{c}$};
+\draw[->,very thick,warnc] (2,-1) -- (4,-3) node[right,font=\small] {$\vb{d}$};
+\end{tikzpicture}
+\end{center}
+\item \lev1 Find $x$ and $y$ such that $\cv{x + y\\ x - y} = \cv{7\\1}$.
+\item \lev2 Find the vector represented by the arrow from $P$ to $Q$, and the vector represented by the arrow from $Q$ to $P$.
+  \begin{probs}
+  \item $P = (1, 4)$, \;$Q = (5, 1)$
+  \item $P = (2, 0, -1)$, \;$Q = (-1, 3, 4)$
+  \end{probs}
+\item \lev2 Find $a$, $b$ and $c$ such that $\cv{2a - b\\ a + 3\\ c} = \cv{5\\4\\a + b}$.
+\item \lev3 Find all pairs $(x, y)$ such that $\cv{x^2\\ y} = \cv{4\\ x + 1}$. Why can there be more than one answer here, even though a linear system can never have exactly two solutions?
+\end{practice}
+\end{checkpoint}

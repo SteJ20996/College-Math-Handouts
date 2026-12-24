@@ -1,0 +1,88 @@
+\section{Rank and the Rank Theorem}\label{sec:rank}
+
+\subsection{The picture: every input direction is either kept or squashed}
+
+An $m \times n$ matrix $A$ takes inputs from $\R^n$, a space with $n$ independent directions. Think of what happens to these directions. Some of them are squashed to $\vb{0}$: they make up the null space. The others survive and point in independent directions of the output space: they make up the column space. Nothing is lost and nothing is created, so the two counts add up to $n$ (Figure~\ref{fig:rank}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.4mm]}]
+\foreach \i in {0,1} \draw[fill=lA!35,draw=lA!80!black,thick] (\i*1.3,0) rectangle ++(1.1,0.9);
+\foreach \i in {2,3,4} \draw[fill=warnc!20,draw=warnc,thick] (\i*1.3,0) rectangle ++(1.1,0.9);
+\node[font=\small] at (3.2,1.35) {$n = 5$ input directions in $\R^5$};
+\draw[decorate,decoration={brace,mirror,amplitude=6pt},thick] (0,-0.15) -- (2.4,-0.15) node[midway,below=8pt,font=\small,align=center] {kept:\\ $\dim \Col A = 2$};
+\draw[decorate,decoration={brace,mirror,amplitude=6pt},thick] (2.6,-0.15) -- (6.3,-0.15) node[midway,below=8pt,font=\small,align=center] {squashed to $\vb{0}$:\\ $\dim \Nul A = 3$};
+\node[font=\large] at (6.95,0.45) {$\Longrightarrow$};
+\node[font=\small,align=left,anchor=west] at (7.45,0.45) {$\dim \Col A + \dim \Nul A$\\ $= 2 + 3 = 5 = n$};
+\end{tikzpicture}
+\caption{The matrix $A$ of Example~3.3 ($3 \times 5$). Two input directions survive as independent output directions; the other three are squashed to $\vb{0}$.}
+\label{fig:rank}
+\end{figure}
+
+In the language of row reduction this is simple counting. Every column of $A$ is either a pivot column (it gives a basis vector of $\Col A$) or the column of a free variable (it gives a basis vector of $\Nul A$).
+
+\subsection{The definitions and the theorem}
+
+\begin{defbox}{Rank and nullity}
+The \textbf{rank} of a matrix $A$ is the dimension of its column space: $\rank A = \dim \Col A$. The \textbf{nullity} of $A$ is the dimension of its null space: $\nullity A = \dim \Nul A$.
+\end{defbox}
+
+\begin{thmbox}{The Rank Theorem}
+Let $A$ be an $m \times n$ matrix.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $\dim \Row A = \dim \Col A = \rank A$ = the number of pivots of $A$.
+\item $\rank A + \dim \Nul A = n$, the number of columns.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why.} (a) A basis of $\Col A$ is the set of pivot columns. A basis of $\Row A$ is the set of nonzero rows of an echelon form, and each of these rows holds exactly one pivot. Both counts equal the number of pivots. (b) There is one pivot column for each basic variable and one free column for each free variable:
+\[
+\underbrace{(\text{number of pivot columns})}_{\textstyle\rank A} + \underbrace{(\text{number of free columns})}_{\textstyle\dim \Nul A} = \underbrace{(\text{number of columns})}_{\textstyle n}.
+\]
+
+Part (a) has a surprising consequence. The rows of $A$ live in $\R^n$ and the columns in $\R^m$, yet they always span spaces of the same dimension. Since $\Row A = \Col A^T$, we get $\rank A^T = \rank A$.
+
+\textbf{Two limits on the rank.} Each pivot uses one row and one column, so
+\[
+\rank A \le m \qquad \text{and} \qquad \rank A \le n.
+\]
+
+\begin{example}[Checking the Rank Theorem]
+Find the rank and nullity of $A = \am{rrrr}{1 & -1 & 2 & 0\\ 2 & -2 & 5 & 1\\ -1 & 1 & -1 & 1}$, and check the Rank Theorem.
+
+\textbf{Solution.}
+\gen{ex10_1}
+Two pivots (columns $1$ and $3$), so $\rank A = 2$. The free variables are $x_2$ and $x_4$, so $\dim \Nul A = 2$. Check: $\rank A + \dim \Nul A = 2 + 2 = 4$, the number of columns.~\checkmark \;Also $\dim \Row A = 2$: the rows $(1, -1, 0, -2)$ and $(0, 0, 1, 1)$ form a basis of $\Row A$.
+\end{example}
+
+\begin{example}[Reasoning with the Rank Theorem]
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $A$ is a $6 \times 8$ matrix whose null space is $2$-dimensional. Does $A\vb{x} = \vb{b}$ have a solution for every $\vb{b}$ in $\R^6$?
+\item Can a $6 \times 9$ matrix have a $2$-dimensional null space?
+\end{enumerate}
+
+\textbf{Solution.} (a) $\rank A = 8 - 2 = 6$. So $\Col A$ is a $6$-dimensional subspace of $\R^6$, which must be all of $\R^6$ (Basis Theorem). Yes: $A\vb{x} = \vb{b}$ always has a solution, even though we never saw $A$.
+
+(b) No. Its rank would be $9 - 2 = 7$, but the rank of a $6 \times 9$ matrix is at most $6$. In fact its null space has dimension at least $9 - 6 = 3$.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item In the Rank Theorem, $n$ is the number of \emph{columns}, not rows.
+\item $\Row A$ and $\Col A$ have the same dimension, but they are usually different subspaces (they may even live in different spaces $\R^n$ and $\R^m$).
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{10}
+\begin{practice}{10}
+\item \lev1 A $4 \times 6$ matrix $A$ has $3$ pivots. Find $\rank A$, $\dim \Nul A$, $\dim \Row A$ and $\rank A^T$.
+\item \lev2 Find $\rank A$, $\dim \Nul A$ and $\dim \Row A$ for
+\[
+A = \am{rrr}{1 & 2 & 1\\ 2 & 4 & 3\\ 3 & 6 & 4\\ 1 & 2 & 0}.
+\]
+\item \lev2 $A$ is a $5 \times 7$ matrix with $\rank A = 5$. Find $\dim \Nul A$. Does $A\vb{x} = \vb{b}$ have a solution for every $\vb{b}$ in $\R^5$?
+\item \lev2 Can a $3 \times 5$ matrix have a $1$-dimensional null space? Can a $5 \times 3$ matrix? Explain.
+\item \lev3 A homogeneous system of $6$ equations in $8$ unknowns has two solutions that are not multiples of each other, and every solution is a combination of these two. Can you be sure that the system with the same coefficients and \emph{any} right-hand side has a solution? Explain.
+\item \lev3 Use Problem~4.5 to show that $\rank(AB) \le \rank A$.
+\end{practice}
+\end{checkpoint}

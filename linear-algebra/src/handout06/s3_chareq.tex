@@ -1,0 +1,175 @@
+\section{The Characteristic Equation}\label{sec:chareq}
+
+\subsection{The picture: when does $A - \lambda I$ squash the plane?}
+
+Section~\ref{sec:eig} tested one number $\lambda$ at a time. Now we want to \emph{find} all the eigenvalues. The key is this chain of equivalent statements:
+\[
+\begin{aligned}
+\lambda \text{ is an eigenvalue of } A
+&\iff (A - \lambda I)\vb{x} = \vb{0} \text{ has a nontrivial solution}\\
+&\iff A - \lambda I \text{ is not invertible}\\
+&\iff \det(A - \lambda I) = 0.
+\end{aligned}
+\]
+The middle step is the Invertible Matrix Theorem (Handout 4, Section 6.2) and the last step is Handout 4, Section 10.4. In the picture, $\det(A - \lambda I)$ is the factor by which the move $A - \lambda I$ changes areas (Handout 4, Section 8). For most numbers $\lambda$ this factor is not zero: the move $A - \lambda I$ only tilts and stretches the plane. For a few special numbers it is zero: $A - \lambda I$ flattens the plane onto a line, and the line it squashes to $\vb{0}$ is an eigenvector line.
+
+For $A = \sm{4 & -2\\ 1 & 1}$ from Section~\ref{sec:eig},
+\[
+\det(A - \lambda I) = \det\am{cc}{4 - \lambda & -2\\ 1 & 1 - \lambda} = (4 - \lambda)(1 - \lambda) - (-2)(1) = \lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3).
+\]
+Figure~\ref{fig:charpoly}a graphs this function of $\lambda$. It is zero exactly at $\lambda = 2$ and $\lambda = 3$, the two eigenvalues we met in Section~\ref{sec:eig}.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{2em}}c@{}}
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=5.4cm,axis lines=middle,xmin=-0.6,xmax=4.6,ymin=-1.5,ymax=6.5,
+  xlabel={$\lambda$},ylabel={$\det(A - \lambda I)$},xlabel style={anchor=west},ylabel style={anchor=south},
+  xtick={1,2,3,4},ytick={2,4,6},tick label style={font=\footnotesize},samples=100]
+\addplot[lA,very thick,domain=-0.3:4.5] {x^2-5*x+6};
+\addplot[only marks,mark=*,mark size=2.4pt,keyc] coordinates {(2,0) (3,0)};
+\end{axis}
+\end{tikzpicture} &
+\begin{tikzpicture}
+\begin{axis}[width=6.6cm,height=5.4cm,axis lines=middle,xmin=-0.6,xmax=6.4,ymin=-12,ymax=22,
+  xlabel={$\lambda$},ylabel={$\det(B - \lambda I)$},xlabel style={anchor=west},ylabel style={anchor=south},
+  xtick={1,2,3,4,5,6},ytick={-10,10,20},tick label style={font=\footnotesize},samples=120]
+\addplot[lA,very thick,domain=0:6.05] {-(x-5)*(x-2)^2};
+\addplot[only marks,mark=*,mark size=2.4pt,keyc] coordinates {(2,0) (5,0)};
+\end{axis}
+\end{tikzpicture}\\[2pt]
+{\small (a) $A = \sm{4 & -2\\ 1 & 1}$: zero at $\lambda = 2$ and $3$.} & {\small (b) $B$ from Section~\ref{sec:espace}: zero at $2$ (touching) and $5$.}
+\end{tabular}
+\caption{The determinant of $A - \lambda I$ as a function of $\lambda$. Its zeros (purple dots) are the eigenvalues. In (b) the graph only touches the axis at $\lambda = 2$, because the factor $(\lambda - 2)$ appears twice (Example~\ref{ex:cpB}).}
+\label{fig:charpoly}
+\end{figure}
+
+\subsection{The definition}
+
+\begin{defbox}{Characteristic equation}
+For an $n \times n$ matrix $A$, the function $\det(A - \lambda I)$ is a polynomial in $\lambda$ of degree $n$, called the \textbf{characteristic polynomial} of $A$. The equation
+\[
+\det(A - \lambda I) = 0
+\]
+is the \textbf{characteristic equation}. A number $\lambda$ is an eigenvalue of $A$ if and only if it is a solution of the characteristic equation.
+\end{defbox}
+
+For a $2 \times 2$ matrix there is a short form. If $A = \sm{a & b\\ c & d}$, then
+\[
+\det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc = \lambda^2 - (a + d)\lambda + (ad - bc).
+\]
+The number $a + d$, the sum of the diagonal entries, is called the \textbf{trace} of $A$ and written $\tr A$. So, for $2 \times 2$ matrices only,
+\[
+\boxed{\;\det(A - \lambda I) = \lambda^2 - (\tr A)\lambda + \det A.\;}
+\]
+For $A = \sm{4 & -2\\ 1 & 1}$: $\tr A = 5$ and $\det A = 6$, which gives $\lambda^2 - 5\lambda + 6$ again.
+
+\begin{example}[Eigenvalues of a $2 \times 2$ matrix]\label{ex:cp2}
+Find the eigenvalues of $A = \am{rr}{1 & 6\\ 5 & 2}$ and an eigenvector for each.
+
+\textbf{Solution.} $\tr A = 3$ and $\det A = 2 - 30 = -28$, so
+\[
+\det(A - \lambda I) = \lambda^2 - 3\lambda - 28 = (\lambda - 7)(\lambda + 4).
+\]
+The eigenvalues are $7$ and $-4$. For each one, row reduce $A - \lambda I$:
+\[
+A - 7I = \am{rr}{-6 & 6\\ 5 & -5} \sim \am{rr}{1 & -1\\ 0 & 0}, \qquad
+A + 4I = \am{rr}{5 & 6\\ 5 & 6} \sim \am{rr}{5 & 6\\ 0 & 0}.
+\]
+The first gives $x_1 = x_2$, so $(1, 1)$ is an eigenvector for $7$. The second gives $5x_1 + 6x_2 = 0$, so $(6, -5)$ is an eigenvector for $-4$. \emph{Check:} $A(1, 1) = (7, 7)$ and $A(6, -5) = (6 - 30,\; 30 - 10) = (-24, 20) = -4(6, -5)$.~\checkmark
+\end{example}
+
+\begin{example}[A $3 \times 3$ matrix]\label{ex:cp3}
+Find the characteristic polynomial and the eigenvalues of $A = \am{rrr}{2 & 0 & 0\\ 1 & 4 & -2\\ 3 & 1 & 1}$.
+
+\textbf{Solution.} Expand $\det(A - \lambda I)$ along the first row, which has two zeros (Handout 4, Section 9):
+\[
+\det\am{ccc}{2 - \lambda & 0 & 0\\ 1 & 4 - \lambda & -2\\ 3 & 1 & 1 - \lambda}
+= (2 - \lambda)\det\am{cc}{4 - \lambda & -2\\ 1 & 1 - \lambda}
+= (2 - \lambda)\big[(4 - \lambda)(1 - \lambda) + 2\big].
+\]
+The bracket is $\lambda^2 - 5\lambda + 6 = (\lambda - 2)(\lambda - 3)$, so
+\[
+\det(A - \lambda I) = (2 - \lambda)(\lambda - 2)(\lambda - 3) = -(\lambda - 2)^2(\lambda - 3).
+\]
+The eigenvalues are $2$ and $3$. The factor $(\lambda - 2)$ appears \textbf{twice}.
+\end{example}
+
+\begin{example}[Using a row operation first]\label{ex:cpB}
+Find the characteristic polynomial of $B = \am{rrr}{5 & 3 & -3\\ 3 & 5 & -3\\ 3 & 3 & -1}$ from Section~\ref{sec:espace}.
+
+\textbf{Solution.} A row replacement does not change a determinant (Handout 4, Section 10.2). Subtract row 2 from row 1 of $B - \lambda I$, then take the common factor $2 - \lambda$ out of the new row 1:
+\[
+\begin{aligned}
+\det(B - \lambda I) = \det\am{ccc}{5 - \lambda & 3 & -3\\ 3 & 5 - \lambda & -3\\ 3 & 3 & -1 - \lambda}
+&= \det\am{ccc}{2 - \lambda & \lambda - 2 & 0\\ 3 & 5 - \lambda & -3\\ 3 & 3 & -1 - \lambda}\\[4pt]
+&= (2 - \lambda)\det\am{ccc}{1 & -1 & 0\\ 3 & 5 - \lambda & -3\\ 3 & 3 & -1 - \lambda}.
+\end{aligned}
+\]
+Expand the last determinant along row 1:
+\[
+1 \cdot \big[(5 - \lambda)(-1 - \lambda) + 9\big] + 1 \cdot \big[3(-1 - \lambda) + 9\big]
+= (\lambda^2 - 4\lambda + 4) + (6 - 3\lambda) = \lambda^2 - 7\lambda + 10.
+\]
+So $\det(B - \lambda I) = (2 - \lambda)(\lambda - 2)(\lambda - 5) = -(\lambda - 5)(\lambda - 2)^2$, and the eigenvalues are $2$ (twice) and $5$, as Figure~\ref{fig:charpoly}b shows.
+\end{example}
+
+\subsection{Multiplicity, trace and determinant}
+
+\begin{defbox}{Algebraic multiplicity}
+The \textbf{algebraic multiplicity} of an eigenvalue $\lambda_0$ is the number of times the factor $(\lambda - \lambda_0)$ appears in the characteristic polynomial.
+\end{defbox}
+
+In Examples~\ref{ex:cp3} and \ref{ex:cpB}, the eigenvalue $2$ has algebraic multiplicity $2$ and the other eigenvalue has multiplicity $1$. On the graph, an eigenvalue of multiplicity $2$ is a point where the curve touches the axis without crossing it (Figure~\ref{fig:charpoly}b). Counted with multiplicity, an $n \times n$ matrix has $n$ eigenvalues, but some of them may be complex numbers (Section~\ref{sec:complex}).
+
+\begin{keybox}[Two quick checks]
+Count each eigenvalue as often as its multiplicity says. Then
+\[
+\lambda_1 + \lambda_2 + \dots + \lambda_n = \tr A, \qquad \lambda_1 \lambda_2 \cdots \lambda_n = \det A.
+\]
+For $A = \sm{4 & -2\\ 1 & 1}$: $2 + 3 = 5 = \tr A$ and $2 \cdot 3 = 6 = \det A$. For $B$: $2 + 2 + 5 = 9 = 5 + 5 + (-1)$, and $2 \cdot 2 \cdot 5 = 20 = \det B$. Use these to catch arithmetic slips.
+\end{keybox}
+
+For $2 \times 2$ matrices you can see why: if the eigenvalues are $\lambda_1$ and $\lambda_2$, then
+\[
+\lambda^2 - (\tr A)\lambda + \det A = (\lambda - \lambda_1)(\lambda - \lambda_2) = \lambda^2 - (\lambda_1 + \lambda_2)\lambda + \lambda_1\lambda_2 ,
+\]
+and we compare the coefficients.
+
+The product rule says again that $A$ is invertible exactly when no eigenvalue is $0$ (Section~\ref{sec:espace}). This is one more statement for the Invertible Matrix Theorem. Handout 4 listed (a)--(m), and Handout 5, Section 11 added (n)--(s).
+
+\begin{thmbox}{The Invertible Matrix Theorem, continued}
+Let $A$ be an $n \times n$ matrix. Then $A$ is invertible if and only if
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item[(t)] the number $0$ is \textbf{not} an eigenvalue of $A$.
+\end{itemize}
+\end{thmbox}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $\det(A - \lambda I)$ is \textbf{not} $\det A - \lambda$. Subtract $\lambda$ from each diagonal entry first, then take the determinant.
+\item Do not row reduce $A$ and then look for eigenvalues: row operations change the eigenvalues (Section~\ref{sec:similar}). A row replacement \emph{inside} $\det(A - \lambda I)$, as in Example~\ref{ex:cpB}, is fine, because it does not change that determinant.
+\item For a $3 \times 3$ matrix the polynomial starts with $-\lambda^3$. That is correct; the roots are what matter.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{3}
+\begin{practice}{3}
+\item \lev1 Find the characteristic polynomial, the eigenvalues, and an eigenvector for each eigenvalue of $A = \am{rr}{5 & -3\\ -4 & 4}$.
+\item \lev1 Find the characteristic polynomial and the real eigenvalues, if any, of
+  \begin{probs}
+  \item $\am{rr}{3 & -2\\ 1 & 0}$;
+  \item $\am{rr}{1 & -1\\ 1 & 1}$.
+  \end{probs}
+\item \lev2 Find the characteristic polynomial and the eigenvalues, with their algebraic multiplicities, of $A = \am{rrr}{3 & 0 & 0\\ 1 & 2 & 1\\ -1 & 1 & 2}$.
+\item \lev2 Let $A = \am{rr}{1 & h\\ 1 & 1}$. Find the eigenvalues in terms of $h$. For which $h$ does $A$ have two different real eigenvalues, one repeated eigenvalue, or no real eigenvalue?
+\item \lev2 \begin{probs}
+  \item A $2 \times 2$ matrix has trace $7$ and determinant $10$. Find its eigenvalues.
+  \item A $3 \times 3$ matrix has eigenvalues $1$, $2$ and $4$. Find its trace and determinant. Is it invertible?
+  \end{probs}
+\needspace{6\baselineskip}\item \lev3 \begin{probs}
+  \item Explain why $A$ and its transpose $A^T$ have the same characteristic polynomial. (Use $\det(M^T) = \det M$ from Handout 4, Section 11.)
+  \item Check that $A = \sm{1 & 1\\ 0 & 2}$ and $A^T$ have the same eigenvalues, but that the eigenvectors for $\lambda = 1$ are different.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

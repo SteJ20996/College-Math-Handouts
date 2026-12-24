@@ -1,0 +1,110 @@
+\section{Similar Matrices}\label{sec:similar}
+
+\subsection{The picture: one move, two descriptions}
+
+A matrix describes a move of the plane \emph{in a particular coordinate system}. If we describe the same move with a different grid, we get a different matrix. Take $A = \sm{4 & -2\\ 1 & 1}$ again, and use the basis $\cB = \{\vb{b}_1, \vb{b}_2\}$ with $\vb{b}_1 = (1, 0)$ and $\vb{b}_2 = (1, 1)$ (Handout 5, Section 8). Then
+\[
+A\vb{b}_1 = \cv{4\\ 1} = 3\vb{b}_1 + 1\vb{b}_2, \qquad A\vb{b}_2 = \cv{2\\ 2} = 0\vb{b}_1 + 2\vb{b}_2.
+\]
+In $\cB$-coordinates the move sends $(1, 0)$ to $(3, 1)$ and $(0, 1)$ to $(0, 2)$, so in the new grid it is described by the matrix $\sm{3 & 0\\ 1 & 2}$ (Figure~\ref{fig:similar}). The two matrices $\sm{4 & -2\\ 1 & 1}$ and $\sm{3 & 0\\ 1 & 2}$ look different, but they are the same move, written in two languages.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{3em}}c@{}}
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]}]
+\begin{scope}\clip (-1.5,-0.7) rectangle (5.5,3.3);
+\draw[black!8] (-2,-1) grid (6,4);
+\begin{scope}[cm={1,0,1,1,(0,0)}]\draw[lA!45] (-6,-2) grid (6,5);\end{scope}
+\end{scope}
+\draw[->,black!60] (-1.6,0) -- (5.7,0);
+\draw[->,black!60] (0,-0.8) -- (0,3.5);
+\draw[befv,lA!80!black] (0,0) -- (1,0) node[below,font=\footnotesize,text=black] {$\vb{b}_1$};
+\draw[aftv,lA!80!black] (0,0) -- (4,1) node[right,font=\footnotesize,text=black] {$A\vb{b}_1 = 3\vb{b}_1 + \vb{b}_2$};
+\draw[befv,lB] (0,0) -- (1,1) node[left,font=\footnotesize,text=black] {$\vb{b}_2$};
+\draw[aftv,lB] (0,0) -- (2,2) node[above,font=\footnotesize,text=black] {$A\vb{b}_2 = 2\vb{b}_2$};
+\end{tikzpicture} &
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]}]
+\begin{scope}\clip (-0.7,-0.7) rectangle (4.5,3.3);
+\draw[lA!45] (-1,-1) grid (5,4);
+\end{scope}
+\draw[->,black!60] (-0.8,0) -- (4.7,0) node[right,font=\footnotesize] {$c_1$};
+\draw[->,black!60] (0,-0.8) -- (0,3.5) node[above,font=\footnotesize] {$c_2$};
+\draw[befv,lA!80!black] (0,0) -- (1,0) node[below,font=\footnotesize,text=black] {$(1, 0)$};
+\draw[aftv,lA!80!black] (0,0) -- (3,1) node[right,font=\footnotesize,text=black] {$(3, 1)$};
+\draw[befv,lB] (0,0) -- (0,1) node[left,font=\footnotesize,text=black] {$(0, 1)$};
+\draw[aftv,lB] (0,0) -- (0,2) node[left,font=\footnotesize,text=black] {$(0, 2)$};
+\end{tikzpicture}\\[2pt]
+{\small (a) The move $A$ drawn on the $\cB$-grid.} & {\small (b) The same move in $\cB$-coordinates: matrix $\sm{3 & 0\\ 1 & 2}$.}
+\end{tabular}
+\caption{One move, two coordinate systems. The blue grid in (a) is the grid of $\vb{b}_1 = (1, 0)$ and $\vb{b}_2 = (1, 1)$; in (b) the same grid is drawn square. Solid arrows are inputs, dashed arrows outputs.}
+\label{fig:similar}
+\end{figure}
+
+How do we get the new matrix by algebra? Let $P = \left[\, \vb{b}_1 \;\; \vb{b}_2 \,\right]$. By Handout 5, Section 8, $\vb{x} = P\crd{\vb{x}}{\cB}$ and $\crd{\vb{x}}{\cB} = P^{-1}\vb{x}$. To apply the move to a vector given in $\cB$-coordinates, we
+\[
+\crd{\vb{x}}{\cB} \xrightarrow{\;P\;} \vb{x} \xrightarrow{\;A\;} A\vb{x} \xrightarrow{\;P^{-1}\;} \crd{A\vb{x}}{\cB}:
+\]
+go to standard coordinates, apply $A$, and come back. So the move in $\cB$-coordinates has the matrix $P^{-1}AP$ (read right to left, Handout 3, Section 9).
+
+\subsection{The definition}
+
+\begin{defbox}{Similar matrices}
+Two $n \times n$ matrices $A$ and $B$ are \textbf{similar} if there is an invertible matrix $P$ with
+\[
+B = P^{-1}AP, \qquad\text{or equivalently}\qquad A = PBP^{-1}.
+\]
+Changing $A$ into $P^{-1}AP$ is called a \textbf{similarity transformation}. In the picture, similar matrices describe the same move in two coordinate systems.
+\end{defbox}
+
+\begin{example}[Computing $P^{-1}AP$]\label{ex:sim1}
+Let $A = \am{rr}{4 & -2\\ 1 & 1}$ and $P = \am{rr}{1 & 1\\ 0 & 1}$. Compute $B = P^{-1}AP$ and compare the eigenvalues of $A$ and $B$.
+
+\textbf{Solution.} $\det P = 1$, so $P^{-1} = \sm{1 & -1\\ 0 & 1}$ (Handout 4, Section 2). Then
+\[
+AP = \am{rr}{4 & -2\\ 1 & 1}\am{rr}{1 & 1\\ 0 & 1} = \am{rr}{4 & 2\\ 1 & 2}, \qquad
+P^{-1}(AP) = \am{rr}{1 & -1\\ 0 & 1}\am{rr}{4 & 2\\ 1 & 2} = \am{rr}{3 & 0\\ 1 & 2}.
+\]
+This is the matrix we found from the picture. $B$ is triangular, so its eigenvalues are $3$ and $2$ (Section~\ref{sec:espace}): the same as the eigenvalues of $A$.
+\end{example}
+
+The match in Example~\ref{ex:sim1} is no accident. The eigenvalues say how much the move stretches along its kept lines, and that does not depend on which grid we use to describe the move.
+
+\begin{thmbox}{Similar matrices share eigenvalues}
+If $A$ and $B$ are similar, they have the same characteristic polynomial. So they have the same eigenvalues, with the same algebraic multiplicities.
+\end{thmbox}
+
+\emph{Why.} If $B = P^{-1}AP$, then $B - \lambda I = P^{-1}AP - \lambda P^{-1}P = P^{-1}(A - \lambda I)P$. By the product rule for determinants (Handout 4, Section 11),
+\[
+\det(B - \lambda I) = \det(P^{-1}) \cdot \det(A - \lambda I) \cdot \det P = \det(A - \lambda I),
+\]
+because $\det(P^{-1}) \det P = 1$.
+
+\begin{example}[Row operations change eigenvalues]\label{ex:rowchange}
+$A = \am{rr}{1 & 2\\ 3 & 2}$ is row equivalent to the echelon form $U = \am{rr}{1 & 2\\ 0 & -4}$ (use $R_2 \leftarrow R_2 - 3R_1$). Compare their eigenvalues.
+
+\textbf{Solution.} $\tr A = 3$ and $\det A = -4$, so $\det(A - \lambda I) = \lambda^2 - 3\lambda - 4 = (\lambda - 4)(\lambda + 1)$, and the eigenvalues of $A$ are $4$ and $-1$. $U$ is triangular, with eigenvalues $1$ and $-4$. Row equivalent matrices are \textbf{not} similar in general, and their eigenvalues can be completely different.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item ``Similar'' and ``row equivalent'' are different ideas. Similarity changes the coordinates on both sides ($P^{-1}$ on the left \emph{and} $P$ on the right); row operations only multiply on the left.
+\item The same eigenvalues do \textbf{not} make two matrices similar. $\sm{2 & 1\\ 0 & 2}$ and $\sm{2 & 0\\ 0 & 2}$ both have $\lambda = 2$ twice, but the only matrix similar to $2I$ is $P^{-1}(2I)P = 2I$ itself.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{4}
+\begin{practice}{4}
+\item \lev1 Let $A = \am{rr}{1 & 2\\ 0 & 3}$ and $P = \am{rr}{2 & 1\\ 1 & 1}$. Compute $B = P^{-1}AP$, and check that $A$ and $B$ have the same characteristic polynomial.
+\item \lev1 Explain why the two matrices in each pair are \textbf{not} similar.
+  \begin{probs}
+  \item $\am{rr}{1 & 0\\ 0 & 2}$ and $\am{rr}{1 & 0\\ 0 & 3}$
+  \item $\am{rr}{2 & 1\\ 1 & 2}$ and $\am{rr}{3 & 0\\ 0 & 2}$
+  \end{probs}
+\item \lev2 Show that if $B$ is similar to $cI$ for a number $c$, then $B = cI$. What does this mean in the picture?
+\item \lev2 Suppose $B = P^{-1}AP$ and $A\vb{x} = \lambda\vb{x}$ with $\vb{x} \neq \vb{0}$. Show that $P^{-1}\vb{x}$ is an eigenvector of $B$ for the same $\lambda$. Check this with $A$, $P$ and $B$ from Example~\ref{ex:sim1} and the eigenvectors $(1, 1)$ and $(2, 1)$ of $A$.
+\item \lev3 \begin{probs}
+  \item Show that similar matrices have the same determinant.
+  \item Show that if $A$ is similar to $B$ and $B$ is similar to $C$, then $A$ is similar to $C$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

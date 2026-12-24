@@ -1,0 +1,20 @@
+%==================================================
+\subsection*{Checkpoint 1}
+
+\ansitem{1.1} (a) The input $(x_1, x_2)$ has two entries and the output has three, so the domain is $\R^2$ and the codomain is $\R^3$.
+(b) $T(2, -1) = (2,\; 2 + (-1),\; 3(-1)) = \mathbf{(2, 1, -3)}$ and $T(0, 0) = \mathbf{(0, 0, 0)}$.
+
+\ansitem{1.2} $T(1, 2, 3) = (1 - 3,\; 2(2)) = \mathbf{(-2, 4)}$ and $T(-1, 0, 4) = (-1 - 4,\; 0) = \mathbf{(-5, 0)}$.
+
+\ansitem{1.3} (a) We need $x_1 + 2x_2 = 4$ and $3x_1 + 6x_2 = 12$. The second equation is $3$ times the first, so only one condition is left: $x_1 + 2x_2 = 4$. With $x_2 = t$ free,
+\[
+\vb{x} = \cv{4 - 2t\\ t}, \qquad t \text{ any real number}.
+\]
+These inputs form a line, and every point on it has the same image $(4, 12)$.
+
+(b) We would need $x_1 + 2x_2 = 1$ and $3x_1 + 6x_2 = 0$. But $3x_1 + 6x_2 = 3(x_1 + 2x_2) = 3$, not $0$. So \textbf{no}, $(1, 0)$ is not in the range. If we write $s = x_1 + 2x_2$, every output is $(s, 3s)$, so the range is the \textbf{line $y_2 = 3y_1$} through the origin.
+
+\ansitem{1.4} We need $x_1 = 3$ and $x_2 = -2$, with $x_3$ free: $\vb{x} = (3, -2, t)$ for any $t$. This is the \textbf{vertical line} through $(3, -2, 0)$, parallel to the $x_3$-axis. Every point on it casts the same shadow $(3, -2)$.
+
+\ansitem{1.5} (a) We need $x_1^2 = 4$ and $x_2 = 3$. So $x_1 = 2$ or $x_1 = -2$, and there are exactly two inputs: $\mathbf{(2, 3)}$ and $\mathbf{(-2, 3)}$.
+(b) We would need $x_1^2 = -1$, which no real number satisfies. So \textbf{no}. The first entry of an output is a square, so it is never negative; and every $(y_1, y_2)$ with $y_1 \geq 0$ is reached by $\vb{x} = \left(\sqrt{y_1}, y_2\right)$. The range is the \textbf{half-plane $y_1 \geq 0$} (the right half of the plane, together with the $y_2$-axis).

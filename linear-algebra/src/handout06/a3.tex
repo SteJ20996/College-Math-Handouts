@@ -1,0 +1,63 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 3}
+
+\ansitem{3.1}
+\[
+\det(A - \lambda I) = (5 - \lambda)(4 - \lambda) - (-3)(-4) = \lambda^2 - 9\lambda + 20 - 12 = \lambda^2 - 9\lambda + 8 = (\lambda - 1)(\lambda - 8).
+\]
+The eigenvalues are $1$ and $8$. (\emph{Check:} $1 + 8 = 9 = \tr A$ and $1 \cdot 8 = 8 = \det A$.)
+
+For $\lambda = 1$: $A - I = \sm{4 & -3\\ -4 & 3}$. Row 2 is $-1$ times row 1, so one equation is left: $4x_1 = 3x_2$. Eigenvector $(3, 4)$.
+
+For $\lambda = 8$: $A - 8I = \sm{-3 & -3\\ -4 & -4}$. One equation is left: $x_1 = -x_2$. Eigenvector $(1, -1)$.
+
+\emph{Check:} $A(3, 4) = (15 - 12,\; -12 + 16) = (3, 4)$ and $A(1, -1) = (8, -8)$.~\checkmark
+
+\ansitem{3.2}
+(a) $\det(A - \lambda I) = (3 - \lambda)(-\lambda) + 2 = \lambda^2 - 3\lambda + 2 = (\lambda - 1)(\lambda - 2)$. Eigenvalues $1$ and $2$.
+
+(b) $\det(A - \lambda I) = (1 - \lambda)^2 + 1 = \lambda^2 - 2\lambda + 2$. The quadratic formula gives
+\[
+\lambda = \frac{2 \pm \sqrt{4 - 8}}{2},
+\]
+and $4 - 8 < 0$. So there is \textbf{no} real eigenvalue. (This matrix turns every vector; Section 9 shows it is a rotation by $45^\circ$ with a scaling by $\sqrt{2}$.)
+
+\ansitem{3.3}
+Expand along row 1, which has two zeros:
+\[
+\det(A - \lambda I) = (3 - \lambda)\det\am{cc}{2 - \lambda & 1\\ 1 & 2 - \lambda} = (3 - \lambda)\bigl[(2 - \lambda)^2 - 1\bigr].
+\]
+Now $(2 - \lambda)^2 - 1 = \lambda^2 - 4\lambda + 3 = (\lambda - 1)(\lambda - 3)$, so
+\[
+\det(A - \lambda I) = (3 - \lambda)(\lambda - 1)(\lambda - 3) = -(\lambda - 3)^2(\lambda - 1).
+\]
+The eigenvalues are $3$ with algebraic multiplicity $2$, and $1$ with algebraic multiplicity $1$. (\emph{Check:} $3 + 3 + 1 = 7 = \tr A$.)
+
+\ansitem{3.4}
+\[
+\det(A - \lambda I) = (1 - \lambda)^2 - h = 0 \quad\Longleftrightarrow\quad (1 - \lambda)^2 = h.
+\]
+If $h > 0$: $1 - \lambda = \pm\sqrt{h}$, so $\lambda = 1 \pm \sqrt{h}$, two different real eigenvalues.
+If $h = 0$: one repeated eigenvalue, $\lambda = 1$ (algebraic multiplicity $2$).
+If $h < 0$: a square cannot be negative, so there is no real eigenvalue.
+
+\ansitem{3.5}
+(a) The characteristic polynomial is $\lambda^2 - (\tr A)\lambda + \det A = \lambda^2 - 7\lambda + 10 = (\lambda - 2)(\lambda - 5)$. The eigenvalues are $2$ and $5$.
+
+(b) The trace is the sum of the eigenvalues, $1 + 2 + 4 = 7$, and the determinant is the product, $1 \cdot 2 \cdot 4 = 8$. Since $\det A = 8 \neq 0$ (or: $0$ is not an eigenvalue), $A$ is invertible.
+
+\ansitem{3.6}
+(a) $(A - \lambda I)^T = A^T - \lambda I^T = A^T - \lambda I$. A matrix and its transpose have the same determinant, so
+\[
+\det(A^T - \lambda I) = \det\bigl((A - \lambda I)^T\bigr) = \det(A - \lambda I).
+\]
+The two characteristic polynomials are equal, so $A$ and $A^T$ have the same eigenvalues.
+
+(b) $A = \sm{1 & 1\\ 0 & 2}$ and $A^T = \sm{1 & 0\\ 1 & 2}$ are triangular, so both have eigenvalues $1$ and $2$. For $\lambda = 1$:
+\[
+\begin{aligned}
+A - I &= \am{rr}{0 & 1\\ 0 & 1}: && x_2 = 0, \text{ eigenvector } (1, 0);\\
+A^T - I &= \am{rr}{0 & 0\\ 1 & 1}: && x_1 = -x_2, \text{ eigenvector } (1, -1).
+\end{aligned}
+\]
+The eigenvalues agree, but the eigenvectors do not: $(1, 0)$ is not a multiple of $(1, -1)$.

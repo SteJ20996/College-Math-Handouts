@@ -1,0 +1,85 @@
+\section{Applications}\label{sec:apps}
+
+The ideas of this handout appear whenever several ``ingredients'' are mixed in different amounts. Here are three short examples.
+
+\subsection{Mixing foods: is a target reachable?}
+
+\begin{example}[A nutrition plan]
+One serving of oat cereal contains 5 g of protein, 30 g of carbohydrate and 2 g of fat. One serving of yogurt contains 10 g of protein, 15 g of carbohydrate and 5 g of fat. Record each food as a vector (protein, carbohydrate, fat):
+\[
+\vb{a} = \cv{5\\30\\2}, \qquad \vb{b} = \cv{10\\15\\5}.
+\]
+(a) Can a meal of $x_1$ servings of cereal and $x_2$ servings of yogurt contain exactly 35 g of protein, 120 g of carbohydrate and 16 g of fat? \quad (b) What about 35 g, 120 g and 18 g?
+
+\textbf{Solution.} A meal of $x_1$ servings of cereal and $x_2$ of yogurt provides $x_1\vb{a} + x_2\vb{b}$. So the question is whether the target is a linear combination of $\vb{a}$ and $\vb{b}$.
+
+(a) Row reduce $\left[\begin{array}{cc|c} \vb{a} & \vb{b} & \vb{t}\end{array}\right]$ with $\vb{t} = (35, 120, 16)$:
+\gen{ex11_1}
+So $x_1 = 3$ and $x_2 = 2$: \textbf{3 servings of cereal and 2 of yogurt.} \emph{Check:} $3\vb{a} + 2\vb{b} = (15 + 20,\; 90 + 30,\; 6 + 10) = (35, 120, 16)$~\checkmark.
+
+(b) The protein and carbohydrate equations alone, $5x_1 + 10x_2 = 35$ and $30x_1 + 15x_2 = 120$, already force $x_1 = 3$ and $x_2 = 2$ (the first gives $x_1 = 7 - 2x_2$; then $210 - 45x_2 = 120$, so $x_2 = 2$). But then the fat is $2(3) + 5(2) = 16 \neq 18$. \textbf{Not possible.} With only two foods, the reachable nutrient vectors lie on the plane $\Span\{\vb{a}, \vb{b}\}$ in $\R^3$, and $(35, 120, 18)$ is not on it. A third food, with a nutrient vector outside this plane, would make every target reachable (allowing negative servings, which of course is not realistic).
+\end{example}
+
+\subsection{Moving in two directions}
+
+\begin{example}[A robot on a plane]
+A robot can drive any distance forwards or backwards along two fixed directions, $\vb{d}_1 = \cv{2\\1}$ and $\vb{d}_2 = \cv{1\\3}$ (in meters). Starting at the origin, can it reach the point $(7, 11)$? Can it reach every point of the floor?
+
+\textbf{Solution.} We need $x_1\vb{d}_1 + x_2\vb{d}_2 = \cv{7\\11}$:
+\[
+\am{rr|r}{2 & 1 & 7\\ 1 & 3 & 11}
+\;\sim\;
+\am{rr|r}{1 & 3 & 11\\ 2 & 1 & 7}
+\;\sim\;
+\am{rr|r}{1 & 3 & 11\\ 0 & -5 & -15}
+\]
+using \op{R_1 \leftrightarrow R_2} and then \op{R_2 \leftarrow R_2 - 2R_1}. So $x_2 = 3$ and $x_1 = 11 - 9 = 2$: drive $2$ units along $\vb{d}_1$ and $3$ units along $\vb{d}_2$. \emph{Check:}
+\[
+2\cv{2\\1} + 3\cv{1\\3} = \cv{7\\11} \;\checkmark
+\]
+
+The coefficient matrix has a pivot in every row, so its columns span $\R^2$: the robot can reach \textbf{every} point. Geometrically, $\vb{d}_1$ and $\vb{d}_2$ are not parallel, so they span the whole plane.
+\end{example}
+
+\subsection{Redundant columns in a data table}
+
+\begin{example}[A column that carries no new information]
+An online shop records four orders in a table with three columns:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Order & Item cost (\$) & Shipping (\$) & Total (\$)\\
+\midrule
+1 & 12 & 5 & 17\\
+2 & 30 & 5 & 35\\
+3 & 8 & 3 & 11\\
+4 & 25 & 4 & 29\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Treat the columns as vectors $\vb{c}_1$, $\vb{c}_2$, $\vb{c}_3$ in $\R^4$. Are they linearly independent?
+
+\textbf{Solution.} Every total is the item cost plus the shipping, so $\vb{c}_3 = \vb{c}_1 + \vb{c}_2$, that is,
+\[
+\vb{c}_1 + \vb{c}_2 - \vb{c}_3 = \vb{0}.
+\]
+This is a linear dependence relation, so the columns are \textbf{dependent}. The ``Total'' column is redundant: it can be rebuilt from the other two. (The columns $\vb{c}_1$ and $\vb{c}_2$ by themselves are independent, since neither is a multiple of the other.) Detecting dependent columns like this is an important first step when data is analyzed by computer, because many methods fail or give misleading results when one column is a combination of others.
+\end{example}
+
+\begin{checkpoint}{11}
+\begin{practice}{11}
+\item \lev2 One serving of food P contains (protein, carbohydrate, fat) $= (2, 10, 1)$ grams, and one serving of food Q contains $(6, 5, 2)$ grams.
+  \begin{probs}
+  \item Find the number of servings of each food that gives exactly $(20, 50, 8)$ grams.
+  \item Show that no combination of P and Q gives exactly $(20, 50, 10)$ grams.
+  \end{probs}
+\item \lev2 A robot can move along $\vb{d}_1 = \cv{1\\2}$ and $\vb{d}_2 = \cv{3\\-1}$. How far must it move along each direction to go from the origin to $(-1, 12)$? Explain why it can reach every point of the plane.
+\item \lev3 A spreadsheet has the three columns below. Show by row reduction that the columns are linearly dependent, and find all linear dependence relations among them.
+\[
+\vb{c}_1 = \cv{1\\2\\0\\3}, \qquad \vb{c}_2 = \cv{2\\1\\1\\0}, \qquad \vb{c}_3 = \cv{4\\5\\1\\6}
+\]
+\end{practice}
+\end{checkpoint}

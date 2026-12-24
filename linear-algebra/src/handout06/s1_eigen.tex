@@ -1,0 +1,194 @@
+\section{Eigenvectors and Eigenvalues}\label{sec:eig}
+
+\subsection{The picture: most arrows turn, a few only stretch}
+
+Let us watch one matrix act on a few arrows:
+\[
+A = \am{rr}{4 & -2\\ 1 & 1}.
+\]
+Start with the two standard vectors (Figure~\ref{fig:turn}a):
+\[
+A\vb{e}_1 = \cv{4\\ 1}, \qquad A\vb{e}_2 = \cv{-2\\ 1}.
+\]
+Both arrows are \emph{turned}: $\vb{e}_1$ pointed along the $x$-axis, but $A\vb{e}_1$ points up and to the right; $\vb{e}_2$ pointed straight up, but $A\vb{e}_2$ leans to the left. Most vectors behave like this. Now try two other vectors (Figure~\ref{fig:turn}b):
+\[
+A\cv{1\\ 1} = \cv{4 - 2\\ 1 + 1} = \cv{2\\ 2} = 2\cv{1\\ 1}, \qquad
+A\cv{2\\ 1} = \cv{8 - 2\\ 2 + 1} = \cv{6\\ 3} = 3\cv{2\\ 1}.
+\]
+These two arrows are \textbf{not turned at all}. The matrix only stretches $(1, 1)$ by the factor $2$ and $(2, 1)$ by the factor $3$. Because $A$ is linear (Handout 3, Section 3), every vector on the line through $(1, 1)$ is also stretched by $2$: $A(c\vb{v}) = cA\vb{v} = 2(c\vb{v})$. So the whole line through $(1, 1)$ is a line that $A$ keeps, and so is the whole line through $(2, 1)$.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{2.5em}}c@{}}
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]}]
+\draw[black!8] (-2.5,-0.5) grid (6.5,3.5);
+\draw[->,black!60] (-2.6,0) -- (6.7,0);
+\draw[->,black!60] (0,-0.6) -- (0,3.7);
+\draw[befv,lA!80!black] (0,0) -- (1,0) node[below,font=\footnotesize,text=black] {$\vb{e}_1$};
+\draw[aftv,lA!80!black] (0,0) -- (4,1) node[right,font=\footnotesize,text=black] {$A\vb{e}_1$};
+\draw[befv,lB] (0,0) -- (0,1) node[right,font=\footnotesize,text=black] {$\vb{e}_2$};
+\draw[aftv,lB] (0,0) -- (-2,1) node[above,font=\footnotesize,text=black] {$A\vb{e}_2$};
+\end{tikzpicture} &
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]}]
+\draw[black!8] (-2.5,-0.5) grid (6.5,3.5);
+\draw[->,black!60] (-2.6,0) -- (6.7,0);
+\draw[->,black!60] (0,-0.6) -- (0,3.7);
+\begin{scope}\clip (-2.5,-0.5) rectangle (6.5,3.5);
+\draw[eigl,lC!80!black] (-1,-1) -- (4,4);
+\draw[eigl] (-2,-1) -- (7,3.5);
+\end{scope}
+\draw[aftv,lC!80!black] (0,0) -- (2,2) node[above left,font=\footnotesize,text=black] {$A\vb{v}_1 = 2\vb{v}_1$};
+\draw[befv,lC!50!black] (0,0) -- (1,1) node[left,font=\footnotesize,text=black] {$\vb{v}_1$};
+\draw[aftv,keyc] (0,0) -- (6,3) node[below left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$A\vb{v}_2 = 3\vb{v}_2$};
+\draw[befv,keyc!60!black] (0,0) -- (2,1) node[below right,font=\footnotesize,text=black] {$\vb{v}_2$};
+\end{tikzpicture}\\[2pt]
+{\small (a) $\vb{e}_1$ and $\vb{e}_2$ are turned.} & {\small (b) $\vb{v}_1 = (1, 1)$ and $\vb{v}_2 = (2, 1)$ are only stretched.}
+\end{tabular}
+\caption{The matrix $A = \sm{4 & -2\\ 1 & 1}$ acting on four vectors. Solid arrows are the inputs, dashed arrows the outputs. In (b) the output stays on the dashed line through the input.}
+\label{fig:turn}
+\end{figure}
+
+\begin{keybox}
+An \textbf{eigenvector} of $A$ is a nonzero vector that $A$ does not turn: $A\vb{x}$ lies on the same line through the origin as $\vb{x}$. The \textbf{eigenvalue} is the number $\lambda$ with $A\vb{x} = \lambda\vb{x}$. It says what $A$ does along that line:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}ll@{}}
+$\lambda > 1$: stretch & $0 < \lambda < 1$: shrink\\
+$\lambda = 1$: leave every point of the line where it is & $\lambda = 0$: squash the line to $\vb{0}$\\
+$\lambda < 0$: flip to the other side of the origin (and stretch by $|\lambda|$) &
+\end{tabular}
+\end{center}
+(``Eigen'' is German for ``own'': an eigenvector is a direction that belongs to the matrix itself.)
+\end{keybox}
+
+\subsection{The definition}
+
+\begin{defbox}{Eigenvector and eigenvalue}
+Let $A$ be an $n \times n$ matrix. An \textbf{eigenvector} of $A$ is a \textbf{nonzero} vector $\vb{x}$ with
+\[
+A\vb{x} = \lambda\vb{x}
+\]
+for some number $\lambda$. A number $\lambda$ is an \textbf{eigenvalue} of $A$ if the equation $A\vb{x} = \lambda\vb{x}$ has a nontrivial solution $\vb{x}$. Such an $\vb{x}$ is called an eigenvector \textbf{corresponding to} $\lambda$.
+\end{defbox}
+
+Three remarks.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item The zero vector is never an eigenvector, because $A\vb{0} = \lambda\vb{0}$ is true for every $\lambda$ and tells us nothing.
+\item The eigenvalue $\lambda = 0$ is allowed. It means $A\vb{x} = \vb{0}$ for some nonzero $\vb{x}$: $A$ squashes a whole line to the origin.
+\item Only \textbf{square} matrices have eigenvalues: $A\vb{x}$ and $\vb{x}$ must live in the same space $\R^n$ before we can compare them.
+\end{itemize}
+
+\textbf{How to test a number.} The equation $A\vb{x} = \lambda\vb{x}$ is the same as $A\vb{x} - \lambda I\vb{x} = \vb{0}$, that is
+\[
+(A - \lambda I)\vb{x} = \vb{0}.
+\]
+(We write $\lambda I\vb{x}$ instead of $\lambda\vb{x}$ so that we can factor out $\vb{x}$: the expression $A - \lambda$ makes no sense, but $A - \lambda I$ is a matrix.) So $\lambda$ is an eigenvalue exactly when this homogeneous system has a \textbf{free variable}. The matrix $A - \lambda I$ is $A$ with $\lambda$ subtracted from each diagonal entry.
+
+\begin{keybox}[Two tests]
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item \textbf{Is $\vb{x}$ an eigenvector?} Compute $A\vb{x}$ and see whether it is a multiple of $\vb{x}$.
+\item \textbf{Is $\lambda$ an eigenvalue?} Row reduce $\left[\, A - \lambda I \mid \vb{0} \,\right]$ and see whether there is a free variable. If there is, the nonzero solutions are the eigenvectors.
+\end{itemize}
+\end{keybox}
+
+\begin{example}[Testing vectors]
+Let $A = \am{rr}{2 & 3\\ 4 & 1}$. Which of $\vb{u} = \cv{1\\ 1}$, $\vb{w} = \cv{1\\ 2}$ and $\vb{z} = \cv{3\\ -4}$ are eigenvectors of $A$?
+
+\textbf{Solution.}
+\[
+A\vb{u} = \cv{2 + 3\\ 4 + 1} = \cv{5\\ 5} = 5\vb{u}, \qquad
+A\vb{w} = \cv{2 + 6\\ 4 + 2} = \cv{8\\ 6}, \qquad
+A\vb{z} = \cv{6 - 12\\ 12 - 4} = \cv{-6\\ 8} = -2\vb{z}.
+\]
+$\vb{u}$ is an eigenvector with eigenvalue $5$ (stretched by $5$). $\vb{z}$ is an eigenvector with eigenvalue $-2$ (flipped and stretched by $2$). $\vb{w}$ is not an eigenvector: $(8, 6)$ is not a multiple of $(1, 2)$, because $8 = 8 \cdot 1$ but $6 \neq 8 \cdot 2$.
+\end{example}
+
+\begin{example}[Testing numbers]
+Let $A = \am{rr}{3 & 2\\ 4 & 5}$. Show that $7$ is an eigenvalue of $A$ and find a corresponding eigenvector. Is $4$ an eigenvalue?
+
+\textbf{Solution.} For $\lambda = 7$, subtract $7$ from the diagonal and row reduce $\left[\, A - 7I \mid \vb{0} \,\right]$:
+\gen{ex1_2a}
+There is a free variable, so $7$ is an eigenvalue. The first row says $-4x_1 + 2x_2 = 0$, that is $x_2 = 2x_1$. So the solutions are $\vb{x} = x_1(1, 2)$, and $(1, 2)$ is an eigenvector. \emph{Check:} $A(1, 2) = (3 + 4,\; 4 + 10) = (7, 14) = 7(1, 2)$.~\checkmark
+
+For $\lambda = 4$:
+\gen{ex1_2b}
+There is a pivot in each column, so the only solution is $\vb{x} = \vb{0}$, and $4$ is \textbf{not} an eigenvalue.
+\end{example}
+
+Any nonzero multiple of an eigenvector is again an eigenvector for the same eigenvalue, so we are free to pick a convenient one, usually with whole-number entries.
+
+\subsection{Eigenvectors you can see}
+
+For the moves of the plane from Handout 3 (Sections 5 and 6), we can often find the eigenvectors by looking, without any computation. Ask: \emph{which lines through the origin does the move send onto themselves?} Figure~\ref{fig:gallery} shows five moves. In each picture the light blue grid is the image of the gray grid, the green square is the image of the unit square, and the purple dashed lines are the lines that are kept.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{}}
+\EPic[0.5]{2}{0}{0}{0.5}{\draw[eigl] (-3,0) -- (3,0); \draw[eigl] (0,-3) -- (0,3);} &
+\EPic[0.5]{0}{1}{1}{0}{\draw[eigl] (-3,-3) -- (3,3); \draw[eigl] (-3,3) -- (3,-3);} &
+\EPic[0.5]{1}{0}{0}{0}{\draw[lA!80!black,line width=1.3pt] (-3,0) -- (3,0); \draw[eigl] (-3,0) -- (3,0); \draw[eigl] (0,-3) -- (0,3);}\\[2pt]
+\parbox{5cm}{\centering\small (a) Stretch $\sm{2 & 0\\ 0 & 0.5}$\\[2pt] $x$-axis: $\lambda = 2$; $y$-axis: $\lambda = 0.5$} &
+\parbox{5cm}{\centering\small (b) Reflection in $y = x$, $\sm{0 & 1\\ 1 & 0}$\\[2pt] $y = x$: $\lambda = 1$; $y = -x$: $\lambda = -1$} &
+\parbox{5cm}{\centering\small (c) Projection onto the $x$-axis, $\sm{1 & 0\\ 0 & 0}$\\[2pt] $x$-axis: $\lambda = 1$; $y$-axis: $\lambda = 0$}\\[14pt]
+\EPic[0.5]{1}{1}{0}{1}{\draw[eigl] (-3,0) -- (3,0);} &
+\EPic[0.5]{0}{-1}{1}{0}{} & \\[2pt]
+\parbox{5cm}{\centering\small (d) Shear $\sm{1 & 1\\ 0 & 1}$\\[2pt] $x$-axis: $\lambda = 1$; no other line} &
+\parbox{5cm}{\centering\small (e) Rotation by $90^\circ$, $\sm{0 & -1\\ 1 & 0}$\\[2pt] no line is kept} &
+\end{tabular}
+\caption{Lines kept by five moves of the plane (purple, dashed). Every vector on a kept line is an eigenvector.}
+\label{fig:gallery}
+\end{figure}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item (a) A stretch along the axes keeps both axes: $\vb{e}_1$ is stretched by $2$ and $\vb{e}_2$ is shrunk by $\tfrac{1}{2}$.
+\item (b) A reflection keeps its mirror line point by point ($\lambda = 1$) and flips the perpendicular line ($\lambda = -1$).
+\item (c) A projection keeps the line it projects onto ($\lambda = 1$) and squashes the perpendicular line to $\vb{0}$ ($\lambda = 0$).
+\item (d) A shear slides each horizontal line sideways. Only the $x$-axis stays in place ($\lambda = 1$); every other direction is tilted. So a $2 \times 2$ matrix can have just \textbf{one} line of eigenvectors.
+\item (e) A rotation by $90^\circ$ turns \emph{every} nonzero vector. So a real $2 \times 2$ matrix can have \textbf{no} real eigenvectors at all. (Section~\ref{sec:complex} shows that it has \emph{complex} ones.)
+\end{itemize}
+
+\begin{example}[A reflection]
+The matrix $A = \am{rr}{0 & 1\\ 1 & 0}$ reflects the plane in the line $y = x$ (Handout 3, Section 5.2). Find its eigenvalues and eigenvectors from the picture, and check them by computing.
+
+\textbf{Solution.} Points on the mirror line $y = x$ do not move, so $\vb{v}_1 = (1, 1)$ is an eigenvector with $\lambda = 1$. The line $y = -x$ crosses the mirror at a right angle, so the reflection sends each of its points to the opposite point: $\vb{v}_2 = (1, -1)$ is an eigenvector with $\lambda = -1$. \emph{Check:}
+\[
+A\cv{1\\ 1} = \cv{1\\ 1} = 1 \cdot \cv{1\\ 1}, \qquad A\cv{1\\ -1} = \cv{-1\\ 1} = -1 \cdot \cv{1\\ -1}.~\checkmark
+\]
+No other line is kept, since a reflection turns every other line onto a different line.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item An eigenvector must be \textbf{nonzero}, but an eigenvalue \textbf{may be zero}.
+\item To test a number $\lambda$, row reduce $A - \lambda I$, not $A$. Row reducing $A$ itself does not tell you the eigenvalues (Section~\ref{sec:similar} shows that row operations change them).
+\item Eigenvectors are not unique: every nonzero multiple of an eigenvector is an eigenvector for the same $\lambda$. Your answer may be a multiple of the one in the back.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{1}
+\begin{practice}{1}
+\item \lev1 Let $A = \am{rr}{1 & 2\\ 3 & 2}$. Which of $\vb{u} = (2, 3)$, $\vb{v} = (1, 1)$ and $\vb{w} = (1, -1)$ are eigenvectors of $A$? Give the eigenvalue for each one that is.
+\item \lev1 Let $A = \am{rr}{1 & 2\\ 4 & 3}$.
+  \begin{probs}
+  \item Show that $5$ is an eigenvalue of $A$, and find a corresponding eigenvector.
+  \item Is $3$ an eigenvalue of $A$?
+  \end{probs}
+\item \lev2 Without computing, give the eigenvalues and eigenvectors of each move of the plane.
+  \begin{probs}
+  \item The projection onto the $y$-axis, $\sm{0 & 0\\ 0 & 1}$.
+  \item The reflection in the $x$-axis, $\sm{1 & 0\\ 0 & -1}$.
+  \item The map $\vb{x} \mapsto 3\vb{x}$, with matrix $3I$.
+  \item The rotation by $180^\circ$, $\sm{-1 & 0\\ 0 & -1}$.
+  \end{probs}
+\item \lev2 Let $A = \am{rrr}{2 & 0 & 0\\ -3 & 2 & 3\\ -3 & 0 & 5}$.
+  \begin{probs}
+  \item Is $\vb{v} = (1, 1, 1)$ an eigenvector of $A$? If so, give its eigenvalue.
+  \item Show that $5$ is an eigenvalue of $A$, and find a corresponding eigenvector.
+  \end{probs}
+\item \lev3 Suppose $A\vb{x} = \lambda\vb{x}$ with $\vb{x} \neq \vb{0}$.
+  \begin{probs}
+  \item Show that $\vb{x}$ is also an eigenvector of $A^2$. What is the eigenvalue?
+  \item Suppose $A$ is invertible. Explain why $\lambda \neq 0$, and show that $\vb{x}$ is an eigenvector of $A^{-1}$ with eigenvalue $\dfrac{1}{\lambda}$. Describe this with a picture: what does ``undoing'' a stretch by $\lambda$ do?
+  \end{probs}
+\end{practice}
+\end{checkpoint}

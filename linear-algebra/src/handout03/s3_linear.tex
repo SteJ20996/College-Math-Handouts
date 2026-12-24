@@ -1,0 +1,131 @@
+\section{Linear Transformations}\label{sec:linear}
+
+Matrix transformations keep straight lines straight and keep the origin fixed. In this section we name the two properties behind this behaviour. Transformations with these two properties are called \emph{linear}, and they are the main subject of linear algebra.
+
+\subsection{The picture: sums and stretches survive the move}
+
+In Figure~\ref{fig:lin}, the vectors $\vb{u}$, $\vb{v}$ and $\vb{u} + \vb{v}$ form a parallelogram (left). After a linear transformation $T$, the three images $T(\vb{u})$, $T(\vb{v})$ and $T(\vb{u} + \vb{v})$ again form a parallelogram (right). So it does not matter whether we add first and then move, or move first and then add: we arrive at the same point. The same is true for stretching: moving $2\vb{u}$ gives twice the moved $\vb{u}$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.05,>={Stealth[length=2.3mm]}]
+\draw[black!8] (-0.6,-0.6) grid (3.2,2.8);
+\draw[->,black!60] (-0.6,0) -- (3.3,0); \draw[->,black!60] (0,-0.6) -- (0,2.9);
+\fill[lC!12] (0,0) -- (2,0.4) -- (2.6,2) -- (0.6,1.6) -- cycle;
+\draw[dashed,black!50] (2,0.4) -- (2.6,2) -- (0.6,1.6);
+\draw[->,very thick,lA] (0,0) -- (2,0.4) node[below right,font=\small,text=black] {$\vb{u}$};
+\draw[->,very thick,lB] (0,0) -- (0.6,1.6) node[above left,font=\small,text=black] {$\vb{v}$};
+\draw[->,very thick,lC!80!black] (0,0) -- (2.6,2) node[above right,font=\small,text=black] {$\vb{u} + \vb{v}$};
+\end{tikzpicture}
+\Tarrow{$T$}
+\begin{tikzpicture}[scale=1.05,>={Stealth[length=2.3mm]}]
+\draw[black!8] (-1.4,-0.6) grid (2.6,2.8);
+\draw[->,black!60] (-1.4,0) -- (2.7,0); \draw[->,black!60] (0,-0.6) -- (0,2.9);
+\begin{scope}[cm={0.9,0.35,-0.6,0.8,(0,0)}]
+\fill[lC!12] (0,0) -- (2,0.4) -- (2.6,2) -- (0.6,1.6) -- cycle;
+\draw[dashed,black!50] (2,0.4) -- (2.6,2) -- (0.6,1.6);
+\draw[->,very thick,lA] (0,0) -- (2,0.4) node[below right,font=\small,text=black] {$T(\vb{u})$};
+\draw[->,very thick,lB] (0,0) -- (0.6,1.6) node[left,font=\small,text=black] {$T(\vb{v})$};
+\draw[->,very thick,lC!80!black] (0,0) -- (2.6,2) node[right,font=\small,text=black,align=left] {$T(\vb{u} + \vb{v})$\\ $= T(\vb{u}) + T(\vb{v})$};
+\end{scope}
+\end{tikzpicture}
+\caption{A linear transformation sends parallelograms with a corner at the origin to parallelograms with a corner at the origin. The image of the sum is the sum of the images.}
+\label{fig:lin}
+\end{figure}
+
+\subsection{The definition}
+
+\begin{defbox}{Linear transformation}
+A transformation $T: \R^n \to \R^m$ is \textbf{linear} if, for all vectors $\vb{u}$, $\vb{v}$ in $\R^n$ and every scalar $c$,
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item $T(\vb{u} + \vb{v}) = T(\vb{u}) + T(\vb{v})$ \hfill (it preserves addition)
+\item $T(c\vb{u}) = cT(\vb{u})$ \hfill (it preserves scalar multiplication)
+\end{enumerate}
+\end{defbox}
+
+\textbf{Every matrix transformation is linear.} In Handout 2 we proved $A(\vb{u} + \vb{v}) = A\vb{u} + A\vb{v}$ and $A(c\vb{u}) = cA\vb{u}$. These are exactly properties (i) and (ii) for $T(\vb{x}) = A\vb{x}$. In Section~\ref{sec:std} we will see that the converse is also true: every linear transformation from $\R^n$ to $\R^m$ is a matrix transformation.
+
+\subsection{Two consequences}
+
+\begin{keybox}[Two facts about every linear transformation]
+\textbf{1. $T(\vb{0}) = \vb{0}$.} Take $c = 0$ in property (ii): $T(\vb{0}) = T(0\vb{u}) = 0\,T(\vb{u}) = \vb{0}$.
+
+\textbf{2. $T$ preserves linear combinations.} Using (i) and then (ii),
+\[
+T(c\vb{u} + d\vb{v}) = T(c\vb{u}) + T(d\vb{v}) = cT(\vb{u}) + dT(\vb{v}),
+\]
+and in the same way $T(c_1\vb{v}_1 + \cdots + c_p\vb{v}_p) = c_1T(\vb{v}_1) + \cdots + c_pT(\vb{v}_p)$. In engineering and physics this is called the \textbf{superposition principle}.
+\end{keybox}
+
+Fact 1 gives a quick test: \textbf{if $T(\vb{0}) \neq \vb{0}$, then $T$ is not linear.} But be careful: $T(\vb{0}) = \vb{0}$ alone does \emph{not} prove that $T$ is linear (Example 3.3).
+
+\begin{example}[A translation is not linear]
+Let $T(\vb{x}) = \vb{x} + \cv{1\\2}$, which slides every point of the plane one unit right and two units up. Is $T$ linear?
+
+\textbf{Solution.} $T(\vb{0}) = \cv{1\\2} \neq \vb{0}$. So $T$ is \textbf{not} linear. (Sliding the plane moves the origin, and a linear transformation never moves the origin.)
+\end{example}
+
+\begin{example}[Checking the definition directly]
+Show that $T(x_1, x_2) = (2x_1 - x_2,\; x_1 + 3x_2)$ is linear.
+
+\textbf{Solution.} Let $\vb{u} = (u_1, u_2)$ and $\vb{v} = (v_1, v_2)$.
+
+(i) $\vb{u} + \vb{v} = (u_1 + v_1,\; u_2 + v_2)$, so
+\[
+T(\vb{u} + \vb{v}) = \cv{2(u_1 + v_1) - (u_2 + v_2)\\ (u_1 + v_1) + 3(u_2 + v_2)} = \cv{2u_1 - u_2\\ u_1 + 3u_2} + \cv{2v_1 - v_2\\ v_1 + 3v_2} = T(\vb{u}) + T(\vb{v}).
+\]
+(ii) $T(c\vb{u}) = \cv{2cu_1 - cu_2\\ cu_1 + 3cu_2} = c\cv{2u_1 - u_2\\ u_1 + 3u_2} = cT(\vb{u})$.
+
+Both properties hold, so $T$ is linear. (A faster argument: $T(\vb{x}) = A\vb{x}$ with $A = \sm{2 & -1\\ 1 & 3}$, and every matrix transformation is linear.)
+\end{example}
+
+\begin{example}[Fixing the origin is not enough]
+Let $T(x_1, x_2) = (x_1x_2,\; x_1)$. Show that $T(\vb{0}) = \vb{0}$ but $T$ is not linear.
+
+\textbf{Solution.} $T(0, 0) = (0, 0)$. Now test property (ii) with $\vb{u} = (1, 1)$ and $c = 2$:
+\[
+T(2\vb{u}) = T(2, 2) = (4, 2), \qquad 2T(\vb{u}) = 2(1, 1) = (2, 2).
+\]
+These are different, so (ii) fails and $T$ is \textbf{not} linear. The product $x_1x_2$ is the culprit: doubling both inputs multiplies it by $4$, not by $2$.
+\end{example}
+
+\begin{example}[Using linearity without a formula]
+A linear transformation $T$ satisfies $T(\vb{u}) = \cv{1\\3}$ and $T(\vb{v}) = \cv{-2\\1}$. Find $T(2\vb{u} - 3\vb{v})$.
+
+\textbf{Solution.} By Fact 2,
+\[
+T(2\vb{u} - 3\vb{v}) = 2T(\vb{u}) - 3T(\vb{v}) = \cv{2\\6} - \cv{-6\\3} = \cv{8\\3}.
+\]
+We did not need a formula for $T$: knowing $T$ on $\vb{u}$ and $\vb{v}$ tells us $T$ on every combination of them.
+\end{example}
+
+\begin{warnbox}[How to spot a transformation that is not linear]
+In a linear transformation, each output entry is a sum of constant multiples of $x_1, \ldots, x_n$, with nothing else. Warning signs are:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item a constant added on, such as $x_1 + 1$ (then $T(\vb{0}) \neq \vb{0}$);
+\item powers and products, such as $x_1^2$ or $x_1x_2$;
+\item other functions, such as $|x_1|$, $\sqrt{x_1}$ or $\sin x_1$.
+\end{itemize}
+To prove that $T$ is \emph{not} linear, one specific example where (i) or (ii) fails is enough.
+\end{warnbox}
+
+\begin{checkpoint}{3}
+\begin{practice}{3}
+\item \lev1 A linear transformation $T$ satisfies $T(\vb{u}) = (2, -1, 0)$ and $T(\vb{v}) = (1, 1, 3)$. Find $T(3\vb{u})$, $T(\vb{u} + \vb{v})$ and $T(2\vb{u} - \vb{v})$.
+\item \lev1 Which of these transformations are linear? Give a short reason for each.
+  \begin{probs}
+  \item $T(x_1, x_2) = (x_1 + 1,\; x_2)$
+  \item $T(x_1, x_2) = (3x_2,\; -x_1)$
+  \item $T(x_1, x_2) = (x_1^2,\; x_2)$
+  \item $T(x_1, x_2, x_3) = (x_1 - x_3,\; 0)$
+  \item $T(x_1, x_2) = (|x_1|,\; x_2)$
+  \end{probs}
+\item \lev2 Show directly from the definition (by checking (i) and (ii)) that $T(x_1, x_2) = (x_1 - 2x_2,\; 4x_1)$ is linear.
+\item \lev2 Let $T(x_1, x_2) = (x_1 + x_2,\; x_1x_2)$. Show that $T(\vb{0}) = \vb{0}$, but that $T$ is not linear.
+\item \lev3 A linear transformation $T: \R^2 \to \R^2$ satisfies $T(\vb{e}_1) = (2, 5)$ and $T(\vb{e}_2) = (-1, 6)$.
+  \begin{probs}
+  \item Find $T(3, -2)$. (Hint: write $(3, -2)$ as a combination of $\vb{e}_1$ and $\vb{e}_2$.)
+  \item Find a formula for $T(x_1, x_2)$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

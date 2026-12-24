@@ -1,0 +1,227 @@
+\input{preamble}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{notegray} Introductory Linear Algebra \textperiodcentered{} Midterm 1}
+\fancyhead[R]{\small\color{notegray} Handouts 1--4}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+\newcommand{\work}{\par\vfill\newpage}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.3in}
+{\color{notegray}\large Introductory Linear Algebra}\\[8pt]
+{\Huge\bfseries Midterm Exam 1}\\[8pt]
+{\Large Handouts 1--4}\\[6pt]
+{\large Linear systems \textperiodcentered{} Vectors and span \textperiodcentered{} Linear transformations \textperiodcentered{} Inverses and determinants}
+\end{center}
+\vspace{0.25in}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+Name: & \hrulefill \\
+Date: & \hrulefill
+\end{tabularx}
+\renewcommand{\arraystretch}{1}
+
+\begin{tcolorbox}[base,colback=defc!4,colframe=defc,title={Instructions}]
+\begin{itemize}[itemsep=3pt,topsep=2pt]
+\item \textbf{Time allowed: 2 hours (120 minutes).} The exam has \textbf{12 questions} worth \textbf{100 points} in total. The points for each question and each part are shown in brackets.
+\item A sensible pace is a little over one minute per point. If you are stuck on a part, move on and come back to it later.
+\item \textbf{No calculators}, notes, books or phones. Every matrix in this exam has been chosen so that the arithmetic can be done by hand.
+\item \textbf{Show your work.} Write each row operation you use, for example \op{R_2 \leftarrow R_2 - 3R_1}. An answer with no supporting work may receive little or no credit. Partial credit is given for correct steps.
+\item Write your answers in the space below each question. If you need more room, use the back of the page and say so.
+\item Give exact answers: write fractions such as $\dfrac{5}{2}$ and roots such as $\sqrt{3}$, not decimals.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{c|c|c||c|c|c}
+\textbf{Question} & \textbf{Points} & \textbf{Score} & \textbf{Question} & \textbf{Points} & \textbf{Score}\\\hline
+1 & 8 & & 7 & 10 & \\
+2 & 8 & & 8 & 10 & \\
+3 & 8 & & 9 & 8 & \\
+4 & 8 & & 10 & 10 & \\
+5 & 8 & & 11 & 6 & \\
+6 & 8 & & 12 & 8 & \\\hline
+\multicolumn{3}{c||}{} & \textbf{Total} & \textbf{100} & \\
+\end{tabular}
+\end{center}
+\newpage
+
+%=========================== Q1
+\qhead{1}{8}
+A system of three linear equations in the four unknowns $x_1, x_2, x_3, x_4$ has the augmented matrix
+\[
+\am{rrrr|r}{1 & 1 & 1 & 0 & -1\\ 2 & 1 & 3 & 1 & 4\\ 0 & 1 & -1 & 1 & 2}.
+\]
+\begin{parts}
+\item Row reduce this matrix to \textbf{reduced} echelon form. Show each row operation. \pts{4}
+\item Name the basic variables and the free variables. \pts{1}
+\item Write the solution set in parametric vector form. Is the solution set a point, a line or a plane in $\R^4$? \pts{3}
+\end{parts}
+\work
+
+%=========================== Q2
+\qhead{2}{8}
+Let $h$ and $k$ be real numbers, and consider the system
+\[
+\begin{array}{rcrcrcr}
+x_1 & + & 2x_2 & - & x_3 & = & 2\\
+2x_1 & + & 5x_2 & + & x_3 & = & 7\\
+x_1 & + & 3x_2 & + & hx_3 & = & k
+\end{array}
+\]
+\begin{parts}
+\item Reduce the augmented matrix of the system to an echelon form. \pts{3}
+\item Find every pair $(h, k)$ for which the system has (i) no solution, (ii) exactly one solution, (iii) infinitely many solutions. \pts{3}
+\item Each equation describes a plane in $\R^3$. Take $h = 2$ and $k = 5$. Solve the system, and say in words how the three planes meet. \pts{2}
+\end{parts}
+\work
+
+%=========================== Q3
+\qhead{3}{8}
+Let
+\[
+\vb{v}_1 = \cv{1\\2\\-1}, \qquad \vb{v}_2 = \cv{0\\1\\3}, \qquad \vb{v}_3 = \cv{2\\5\\1}, \qquad \vb{b} = \cv{b_1\\b_2\\b_3}.
+\]
+\begin{parts}
+\item Row reduce the augmented matrix $\left[\, \vb{v}_1 \;\; \vb{v}_2 \;\; \vb{v}_3 \mid \vb{b} \,\right]$. Use your result to find one linear equation in $b_1, b_2, b_3$ that holds exactly when $\vb{b}$ is in $\Span\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$. \pts{4}
+\item Is $\vb{w} = (3, 5, -6)$ in $\Span\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$? If it is, write $\vb{w}$ as a linear combination of $\vb{v}_1, \vb{v}_2, \vb{v}_3$. Is your combination the only one possible? \pts{2}
+\item Describe $\Span\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$ geometrically. Do $\vb{v}_1, \vb{v}_2, \vb{v}_3$ span $\R^3$? Explain in one sentence. \pts{2}
+\end{parts}
+\work
+
+%=========================== Q4
+\qhead{4}{8}
+Let $h$ be a real number and let
+\[
+\vb{u}_1 = \cv{1\\0\\2\\-1}, \qquad \vb{u}_2 = \cv{2\\1\\3\\0}, \qquad \vb{u}_3 = \cv{0\\1\\h\\2}.
+\]
+\begin{parts}
+\item Find every value of $h$ for which the set $\{\vb{u}_1, \vb{u}_2, \vb{u}_3\}$ is linearly \textbf{dependent}. \pts{4}
+\item For the value(s) of $h$ you found, write down a linear dependence relation $c_1\vb{u}_1 + c_2\vb{u}_2 + c_3\vb{u}_3 = \vb{0}$ with weights that are not all zero. Check it. \pts{2}
+\item For the same value(s) of $h$, is $\vb{u}_1$ in $\Span\{\vb{u}_2, \vb{u}_3\}$? Use your relation from part (b) to explain. \pts{2}
+\end{parts}
+\work
+
+%=========================== Q5
+\qhead{5}{8}
+Let
+\[
+A = \am{rrr}{1 & -1 & 2\\ 0 & 3 & 1}, \qquad B = \am{rr}{2 & 1\\ 1 & 0\\ -1 & 4}, \qquad C = \am{rr}{3 & -1\\ 2 & 1}.
+\]
+\begin{parts}
+\item For each expression, say whether it is defined. If it is, give its size (do not compute it):
+\[
+AB, \qquad BA, \qquad A + B, \qquad A^{T} + B, \qquad CA, \qquad AC.
+\]
+\pts{2}
+\item Compute $AB$ and $BA$. \pts{3}
+\item Let
+\[
+P = \am{rr}{2 & -4\\ -1 & 2} \qquad\text{and}\qquad Q = \am{rr}{6 & 2\\ 3 & 1}.
+\]
+Compute $PQ$ and $QP$. Name two rules of ordinary arithmetic with numbers that your results show can fail for matrices. \pts{3}
+\end{parts}
+\work
+
+%=========================== Q6
+\qhead{6}{8}
+A linear transformation $T : \R^2 \to \R^3$ satisfies
+\[
+T\!\left(\cv{1\\1}\right) = \cv{4\\0\\2} \qquad\text{and}\qquad T\!\left(\cv{1\\-1}\right) = \cv{2\\-2\\0}.
+\]
+\begin{parts}
+\item Find $T(\vb{e}_1)$ and $T(\vb{e}_2)$, and write down the standard matrix $A$ of $T$. \pts{3}
+\item Find $T\!\left(\cv{5\\-2}\right)$. \pts{1}
+\item Is $T$ one-to-one? Is $T$ onto $\R^3$? Justify both answers using the pivots of $A$. \pts{2}
+\item Find a linear equation that a vector $\vb{y} = (y_1, y_2, y_3)$ must satisfy in order to be in the range of $T$, and give one vector of $\R^3$ that is \emph{not} in the range. \pts{2}
+\end{parts}
+\work
+
+%=========================== Q7
+\qhead{7}{10}
+Let $S : \R^2 \to \R^2$ be the horizontal shear that keeps $\vb{e}_1$ fixed and sends $\vb{e}_2$ to $(2, 1)$, and let $F : \R^2 \to \R^2$ be the reflection in the line $x_2 = x_1$.
+\begin{parts}
+\item Write down the standard matrices of $S$ and $F$. \pts{2}
+\item Find the standard matrix of $T_1$ = ``first $S$, then $F$'' and of $T_2$ = ``first $F$, then $S$''. Are $T_1$ and $T_2$ the same transformation? \pts{3}
+\item On the grid below, sketch the unit square and its image under $T_1$. Label the images of the four corners $(0,0)$, $(1,0)$, $(0,1)$ and $(1,1)$. What is the area of the image? Does $T_1$ reverse orientation (flip the plane over)? \pts{3}
+\item Let $R$ be the rotation of the plane through $60^\circ$ counterclockwise about the origin. Write the standard matrix of $R$ with exact entries. Then, \emph{without multiplying matrices}, explain what transformation $R^3 = RRR$ is, and write down its matrix. \pts{2}
+\end{parts}
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\draw[black!18] (-3,-2) grid (4,4);
+\draw[->,black!70] (-3,0) -- (4.4,0) node[right] {$x_1$};
+\draw[->,black!70] (0,-2) -- (0,4.4) node[above] {$x_2$};
+\foreach \x in {-3,-2,-1,1,2,3} \node[below,font=\scriptsize,black!60] at (\x,0) {$\x$};
+\foreach \y in {-2,-1,1,2,3} \node[left,font=\scriptsize,black!60] at (0,\y) {$\y$};
+\end{tikzpicture}
+\end{center}
+\work
+
+%=========================== Q8
+\qhead{8}{10}
+Let
+\[
+A = \am{rrr}{1 & 2 & 1\\ 0 & 1 & 3\\ 1 & 3 & 5} \qquad\text{and}\qquad \vb{b} = \cv{2\\1\\4}.
+\]
+\begin{parts}
+\item Find $A^{-1}$ by row reducing $\left[\, A \mid I \,\right]$. Check your answer by computing one row of $AA^{-1}$. \pts{6}
+\item Use $A^{-1}$ to solve $A\vb{x} = \vb{b}$. \pts{2}
+\item Without any further row reduction, write down $(A^{T})^{-1}$. State the rule you used. \pts{2}
+\end{parts}
+\work
+
+%=========================== Q9
+\qhead{9}{8}
+Let
+\[
+A = \am{rrr}{1 & 2 & -1\\ -1 & -3 & 4\\ 2 & 7 & -9} \qquad\text{and}\qquad \vb{b} = \cv{-3\\10\\-23}.
+\]
+\begin{parts}
+\item Find an LU factorization $A = LU$, where $L$ is unit lower triangular and $U$ is upper triangular. Use row replacements only (no row swaps), and check that $LU = A$. \pts{4}
+\item Use your factorization to solve $A\vb{x} = \vb{b}$: first solve $L\vb{y} = \vb{b}$, then solve $U\vb{x} = \vb{y}$. \pts{4}
+\end{parts}
+\work
+
+%=========================== Q10
+\qhead{10}{10}
+\begin{parts}
+\item Compute the determinant of
+\[
+M = \am{rrrr}{2 & 1 & 0 & 3\\ 4 & 3 & 1 & 5\\ -2 & 1 & 4 & 0\\ 0 & 2 & 1 & 3}.
+\]
+\pts{4}
+\item Let $A$ and $B$ be $3 \times 3$ matrices with $\det A = -2$ and $\det B = 5$. Find:
+\[
+\text{(i) } \det(3A), \qquad \text{(ii) } \det\big(A^{-1}B^{T}\big), \qquad \text{(iii) } \det\big(BAB^{-1}\big),
+\]
+(iv) the determinant of the matrix obtained from $A$ by first swapping rows 1 and 3, and then adding $4$ times the new row 1 to row 2. \pts{4}
+\item Find every real number $k$ for which the matrix $K = \am{ccc}{k & 1 & 0\\ 1 & k & 1\\ 0 & 1 & k}$ is \textbf{not} invertible. \pts{2}
+\end{parts}
+\work
+
+%=========================== Q11
+\qhead{11}{6}
+\begin{parts}
+\item Use a determinant to find the area of the triangle with vertices $(1, 2)$, $(4, 3)$ and $(2, 6)$. \pts{2}
+\item Let $T(\vb{x}) = A\vb{x}$ with
+\[
+A = \am{rr}{2 & -1\\ 1 & 3},
+\]
+and let $D$ be the disk of radius $2$ centered at the origin. Find the area of the image $T(D)$. Does $T$ reverse orientation? \pts{2}
+\item Find the volume of the parallelepiped (slanted box) in $\R^3$ whose edges from the origin are $(1, 0, 2)$, $(0, 3, 1)$ and $(2, 1, 0)$. \pts{2}
+\end{parts}
+\work
+
+%=========================== Q12
+\qhead{12}{8}
+Decide whether each statement is \textbf{true} or \textbf{false}. Give a short reason (one or two sentences, a theorem you name, or a counterexample). A bare ``true'' or ``false'' earns no credit.
+\begin{parts}
+\item If $A$ is a $4 \times 4$ matrix and $A\vb{x} = \vb{0}$ has only the trivial solution, then the columns of $A$ span $\R^4$. \pts{2}
+\item The five columns of a $3 \times 5$ matrix can be linearly independent. \pts{2}
+\item If $A$ and $B$ are $n \times n$ matrices and $AB$ is invertible, then $A$ is invertible. \pts{2}
+\item If $A$ is an $n \times n$ matrix and $A\vb{x} = \vb{b}$ has two different solutions for some $\vb{b}$, then $A\vb{x} = \vb{c}$ has a solution for every $\vb{c}$ in $\R^n$. \pts{2}
+\end{parts}
+\vfill
+\begin{center}\textit{End of exam. Check your work if you have time.}\end{center}
+\end{document}

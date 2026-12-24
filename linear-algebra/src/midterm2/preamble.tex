@@ -1,0 +1,48 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{tgpagella}
+\usepackage[margin=0.9in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\definecolor{defc}{HTML}{1F5FA6}
+\definecolor{notegray}{HTML}{6B6B6B}
+\definecolor{keyc}{HTML}{7B3FA0}
+\definecolor{exc}{HTML}{2E7D32}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vb}[1]{\mathbf{#1}}
+\newcommand{\cv}[1]{\begin{bmatrix}#1\end{bmatrix}}
+\newcommand{\am}[2]{\left[\renewcommand{\arraystretch}{1.2}\begin{array}{#1}#2\end{array}\right]}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\Nul}{\operatorname{Nul}}
+\newcommand{\Col}{\operatorname{Col}}
+\newcommand{\Row}{\operatorname{Row}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\cC}{\mathcal{C}}
+\newcommand{\crd}[2]{\left[#1\right]_{#2}}
+\newcommand{\PCB}{P_{\cC\leftarrow\cB}}
+\newcommand{\PBC}{P_{\cB\leftarrow\cC}}
+\newcommand{\Pn}[1]{\mathbb{P}_{#1}}
+\newcommand{\ip}{\cdot}
+\newcommand{\pts}[1]{{\unskip\nobreak\hfil\penalty50\hskip1.5em\hbox{}\nobreak\hfil\mbox{\small\color{notegray}[#1~pt\ifnum#1>1 s\fi]}\parfillskip=0pt\par}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+% question heading: number, title, points, minutes, handout
+\newcounter{qn}
+\newcommand{\question}[2]{\stepcounter{qn}%
+  \par\medskip\needspace{8\baselineskip}%
+  {\large\bfseries\color{defc}Question~\theqn.\ #1}\hfill{\small\bfseries #2 points}\par\nopagebreak[4]
+  \vspace{-2pt}{\color{defc}\rule{\linewidth}{0.6pt}}\par\nopagebreak[4]}
+\newlist{parts}{enumerate}{1}
+\setlist[parts]{label=\textbf{(\alph*)},leftmargin=2.2em,itemsep=8pt,topsep=4pt}

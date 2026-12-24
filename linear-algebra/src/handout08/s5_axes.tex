@@ -1,0 +1,68 @@
+\section{Change of Variable and the Principal Axes}\label{sec:axes}
+
+\subsection{The picture: turn the axes to match the curve}
+
+In Figure~\ref{fig:contours}(b), the ellipses are tilted. If we measure points with new coordinates $y_1$ and $y_2$ along the tilted lines through $\vb{u}_1$ and $\vb{u}_2$, the ellipses become as simple as the ones in panel (a): no cross term. These new coordinate axes are called the \emph{principal axes} of the form, and they are the eigenvector lines of its matrix.
+
+In symbols: the new coordinates of $\vb{x}$ are $y_j = \vb{x} \cdot \vb{u}_j$, that is, $\vb{y} = P^T\vb{x}$ and $\vb{x} = P\vb{y}$, where $P = [\,\vb{u}_1 \ \cdots \ \vb{u}_n\,]$ is orthogonal (Handout 7, Section 7). Since $P$ keeps lengths and angles, the curve is not bent or stretched: only our coordinates change.
+
+\begin{thmbox}{The Principal Axes Theorem}
+Let $A$ be symmetric with $A = PDP^T$, where $P$ is orthogonal and $D = \diagm(\lambda_1, \dots, \lambda_n)$. The change of variable $\vb{x} = P\vb{y}$ turns the form $\vb{x}^TA\vb{x}$ into a form with no cross terms:
+\[
+\vb{x}^TA\vb{x} = \vb{y}^TD\vb{y} = \lambda_1y_1^2 + \lambda_2y_2^2 + \cdots + \lambda_ny_n^2.
+\]
+The columns of $P$ are the \textbf{principal axes} of the form.
+\end{thmbox}
+
+\emph{Why.} $\vb{x}^TA\vb{x} = (P\vb{y})^TA(P\vb{y}) = \vb{y}^T(P^TAP)\vb{y} = \vb{y}^TD\vb{y}$, because $P^TAP = P^T(PDP^T)P = D$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{fig/axes.pdf}
+\caption[]{Principal axes (purple dashed lines). (a) The ellipse of Example~\ref{ex:ax1}. Along the $y_1$-axis it reaches $\sqrt{2}\,\vb{u}_1$; along the $y_2$-axis it reaches $\vb{u}_2$. (b) The hyperbola of Example~\ref{ex:ax2}. Its vertices are $\pm\vb{u}_1$, on the $y_1$-axis, and its asymptotes (gray dotted lines) are the lines $y_2 = \pm y_1$.}
+\label{fig:axes}
+\end{figure}
+
+\begin{example}[An ellipse]\label{ex:ax1}
+Remove the cross term from $Q(\vb{x}) = 6x_1^2 - 4x_1x_2 + 9x_2^2$, and describe the curve $Q(\vb{x}) = 10$.
+
+\textbf{Solution.} The matrix is $A = \sm{6 & -2\\ -2 & 9}$, and Example~\ref{ex:od1} gave $A = PDP^T$ with $P = \frac{1}{\sqrt{5}}\sm{2 & 1\\ 1 & -2}$ and $D = \diagm(5, 10)$. With $\vb{x} = P\vb{y}$,
+\[
+Q = 5y_1^2 + 10y_2^2, \qquad y_1 = \frac{2x_1 + x_2}{\sqrt{5}}, \quad y_2 = \frac{x_1 - 2x_2}{\sqrt{5}}.
+\]
+The curve $Q = 10$ is $5y_1^2 + 10y_2^2 = 10$, that is,
+\[
+\frac{y_1^2}{2} + y_2^2 = 1.
+\]
+This is an ellipse with semi-axis $\sqrt{2}$ along $\vb{u}_1 = \frac{1}{\sqrt{5}}(2, 1)$ and semi-axis $1$ along $\vb{u}_2 = \frac{1}{\sqrt{5}}(1, -2)$ (Figure~\ref{fig:axes}(a)). \emph{Check:} the point $\vb{x} = \sqrt{2}\,\vb{u}_1 = \frac{\sqrt{2}}{\sqrt{5}}(2, 1)$ gives $Q = \frac{2}{5}(24 - 8 + 9) = \frac{2}{5} \cdot 25 = 10$.~\checkmark
+\end{example}
+
+\begin{example}[A hyperbola]\label{ex:ax2}
+Remove the cross term from $Q(\vb{x}) = 3x_1^2 + 8x_1x_2 - 3x_2^2$, and describe the curve $Q(\vb{x}) = 5$.
+
+\textbf{Solution.} The matrix is $A = \am{rr}{3 & 4\\ 4 & -3}$. Its characteristic equation is $(3 - \lambda)(-3 - \lambda) - 16 = \lambda^2 - 25 = 0$, so $\lambda = 5$ or $\lambda = -5$. For $\lambda = 5$: $A - 5I = \sm{-2 & 4\\ 4 & -8}$ gives $x_1 = 2x_2$, so $\vb{u}_1 = \frac{1}{\sqrt{5}}(2, 1)$. For $\lambda = -5$: $A + 5I = \sm{8 & 4\\ 4 & 2}$ gives $x_2 = -2x_1$, so $\vb{u}_2 = \frac{1}{\sqrt{5}}(1, -2)$. With $\vb{x} = P\vb{y}$ and $P = [\,\vb{u}_1 \ \vb{u}_2\,]$,
+\[
+Q = 5y_1^2 - 5y_2^2, \qquad \text{so } Q = 5 \text{ is } y_1^2 - y_2^2 = 1.
+\]
+This is a hyperbola. It crosses the $y_1$-axis at $y_1 = \pm 1$, that is, at $\vb{x} = \pm\vb{u}_1$, and never crosses the $y_2$-axis (Figure~\ref{fig:axes}(b)). The opposite signs of the eigenvalues are what make it a hyperbola instead of an ellipse.
+\end{example}
+
+\begin{example}[Three variables]\label{ex:ax3}
+Remove the cross terms from $Q(\vb{x}) = 2x_1^2 + 2x_2^2 + 2x_3^2 + 2x_1x_2 + 2x_1x_3 + 2x_2x_3$.
+
+\textbf{Solution.} The matrix has $2$ on the diagonal and $1$ elsewhere: it is the matrix of Example~\ref{ex:od3}, with eigenvalues $4$, $1$, $1$. With $\vb{x} = P\vb{y}$ for the $P$ found there,
+\[
+Q = 4y_1^2 + y_2^2 + y_3^2, \qquad y_1 = \frac{x_1 + x_2 + x_3}{\sqrt{3}}.
+\]
+So the level surface $Q = 4$ is $y_1^2 + \frac{1}{4}y_2^2 + \frac{1}{4}y_3^2 = 1$: an ellipsoid, round around the axis through $(1, 1, 1)$, with semi-axis $1$ along that axis and $2$ in every direction of the plane $x_1 + x_2 + x_3 = 0$.
+\end{example}
+
+\begin{checkpoint}{5}
+\begin{practice}{5}
+\item \lev1 Find an orthogonal change of variable $\vb{x} = P\vb{y}$ that removes the cross term from $Q = 5x_1^2 + 4x_1x_2 + 8x_2^2$, and write the new form.
+\item \lev1 Remove the cross term from $Q = x_1^2 + 4x_1x_2 + x_2^2$. (Use Problem~2.1.) Is $Q = 3$ an ellipse or a hyperbola?
+\item \lev2 Remove the cross terms from $Q = 2x_1x_2 + 2x_1x_3 + 2x_2x_3$. (Use Problem~2.4.)
+\item \lev2 The curve $7x_1^2 + 4x_1x_2 + 4x_2^2 = 24$ is an ellipse. Find its principal axes and the lengths of its semi-axes. (Use Problem~2.2.)
+\item \lev3 Remove the cross term from $Q = x_1^2 - 6x_1x_2 + 9x_2^2$. Describe the curve $Q = 10$. (It is neither an ellipse nor a hyperbola.)
+\end{practice}
+\end{checkpoint}

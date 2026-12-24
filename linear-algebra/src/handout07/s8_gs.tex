@@ -1,0 +1,102 @@
+\section{The Gram--Schmidt Process}\label{sec:gs}
+
+\subsection{The picture: straighten one vector at a time}
+
+Orthogonal bases make everything easy: coordinates (Section~\ref{sec:oset}) and projections (Section~\ref{sec:proj}) are just dot products. But the bases we meet in practice, such as the pivot columns of a matrix, are rarely orthogonal. The Gram--Schmidt process turns any basis into an orthogonal one that spans the same space.
+
+The idea fits in one picture (Figure~\ref{fig:gs}). Keep the first vector: $\vb{v}_1 = \vb{x}_1$. The second vector $\vb{x}_2$ leans toward $\vb{x}_1$. Remove the lean: subtract its projection onto $\vb{x}_1$. What is left, $\vb{v}_2 = \vb{x}_2 - \proj_{\vb{v}_1}\vb{x}_2$, is the error vector of Section~\ref{sec:projline}, so it is orthogonal to $\vb{v}_1$. And $\vb{v}_2$ is still a combination of $\vb{x}_1$ and $\vb{x}_2$, so $\{\vb{v}_1, \vb{v}_2\}$ spans the same plane as $\{\vb{x}_1, \vb{x}_2\}$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.8,>={Stealth[length=2.2mm]}]
+\draw[black!8] (-1.5,-0.5) grid (4.5,4.5);
+\draw[->,black!60] (-1.6,0) -- (4.7,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-0.6) -- (0,4.7) node[above,font=\footnotesize] {$x_2$};
+\draw[wline,black!25] (-1.4,-0.7) -- (4.6,2.3);
+\draw[resid] (4,2) -- (3,4);
+\rmark{(4,2)}{(0,0)}{(3,4)}
+\draw[vec,lB] (0,0) -- (2,1) node[below right,font=\footnotesize,text=black] {$\vb{v}_1 = \vb{x}_1$};
+\draw[vec,lA!80!black] (0,0) -- (3,4) node[above,font=\footnotesize,text=black] {$\vb{x}_2$};
+\draw[vec,lB!60,densely dashed] (0,0) -- (4,2) node[below right,font=\footnotesize,text=black] {$\proj_{\vb{v}_1}\vb{x}_2$};
+\draw[vec,lC!80!black] (0,0) -- (-1,2) node[left,font=\footnotesize,text=black] {$\vb{v}_2$};
+\rmark{(0,0)}{(2,1)}{(-1,2)}
+\end{tikzpicture}
+\caption{Gram--Schmidt in $\R^2$ with $\vb{x}_1 = (2, 1)$ and $\vb{x}_2 = (3, 4)$. The projection of $\vb{x}_2$ onto $\vb{v}_1$ is $(4, 2)$; removing it leaves $\vb{v}_2 = (3, 4) - (4, 2) = (-1, 2)$, which is orthogonal to $\vb{v}_1$. The red dashed segment is a copy of $\vb{v}_2$.}
+\label{fig:gs}
+\end{figure}
+
+With three vectors, do the same once more: from $\vb{x}_3$, remove its projections onto $\vb{v}_1$ and onto $\vb{v}_2$. Since $\vb{v}_1$ and $\vb{v}_2$ are orthogonal, the sum of these two projections is the projection onto the plane they span (Section~\ref{sec:proj}), and what is left is orthogonal to that plane.
+
+\subsection{The process}
+
+\begin{keybox}{The Gram--Schmidt process}
+Let $\{\vb{x}_1, \ldots, \vb{x}_p\}$ be a basis of a subspace $W$ of $\R^n$. Define
+\begin{align*}
+\vb{v}_1 &= \vb{x}_1,\\
+\vb{v}_2 &= \vb{x}_2 - \frac{\vb{x}_2 \cdot \vb{v}_1}{\vb{v}_1 \cdot \vb{v}_1}\vb{v}_1,\\
+\vb{v}_3 &= \vb{x}_3 - \frac{\vb{x}_3 \cdot \vb{v}_1}{\vb{v}_1 \cdot \vb{v}_1}\vb{v}_1 - \frac{\vb{x}_3 \cdot \vb{v}_2}{\vb{v}_2 \cdot \vb{v}_2}\vb{v}_2,\\
+&\;\;\vdots\\
+\vb{v}_p &= \vb{x}_p - \frac{\vb{x}_p \cdot \vb{v}_1}{\vb{v}_1 \cdot \vb{v}_1}\vb{v}_1 - \cdots - \frac{\vb{x}_p \cdot \vb{v}_{p-1}}{\vb{v}_{p-1} \cdot \vb{v}_{p-1}}\vb{v}_{p-1}.
+\end{align*}
+Then $\{\vb{v}_1, \ldots, \vb{v}_p\}$ is an orthogonal basis of $W$, and for each $k$
+\[
+\Span\{\vb{v}_1, \ldots, \vb{v}_k\} = \Span\{\vb{x}_1, \ldots, \vb{x}_k\}.
+\]
+To get an orthonormal basis, divide each $\vb{v}_j$ by its length at the end.
+\end{keybox}
+
+\emph{Why.} Each $\vb{v}_k$ is $\vb{x}_k$ minus its projection onto $W_{k-1} = \Span\{\vb{v}_1, \ldots, \vb{v}_{k-1}\}$, so by the Orthogonal Decomposition Theorem it is orthogonal to $W_{k-1}$, and in particular to all earlier $\vb{v}$'s. It is not $\vb{0}$: otherwise $\vb{x}_k$ would be in $W_{k-1} = \Span\{\vb{x}_1, \ldots, \vb{x}_{k-1}\}$, and the $\vb{x}$'s would be dependent. Orthogonal nonzero vectors are independent (Section~\ref{sec:oset}), and $p$ independent vectors in the $p$-dimensional space $W$ form a basis (Handout 5, Section 9).
+
+A useful trick: you may replace any $\vb{v}_j$ by a nonzero multiple of it before going on, for example to clear fractions. Scaling does not change right angles or spans, and it does not change the projections that come later.
+
+\begin{example}[Two vectors in $\R^3$]\label{ex:gs2}
+Let $\vb{x}_1 = (3, 6, 0)$ and $\vb{x}_2 = (1, 2, 2)$. Find an orthogonal basis and an orthonormal basis of $W = \Span\{\vb{x}_1, \vb{x}_2\}$.
+
+\textbf{Solution.} $\vb{v}_1 = \vb{x}_1 = (3, 6, 0)$. Then $\vb{x}_2 \cdot \vb{v}_1 = 3 + 12 + 0 = 15$ and $\vb{v}_1 \cdot \vb{v}_1 = 9 + 36 = 45$, so
+\[
+\vb{v}_2 = \cv{1\\ 2\\ 2} - \frac{15}{45}\cv{3\\ 6\\ 0} = \cv{1\\ 2\\ 2} - \cv{1\\ 2\\ 0} = \cv{0\\ 0\\ 2}.
+\]
+\emph{Check:} $\vb{v}_1 \cdot \vb{v}_2 = 0$.~\checkmark\ So $\{(3, 6, 0), (0, 0, 2)\}$ is an orthogonal basis of $W$. Dividing by the lengths $\sqrt{45} = 3\sqrt{5}$ and $2$ gives the orthonormal basis
+\[
+\vb{q}_1 = \frac{1}{\sqrt{5}}\cv{1\\ 2\\ 0}, \qquad \vb{q}_2 = \cv{0\\ 0\\ 1}.
+\]
+\end{example}
+
+\begin{example}[Three vectors in $\R^4$]\label{ex:gs3}
+Let $\vb{x}_1 = (1, 1, 1, 1)$, $\vb{x}_2 = (0, 1, 1, 1)$ and $\vb{x}_3 = (0, 0, 1, 1)$. Find an orthogonal basis of $W = \Span\{\vb{x}_1, \vb{x}_2, \vb{x}_3\}$.
+
+\textbf{Solution.} \emph{Step 1.} $\vb{v}_1 = \vb{x}_1 = (1, 1, 1, 1)$, with $\vb{v}_1 \cdot \vb{v}_1 = 4$.
+
+\emph{Step 2.} $\vb{x}_2 \cdot \vb{v}_1 = 3$, so
+\[
+\vb{v}_2 = \cv{0\\ 1\\ 1\\ 1} - \frac{3}{4}\cv{1\\ 1\\ 1\\ 1} = \cv{-\dfrac{3}{4}\\[10pt] \dfrac{1}{4}\\[10pt] \dfrac{1}{4}\\[10pt] \dfrac{1}{4}}.
+\qquad\text{Scale by 4:}\qquad \vb{v}_2' = \cv{-3\\ 1\\ 1\\ 1}, \quad \vb{v}_2' \cdot \vb{v}_2' = 12.
+\]
+
+\emph{Step 3.} $\vb{x}_3 \cdot \vb{v}_1 = 2$ and $\vb{x}_3 \cdot \vb{v}_2' = 2$, so
+\[
+\vb{v}_3 = \cv{0\\ 0\\ 1\\ 1} - \frac{2}{4}\cv{1\\ 1\\ 1\\ 1} - \frac{2}{12}\cv{-3\\ 1\\ 1\\ 1}
+= \cv{0 - \dfrac{1}{2} + \dfrac{1}{2}\\[10pt] 0 - \dfrac{1}{2} - \dfrac{1}{6}\\[10pt] 1 - \dfrac{1}{2} - \dfrac{1}{6}\\[10pt] 1 - \dfrac{1}{2} - \dfrac{1}{6}}
+= \cv{0\\[4pt] -\dfrac{2}{3}\\[10pt] \dfrac{1}{3}\\[10pt] \dfrac{1}{3}}.
+\qquad\text{Scale by 3:}\qquad \vb{v}_3' = \cv{0\\ -2\\ 1\\ 1}.
+\]
+So $\{(1, 1, 1, 1),\ (-3, 1, 1, 1),\ (0, -2, 1, 1)\}$ is an orthogonal basis of $W$. \emph{Check:} the three dot products are $-3 + 1 + 1 + 1 = 0$, $0 - 2 + 1 + 1 = 0$ and $0 - 2 + 1 + 1 = 0$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Project onto the \textbf{new} vectors $\vb{v}_1, \vb{v}_2, \ldots$, not onto the old $\vb{x}_1, \vb{x}_2, \ldots$. The formula for $\proj_W$ only works with an orthogonal basis.
+\item Normalize at the \textbf{end}. Dividing by square roots early fills every later step with roots.
+\item If some $\vb{v}_k$ comes out as $\vb{0}$, then $\vb{x}_k$ was a combination of the earlier $\vb{x}$'s. Drop it and go on (Problem~8.5).
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{8}
+\begin{practice}{8}
+\item \lev1 Apply Gram--Schmidt to $\vb{x}_1 = (1, 1, 0)$ and $\vb{x}_2 = (1, 0, 1)$. Then give an orthonormal basis of their span.
+\item \lev2 Apply Gram--Schmidt to $\vb{x}_1 = (3, 4)$ and $\vb{x}_2 = (2, 11)$, and draw a picture like Figure~\ref{fig:gs}.
+\item \lev2 Apply Gram--Schmidt to $\vb{x}_1 = (1, 1, 1)$, $\vb{x}_2 = (0, 1, 1)$, $\vb{x}_3 = (0, 0, 1)$. Scale the vectors to clear fractions.
+\item \lev2 Find an orthogonal basis of the column space of $A = \am{rr}{1 & 1\\ 1 & 3\\ 1 & 5\\ 1 & 7}$.
+\item \lev3 Apply Gram--Schmidt to $\vb{x}_1 = (1, 1, 0)$, $\vb{x}_2 = (2, 2, 0)$, $\vb{x}_3 = (1, 0, 1)$. What happens at step 2, and why? Find an orthogonal basis of $\Span\{\vb{x}_1, \vb{x}_2, \vb{x}_3\}$ and give its dimension.
+\end{practice}
+\end{checkpoint}

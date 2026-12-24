@@ -1,0 +1,102 @@
+\section{The Invertible Matrix Theorem}\label{sec:imt}
+
+\subsection{The picture: tilted or flattened}
+
+A square matrix $A$ sends $\R^n$ to $\R^n$. There are only two kinds of square matrix.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{3em}}c@{}}
+\Tpic[0.55]{1}{1}{-1}{1}{$A\vb{e}_1$}{below right}{$A\vb{e}_2$}{above left} &
+\Tpic[0.55]{1}{2}{1}{2}{$B\vb{e}_1$}{below right}{$B\vb{e}_2$}{above left}\\[2pt]
+{\small (a) $A = \am{rr}{1 & 1\\ -1 & 1}$: invertible} & {\small (b) $B = \am{rr}{1 & 2\\ 1 & 2}$: singular}
+\end{tabular}
+\caption{(a) The grid is turned and stretched, but it still covers the whole plane. (b) The whole plane is squashed onto one line: the square, the letter F and every grid line land on that line.}
+\label{fig:imt}
+\end{figure}
+
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item \textbf{Invertible} (Figure~\ref{fig:imt}a). The grid is moved but not flattened. Every point is hit (onto), no two points land together (one-to-one), and the columns point in ``truly different'' directions (independent).
+\item \textbf{Singular} (Figure~\ref{fig:imt}b). Space is squashed into something flatter (a line, a plane, \ldots). Points off that flat image are never hit (not onto), many points land on the same point (not one-to-one), and the columns are dependent.
+\end{itemize}
+
+For a square matrix, all these good properties come \emph{together}, and so do all the bad ones. This is the most important theorem of the course so far.
+
+\subsection{The theorem}
+
+\begin{thmbox}{The Invertible Matrix Theorem}
+Let $A$ be a \textbf{square} $n \times n$ matrix. The following statements are all true, or all false.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $A$ is invertible.
+\item $A$ is row equivalent to $I_n$.
+\item $A$ has $n$ pivot positions (a pivot in every row and every column).
+\item The equation $A\vb{x} = \vb{0}$ has only the trivial solution $\vb{x} = \vb{0}$.
+\item The columns of $A$ are linearly independent.
+\item The transformation $\vb{x} \mapsto A\vb{x}$ is one-to-one.
+\item The equation $A\vb{x} = \vb{b}$ has at least one solution for each $\vb{b}$ in $\R^n$.
+\item The columns of $A$ span $\R^n$.
+\item The transformation $\vb{x} \mapsto A\vb{x}$ maps $\R^n$ onto $\R^n$.
+\item There is an $n \times n$ matrix $C$ with $CA = I$.
+\item There is an $n \times n$ matrix $D$ with $AD = I$.
+\item $A^T$ is invertible.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why they are all equivalent (a sketch).} The key is statement (c). For a square matrix, ``a pivot in every column'' and ``a pivot in every row'' mean the same thing: $n$ pivots.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item (d), (e) and (f) are each the same as ``a pivot in every column'' (Handouts 2 and 3).
+\item (g), (h) and (i) are each the same as ``a pivot in every row'' (Handouts 2 and 3).
+\item (b) is the same as (c): $n$ pivots in an $n \times n$ matrix means the reduced echelon form is $I_n$.
+\item (b) gives (a): Section~\ref{sec:algo} turns the row operations into $A^{-1}$. And (a) gives (j) and (k).
+\item (j) gives (d): if $CA = I$ and $A\vb{x} = \vb{0}$, then $\vb{x} = CA\vb{x} = C\vb{0} = \vb{0}$. And (k) gives (g): $\vb{x} = D\vb{b}$ solves $A\vb{x} = \vb{b}$, since $AD\vb{b} = \vb{b}$.
+\item (l) is the same as (a), by the rule $(A^T)^{-1} = (A^{-1})^T$ in both directions.
+\end{itemize}
+
+\textbf{A useful consequence.} For \emph{square} matrices, one product is enough: if $CA = I$, then $A$ is invertible by (j), and $C = CI = C(AA^{-1}) = (CA)A^{-1} = A^{-1}$. So to check an inverse of a square matrix, multiplying in one order is enough.
+
+\textbf{Invertible transformations.} A linear transformation $T: \R^n \to \R^n$ is called \textbf{invertible} if there is a map $S: \R^n \to \R^n$ that undoes it: $S(T(\vb{x})) = \vb{x}$ and $T(S(\vb{x})) = \vb{x}$ for every $\vb{x}$. If $A$ is the standard matrix of $T$, then $T$ is invertible exactly when $A$ is, and then $S$ is the transformation $\vb{x} \mapsto A^{-1}\vb{x}$.
+
+\begin{example}[Using the theorem]
+Decide whether $A = \am{rrr}{1 & 0 & -2\\ 3 & 1 & -2\\ -5 & -1 & 9}$ is invertible.
+
+\textbf{Solution.} We do not need $A^{-1}$ itself. An echelon form is enough to count pivots:
+\gen{ex6_1}
+There are $3$ pivots (the entries $1$, $1$ and $3$ on the diagonal), so $A$ is invertible by (c). By the theorem we also know, for free: the columns of $A$ are independent and span $\R^3$, and $A\vb{x} = \vb{b}$ has exactly one solution for every $\vb{b}$.
+\end{example}
+
+\begin{example}[A singular matrix, seen many ways]
+Let $A = \am{rrr}{2 & 4 & 6\\ 1 & 3 & 5\\ 0 & 1 & 2}$. Show that $A$ is singular, and find a nonzero solution of $A\vb{x} = \vb{0}$.
+
+\textbf{Solution.} Row reduce to an echelon form:
+\gen{ex6_2}
+Only $2$ pivots, so $A$ is \textbf{not} invertible. By the theorem, all the other statements fail too: $A\vb{x} = \vb{0}$ has nontrivial solutions, the columns are dependent, and the columns do not span $\R^3$.
+
+To find a nonzero solution, read the echelon form: $x_3 = t$ is free, $x_2 = -2t$ and $x_1 = -3x_2 - 5x_3 = t$. With $t = 1$, $\vb{x} = (1, -2, 1)$. \emph{Check:} $A\vb{x} = (2 - 8 + 6,\; 1 - 6 + 5,\; 0 - 2 + 2) = (0, 0, 0)$.~\checkmark \;In words: column 1 $-\, 2\,$(column 2) $+$ column 3 $= \vb{0}$.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The theorem is about \textbf{square} matrices only. A $3 \times 2$ matrix can have independent columns and still have no inverse.
+\item ``At least one solution for each $\vb{b}$'' and ``only the trivial solution of $A\vb{x} = \vb{0}$'' are the \emph{same} condition only when $A$ is square.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{6}
+\begin{practice}{6}
+\item \lev1 Use the theorem to decide whether each matrix is invertible. Do as little work as you can.
+\[
+\text{(a) } \am{rr}{3 & -6\\ -1 & 2} \qquad
+\text{(b) } \am{rrr}{1 & 0 & 0\\ 4 & 2 & 0\\ 7 & -1 & 5}
+\]
+\item \lev2 Is $A = \am{rrr}{1 & 2 & -1\\ 0 & 3 & 1\\ 2 & 1 & -3}$ invertible? If not, find a nonzero $\vb{x}$ with $A\vb{x} = \vb{0}$.
+\item \lev2 $A$ is a $5 \times 5$ matrix, and the equation $A\vb{x} = \vb{0}$ has only the trivial solution. Can the equation $A\vb{x} = \vb{b}$ have no solution for some $\vb{b}$? Explain.
+\item \lev2 True or false? Give a reason.
+  \begin{probs}
+  \item If $A$ is $n \times n$ and $A\vb{x} = \vb{e}_1$ has no solution, then $A$ has fewer than $n$ pivots.
+  \item If the columns of a $3 \times 3$ matrix are dependent, then the matrix is invertible.
+  \item If $A$ is $3 \times 3$ and $\vb{x} \mapsto A\vb{x}$ maps $\R^3$ onto $\R^3$, then it is one-to-one.
+  \item If $A$ is $3 \times 2$ with independent columns, then $A$ is invertible.
+  \end{probs}
+\item \lev3 Let $A$ and $B$ be $n \times n$ matrices such that $AB$ is invertible. Show that $A$ and $B$ are both invertible. (Hint: let $W = (AB)^{-1}$ and use statements (j) and (k).)
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,27 @@
+%==================================================
+\subsection*{Checkpoint 2}
+
+\ansitem{2.1}
+\[
+\vb{p} + \vb{q} = 5 + t^2, \qquad 3\vb{p} = 3 - 3t + 6t^2, \qquad \vb{p} - \vb{q} = -3 - 2t + 3t^2.
+\]
+The zero vector of $\Pn{2}$ is the zero polynomial $\vb{0}(t) = 0 + 0t + 0t^2$, which is $0$ for every $t$.
+
+\ansitem{2.2}
+(a) A subspace. The zero polynomial has value $0$ at $t = 2$. If $\vb{p}(2) = 0$ and $\vb{q}(2) = 0$, then $(\vb{p} + \vb{q})(2) = 0 + 0 = 0$ and $(c\vb{p})(2) = c \cdot 0 = 0$.
+(b) Not a subspace. The zero polynomial does not have degree $3$. Sums also fail: $t^3$ and $-t^3 + t$ have degree $3$, but their sum $t$ does not.
+(c) A subspace: it is $\Span\{t, t^3\}$, and every span is a subspace.
+
+\ansitem{2.3}
+(a) A subspace. The zero matrix is upper triangular, and
+\[
+\am{rr}{a & b\\ 0 & d} + \am{rr}{a' & b'\\ 0 & d'} = \am{cc}{a + a' & b + b'\\ 0 & d + d'}, \qquad c\am{rr}{a & b\\ 0 & d} = \am{cc}{ca & cb\\ 0 & cd}
+\]
+are upper triangular again.
+(b) Not a subspace. $\sm{1 & 0\\ 0 & 0}$ and $\sm{0 & 0\\ 0 & 1}$ both have determinant $0$, but their sum is $I$, with determinant $1$.
+
+\ansitem{2.4} A matrix with trace $0$ has $a_{22} = -a_{11}$:
+\[
+\am{rr}{a & b\\ c & -a} = a\am{rr}{1 & 0\\ 0 & -1} + b\am{rr}{0 & 1\\ 0 & 0} + c\am{rr}{0 & 0\\ 1 & 0}.
+\]
+So the set is the span of these three matrices, and every span is a subspace.

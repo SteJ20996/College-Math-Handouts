@@ -1,0 +1,136 @@
+\section{Undoing a Transformation}\label{sec:undo}
+
+\subsection{The picture: some moves can be undone}
+
+In Handout 3 we learned to see an $n \times n$ matrix $A$ as a machine that moves the points of $\R^n$: the point $\vb{x}$ goes to $A\vb{x}$. Now we ask a new question: \emph{can we move every point back to where it started?}
+
+Look at the shear $A = \sm{1 & 1\\ 0 & 1}$ in Figure~\ref{fig:undo}. It slides each point sideways by its height: $(x_1, x_2) \mapsto (x_1 + x_2,\; x_2)$. To undo it, slide each point back by its height: $(y_1, y_2) \mapsto (y_1 - y_2,\; y_2)$. This second move is also a shear, with matrix $\sm{1 & -1\\ 0 & 1}$. Doing one move and then the other brings every point home.
+
+\begin{figure}[H]
+\centering
+\Tpic[0.5]{1}{0}{0}{1}{$\vb{e}_1$}{below right}{$\vb{e}_2$}{above left}
+\Tarrow{$A$}
+\Tpic[0.5]{1}{1}{0}{1}{$A\vb{e}_1$}{below right}{$A\vb{e}_2$}{above left}
+\Tarrow{$A^{-1}$}
+\Tpic[0.5]{1}{0}{0}{1}{$\vb{e}_1$}{below right}{$\vb{e}_2$}{above left}
+\caption{The shear $A = \sm{1 & 1\\ 0 & 1}$ (middle) and the shear that undoes it, $A^{-1} = \sm{1 & -1\\ 0 & 1}$. After both moves, the square, the letter F and the grid are back where they started.}
+\label{fig:undo}
+\end{figure}
+
+Many moves from Handout 3 can be undone in the same way.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item A rotation by $\theta$ is undone by the rotation by $-\theta$.
+\item A reflection is undone by doing the \emph{same} reflection again.
+\item A stretch by a factor $3$ in the $x_1$-direction is undone by a stretch by $\dfrac{1}{3}$ in the same direction.
+\end{itemize}
+
+\subsection{The picture: some moves squash space and cannot be undone}
+
+Now look at the projection $P = \sm{1 & 0\\ 0 & 0}$ onto the $x_1$-axis (Figure~\ref{fig:squash}). It sends $(x_1, x_2)$ to $(x_1, 0)$: the whole plane is \textbf{squashed} flat onto a line. The points $(2, 0)$, $(2, 1)$ and $(2, -5)$ all land on the same point $(2, 0)$. If we are only told ``the image is $(2, 0)$'', there is no way to know which point we started from. The information about $x_2$ is lost, so no move can bring every point back.
+
+\begin{figure}[H]
+\centering
+\Tpic[0.5]{1}{0}{0}{1}{$\vb{e}_1$}{below right}{$\vb{e}_2$}{above left}
+\Tarrow{$P$}
+\Tpic[0.5]{1}{0}{0}{0}{$P\vb{e}_1$}{above right}{}{left}
+\caption{The projection $P = \sm{1 & 0\\ 0 & 0}$ squashes the whole plane onto the $x_1$-axis. The square becomes a segment and $\vb{e}_2$ is sent to $\vb{0}$ (the orange dot). This move cannot be undone.}
+\label{fig:squash}
+\end{figure}
+
+\begin{keybox}
+A square matrix can be undone exactly when it does \textbf{not squash} space into something flatter. A move that sends two different points to the same place, or that misses some points, cannot be undone.
+\end{keybox}
+
+\subsection{The algebra: the inverse of a matrix}
+
+``Do $A$, then do $C$'' is the product $CA$ (first $A$, then $C$). ``Every point comes home'' means that $CA\vb{x} = \vb{x}$ for every $\vb{x}$, that is, $CA = I$. Undoing must work in both orders, so we also ask for $AC = I$.
+
+\begin{defbox}{Inverse, invertible, singular}
+An $n \times n$ matrix $A$ is \textbf{invertible} if there is an $n \times n$ matrix $C$ with
+\[
+CA = I_n \qquad \text{and} \qquad AC = I_n.
+\]
+Then $C$ is called the \textbf{inverse} of $A$ and is written $A^{-1}$ (read ``$A$ inverse''). A square matrix that is not invertible is called \textbf{singular}.
+\end{defbox}
+
+So $A^{-1}A = I$ and $AA^{-1} = I$. In words: $A^{-1}$ undoes $A$, and $A$ undoes $A^{-1}$.
+
+\textbf{Only square matrices have inverses.} An $m \times n$ matrix with $m \neq n$ moves $\R^n$ into a \emph{different} space $\R^m$. By Handout 3, such a map can never be both one-to-one and onto, so it cannot be undone.
+
+\textbf{A matrix has at most one inverse.} Suppose $B$ and $C$ both undo $A$. Then
+\[
+B = BI = B(AC) = (BA)C = IC = C.
+\]
+That is why we may say \emph{the} inverse and give it the name $A^{-1}$.
+
+\begin{example}[Checking an inverse]
+Show that $A = \am{rr}{2 & 5\\ 1 & 3}$ and $C = \am{rr}{3 & -5\\ -1 & 2}$ are inverses of each other.
+
+\textbf{Solution.} Multiply in both orders:
+\begin{align*}
+AC &= \am{rr}{2(3) + 5(-1) & 2(-5) + 5(2)\\ 1(3) + 3(-1) & 1(-5) + 3(2)} = \am{rr}{1 & 0\\ 0 & 1},\\[4pt]
+CA &= \am{rr}{3(2) - 5(1) & 3(5) - 5(3)\\ -1(2) + 2(1) & -1(5) + 2(3)} = \am{rr}{1 & 0\\ 0 & 1}.
+\end{align*}
+Both products are $I_2$, so $C = A^{-1}$.
+\end{example}
+
+\begin{example}[Undoing a rotation]
+Let $R = \am{rr}{0 & -1\\ 1 & 0}$, the rotation by $90^\circ$. Guess $R^{-1}$ from the picture and check it.
+
+\textbf{Solution.} To undo a quarter turn counterclockwise, turn a quarter turn \emph{clockwise}, that is, by $-90^\circ$. With $\cos(-90^\circ) = 0$ and $\sin(-90^\circ) = -1$, the rotation matrix of Handout 3 gives
+\[
+R^{-1} = \am{rr}{0 & 1\\ -1 & 0}, \qquad
+R^{-1}R = \am{rr}{0 & 1\\ -1 & 0}\am{rr}{0 & -1\\ 1 & 0} = \am{rr}{1 & 0\\ 0 & 1}.
+\]
+The product in the other order, $RR^{-1}$, is also $I_2$ (check it). So the guess is right.
+\end{example}
+
+\begin{example}[A matrix with no inverse]
+Explain, with algebra, why the projection $P = \am{rr}{1 & 0\\ 0 & 0}$ has no inverse.
+
+\textbf{Solution.} $P\vb{e}_2 = \vb{0}$. Suppose some matrix $C$ had $CP = I$. Then
+\[
+\vb{e}_2 = I\vb{e}_2 = (CP)\vb{e}_2 = C(P\vb{e}_2) = C\vb{0} = \vb{0},
+\]
+which is false. So no such $C$ exists, and $P$ is singular. This is the algebra behind the picture: $P$ sends $\vb{e}_2$ and $\vb{0}$ to the same point, and no matrix can split them apart again.
+\end{example}
+
+\subsection{Solving $A\vb{x} = \vb{b}$ with the inverse}
+
+\begin{thmbox}{Solving with $A^{-1}$}
+If $A$ is an invertible $n \times n$ matrix, then for every $\vb{b}$ in $\R^n$ the equation $A\vb{x} = \vb{b}$ has exactly one solution, namely
+\[
+\vb{x} = A^{-1}\vb{b}.
+\]
+\end{thmbox}
+
+\emph{Why.} It is a solution: $A(A^{-1}\vb{b}) = (AA^{-1})\vb{b} = I\vb{b} = \vb{b}$. It is the only one: if $A\vb{x} = \vb{b}$, multiply both sides on the left by $A^{-1}$ to get $A^{-1}A\vb{x} = A^{-1}\vb{b}$, that is, $\vb{x} = A^{-1}\vb{b}$.
+
+In the picture: $A$ moves $\vb{x}$ to $\vb{b}$, so $A^{-1}$ moves $\vb{b}$ back to $\vb{x}$.
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $A^{-1}$ does \textbf{not} mean $\dfrac{1}{A}$. There is no division by a matrix. Always say which side you multiply on.
+\item To check that $C = A^{-1}$ you must get $I$, not just a matrix that ``looks simple''. (For square matrices one of the two products is enough; see Section~\ref{sec:imt}.)
+\item Only square matrices can be invertible. A $2 \times 3$ matrix has no inverse.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{1}
+\begin{practice}{1}
+\item \lev1 Check that $B = \am{rr}{4 & -3\\ -1 & 1}$ is the inverse of $A = \am{rr}{1 & 3\\ 1 & 4}$.
+\item \lev1 Describe in words the move that undoes each transformation of the plane, and write its matrix.
+  \begin{probs}
+  \item the rotation by $30^\circ$
+  \item the reflection in the $x_2$-axis
+  \item the stretch $\am{rr}{3 & 0\\ 0 & 1}$
+  \end{probs}
+\item \lev2 Let
+\[
+A = \am{rrr}{1 & 2 & 0\\ 0 & 1 & 0\\ 0 & 0 & 3}, \qquad C = \am{rrr}{1 & -2 & 0\\ 0 & 1 & 0\\ 0 & 0 & \dfrac{1}{3}}.
+\]
+Check that $AC = I_3$. Then use $C = A^{-1}$ to solve $A\vb{x} = \vb{b}$ for $\vb{b} = (5, 1, 6)$.
+\item \lev2 Let $A = \am{rr}{1 & 2\\ 2 & 4}$. Find a nonzero vector $\vb{x}$ with $A\vb{x} = \vb{0}$. Use it to explain why $A$ has no inverse. What does $A$ do to the plane?
+\item \lev3 Suppose $A$ is invertible and $AB = AC$. Show that $B = C$. Then let $A = \am{rr}{1 & 1\\ 1 & 1}$ and find two \emph{different} $2 \times 2$ matrices $B$ and $C$ with $AB = AC$. What does this tell you about $A$?
+\end{practice}
+\end{checkpoint}

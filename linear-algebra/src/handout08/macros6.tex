@@ -1,0 +1,31 @@
+% ---- Handout 6 notation ----
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\C}{\mathbb{C}}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\newcommand{\cl}{\lambda}
+\newcommand{\Ev}[1]{E_{#1}}
+\newcommand{\ol}[1]{\overline{#1}}
+\tikzset{eigl/.style={keyc,line width=1.3pt,dash pattern=on 5pt off 3pt},
+         eigv/.style={->,line width=1.7pt,keyc},
+         befv/.style={->,line width=1.3pt},
+         aftv/.style={->,line width=1.3pt,densely dashed}}
+
+% ---- grid picture of a 2x2 matrix with extra drawing on top ----
+% \EPic[scale]{a}{b}{c}{d}{extra}: matrix [[a,b],[c,d]], window [-3,3]^2
+\newcommand{\EPic}[6][0.5]{%
+\begin{tikzpicture}[scale=#1,>={Stealth[length=2mm]},baseline=(current bounding box.center)]
+\begin{scope}
+\clip (-3,-3) rectangle (3,3);
+\draw[black!8] (-3,-3) grid (3,3);
+\begin{scope}[cm={#2,#4,#3,#5,(0,0)}]
+\draw[lA!35] (-9,-9) grid (9,9);
+\fill[lC!35,draw=lC,thick] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+\end{scope}
+\end{scope}
+\draw[->,black!60] (-3.1,0) -- (3.25,0);
+\draw[->,black!60] (0,-3.1) -- (0,3.25);
+\begin{scope}\clip (-3,-3) rectangle (3,3);
+#6
+\end{scope}
+\end{tikzpicture}}

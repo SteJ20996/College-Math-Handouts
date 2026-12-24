@@ -1,0 +1,128 @@
+\section{Matrix Transformations: \texorpdfstring{$A$}{A} Moves Space}\label{sec:matrixT}
+
+\subsection{The picture: a matrix moves every point of the plane}
+
+Take the matrix $A = \sm{1 & -1\\ 1 & 1}$ and apply it to \emph{every} vector $\vb{x}$ in the plane, all at once. Figure~\ref{fig:moves} shows what happens. On the left is the usual grid of unit squares, the unit square (green), the two basis vectors $\vb{e}_1$ and $\vb{e}_2$, and a small letter F so that we can see turning and flipping. On the right, each point $\vb{x}$ has been moved to $A\vb{x}$.
+
+\begin{figure}[ht]
+\centering
+\Tstd \Tarrow{$\vb{x} \mapsto A\vb{x}$} \Tpic{1}{-1}{1}{1}{$A\vb{e}_1$}{right}{$A\vb{e}_2$}{left}
+\caption[A matrix turns and stretches the plane]{The matrix $A = \sm{1 & -1\\ 1 & 1}$ turns the plane by $45^\circ$ and stretches it. The grid of squares becomes a grid of larger, tilted squares. The gray grid in the background does not move; the blue grid is the image of the grid.}
+\label{fig:moves}
+\end{figure}
+
+Notice three things in the picture.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item The origin stays where it is: $A\vb{0} = \vb{0}$.
+\item Grid lines go to straight lines, and lines that were parallel and evenly spaced stay parallel and evenly spaced.
+\item The whole picture is decided by where $\vb{e}_1$ and $\vb{e}_2$ go: $A\vb{e}_1 = (1, 1)$ is the first column of $A$, and $A\vb{e}_2 = (-1, 1)$ is the second column.
+\end{itemize}
+We will see in Sections~\ref{sec:linear} and~\ref{sec:std} why this is always true for a matrix.
+
+\subsection{The definition}
+
+\begin{defbox}{Matrix transformation}
+Let $A$ be an $m \times n$ matrix. The \textbf{matrix transformation} of $A$ is
+\[
+T: \R^n \to \R^m, \qquad T(\vb{x}) = A\vb{x}.
+\]
+We also write it as $\vb{x} \mapsto A\vb{x}$ (read: ``$\vb{x}$ goes to $A\vb{x}$'').
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item The domain is $\R^n$, because $A\vb{x}$ needs $\vb{x}$ to have $n$ entries ($n$ = number of \emph{columns}).
+\item The codomain is $\R^m$, because $A\vb{x}$ has $m$ entries ($m$ = number of \emph{rows}).
+\item The range is the set of all $A\vb{x}$, that is, the set of all linear combinations of the columns of $A$: the \textbf{span of the columns} of $A$.
+\end{itemize}
+\end{defbox}
+
+\begin{keybox}[Key idea: two ways to read $A\vb{x} = \vb{b}$]
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item \textbf{Handout 2 (static view):} which weights $x_1, \ldots, x_n$ combine the columns of $A$ into $\vb{b}$?
+\item \textbf{Handout 3 (moving view):} which inputs $\vb{x}$ does the machine $A$ send to $\vb{b}$?
+\end{itemize}
+Both questions are answered by the same row reduction of $\left[\begin{array}{c|c} A & \vb{b}\end{array}\right]$. And ``$\vb{b}$ is in the range of $\vb{x} \mapsto A\vb{x}$'' means exactly ``$A\vb{x} = \vb{b}$ is consistent''.
+\end{keybox}
+
+\begin{example}[Image, preimage and range]
+Let $A = \am{rr}{1 & -2\\ 2 & 1\\ -1 & 3}$ and define $T(\vb{x}) = A\vb{x}$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Name the domain and codomain, and find $T(\vb{u})$ for $\vb{u} = \cv{3\\1}$.
+\item Find every $\vb{x}$ with $T(\vb{x}) = \vb{b}$, where $\vb{b} = \cv{3\\1\\-4}$.
+\item Is $\vb{c} = \cv{1\\2\\3}$ in the range of $T$?
+\end{enumerate}
+
+\textbf{Solution.}
+(a) $A$ is $3 \times 2$, so $T: \R^2 \to \R^3$. By the row-vector rule,
+\[
+T(\vb{u}) = \cv{3 - 2\\ 6 + 1\\ -3 + 3} = \cv{1\\7\\0}.
+\]
+(b) Solve $A\vb{x} = \vb{b}$:
+\gen{ex2_1b}
+There is exactly one input: $\vb{x} = \cv{1\\-1}$. \emph{Check:} $A\vb{x} = (1 + 2,\; 2 - 1,\; -1 - 3) = (3, 1, -4)$.~\checkmark
+
+(c) The first two equations, $x_1 - 2x_2 = 1$ and $2x_1 + x_2 = 2$, give $x_1 = 1$, $x_2 = 0$. Then the third entry would be $-x_1 + 3x_2 = -1$, not $3$. So $A\vb{x} = \vb{c}$ is inconsistent, and $\vb{c}$ is \textbf{not} in the range.
+\end{example}
+
+The range in Example 2.1 is the span of two independent vectors in $\R^3$, a plane through the origin. The point $\vb{b}$ lies on this plane and $\vb{c}$ does not.
+
+\subsection{A transformation of \texorpdfstring{$\R^3$}{R3}: the shadow on the floor}
+
+\begin{minipage}[c]{0.58\textwidth}
+\begin{example}[Projection onto the floor]
+Describe the transformation $\vb{x} \mapsto A\vb{x}$ of $\R^3$, where
+\[
+A = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0}.
+\]
+
+\textbf{Solution.} For any $\vb{x} = (x_1, x_2, x_3)$,
+\[
+A\vb{x} = \cv{x_1\\x_2\\0}.
+\]
+Each point is moved straight down (or up) to the $x_1x_2$-plane, the ``floor''. This is called a \textbf{projection} onto the $x_1x_2$-plane. The range is the whole floor, the plane $x_3 = 0$. All the points on one vertical line land on the same point.
+\end{example}
+\end{minipage}\hfill
+\begin{minipage}[c]{0.39\textwidth}
+\centering
+\includegraphics[width=\linewidth]{fig/shadow.pdf}\\[2pt]
+{\small Each point $\vb{x}$ drops to $A\vb{x}$ on the floor.}
+\end{minipage}
+
+\subsection{Reading a picture}
+
+\begin{example}[Following the grid]
+For $A = \am{rr}{1 & -1\\ 1 & 1}$ (Figure~\ref{fig:moves}), find $A\vb{e}_1$, $A\vb{e}_2$ and $A\vb{x}$ for $\vb{x} = \cv{2\\1}$. Then explain the answer for $A\vb{x}$ using the picture.
+
+\textbf{Solution.}
+\[
+A\vb{e}_1 = \cv{1\\1}, \qquad A\vb{e}_2 = \cv{-1\\1}, \qquad A\cv{2\\1} = \cv{2 - 1\\ 2 + 1} = \cv{1\\3}.
+\]
+In the picture, $\vb{x} = 2\vb{e}_1 + \vb{e}_2$: two steps along $\vb{e}_1$ and one step along $\vb{e}_2$. After the move, we take two steps along $A\vb{e}_1$ and one step along $A\vb{e}_2$:
+\[
+2\cv{1\\1} + 1\cv{-1\\1} = \cv{1\\3}.
+\]
+This is the column view of $A\vb{x}$ from Handout 2, now seen as a picture: \textbf{the moved grid is built from the moved basis vectors.}
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item For an $m \times n$ matrix, the transformation goes \emph{from} $\R^n$ (columns) \emph{to} $\R^m$ (rows), not the other way round.
+\item The range of $\vb{x} \mapsto A\vb{x}$ is the span of the \textbf{columns} of $A$, not of the rows.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{2}
+\begin{practice}{2}
+\item \lev1 Let $A = \am{rr}{2 & 0\\ 0 & 3}$ and $T(\vb{x}) = A\vb{x}$. Find $T(1, 1)$ and $T(-2, 1)$. What does $T$ do to the unit square?
+\item \lev1 Let $A = \am{rrr}{1 & 2 & -1\\ 0 & 1 & 3}$. Name the domain and codomain of $\vb{x} \mapsto A\vb{x}$, and find the images of $(1, 1, 1)$ and $(2, -1, 0)$.
+\item \lev2 Let $A = \am{rr}{1 & 2\\ 0 & 1\\ 2 & 3}$ and $T(\vb{x}) = A\vb{x}$.
+  \begin{probs}
+  \item Find every $\vb{x}$ with $T(\vb{x}) = (5, 2, 8)$. Is there more than one?
+  \item Is $(1, 1, 2)$ in the range of $T$?
+  \end{probs}
+\item \lev2 Let $A = \am{rrr}{1 & -2 & 1\\ 2 & -3 & 4}$. Find every $\vb{x}$ in $\R^3$ with $A\vb{x} = \cv{1\\4}$. Describe this set geometrically.
+\item \lev3 Let $A = \am{rr}{1 & 2\\ 2 & 4}$ and $T(\vb{x}) = A\vb{x}$.
+  \begin{probs}
+  \item Describe the range of $T$. Which of $(3, 6)$ and $(3, 5)$ is in the range?
+  \item Find all $\vb{x}$ with $T(\vb{x}) = (3, 6)$, and describe what $T$ does to the plane in one sentence.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

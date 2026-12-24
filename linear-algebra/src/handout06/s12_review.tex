@@ -1,0 +1,52 @@
+\section{Summary and Mixed Review}\label{sec:review}
+
+\subsection{Key ideas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Eigenvector, eigenvalue & $A\vb{x} = \lambda\vb{x}$ with $\vb{x} \neq \vb{0}$: a direction that $A$ does not turn, only stretches by $\lambda$. Test a vector by multiplying; test a number by row reducing $A - \lambda I$.\\
+Eigenspace & $\Ev{\lambda} = \Nul(A - \lambda I)$: all eigenvectors for $\lambda$, plus $\vb{0}$. Basis: one vector per free variable.\\
+Characteristic equation & $\det(A - \lambda I) = 0$. For $2 \times 2$: $\lambda^2 - (\tr A)\lambda + \det A = 0$. Triangular: eigenvalues on the diagonal. Sum of eigenvalues $= \tr A$, product $= \det A$.\\
+Invertible Matrix Theorem & (t) $A$ is invertible $\iff$ $0$ is not an eigenvalue.\\
+Multiplicities & Algebraic: how often $(\lambda - \lambda_0)$ divides the characteristic polynomial. Geometric: $\dim \Ev{\lambda_0}$. Always $1 \le$ geometric $\le$ algebraic.\\
+Similar matrices & $B = P^{-1}AP$: the same move in another basis. Same characteristic polynomial and eigenvalues. Row operations do \emph{not} keep eigenvalues.\\
+Diagonalization & $A = PDP^{-1}$ $\iff$ $n$ independent eigenvectors (the columns of $P$), eigenvalues on the diagonal of $D$ in the same order. Check $AP = PD$. $n$ distinct eigenvalues $\Rightarrow$ diagonalizable.\\
+Powers & $A^k = PD^kP^{-1}$. If $\vb{x} = \sum c_i\vb{v}_i$, then $A^k\vb{x} = \sum c_i\lambda_i^k\vb{v}_i$.\\
+$\cB$-matrix & $\crd{T}{\cB}$ has columns $\crd{T(\vb{b}_j)}{\cB}$. In $\R^n$: $\crd{T}{\cB} = P^{-1}AP$; diagonal for an eigenvector basis.\\
+Complex eigenvalues & $\lambda = a - bi$, eigenvector $\vb{v}$: $A = PCP^{-1}$, $P = [\Re\vb{v}\;\, \Im\vb{v}]$, $C = \sm{a & -b\\ b & a}$, a rotation by $\arg(a + bi)$ and a scaling by $r = |\lambda|$.\\
+Dynamical systems & $\vb{x}_k = \sum c_i\lambda_i^k\vb{v}_i$. All $|\lambda| < 1$: attractor; all $> 1$: repeller; mixed: saddle. Complex: spirals ($r \ne 1$) or ellipses ($r = 1$).\\
+Markov chains & Stochastic $M$ (columns are probability vectors) has eigenvalue $1$. Steady state: solve $(M - I)\vb{q} = \vb{0}$ and scale so the entries add up to $1$. Regular $M$: $\vb{x}_k \to \vb{q}$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Mixed review}
+
+These problems mix all the topics, as on a test. They go roughly from easier to harder.
+
+\begin{practice}{M}
+\item \lev1 Let $A = \am{rr}{2 & 1\\ 1 & 2}$. Is $(1, -1)$ an eigenvector of $A$? Is $(1, 1)$? Is $(1, 2)$? Give the eigenvalue for each one that is.
+\item \lev1 Find the eigenvalues of $A = \am{rrr}{3 & 0 & 0\\ 5 & -1 & 0\\ 2 & 7 & 3}$. Is $A$ invertible?
+\item \lev1 Find the characteristic polynomial, the eigenvalues and an eigenvector for each eigenvalue of $A = \am{rr}{6 & -2\\ 2 & 1}$.
+\item \lev1 A $3 \times 3$ matrix $A$ has eigenvalues $2$, $-1$ and $4$. Find $\det A$ and $\tr A$. Is $A$ invertible? Is $A$ diagonalizable?
+\item \lev2 Diagonalize $A = \am{rr}{1 & 3\\ 3 & 1}$.
+\item \lev2 For $A$ in Problem M.5, find a formula for $A^k$, and use it to find $A^3$. Check by multiplying.
+\item \lev2 Is $A = \am{rrr}{1 & 1 & 1\\ 0 & 2 & 1\\ 0 & 0 & 1}$ diagonalizable? If so, diagonalize it.
+\item \lev2 Let $A = \am{rr}{5 & -2\\ 1 & 3}$. Find the eigenvalues, and find $P$ and $C = \sm{a & -b\\ b & a}$ with $A = PCP^{-1}$. What are $r$ and $\varphi$?
+\item \lev2 Are $A = \am{rr}{1 & 2\\ 0 & 3}$ and $B = \am{rr}{3 & 0\\ 5 & 1}$ similar? Explain.
+\item \lev2 Customers buy brand $X$ or brand $Y$ each month. Of the $X$ buyers, $90\%$ buy $X$ again next month; of the $Y$ buyers, $30\%$ switch to $X$. Find the stochastic matrix and the long-run market shares.
+\item \lev2 Let $A = \am{rr}{0.8 & 0.4\\ -0.1 & 1.3}$. Find the eigenvalues and eigenvectors. For $\vb{x}_0 = (5, 2)$, find a formula for $\vb{x}_k = A^k\vb{x}_0$, classify the origin, and describe the long run.
+\item \lev2 Let $T(\vb{x}) = A\vb{x}$ with $A = \am{rr}{1 & 6\\ 5 & 2}$ (Example~\ref{ex:cp2}). Find a basis $\cB$ of $\R^2$ for which $\crd{T}{\cB}$ is diagonal, and give $\crd{T}{\cB}$.
+\item \lev3 Suppose $A^2 = A$. Show that every eigenvalue of $A$ is $0$ or $1$. Which move of the plane from this handout has this property?
+\item \lev3 A $2 \times 2$ matrix $A$ has eigenvector $(1, 1)$ with eigenvalue $3$ and eigenvector $(1, -1)$ with eigenvalue $1$. Find $A$, and compute $A^{10}\vb{x}$ for $\vb{x} = (2, 0)$ without finding $A^{10}$.
+\item \lev3 True or false? Give a reason or an example.
+  \begin{probs}
+  \item If $A$ is diagonalizable, so is $A^2$.
+  \item The eigenvalues of $A + B$ are the sums of the eigenvalues of $A$ and of $B$.
+  \item A $2 \times 2$ real matrix with $\det A < 0$ has two different real eigenvalues.
+  \item If $\vb{x}$ is an eigenvector of $A$ and of $B$, then it is an eigenvector of $AB$.
+  \item Every $2 \times 2$ stochastic matrix is diagonalizable.
+  \end{probs}
+\end{practice}

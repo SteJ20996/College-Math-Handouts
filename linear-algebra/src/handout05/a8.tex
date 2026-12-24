@@ -1,0 +1,41 @@
+%==================================================
+\subsection*{Checkpoint 8}
+
+\ansitem{8.1}
+\[
+\vb{x} = 3\cv{1\\ 1} - 2\cv{1\\ -1} = \cv{3 - 2\\ 3 + 2} = \cv{1\\ 5}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.55,>={Stealth[length=2.2mm]}]
+\begin{scope}\clip (-1.5,-2.5) rectangle (4.5,5.5);
+\draw[black!8] (-1.5,-2.5) grid (4.5,5.5);
+\begin{scope}[cm={1,1,1,-1,(0,0)}]\draw[lC!55] (-8,-8) grid (8,8);\end{scope}
+\end{scope}
+\draw[->,black!60] (-1.6,0) -- (4.7,0);
+\draw[->,black!60] (0,-2.6) -- (0,5.7);
+\draw[dashed,thick,black!60] (0,0) -- (3,3) -- (1,5);
+\draw[vec,lA!80!black] (0,0) -- (1,1) node[above,font=\footnotesize,text=black] {$\vb{b}_1$};
+\draw[vec,lB] (0,0) -- (1,-1) node[below right,font=\footnotesize,text=black] {$\vb{b}_2$};
+\node[dot,warnc,inner sep=2pt] at (1,5) {};
+\node[font=\footnotesize,anchor=south west,inner sep=1pt] at (1.05,5.05) {$\vb{x}$};
+\end{tikzpicture}
+\end{center}
+The $\cB$-grid is made of lines in the directions $(1, 1)$ and $(1, -1)$, tilted $45^\circ$. From $\vb{0}$, go $3$ steps along $\vb{b}_1$ to $(3, 3)$, then $-2$ steps along $\vb{b}_2$ (that is, $2$ steps in the direction $(-1, 1)$) to $(1, 5)$.
+
+\ansitem{8.2} Solve $c_1(1, 1) + c_2(1, -1) = (5, 1)$: $c_1 + c_2 = 5$ and $c_1 - c_2 = 1$. Adding gives $2c_1 = 6$, so $c_1 = 3$ and $c_2 = 2$. $\crd{\vb{x}}{\cB} = (3, 2)$. \emph{Check:} $(3, 3) + (2, -2) = (5, 1)$.~\checkmark
+
+\ansitem{8.3} Row reduce $\left[\, P_\cB \mid \vb{x} \,\right]$:
+\gen{a8_3}
+$\crd{\vb{x}}{\cB} = (1, 2, -1)$. \emph{Check:} $(1, 0, 1) + 2(2, 1, 0) - (0, 1, 1) = (5, 1, 0)$.~\checkmark
+
+\ansitem{8.4} Write each polynomial as its coefficient column: $1 \to (1, 0, 0)$, $1 + t \to (1, 1, 0)$, $1 + t + t^2 \to (1, 1, 1)$, and $\vb{p} \to (3, 1, -1)$. Solve:
+\gen{a8_4}
+$\crd{\vb{p}}{\cB} = (2, 2, -1)$. \emph{Check:} $2 + 2(1 + t) - (1 + t + t^2) = 3 + t - t^2$.~\checkmark\ (Or use the formula of Example~6.4: $(a - b,\; b - c,\; c) = (3 - 1,\; 1 + 1,\; -1)$.)
+
+\ansitem{8.5} The coefficient columns are $(1, 2, 0)$, $(3, -1, 1)$, $(5, 3, 1)$:
+\gen{a8_5}
+Only $2$ pivots, so the polynomials are dependent. Column $3$ of the reduced matrix gives
+\[
+5 + 3t + t^2 = 2(1 + 2t) + (3 - t + t^2).
+\]
+\emph{Check:} $2 + 4t + 3 - t + t^2 = 5 + 3t + t^2$.~\checkmark

@@ -1,0 +1,140 @@
+\section{Applications}\label{sec:apps}
+
+Every application follows the same three steps: \textbf{(1)} name the unknowns, \textbf{(2)} turn each fact into a linear equation, \textbf{(3)} row reduce and interpret the answer in the real situation.
+
+\subsection{Traffic flow}
+
+\begin{example}[A one-way street network]
+The diagram shows four one-way streets around a city block, with traffic counts in cars per hour. The flows $x_1, x_2, x_3, x_4$ on the four sides of the block are unknown. Find all possible flows. What is the smallest possible flow on the street from $D$ to $A$?
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=3mm]},node/.style={circle,draw,fill=black!5,minimum size=8mm,font=\bfseries},
+  ext/.style={->,thick,black!60},lab/.style={font=\small}]
+\node[node] (A) at (0,3) {A}; \node[node] (B) at (4.5,3) {B};
+\node[node] (C) at (4.5,0) {C}; \node[node] (D) at (0,0) {D};
+\draw[->,very thick,lA] (A) -- node[above,lab,black]{$x_1$} (B);
+\draw[->,very thick,lA] (B) -- node[right,lab,black]{$x_2$} (C);
+\draw[->,very thick,lA] (C) -- node[below,lab,black]{$x_3$} (D);
+\draw[->,very thick,lA] (D) -- node[left,lab,black]{$x_4$} (A);
+\draw[ext] (-1.8,3) -- node[above,lab]{400} (A);
+\draw[ext] (A) -- node[right,lab]{250} (0,4.5);
+\draw[ext] (4.5,4.5) -- node[left,lab]{300} (B);
+\draw[ext] (B) -- node[above,lab]{500} (6.3,3);
+\draw[ext] (6.3,0) -- node[below,lab]{350} (C);
+\draw[ext] (C) -- node[left,lab]{200} (4.5,-1.5);
+\draw[ext] (0,-1.5) -- node[right,lab]{100} (D);
+\draw[ext] (D) -- node[below,lab]{200} (-1.8,0);
+\end{tikzpicture}
+\end{center}
+
+\textbf{Solution.} The key fact is that cars do not appear or disappear at an intersection: \textbf{flow in = flow out} at every intersection.
+\[
+\renewcommand{\arraystretch}{1.25}
+\begin{array}{lrcl@{\qquad}l}
+A: & 400 + x_4 & = & x_1 + 250 & x_1 - x_4 = 150\\
+B: & x_1 + 300 & = & x_2 + 500 & x_1 - x_2 = 200\\
+C: & x_2 + 350 & = & x_3 + 200 & -x_2 + x_3 = 150\\
+D: & x_3 + 100 & = & x_4 + 200 & x_3 - x_4 = 100
+\end{array}
+\]
+Row reduce the augmented matrix (columns $x_1, x_2, x_3, x_4$):
+\gen{ex10_traffic}
+The pivots are in columns 1, 2, 3, so $x_4$ is free. With $x_4 = t$:
+\gen{ex10_traffic_sol}
+\textbf{Interpretation.} Traffic on a one-way street cannot be negative, so we need $x_2 = -50 + t \geq 0$, that is, $t \geq 50$ (the other conditions then hold automatically). So the flow from $D$ to $A$ must be \textbf{at least 50 cars per hour}. The zero row shows that one of the four equations was redundant: once three intersections balance, the fourth balances automatically, because the total traffic entering the block ($1150$ cars per hour) equals the total leaving it.
+\end{example}
+
+\subsection{Balancing chemical equations}
+
+\begin{example}[Burning propane]
+When propane burns, it combines with oxygen to form carbon dioxide and water:
+\[
+x_1\,\mathrm{C_3H_8} + x_2\,\mathrm{O_2} \;\longrightarrow\; x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}.
+\]
+Find the smallest positive whole numbers $x_1, x_2, x_3, x_4$ that balance the equation.
+
+\textbf{Solution.} Each element must have the same number of atoms on both sides:
+\[
+\renewcommand{\arraystretch}{1.2}
+\begin{array}{ll}
+\text{Carbon:} & 3x_1 = x_3 \quad\Rightarrow\quad 3x_1 - x_3 = 0\\
+\text{Hydrogen:} & 8x_1 = 2x_4 \quad\Rightarrow\quad 8x_1 - 2x_4 = 0\\
+\text{Oxygen:} & 2x_2 = 2x_3 + x_4 \quad\Rightarrow\quad 2x_2 - 2x_3 - x_4 = 0
+\end{array}
+\]
+All right-hand sides are $0$. (A system like this is called \textbf{homogeneous}; it always has at least the solution with every unknown equal to $0$.)
+\gen{ex10_chem}
+So $x_4 = t$ is free and
+\gen{ex10_chem_sol}
+To make every value a whole number, take $t = 4$: $x_1 = 1$, $x_2 = 5$, $x_3 = 3$, $x_4 = 4$.
+\[
+\mathrm{C_3H_8} + 5\,\mathrm{O_2} \;\longrightarrow\; 3\,\mathrm{CO_2} + 4\,\mathrm{H_2O}.
+\]
+\emph{Check:} carbon $3 = 3$, hydrogen $8 = 8$, oxygen $10 = 6 + 4$.~\checkmark
+\end{example}
+
+\subsection{Fitting a curve through points}
+
+\begin{example}[A parabola through three points]
+Find the parabola $y = a + bx + cx^2$ that passes through $(1, 6)$, $(2, 11)$ and $(3, 18)$.
+
+\textbf{Solution.} Each point gives one equation. The unknowns are $a, b, c$ (not $x$ and $y$!):
+\[
+\begin{array}{lr@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+(1, 6): & a & + & b & + & c & = & 6\\
+(2, 11): & a & + & 2b & + & 4c & = & 11\\
+(3, 18): & a & + & 3b & + & 9c & = & 18
+\end{array}
+\]
+\gen{ex10_parab}
+So $a = 3$, $b = 2$, $c = 1$, and the parabola is $y = 3 + 2x + x^2$.
+
+\begin{minipage}{0.55\textwidth}
+\emph{Check:} $3 + 2 + 1 = 6$, $3 + 4 + 4 = 11$ and $3 + 6 + 9 = 18$.~\checkmark\par\smallskip
+
+Three points with different $x$-values always determine exactly one parabola of this form (possibly a line, if $c$ turns out to be $0$). The same idea, with many more points than unknowns, leads to the \emph{least squares} method of Handout 7.
+\end{minipage}\hfill
+\begin{minipage}{0.4\textwidth}
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=5.6cm,height=5cm,axis lines=middle,xmin=-0.3,xmax=3.6,ymin=0,ymax=22,
+  xtick={1,2,3},ytick={5,10,15,20},tick label style={font=\scriptsize},grid=major,grid style={black!10},
+  xlabel={$x$},ylabel={$y$},xlabel style={at={(ticklabel* cs:1)},anchor=north west,font=\small},
+  ylabel style={at={(ticklabel* cs:1)},anchor=south east,font=\small}]
+\addplot[lA,very thick,domain=-0.3:3.5,samples=60] {3+2*x+x^2};
+\addplot[only marks,mark=*,mark size=2.4pt,lB] coordinates {(1,6) (2,11) (3,18)};
+\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt] at (axis cs:0.1,15) {$y = 3 + 2x + x^2$};
+\end{axis}
+\end{tikzpicture}
+\end{minipage}
+\end{example}
+
+\begin{checkpoint}{10}
+\begin{practice}{10}
+\item \lev1 A caf\'e sells coffee for \$4, tea for \$3 and juice for \$5. One morning it sold 20 drinks for \$80, and it sold twice as many coffees as juices. How many of each drink were sold? (Use $c$, $t$, $j$.)
+\item \lev1 Find the parabola $y = a + bx + cx^2$ through $(-1, 4)$, $(1, 0)$ and $(2, 1)$.
+\item \lev2 Balance: \;$x_1\,\mathrm{Al} + x_2\,\mathrm{O_2} \longrightarrow x_3\,\mathrm{Al_2O_3}$.
+\item \lev2 Balance the burning of ethane: \;$x_1\,\mathrm{C_2H_6} + x_2\,\mathrm{O_2} \longrightarrow x_3\,\mathrm{CO_2} + x_4\,\mathrm{H_2O}$.
+\item \lev3 Three one-way roads connect the towns $P$, $Q$, $R$ as shown (cars per hour).
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=3mm]},node/.style={circle,draw,fill=black!5,minimum size=8mm,font=\bfseries},
+  ext/.style={->,thick,black!60},lab/.style={font=\small}]
+\node[node] (P) at (0,0) {P}; \node[node] (Q) at (4,0) {Q}; \node[node] (R) at (2,2.8) {R};
+\draw[->,very thick,lA] (P) -- node[below,lab,black]{$x_1$} (Q);
+\draw[->,very thick,lA] (Q) -- node[right,lab,black]{$x_2$} (R);
+\draw[->,very thick,lA] (R) -- node[left,lab,black]{$x_3$} (P);
+\draw[ext] (-1.7,0.6) -- node[above,lab]{300} (P);
+\draw[ext] (P) -- node[below,lab]{100} (-1.7,-0.6);
+\draw[ext] (5.7,0.6) -- node[above,lab]{200} (Q);
+\draw[ext] (Q) -- node[below,lab]{400} (5.7,-0.6);
+\draw[ext] (1.2,4.1) -- node[left,lab]{150} (R);
+\draw[ext] (R) -- node[right,lab]{150} (2.8,4.1);
+\end{tikzpicture}
+\end{center}
+  \begin{probs}
+  \item Find the general flow pattern.
+  \item What is the smallest possible flow from $P$ to $Q$?
+  \item If the road from $Q$ to $R$ is closed for repairs ($x_2 = 0$), what are the other two flows?
+  \end{probs}
+\end{practice}
+\end{checkpoint}

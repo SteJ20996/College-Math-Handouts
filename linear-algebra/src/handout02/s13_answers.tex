@@ -1,0 +1,496 @@
+\clearpage
+\section*{Answers and Worked Solutions}\label{answers}
+\addcontentsline{toc}{section}{Answers and Worked Solutions}
+\markboth{Answers}{Answers}
+
+Row operations are shown in {\color{opblue}blue} next to the matrix they produce. Your route may differ from the one shown. Any correct route gives the same reduced echelon form and the same answer, because the RREF of a matrix is unique.
+
+%==================================================
+\subsection*{Checkpoint 1}
+
+\ansitem{1.1} Read each arrow as (steps right, steps up). For $\vb{d}$, count from its tail $(2, -1)$ to its tip $(4, -3)$.
+\[
+\vb{a} = \cv{3\\1}, \qquad \vb{b} = \cv{-2\\3}, \qquad \vb{c} = \cv{-1\\-2}, \qquad \vb{d} = \cv{4 - 2\\ -3 - (-1)} = \cv{2\\-2}.
+\]
+
+\ansitem{1.2} Two vectors are equal when their matching entries are equal, so $x + y = 7$ and $x - y = 1$. Adding gives $2x = 8$, so $\mathbf{x = 4}$ and $\mathbf{y = 3}$.
+
+\ansitem{1.3} The arrow from $P$ to $Q$ is ``tip minus tail'', that is, $Q - P$ entry by entry. The arrow from $Q$ to $P$ is its opposite.
+\[
+\text{(a) } \overrightarrow{PQ} = \cv{5 - 1\\ 1 - 4} = \cv{4\\-3}, \quad \overrightarrow{QP} = \cv{-4\\3}
+\qquad\quad
+\text{(b) } \overrightarrow{PQ} = \cv{-1 - 2\\ 3 - 0\\ 4 - (-1)} = \cv{-3\\3\\5}, \quad \overrightarrow{QP} = \cv{3\\-3\\-5}
+\]
+
+\ansitem{1.4} Match the entries: $2a - b = 5$, \;$a + 3 = 4$, \;$c = a + b$. The second equation gives $a = 1$. Then $2 - b = 5$ gives $b = -3$, and $c = 1 + (-3) = -2$. So $\mathbf{a = 1}$, $\mathbf{b = -3}$, $\mathbf{c = -2}$.
+
+\ansitem{1.5} Matching entries gives $x^2 = 4$ and $y = x + 1$. So $x = 2$ or $x = -2$, and the pairs are $\mathbf{(2, 3)}$ and $\mathbf{(-2, -1)}$.
+This system has exactly two solutions because the equation $x^2 = 4$ is \emph{not} linear (it contains $x^2$). The rule ``no solution, one solution or infinitely many'' from Handout 1 is only about linear systems.
+
+%==================================================
+\subsection*{Checkpoint 2}
+
+\ansitem{2.1}
+$\vb{u} + \vb{v} = \cv{4\\2}$, \quad $3\vb{u} = \cv{3\\-6}$, \quad $\vb{u} - \vb{v} = \cv{-2\\-6}$, \quad $-2\vb{v} = \cv{-6\\-8}$.
+\begin{center}
+\begin{tikzpicture}[scale=0.55,>={Stealth[length=2.4mm]}]
+\fill[lC!12] (0,0) -- (1,-2) -- (4,2) -- (3,4) -- cycle;
+\draw[black!12] (-1,-3) grid (5,5);
+\draw[->,thick] (-1,0) -- (5.5,0) node[right] {$x_1$};
+\draw[->,thick] (0,-3) -- (0,5.5) node[above] {$x_2$};
+\foreach \x in {1,2,3,4} \node[below,font=\scriptsize,fill=white,inner sep=1pt] at (\x,-0.12) {$\x$};
+\foreach \y in {-2,-1,1,2,3,4} \node[left,font=\scriptsize,fill=white,inner sep=1pt] at (-0.1,\y) {$\y$};
+\draw[dashed,black!50] (1,-2) -- (4,2) -- (3,4);
+\draw[->,very thick,lA] (0,0) -- (1,-2) node[below right,font=\small] {$\vb{u}$};
+\draw[->,very thick,lB] (0,0) -- (3,4) node[above left,font=\small] {$\vb{v}$};
+\draw[->,very thick,lC] (0,0) -- (4,2) node[right,font=\small] {$\vb{u} + \vb{v}$};
+\end{tikzpicture}
+\end{center}
+
+\ansitem{2.2} $2\vb{a} - \vb{b} + 3\vb{c} = \cv{4\\0\\-2} - \cv{1\\3\\4} + \cv{0\\-3\\6} = \cv{3\\-6\\0}$.
+
+\ansitem{2.3} $\vb{s} + \vb{t} = (75, 55, 115, 18)$: the total sales of each item over the two days.
+$\frac{1}{2}(\vb{s} + \vb{t}) = (37.5, 27.5, 57.5, 9)$: the average daily sales of each item over the two days.
+
+\ansitem{2.4} Solve for $\vb{x}$ as in ordinary algebra: $3\vb{x} = 2\vb{b} - \vb{a}$, so
+\[
+\vb{x} = \frac{1}{3}\left(\cv{4\\2\\-10} - \cv{1\\-4\\2}\right) = \frac{1}{3}\cv{3\\6\\-12} = \cv{1\\2\\-4}.
+\]
+\emph{Check:} $3\vb{x} + \vb{a} = (3, 6, -12) + (1, -4, 2) = (4, 2, -10) = 2\vb{b}$.~\checkmark
+
+\ansitem{2.5} The first entries give $2c = -6$, so $\mathbf{c = -3}$, and indeed $-3(2, -1, 4) = (-6, 3, -12)$.~\checkmark
+For $(-6, 3, 12)$, the first entry again forces $c = -3$, but the third entry needs $4c = 12$, that is, $c = 3$. One number cannot be both, so no $c$ works: $(-6, 3, 12)$ is not on the line through the origin in the direction $(2, -1, 4)$.
+
+\ansitem{2.6} (a) The vector $\vb{q} - \vb{p}$ is the arrow from $P$ to $Q$. Starting at $P$ and going half of this arrow lands exactly halfway, so $M$ has position vector $\vb{p} + \frac{1}{2}(\vb{q} - \vb{p}) = \frac{1}{2}\vb{p} + \frac{1}{2}\vb{q}$. Here $\vb{q} - \vb{p} = (6, -6)$, so $M = (1, 5) + (3, -3) = \mathbf{(4, 2)}$.
+(b) Go one third and two thirds of the way: $(1, 5) + \frac{1}{3}(6, -6) = \mathbf{(3, 3)}$ and $(1, 5) + \frac{2}{3}(6, -6) = \mathbf{(5, 1)}$.
+
+%==================================================
+\subsection*{Checkpoint 3}
+
+\ansitem{3.1} $2\vb{u} + \vb{v} = \cv{2\\4} + \cv{3\\-1} = \cv{5\\3}$, \quad $\vb{u} - 3\vb{v} = \cv{1\\2} - \cv{9\\-3} = \cv{-8\\5}$, \quad $0\vb{u} + 0\vb{v} = \cv{0\\0}$.
+
+\ansitem{3.2} (a) Each column of coefficients becomes one vector:
+\[
+x_1\cv{2\\1} + x_2\cv{-1\\0} + x_3\cv{4\\5} = \cv{1\\-2}.
+\]
+(b) Read the equations row by row:
+\[
+\begin{array}{r@{\;}r@{\;}r@{\;}l}
+x_1 & & = & 5\\
+-3x_1 & + \;4x_2 & = & -7\\
+2x_1 & + \;\;x_2 & = & 6
+\end{array}
+\qquad\qquad
+\am{rr|r}{1 & 0 & 5\\ -3 & 4 & -7\\ 2 & 1 & 6}
+\]
+
+\ansitem{3.3} Row reduce $\left[\begin{array}{cc|c} \vb{a}_1 & \vb{a}_2 & \vb{b}\end{array}\right]$:
+\gen{c3_3}
+The system is consistent with $x_1 = 3$, $x_2 = 2$. \textbf{Yes:} $\vb{b} = 3\vb{a}_1 + 2\vb{a}_2$.
+\emph{Check:} $3(1, 0, 2) + 2(-2, 3, 1) = (-1, 6, 8)$.~\checkmark
+
+\ansitem{3.4}
+\gen{c3_4}
+The last row says $0 = 1$, so the system is inconsistent. \textbf{No}, $\vb{b}$ is not a linear combination of $\vb{a}_1$ and $\vb{a}_2$.
+
+\ansitem{3.5}
+\gen{c3_5}
+So $x_1 = 1$, $x_2 = 1$, $x_3 = 2$, and $\vb{b} = \vb{a}_1 + \vb{a}_2 + 2\vb{a}_3$.
+\emph{Check:} $(1, 0, 1) + (2, 1, 0) + (0, 2, 4) = (3, 3, 5)$.~\checkmark
+
+\ansitem{3.6} Row reduce with $h$ kept as a letter:
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rr|r}{1 & 2 & 1\\ -1 & 1 & h\\ 2 & 0 & -6} & \\[14pt]
+\sim & \am{rr|c}{1 & 2 & 1\\ 0 & 3 & h + 1\\ 0 & -4 & -8} & \begin{array}[c]{@{}l@{}}\op{R_2 \leftarrow R_2 + R_1}\\ \op{R_3 \leftarrow R_3 - 2R_1}\end{array} \\[14pt]
+\sim & \am{rr|c}{1 & 2 & 1\\ 0 & 1 & 2\\ 0 & 3 & h + 1} & \begin{array}[c]{@{}l@{}}\op{R_3 \leftarrow -\tfrac{1}{4}R_3}\\ \op{R_2 \leftrightarrow R_3}\end{array} \\[14pt]
+\sim & \am{rr|c}{1 & 2 & 1\\ 0 & 1 & 2\\ 0 & 0 & h - 5} & \op{R_3 \leftarrow R_3 - 3R_2}
+\end{array}
+\]
+The system is consistent only when $h - 5 = 0$, so $\mathbf{h = 5}$. Then $x_2 = 2$ and $x_1 = 1 - 2(2) = -3$, so $\vb{b} = -3\vb{a}_1 + 2\vb{a}_2$.
+\emph{Check:} $-3(1, -1, 2) + 2(2, 1, 0) = (1, 5, -6)$.~\checkmark
+
+%==================================================
+\subsection*{Checkpoint 4}
+
+\ansitem{4.1} (a) The single point at the origin: the only multiple of $\vb{0}$ is $\vb{0}$.
+(b) A line through the origin and $(3, -1)$; its equation is $x_1 + 3x_2 = 0$.
+(c) The line $x_2 = x_1$. The second vector is $-2$ times the first, so it adds nothing new.
+(d) All of $\R^2$. The two vectors are not multiples of each other, so they point in different directions.
+(e) The $x_1x_2$-plane in $\R^3$ (the plane $x_3 = 0$).
+(f) A line in $\R^3$ through the origin and the point $(1, 2, 3)$.
+
+\ansitem{4.2} For $\vb{b}$:
+\gen{c4_2b}
+Consistent, so $\vb{b}$ \textbf{is} in the span: $\vb{b} = 5\vb{a}_1 - 2\vb{a}_2$. \emph{Check:} $(5, 5, 10) - (4, 6, 6) = (1, -1, 4)$.~\checkmark
+
+For $\vb{c}$:
+\gen{c4_2c}
+The last row says $0 = 2$, so $\vb{c}$ is \textbf{not} in the span.
+
+\ansitem{4.3}
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rr|r}{1 & -2 & 0\\ -1 & 3 & h\\ 3 & -4 & 6} & \\[14pt]
+\sim & \am{rr|c}{1 & -2 & 0\\ 0 & 1 & h\\ 0 & 2 & 6} & \begin{array}[c]{@{}l@{}}\op{R_2 \leftarrow R_2 + R_1}\\ \op{R_3 \leftarrow R_3 - 3R_1}\end{array} \\[14pt]
+\sim & \am{rr|c}{1 & -2 & 0\\ 0 & 1 & h\\ 0 & 0 & 6 - 2h} & \op{R_3 \leftarrow R_3 - 2R_2}
+\end{array}
+\]
+The vector is in the span exactly when $6 - 2h = 0$, so $\mathbf{h = 3}$. Then $x_2 = 3$ and $x_1 = 6$: indeed $6(1, -1, 3) + 3(-2, 3, -4) = (0, 3, 6)$.~\checkmark
+
+\ansitem{4.4}
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rr|c}{1 & 0 & b_1\\ -1 & 1 & b_2\\ 0 & -1 & b_3} & \\[14pt]
+\sim & \am{rr|c}{1 & 0 & b_1\\ 0 & 1 & b_1 + b_2\\ 0 & -1 & b_3} & \op{R_2 \leftarrow R_2 + R_1} \\[14pt]
+\sim & \am{rr|c}{1 & 0 & b_1\\ 0 & 1 & b_1 + b_2\\ 0 & 0 & b_1 + b_2 + b_3} & \op{R_3 \leftarrow R_3 + R_2}
+\end{array}
+\]
+The condition is $\mathbf{b_1 + b_2 + b_3 = 0}$. The two vectors are not multiples of each other, so the span is a \textbf{plane through the origin}, with equation $x_1 + x_2 + x_3 = 0$.
+
+\ansitem{4.5} (a) \textbf{True}: $\vb{0} = 0\vb{v}_1 + 0\vb{v}_2$.
+(b) \textbf{True}: $\vb{v}_1 = 1\vb{v}_1 + 0\vb{v}_2$.
+(c) \textbf{False}: $(1, 0, 0)$ and $(2, 0, 0)$ are nonzero, but their span is only a line.
+(d) \textbf{True}. Write $\vb{b} = c_1\vb{u} + c_2\vb{v}$. Any combination $x\vb{u} + y\vb{v} + z\vb{b} = (x + zc_1)\vb{u} + (y + zc_2)\vb{v}$ is already a combination of $\vb{u}$ and $\vb{v}$. So adding $\vb{b}$ adds nothing new.
+(e) \textbf{False}: $(1, 1)$ and $(2, 2)$ only span a line.
+
+%==================================================
+\subsection*{Checkpoint 5}
+
+\ansitem{5.1} Use the column view: $x_1(\text{column } 1) + x_2(\text{column } 2) + \cdots$.
+\[
+\text{(a) } 5\cv{2\\3} + 2\cv{-1\\4} = \cv{8\\23} \qquad
+\text{(b) } 2\cv{1\\-2} - \cv{0\\1} + 4\cv{3\\1} = \cv{14\\-1} \qquad
+\text{(c) } 4\cv{1\\0\\3} - 2\cv{2\\1\\-1} = \cv{0\\-2\\14}
+\]
+(d) \textbf{Not defined}: $A$ has 2 columns, but $\vb{x}$ has 3 entries. There must be one weight for each column.
+
+\ansitem{5.2}
+\[
+x_1\cv{3\\1\\0} + x_2\cv{1\\-4\\2} + x_3\cv{0\\1\\-1} = \cv{5\\0\\-1}
+\qquad\text{and}\qquad
+\am{rrr}{3 & 1 & 0\\ 1 & -4 & 1\\ 0 & 2 & -1}\cv{x_1\\x_2\\x_3} = \cv{5\\0\\-1}.
+\]
+
+\ansitem{5.3}
+\gen{c5_3}
+So $\vb{x} = (1, -2, 1)$, and $\vb{b} = 1\cv{1\\1\\2} - 2\cv{1\\2\\1} + 1\cv{2\\3\\4}$.
+\emph{Check:} $(1 - 2 + 2,\; 1 - 4 + 3,\; 2 - 2 + 4) = (1, 0, 4)$.~\checkmark
+
+\ansitem{5.4} (a) $A\vb{x}$ is the combination of the columns with the entries of $\vb{x}$ as weights, so $\cv{4\\0\\-1} = 2\vb{a}_1 - \vb{a}_2 + 3\vb{a}_3$.
+(b) $\cv{8\\0\\-2}$ is $2$ times $\cv{4\\0\\-1}$. Doubling every weight doubles the result, so $\vb{x} = 2\cv{2\\-1\\3} = \cv{4\\-2\\6}$ is a solution.
+
+\ansitem{5.5} (a) By the column view, $A\vb{e}_1 = 1\vb{a}_1 + 0\vb{a}_2 + 0\vb{a}_3 = \vb{a}_1$.
+(b) By part (a), the three products are the three columns:
+\[
+A = \am{rrr}{1 & -2 & 3\\ 4 & 0 & -1}, \qquad A\cv{2\\1\\-1} = 2\cv{1\\4} + \cv{-2\\0} - \cv{3\\-1} = \cv{-3\\9}.
+\]
+
+%==================================================
+\subsection*{Checkpoint 6}
+
+\ansitem{6.1} (a) \textbf{No.} The $3 \times 2$ matrix with these columns has at most 2 pivots, one for each column, so some row of its 3 rows has no pivot. Geometrically, two vectors span at most a plane.
+(b) They \textbf{can}, for example $\vb{e}_1, \vb{e}_2, \vb{e}_3$ and any fourth vector. They \textbf{need not}: four multiples of $(1, 0, 0)$ span only a line.
+(c) \textbf{No.} $A$ has 4 rows but at most 3 pivots (one per column), so some row has no pivot.
+(d) \textbf{Yes.} 3 pivots in 3 rows means a pivot in every row.
+
+\ansitem{6.2}
+\gen{c6_2}
+There is a pivot in every row, so \textbf{yes}, the columns span $\R^3$.
+
+\ansitem{6.3}
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rrr|c}{1 & -1 & 2 & b_1\\ 2 & 1 & 1 & b_2\\ 1 & 2 & -1 & b_3} & \\[14pt]
+\sim & \am{rrr|c}{1 & -1 & 2 & b_1\\ 0 & 3 & -3 & b_2 - 2b_1\\ 0 & 3 & -3 & b_3 - b_1} & \begin{array}[c]{@{}l@{}}\op{R_2 \leftarrow R_2 - 2R_1}\\ \op{R_3 \leftarrow R_3 - R_1}\end{array} \\[14pt]
+\sim & \am{rrr|c}{1 & -1 & 2 & b_1\\ 0 & 3 & -3 & b_2 - 2b_1\\ 0 & 0 & 0 & b_1 - b_2 + b_3} & \op{R_3 \leftarrow R_3 - R_2}
+\end{array}
+\]
+$A\vb{x} = \vb{b}$ is consistent exactly when $\mathbf{b_1 - b_2 + b_3 = 0}$. This is a \textbf{plane through the origin} in $\R^3$. The columns do \textbf{not} span $\R^3$: for example, $\vb{b} = (1, 0, 0)$ is not reached.
+
+\ansitem{6.4}
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rrc}{1 & 2 & 1\\ 0 & 1 & h\\ 2 & 3 & 1} & \\[14pt]
+\sim & \am{rrc}{1 & 2 & 1\\ 0 & 1 & h\\ 0 & -1 & -1} & \op{R_3 \leftarrow R_3 - 2R_1} \\[14pt]
+\sim & \am{rrc}{1 & 2 & 1\\ 0 & 1 & h\\ 0 & 0 & h - 1} & \op{R_3 \leftarrow R_3 + R_2}
+\end{array}
+\]
+There is a pivot in every row exactly when $h - 1 \neq 0$. The columns span $\R^3$ for all $\mathbf{h \neq 1}$.
+
+\ansitem{6.5} (a) \textbf{False.} Every system $A\vb{x} = \vb{0}$ is consistent, even when $A$ is the zero matrix, whose columns span only $\{\vb{0}\}$.
+(b) \textbf{True.} Spanning $\R^5$ means a pivot in each of the 5 rows.
+(c) \textbf{False.} The pivot of a row may be in the last column. For example, $\left[\begin{array}{cc|c} 0 & 0 & 1\end{array}\right]$ has a pivot in its only row, but it says $0 = 1$. (The theorem is about a pivot in every row of the \emph{coefficient} matrix $A$.)
+
+%==================================================
+\subsection*{Checkpoint 7}
+
+\ansitem{7.1} Count the pivots and compare with the number of columns (unknowns).
+(a) 3 pivots, 3 columns: no free variable, so \textbf{only the trivial solution}.
+(b) 2 pivots, 3 columns: $x_3$ is free, so \textbf{yes}, a nontrivial solution exists.
+(c) 2 pivots, 4 columns: two free variables, so \textbf{yes}.
+
+\ansitem{7.2}
+\gen{c7_2}
+So $x_1 = -3x_3$, $x_2 = -x_3$, with $x_3$ free. Writing $x_3 = t$,
+\[
+\vb{x} = t\cv{-3\\-1\\1}.
+\]
+The solution set is a \textbf{line through the origin} in $\R^3$.
+
+\ansitem{7.3} The equation gives $x_1 = -2x_2 + 4x_3$, with $x_2 = s$ and $x_3 = t$ free:
+\[
+\vb{x} = \cv{-2s + 4t\\ s\\ t} = s\cv{-2\\1\\0} + t\cv{4\\0\\1}.
+\]
+This is a \textbf{plane through the origin} in $\R^3$.
+
+\ansitem{7.4}
+\gen{c7_4}
+So $x_1 = -3x_2 - 2x_4$ and $x_3 = x_4$, with $x_2 = s$ and $x_4 = t$ free:
+\[
+\vb{x} = s\cv{-3\\1\\0\\0} + t\cv{-2\\0\\1\\1}.
+\]
+
+\ansitem{7.5} (a) Each pivot is in a different row, so the coefficient matrix has at most 3 pivots. With 5 columns, at least 2 columns have no pivot, so there are at least 2 free variables. Giving a free variable the value 1 produces a nontrivial solution.
+(b) One answer is $A = \am{rrr}{1 & -1 & 0\\ 0 & 1 & -1}$. Its equations say $x_1 = x_2$ and $x_2 = x_3$, so the solutions are all vectors $(t, t, t) = t(1, 1, 1)$, which is exactly the given line.
+
+%==================================================
+\subsection*{Checkpoint 8}
+
+\ansitem{8.1} Every solution is $\vb{p}$ plus a solution of $A\vb{x} = \vb{0}$:
+\[
+\vb{x} = \cv{1\\2\\0} + t\cv{3\\-1\\1}.
+\]
+For example, $t = 1$ gives $(4, 1, 1)$ and $t = -1$ gives $(-2, 3, -1)$.
+
+\ansitem{8.2}
+\begin{center}
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.4mm]}]
+\draw[black!12] (-2,-4) grid (5,5);
+\draw[->,thick] (-2,0) -- (5.6,0) node[right] {$x_1$};
+\draw[->,thick] (0,-4) -- (0,5.6) node[above] {$x_2$};
+\foreach \x in {-1,1,3,4} \node[below,font=\scriptsize,fill=white,inner sep=1pt] at (\x,-0.12) {$\x$};
+\foreach \y in {-3,-2,1,2,3,4} \node[left,font=\scriptsize,fill=white,inner sep=1pt] at (-0.1,\y) {$\y$};
+\draw[very thick,lA] (-1.5,-3) -- (2.5,5);
+\draw[very thick,lB] (0,-4) -- (4.5,5);
+\node[lA,font=\small,fill=white,inner sep=1.5pt,anchor=east] at (-1.1,-1.8) {$2x_1 - x_2 = 0$};
+\node[lB,font=\small,fill=white,inner sep=1.5pt,anchor=west] at (4.1,3.2) {$2x_1 - x_2 = 4$};
+\fill (2,0) circle (3pt);
+\node[font=\small,fill=white,inner sep=1pt,anchor=north west] at (2.15,-0.15) {$\vb{p}$};
+\end{tikzpicture}
+\end{center}
+Both are lines with slope $2$, so they are parallel. The first passes through the origin. For the second, $x_2 = 2x_1 - 4$; with $x_1 = 2 + t$ we get $x_2 = 2t$, so
+\[
+\vb{x} = \cv{2\\0} + t\cv{1\\2}.
+\]
+The direction $(1, 2)$ is the direction of the first line, and $\vb{p} = (2, 0)$ is one point on the second line.
+
+\ansitem{8.3} Now $x_1 = 5 - 2x_2 + 4x_3$, with $x_2 = s$ and $x_3 = t$ free:
+\[
+\vb{x} = \cv{5\\0\\0} + s\cv{-2\\1\\0} + t\cv{4\\0\\1}.
+\]
+It is the plane of Problem 7.3 \textbf{shifted} by $\vb{p} = (5, 0, 0)$: a parallel plane that does not pass through the origin.
+
+\ansitem{8.4}
+\gen{c8_4}
+So $x_1 = 2 - 3x_3$, $x_2 = 1 - x_3$, with $x_3 = t$ free:
+\[
+\vb{x} = \cv{2\\1\\0} + t\cv{-3\\-1\\1}.
+\]
+The direction vector $(-3, -1, 1)$ is the same as in Problem 7.2. The solution set is the line of Problem 7.2 shifted to pass through $\vb{p} = (2, 1, 0)$.
+
+\ansitem{8.5} (a) $A(\vb{p} - \vb{q}) = A\vb{p} - A\vb{q} = \vb{b} - \vb{b} = \vb{0}$.
+(b) Suppose $A\vb{x} = \vb{0}$ had a nontrivial solution $\vb{v} \neq \vb{0}$. If $\vb{p}$ is the solution of $A\vb{x} = \vb{b}$, then $A(\vb{p} + \vb{v}) = \vb{b} + \vb{0} = \vb{b}$, so $\vb{p} + \vb{v}$ would be a second, different solution. This contradicts ``exactly one solution''. So $A\vb{x} = \vb{0}$ has only the trivial solution.
+
+%==================================================
+\subsection*{Checkpoint 9}
+
+\ansitem{9.1} Put the vectors in the columns of a matrix and row reduce:
+\gen{c9_1}
+There is a pivot in every column, so the vectors are \textbf{linearly independent}.
+
+\ansitem{9.2}
+\gen{c9_2}
+So $x_1 = -2x_3$ and $x_2 = -x_3$. Taking $x_3 = -1$ gives $x_1 = 2$, $x_2 = 1$, and the relation
+\[
+2\vb{v}_1 + \vb{v}_2 - \vb{v}_3 = \vb{0}, \qquad\text{so}\qquad \vb{v}_3 = 2\vb{v}_1 + \vb{v}_2.
+\]
+\emph{Check:} $(2, 4, 6) + (2, -1, 1) = (4, 3, 7)$.~\checkmark
+
+\ansitem{9.3}
+\gen{c9_3}
+Column 2 has no pivot, so the columns are \textbf{linearly dependent}. The solutions are $x_1 = -2x_2$, $x_3 = 0$. Taking $x_2 = 1$ gives $-2\vb{a}_1 + \vb{a}_2 = \vb{0}$, that is, $\vb{a}_2 = 2\vb{a}_1$. (You can see this directly: column 2 is twice column 1.)
+
+\ansitem{9.4}
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rrc}{1 & 3 & 1\\ -1 & -2 & 0\\ 2 & 5 & h} & \\[14pt]
+\sim & \am{rrc}{1 & 3 & 1\\ 0 & 1 & 1\\ 0 & -1 & h - 2} & \begin{array}[c]{@{}l@{}}\op{R_2 \leftarrow R_2 + R_1}\\ \op{R_3 \leftarrow R_3 - 2R_1}\end{array} \\[14pt]
+\sim & \am{rrc}{1 & 3 & 1\\ 0 & 1 & 1\\ 0 & 0 & h - 1} & \op{R_3 \leftarrow R_3 + R_2}
+\end{array}
+\]
+Column 3 has a pivot unless $h - 1 = 0$. The vectors are dependent exactly when $\mathbf{h = 1}$.
+
+\ansitem{9.5} Suppose $c_1\vb{v}_1 + c_2(\vb{v}_1 + \vb{v}_2) + c_3(\vb{v}_1 + \vb{v}_2 + \vb{v}_3) = \vb{0}$. Collecting terms,
+\[
+(c_1 + c_2 + c_3)\vb{v}_1 + (c_2 + c_3)\vb{v}_2 + c_3\vb{v}_3 = \vb{0}.
+\]
+Because $\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$ is independent, all three weights are zero: $c_3 = 0$, then $c_2 + c_3 = 0$ gives $c_2 = 0$, then $c_1 + c_2 + c_3 = 0$ gives $c_1 = 0$. The only relation is the trivial one, so the new set is linearly independent.
+
+%==================================================
+\subsection*{Checkpoint 10}
+
+\ansitem{10.1} (a) \textbf{Dependent}: $(-3, 6) = -\frac{3}{2}(2, -4)$, so one vector is a multiple of the other.
+(b) \textbf{Dependent}: the set contains the zero vector.
+(c) \textbf{Dependent}: three vectors in $\R^2$ (more vectors than entries).
+(d) \textbf{Independent}: two vectors, neither a multiple of the other.
+(e) \textbf{Independent}: one nonzero vector.
+(f) \textbf{Independent}: two vectors, and neither is a multiple of the other (a multiple of $(1, 2, 3)$ with first entry $2$ would be $(2, 4, 6)$, not $(2, 4, 5)$).
+
+\ansitem{10.2} \emph{Dependent:} take $\vb{w} = \vb{u} + \vb{v} = (4, 3, 1)$. Then $\vb{u} + \vb{v} - \vb{w} = \vb{0}$ is a nontrivial relation. (Any $\vb{w}$ in $\Span\{\vb{u}, \vb{v}\}$ works, for example $\vb{w} = \vb{0}$.)
+\emph{Independent:} take $\vb{w} = (0, 0, 1)$ and row reduce $\left[\begin{array}{ccc} \vb{u} & \vb{v} & \vb{w}\end{array}\right]$:
+\gen{c10_2}
+There is a pivot in every column, so $\{\vb{u}, \vb{v}, \vb{w}\}$ is independent. (Many other choices of $\vb{w}$ work: any vector not in the plane $\Span\{\vb{u}, \vb{v}\}$.)
+
+\ansitem{10.3} Four vectors in $\R^3$ are always dependent (more vectors than entries). To find a relation, row reduce:
+\gen{c10_3}
+Columns 1, 2, 4 have pivots and $x_3$ is free: $x_1 = \frac{2}{3}x_3$, \;$x_2 = -\frac{1}{3}x_3$, \;$x_4 = 0$. Taking $x_3 = 3$ to clear the fractions gives $x_1 = 2$, $x_2 = -1$, and
+\[
+2\vb{v}_1 - \vb{v}_2 + 3\vb{v}_3 + 0\vb{v}_4 = \vb{0}.
+\]
+\emph{Check:} $(2, -2, 0) - (2, 1, 3) + (0, 3, 3) = (0, 0, 0)$.~\checkmark
+Notice that $\vb{v}_4$ has weight $0$ in every relation. So $\vb{v}_4$ is \emph{not} a combination of the others, but $\vb{v}_3 = \frac{1}{3}(\vb{v}_2 - 2\vb{v}_1)$ is.
+
+\ansitem{10.4} (a) \textbf{False.} Take $\vb{u} = (1, 0, 0)$, $\vb{v} = (2, 0, 0)$, $\vb{w} = (0, 1, 0)$. The set is dependent because $\vb{v} = 2\vb{u}$, but $\vb{w}$ is not a combination of $\vb{u}$ and $\vb{v}$. The theorem only says that \emph{some} vector is a combination of the others.
+(b) \textbf{True.} More vectors (4) than entries (3).
+(c) \textbf{True.} Take a nontrivial relation $c_1\vb{u} + c_2\vb{v} + c_3\vb{w} = \vb{0}$. If $c_3 = 0$, it would be a nontrivial relation between $\vb{u}$ and $\vb{v}$, which is impossible. So $c_3 \neq 0$, and we can solve for $\vb{w}$.
+(d) \textbf{True.} For example, the first three columns of the $5 \times 5$ identity matrix. A $5 \times 3$ matrix can have a pivot in each of its 3 columns.
+(e) \textbf{True.} The set contains the zero vector: $0\vb{v}_1 + 0\vb{v}_2 + 1\vb{v}_3 + 0\vb{v}_4 = \vb{0}$ is a nontrivial relation.
+
+\ansitem{10.5} Suppose $c_1\vb{u} + c_2\vb{v} + c_3\vb{w} = \vb{0}$. If $c_3 \neq 0$, we could divide by $c_3$:
+\[
+\vb{w} = -\frac{c_1}{c_3}\vb{u} - \frac{c_2}{c_3}\vb{v},
+\]
+so $\vb{w}$ would be in $\Span\{\vb{u}, \vb{v}\}$, which is not the case. Hence $c_3 = 0$, and the relation becomes $c_1\vb{u} + c_2\vb{v} = \vb{0}$. Since $\{\vb{u}, \vb{v}\}$ is independent, $c_1 = c_2 = 0$. All weights are zero, so $\{\vb{u}, \vb{v}, \vb{w}\}$ is linearly independent.
+
+%==================================================
+\subsection*{Checkpoint 11}
+
+\ansitem{11.1} (a) Let $p$ and $q$ be the numbers of servings. We need $p\cv{2\\10\\1} + q\cv{6\\5\\2} = \cv{20\\50\\8}$:
+\gen{c11_1}
+So $\mathbf{p = 4}$ servings of P and $\mathbf{q = 2}$ servings of Q. \emph{Check:} $(8 + 12,\; 40 + 10,\; 4 + 4) = (20, 50, 8)$.~\checkmark
+(b) The protein and carbohydrate equations, $2p + 6q = 20$ and $10p + 5q = 50$, are the same as in (a). On their own they already force $p = 4$ and $q = 2$: the first gives $p = 10 - 3q$, and then $100 - 30q + 5q = 50$, so $q = 2$. But then the fat is $4 + 4 = 8$ grams, not $10$. So no combination gives $(20, 50, 10)$.
+
+\ansitem{11.2} We need $x_1\cv{1\\2} + x_2\cv{3\\-1} = \cv{-1\\12}$:
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rr|r}{1 & 3 & -1\\ 2 & -1 & 12} & \\[14pt]
+\sim & \am{rr|r}{1 & 3 & -1\\ 0 & -7 & 14} & \op{R_2 \leftarrow R_2 - 2R_1} \\[14pt]
+\sim & \am{rr|r}{1 & 0 & 5\\ 0 & 1 & -2} & \begin{array}[c]{@{}l@{}}\op{R_2 \leftarrow -\tfrac{1}{7}R_2}\\ \op{R_1 \leftarrow R_1 - 3R_2}\end{array}
+\end{array}
+\]
+The robot moves $5$ units along $\vb{d}_1$ and $-2$ units along $\vb{d}_2$ (that is, 2 units backwards). \emph{Check:} $5(1, 2) - 2(3, -1) = (-1, 12)$.~\checkmark
+The coefficient matrix has a pivot in both rows, whatever the right-hand side is. So the columns $\vb{d}_1, \vb{d}_2$ span $\R^2$, and every point can be reached.
+
+\ansitem{11.3}
+\gen{c11_3}
+Column 3 has no pivot, so the columns are \textbf{dependent}. The solutions of $x_1\vb{c}_1 + x_2\vb{c}_2 + x_3\vb{c}_3 = \vb{0}$ are $x_1 = -2x_3$, $x_2 = -x_3$, so all relations are
+\[
+t\,(2\vb{c}_1 + \vb{c}_2 - \vb{c}_3) = \vb{0}, \qquad t \text{ any number}.
+\]
+In words: column 3 is always $2 \times$ column 1 $+$ column 2. \emph{Check:} $(2, 4, 0, 6) + (2, 1, 1, 0) = (4, 5, 1, 6)$.~\checkmark
+
+%==================================================
+\subsection*{Mixed Review}
+
+\ansitem{M.1} $3\vb{u} - 2\vb{v} = \cv{6\\-3\\12} - \cv{2\\6\\-4} = \cv{4\\-9\\16}$.
+
+\ansitem{M.2} \emph{Column view:} $3\cv{2\\1} + 2\cv{-1\\3} + 1\cv{0\\-2} = \cv{4\\7}$.
+\emph{Row-vector rule:} first entry $2(3) + (-1)(2) + 0(1) = 4$; second entry $1(3) + 3(2) + (-2)(1) = 7$. Both give $\cv{4\\7}$.
+
+\ansitem{M.3}
+\[
+x_1\cv{1\\4\\-1} + x_2\cv{-2\\1\\5} = \cv{3\\-6\\0}
+\qquad\text{and}\qquad
+\am{rr}{1 & -2\\ 4 & 1\\ -1 & 5}\cv{x_1\\x_2} = \cv{3\\-6\\0}.
+\]
+
+\ansitem{M.4} (a) \textbf{Dependent}: the first vector is $-2$ times the second.
+(b) \textbf{Dependent}: three vectors in $\R^2$.
+(c) \textbf{Independent}: one nonzero vector.
+(d) \textbf{Dependent}: contains the zero vector.
+
+\ansitem{M.5} For $\vb{b}$:
+\gen{m5}
+Consistent: $\vb{b} = 3\vb{a}_1 - \vb{a}_2$, so $\vb{b}$ \textbf{is} in the span. \emph{Check:} $(3, 0, 6) - (1, 1, 1) = (2, -1, 5)$.~\checkmark
+For $\vb{c}$, the same row operations give the last row $\left[\begin{array}{cc|c} 0 & 0 & 1\end{array}\right]$ (the third entry of $\vb{c}$ is one more than that of $\vb{b}$, and the operations carry this extra 1 down to the last row unchanged). This says $0 = 1$, so $\vb{c}$ is \textbf{not} in the span.
+
+\ansitem{M.6} (a) The second vector is $-3$ times the first, so the span is the \textbf{line} through the origin and $(1, -2)$, that is, $x_2 = -2x_1$.
+(b) The two vectors are not multiples of each other, so the span is a \textbf{plane} through the origin. A vector $x\cv{1\\0\\-1} + y\cv{0\\2\\0} = \cv{x\\2y\\-x}$ has third entry equal to minus its first entry, and every such vector arises this way. So the plane is $\mathbf{x_1 + x_3 = 0}$.
+
+\ansitem{M.7}
+\gen{m7}
+So $x_1 = 7x_3$, $x_2 = -2x_3$, with $x_3 = t$ free:
+\[
+\vb{x} = t\cv{7\\-2\\1}, \quad\text{a line through the origin.}
+\]
+
+\ansitem{M.8}
+\gen{m8}
+So $x_1 = -3 + 7x_3$, $x_2 = 2 - 2x_3$, with $x_3 = t$ free:
+\[
+\vb{x} = \cv{-3\\2\\0} + t\cv{7\\-2\\1}.
+\]
+It is the line of M.7 shifted by $\vb{p} = (-3, 2, 0)$: a parallel line that does not pass through the origin.
+
+\ansitem{M.9} (a)
+\gen{m9a}
+A pivot in every column: \textbf{independent}.
+(b)
+\gen{m9b}
+Column 3 has no pivot: \textbf{dependent}. From the RREF, $x_1 = -x_3$ and $x_2 = x_3$. Taking $x_3 = -1$ gives
+\[
+\vb{v}_1 - \vb{v}_2 - \vb{v}_3 = \vb{0}.
+\]
+\emph{Check:} $(1, 1, 0) - (0, 1, 1) - (1, 0, -1) = (0, 0, 0)$.~\checkmark
+
+\ansitem{M.10}
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rrr|c}{1 & 3 & -2 & b_1\\ -1 & -2 & 4 & b_2\\ 2 & 5 & -6 & b_3} & \\[14pt]
+\sim & \am{rrr|c}{1 & 3 & -2 & b_1\\ 0 & 1 & 2 & b_1 + b_2\\ 0 & -1 & -2 & b_3 - 2b_1} & \begin{array}[c]{@{}l@{}}\op{R_2 \leftarrow R_2 + R_1}\\ \op{R_3 \leftarrow R_3 - 2R_1}\end{array} \\[14pt]
+\sim & \am{rrr|c}{1 & 3 & -2 & b_1\\ 0 & 1 & 2 & b_1 + b_2\\ 0 & 0 & 0 & -b_1 + b_2 + b_3} & \op{R_3 \leftarrow R_3 + R_2}
+\end{array}
+\]
+The third row of $A$ has no pivot, so the columns do \textbf{not} span $\R^3$. The system is consistent exactly when $-b_1 + b_2 + b_3 = 0$, that is, $\mathbf{b_1 = b_2 + b_3}$: a plane through the origin.
+
+\ansitem{M.11}
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rr|c}{1 & 1 & 2\\ -1 & 2 & h\\ 0 & 1 & 1} & \\[14pt]
+\sim & \am{rr|c}{1 & 1 & 2\\ 0 & 1 & 1\\ 0 & 3 & h + 2} & \begin{array}[c]{@{}l@{}}\op{R_2 \leftarrow R_2 + R_1}\\ \op{R_2 \leftrightarrow R_3}\end{array} \\[14pt]
+\sim & \am{rr|c}{1 & 1 & 2\\ 0 & 1 & 1\\ 0 & 0 & h - 1} & \op{R_3 \leftarrow R_3 - 3R_2}
+\end{array}
+\]
+Consistent exactly when $\mathbf{h = 1}$. Then $x_2 = 1$, $x_1 = 1$: indeed $(1, -1, 0) + (1, 2, 1) = (2, 1, 1)$.~\checkmark
+
+\ansitem{M.12} Row reduce $\left[\begin{array}{ccc} \vb{v}_1 & \vb{v}_2 & \vb{v}_3\end{array}\right]$:
+\[
+\begin{array}{@{}r@{\;\;}c@{\qquad}l@{}}
+ & \am{rcr}{1 & 2 & 0\\ 2 & h & 1\\ -1 & 0 & 1} & \\[14pt]
+\sim & \am{rcr}{1 & 2 & 0\\ 0 & 2 & 1\\ 0 & h - 4 & 1} & \begin{array}[c]{@{}l@{}}\op{R_2 \leftarrow R_2 - 2R_1}\\ \op{R_3 \leftarrow R_3 + R_1}\\ \op{R_2 \leftrightarrow R_3}\end{array} \\[14pt]
+\sim & \am{rcc}{1 & 2 & 0\\ 0 & 2 & 1\\ 0 & 0 & 6 - h} & \begin{array}[c]{@{}l@{}}\op{R_3 \leftarrow 2R_3}\\ \op{R_3 \leftarrow R_3 - (h - 4)R_2}\end{array}
+\end{array}
+\]
+(The last entry is $2 - (h - 4) = 6 - h$.) Columns 1 and 2 always have pivots. Column 3 has a pivot unless $6 - h = 0$. So the set is \textbf{dependent} exactly when $\mathbf{h = 6}$.
+For $h = 6$: \;$\vb{v}_2 = (2, 6, 0) = 2(1, 2, -1) + 2(0, 1, 1) = 2\vb{v}_1 + 2\vb{v}_3$.
+
+\ansitem{M.13} (a) \textbf{True.} At most 3 pivots for 4 columns, so there is a free variable.
+(b) \textbf{False.} $A$ has 4 rows but at most 3 pivots, so some row has no pivot.
+(c) \textbf{True.} A span always contains $\vb{0}$, but $\vb{0}$ is not a solution because $A\vb{0} = \vb{0} \neq \vb{b}$.
+(d) \textbf{False.} If $\vb{u}$ and $\vb{v}$ are multiples of each other (or both zero), the span is only a line (or a point). Example: $\vb{u} = (1, 0, 0)$, $\vb{v} = (2, 0, 0)$, $\vb{w} = (3, 0, 0)$.
+(e) \textbf{True.} If $\vb{p}$ and $\vb{q}$ were two different solutions, then $\vb{p} - \vb{q} \neq \vb{0}$ would solve $A\vb{x} = \vb{0}$ (Problem 8.5), giving a nontrivial relation among the columns.
+
+\ansitem{M.14} Since $A\vb{x} = \vb{b}$ has a solution for every $\vb{b}$, the columns span $\R^3$, so $A$ has a pivot in every row: 3 pivots. Because $A$ has exactly 3 columns and each pivot is in a different column, every column has a pivot. So $A\vb{x} = \vb{0}$ has no free variable, only the trivial solution, and the columns are linearly independent.
+
+\ansitem{M.15} Suppose $a(\vb{u} + \vb{v}) + b(\vb{u} - \vb{v}) = \vb{0}$. Collecting terms gives $(a + b)\vb{u} + (a - b)\vb{v} = \vb{0}$. Since $\{\vb{u}, \vb{v}\}$ is independent, $a + b = 0$ and $a - b = 0$. Adding, $2a = 0$, so $a = 0$, and then $b = 0$. Only the trivial relation exists, so $\{\vb{u} + \vb{v},\; \vb{u} - \vb{v}\}$ is linearly independent.

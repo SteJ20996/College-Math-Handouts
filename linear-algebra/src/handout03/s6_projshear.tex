@@ -1,0 +1,142 @@
+\section{Geometry of the Plane II: Projections, Stretches and Shears}\label{sec:projshear}
+
+\subsection{Projections}
+
+A projection drops every point straight onto a line, like the shadow of a stick when the light comes straight down onto it. In Example 2.2 we projected $\R^3$ onto the floor. In the plane we project onto a line through the origin.
+
+\textbf{Onto the axes.} The projection onto the $x_1$-axis keeps $x_1$ and sets $x_2$ to $0$: $\vb{e}_1 \mapsto \vb{e}_1$ and $\vb{e}_2 \mapsto \vb{0}$. The projection onto the $x_2$-axis does the opposite.
+\[
+\text{onto the } x_1\text{-axis: } \am{rr}{1 & 0\\ 0 & 0}, \qquad
+\text{onto the } x_2\text{-axis: } \am{rr}{0 & 0\\ 0 & 1}.
+\]
+
+\textbf{Onto the line $x_2 = x_1$.} Now each point drops along a direction \emph{perpendicular} to the line $x_2 = x_1$, that is, along a line of slope $-1$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>={Stealth[length=2.3mm]}]
+\draw[black!8] (-1.5,-0.5) grid (3.5,3.5);
+\draw[->,black!60] (-1.5,0) -- (3.6,0) node[right,font=\small] {$x_1$};
+\draw[->,black!60] (0,-0.5) -- (0,3.6) node[above,font=\small] {$x_2$};
+\draw[thick,keyc] (-0.5,-0.5) -- (3.4,3.4) node[above right,font=\small] {$x_2 = x_1$};
+\draw[dashed,black!60] (3,1) -- (2,2);
+\draw[black!60] (2,2) ++(-45:0.18) -- ++(45:0.18) -- ++(135:0.18);
+\fill[lB] (3,1) circle (2pt) node[right,font=\small,text=black] {$\vb{x} = (3, 1)$};
+\fill[lC] (2,2) circle (2pt) node[above left,font=\small,text=black] {$P\vb{x} = (2, 2)$};
+\draw[dashed,black!60] (1,0) -- (0.5,0.5);
+\draw[->,very thick,lA] (0,0) -- (1,0) node[below,font=\small,text=black] {$\vb{e}_1$};
+\fill[lC] (0.5,0.5) circle (1.6pt);
+\node[font=\small,fill=white,inner sep=1pt] at (1.25,0.45) {$\left(\frac{1}{2}, \frac{1}{2}\right)$};
+\draw[dashed,black!60] (-1,1) -- (0,0);
+\fill[lB] (-1,1) circle (2pt) node[above,font=\small,text=black] {$(-1, 1)$};
+\end{tikzpicture}
+\end{center}
+
+The point $\vb{e}_1 = (1, 0)$ drops to the midpoint $\left(\frac{1}{2}, \frac{1}{2}\right)$ of the segment from $(1, 0)$ to $(0, 1)$, and by symmetry $\vb{e}_2$ drops to the same point. So the projection onto the line $x_2 = x_1$ has standard matrix
+\[
+P = \am{rr}{\dfrac{1}{2} & \dfrac{1}{2}\rule[-2.2ex]{0pt}{5.6ex}\\ \dfrac{1}{2} & \dfrac{1}{2}\rule[-2.2ex]{0pt}{5.6ex}}, \qquad P\cv{x_1\\x_2} = \cv{\dfrac{x_1 + x_2}{2}\rule[-2.2ex]{0pt}{5.6ex}\\ \dfrac{x_1 + x_2}{2}\rule[-2.2ex]{0pt}{5.6ex}}.
+\]
+Each point goes to the point on the line whose two entries both equal the \emph{average} of $x_1$ and $x_2$.
+
+\begin{example}[Projecting onto the line $x_2 = x_1$]
+Use $P$ to project $(3, 1)$, $(2, 2)$ and $(-1, 1)$ onto the line $x_2 = x_1$. Explain each answer with the picture above.
+
+\textbf{Solution.}
+$P(3, 1) = (2, 2)$, since the average of $3$ and $1$ is $2$. The step from $(3, 1)$ to $(2, 2)$ is $(-1, 1)$, which has slope $-1$, perpendicular to the line.~\checkmark
+
+$P(2, 2) = (2, 2)$: a point already on the line does not move.
+
+$P(-1, 1) = (0, 0)$: the point $(-1, 1)$ lies on the perpendicular line $x_2 = -x_1$ through the origin, so its shadow is the origin itself.
+\end{example}
+
+A projection squashes the whole plane onto a line. Many points land on the same point (all of the line $x_2 = -x_1$ lands on $\vb{0}$), and points off the line $x_2 = x_1$ are never reached. We will come back to this in Section~\ref{sec:onto}.
+
+\subsection{Scalings and stretches}
+
+\textbf{Scaling by $k$}, $T(\vb{x}) = k\vb{x}$, makes every vector $k$ times as long, with matrix $\sm{k & 0\\ 0 & k} = kI_2$. For $k > 1$ it is called a \textbf{dilation}; for $0 < k < 1$ it is a \textbf{contraction}.
+
+\textbf{A stretch in one direction} scales only one coordinate:
+\[
+\text{horizontal stretch: } \am{rr}{k & 0\\ 0 & 1} \qquad\qquad \text{vertical stretch: } \am{rr}{1 & 0\\ 0 & k}.
+\]
+For example, $\sm{1 & 0\\ 0 & 2}$ keeps $x_1$ and doubles $x_2$: squares become tall $1 \times 2$ rectangles (Figure~\ref{fig:gallery}(e)).
+
+\subsection{Shears}
+
+A \textbf{shear} slides each horizontal line sideways by an amount proportional to its height, like pushing the top of a deck of cards.
+\[
+\text{horizontal shear: } \am{rr}{1 & k\\ 0 & 1}, \quad \cv{x_1\\x_2} \mapsto \cv{x_1 + kx_2\\ x_2}
+\]
+\[
+\text{vertical shear: } \am{rr}{1 & 0\\ k & 1}, \quad \cv{x_1\\x_2} \mapsto \cv{x_1\\ kx_1 + x_2}.
+\]
+A horizontal shear keeps $\vb{e}_1$ fixed (points on the $x_1$-axis have height $0$, so they do not move) and sends $\vb{e}_2$ to $(k, 1)$.
+
+\begin{example}[A horizontal shear]
+Let $T$ be the horizontal shear with $k = 2$. Find its matrix and the image of the unit square.
+
+\textbf{Solution.} $\vb{e}_1 \mapsto (1, 0)$ and $\vb{e}_2 \mapsto (2, 1)$, so $A = \sm{1 & 2\\ 0 & 1}$. The corners of the unit square go to
+\[
+(0, 0) \mapsto (0, 0), \quad (1, 0) \mapsto (1, 0), \quad (1, 1) \mapsto (3, 1), \quad (0, 1) \mapsto (2, 1).
+\]
+The square becomes a slanted parallelogram. Its base ($1$) and its height ($1$) are unchanged, so its area is still $1$: a shear changes the shape but not the area.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85,>={Stealth[length=2mm]}]
+\draw[black!8] (-0.5,-0.5) grid (3.5,1.5);
+\draw[->,black!60] (-0.5,0) -- (3.7,0); \draw[->,black!60] (0,-0.5) -- (0,1.7);
+\draw[thick,lC,fill=lC!15] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+\draw[thick,lB,fill=lB!15,fill opacity=0.6] (0,0) -- (1,0) -- (3,1) -- (2,1) -- cycle;
+\foreach \p/\l/\a in {(1,0)/{(1,0)}/below,(3,1)/{(3,1)}/right,(2,1)/{(2,1)}/above}
+  {\fill \p circle (1.5pt) node[\a,font=\scriptsize] {$\l$};}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\subsection{Gallery}
+
+Figure~\ref{fig:gallery} collects six of our transformations. In each picture, look at where the blue and orange arrows (the images of $\vb{e}_1$ and $\vb{e}_2$) went. Those two arrows are the two columns of the matrix.
+
+\begin{figure}[ht]
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{}}
+\Tpic[0.46]{0}{-1}{1}{0}{}{right}{}{left} &
+\Tpic[0.46]{1}{0}{0}{-1}{}{right}{}{left} &
+\Tpic[0.46]{0}{1}{1}{0}{}{right}{}{left}\\
+{\small (a) rotation by $90^\circ$} & {\small (b) reflection in the $x_1$-axis} & {\small (c) reflection in $x_2 = x_1$}\\
+{\small $\am{rr}{0 & -1\\ 1 & 0}$} & {\small $\am{rr}{1 & 0\\ 0 & -1}$} & {\small $\am{rr}{0 & 1\\ 1 & 0}$}\\[10pt]
+\Tpic[0.46]{1}{0}{0}{0}{}{right}{}{left} &
+\Tpic[0.46]{1}{0}{0}{2}{}{right}{}{left} &
+\Tpic[0.46]{1}{1}{0}{1}{}{right}{}{left}\\
+{\small (d) projection onto the $x_1$-axis} & {\small (e) vertical stretch by $2$} & {\small (f) horizontal shear, $k = 1$}\\
+{\small $\am{rr}{1 & 0\\ 0 & 0}$} & {\small $\am{rr}{1 & 0\\ 0 & 2}$} & {\small $\am{rr}{1 & 1\\ 0 & 1}$}
+\end{tabular}
+\caption{Six transformations of the plane, each applied to the picture on the left of Figure~\ref{fig:moves}. In (d) the whole plane is flattened onto the $x_1$-axis, so the unit square and the letter F become segments.}
+\label{fig:gallery}
+\end{figure}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The projection onto the line $x_2 = x_1$ is \emph{not} the reflection in that line. A projection lands \emph{on} the line; a reflection lands on the other side of it.
+\item In a horizontal shear the $k$ sits in the \textbf{top right} entry; in a vertical shear it sits in the bottom left.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{6}
+\begin{practice}{6}
+\item \lev1 Write the standard matrix of each transformation of the plane.
+  \begin{probs}
+  \item the projection onto the $x_2$-axis
+  \item the contraction by the factor $\frac{1}{2}$
+  \item the horizontal stretch by the factor $3$
+  \end{probs}
+\item \lev2 Let $T$ be the horizontal shear with $k = 3$. Find its matrix and the images of the four corners of the unit square. Sketch the unit square and its image.
+\item \lev2 Use the matrix $P$ of the projection onto the line $x_2 = x_1$ to project $(4, 0)$, $(1, 3)$ and $(-2, 2)$. Why do the first two points have the same image?
+\item \lev2 A vertical shear sends $\vb{e}_1$ to $(1, -2)$. Find its matrix and the image of $(3, 1)$.
+\item \lev3 A linear transformation $T$ of the plane sends the unit square to the parallelogram with corners $(0, 0)$, $(2, 1)$, $(3, 3)$ and $(1, 2)$, and $T(\vb{e}_1) = (2, 1)$.
+  \begin{probs}
+  \item Find $T(\vb{e}_2)$ and the standard matrix of $T$.
+  \item Can $T$ be a rotation? Can it be a shear? Explain.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

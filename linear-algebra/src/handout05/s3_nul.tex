@@ -1,0 +1,147 @@
+\section{The Null Space of a Matrix}\label{sec:nul}
+
+\subsection{The picture: what gets squashed to zero}
+
+Take $A = \sm{1 & 2\\ 2 & 4}$. Both columns are multiples of $(1, 2)$, and
+\[
+A\vb{x} = \am{rr}{1 & 2\\ 2 & 4}\cv{x_1\\ x_2} = \cv{x_1 + 2x_2\\ 2x_1 + 4x_2} = (x_1 + 2x_2)\cv{1\\ 2}.
+\]
+So $A$ squashes the whole plane onto the line through $(1, 2)$ (Handout 4, Sections 1.2 and 2.1). Which points land on the origin? Exactly those with $x_1 + 2x_2 = 0$: a whole \emph{line} of points, shown in red in Figure~\ref{fig:nul}. This line is the \textbf{null space} of $A$.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]},baseline=(current bounding box.center)]
+\draw[black!8] (-3,-3) grid (3,3);
+\draw[->,black!60] (-3.1,0) -- (3.3,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-3.1) -- (0,3.3) node[above,font=\footnotesize] {$x_2$};
+\begin{scope}\clip (-3,-3) rectangle (3,3);
+\draw[lA!80!black,line width=1.3pt] (-5,3) -- (5,-2);
+\draw[lB,line width=1.3pt] (-5,2) -- (5,-3);
+\draw[warnc,line width=2.4pt] (-6,3) -- (6,-3);
+\end{scope}
+\foreach \p in {(-2,1),(0,0),(2,-1)} \node[dot,warnc] at \p {};
+\foreach \p in {(1,0),(-1,1),(3,-1)} \node[dot,lA!80!black] at \p {};
+\foreach \p in {(-1,0),(1,-1),(-3,1)} \node[dot,lB] at \p {};
+\node[font=\footnotesize,warnc,fill=white,inner sep=1pt] at (-2.1,1.65) {$\Nul A$};
+\node[font=\scriptsize,lA!80!black,fill=white,inner sep=1pt] at (1.9,1.15) {$x_1 + 2x_2 = 1$};
+\node[font=\scriptsize,lB,fill=white,inner sep=1pt] at (-1.75,-1.4) {$x_1 + 2x_2 = -1$};
+\node[font=\small] at (0,-3.8) {input plane};
+\end{tikzpicture}
+\begin{tikzpicture}[baseline=-3pt]\draw[->,thick,>={Stealth[length=2.5mm]}] (0,0) -- (1.5,0) node[midway,above,font=\small] {$A$};\end{tikzpicture}
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]},baseline=(current bounding box.center)]
+\draw[black!8] (-3,-3) grid (3,3);
+\draw[->,black!60] (-3.1,0) -- (3.3,0);
+\draw[->,black!60] (0,-3.1) -- (0,3.3);
+\begin{scope}\clip (-3,-3) rectangle (3,3);
+\draw[black!55,line width=1.6pt] (-1.6,-3.2) -- (1.6,3.2);
+\end{scope}
+\node[dot,warnc,inner sep=2.2pt] at (0,0) {};
+\node[dot,lA!80!black,inner sep=2.2pt] at (1,2) {};
+\node[dot,lB,inner sep=2.2pt] at (-1,-2) {};
+\node[font=\scriptsize,anchor=west,fill=white,inner sep=1pt] at (1.2,2) {$(1, 2)$};
+\node[font=\scriptsize,anchor=east,fill=white,inner sep=1pt] at (-1.2,-2) {$(-1, -2)$};
+\node[font=\footnotesize,warnc,anchor=north west,fill=white,inner sep=1pt] at (0.15,-0.15) {$\vb{0}$};
+\node[font=\footnotesize,black!70,anchor=east,fill=white,inner sep=1pt] at (-0.25,1.9) {all outputs};
+\node[font=\small] at (0,-3.8) {output plane};
+\end{tikzpicture}
+\caption{$A = \sm{1 & 2\\ 2 & 4}$. Every red point of the line $x_1 + 2x_2 = 0$ is sent to $\vb{0}$: this line is $\Nul A$. Each line parallel to it is squashed to a single point: the blue points all land on $(1, 2)$, and the orange points all land on $(-1, -2)$. All outputs lie on the gray line.}
+\label{fig:nul}
+\end{figure}
+
+\begin{keybox}
+The \textbf{null space} of $A$ is the set of inputs that $A$ squashes to $\vb{0}$. It is where information is lost: two inputs that differ by a vector of the null space have the same output.
+\end{keybox}
+
+\subsection{The definition}
+
+\begin{defbox}{Null space}
+The \textbf{null space} of an $m \times n$ matrix $A$, written $\Nul A$, is the set of all solutions of the homogeneous equation $A\vb{x} = \vb{0}$:
+\[
+\Nul A = \{\vb{x} \text{ in } \R^n : A\vb{x} = \vb{0}\}.
+\]
+\end{defbox}
+
+\begin{thmbox}{The null space is a subspace}
+If $A$ is $m \times n$, then $\Nul A$ is a subspace of $\R^n$.
+\end{thmbox}
+
+\emph{Why.} (i) $A\vb{0} = \vb{0}$, so $\vb{0}$ is in $\Nul A$. (ii) If $A\vb{u} = \vb{0}$ and $A\vb{v} = \vb{0}$, then $A(\vb{u} + \vb{v}) = A\vb{u} + A\vb{v} = \vb{0} + \vb{0} = \vb{0}$. (iii) $A(c\vb{u}) = c(A\vb{u}) = c\vb{0} = \vb{0}$. These are the two rules for $A\vb{x}$ from Handout 2, Section 5.4.
+
+Note that $\Nul A$ lives in $\R^n$, the space of \emph{inputs}: its vectors have as many entries as $A$ has columns.
+
+\begin{example}[The null space in Figure~\ref{fig:nul}]
+Find $\Nul A$ for $A = \am{rr}{1 & 2\\ 2 & 4}$.
+
+\textbf{Solution.} Row reduce $\left[\, A \mid \vb{0} \,\right]$: \op{R_2 \leftarrow R_2 - 2R_1} gives $\am{rr|r}{1 & 2 & 0\\ 0 & 0 & 0}$. So $x_2 = t$ is free and $x_1 = -2t$:
+\[
+\vb{x} = \cv{-2t\\ t} = t\cv{-2\\ 1}, \qquad \Nul A = \Span\{(-2, 1)\}.
+\]
+This is the red line in Figure~\ref{fig:nul}. \emph{Check:} $A(-2, 1) = (-2 + 2,\; -4 + 4) = (0, 0)$.~\checkmark
+\end{example}
+
+\begin{example}[Is a vector in the null space?]
+Let $A = \am{rrr}{1 & -1 & 2\\ 3 & 1 & -2}$, $\vb{u} = (0, 2, 1)$ and $\vb{v} = (1, 1, 0)$. Are $\vb{u}$ and $\vb{v}$ in $\Nul A$?
+
+\textbf{Solution.} Just multiply. No row reduction is needed.
+\[
+A\vb{u} = \cv{0 - 2 + 2\\ 0 + 2 - 2} = \cv{0\\ 0}, \qquad A\vb{v} = \cv{1 - 1 + 0\\ 3 + 1 + 0} = \cv{0\\ 4}.
+\]
+So $\vb{u}$ is in $\Nul A$, and $\vb{v}$ is not.
+\end{example}
+
+\subsection{An explicit description of $\Nul A$}
+
+The definition of $\Nul A$ is \emph{implicit}: it gives a test ($A\vb{x} = \vb{0}$?), not a list of the vectors. To describe $\Nul A$ \emph{explicitly}, solve $A\vb{x} = \vb{0}$ and write the solution in parametric vector form (Handout 2, Section 7). This writes $\Nul A$ as a span.
+
+\begin{example}[A spanning set for a null space]
+Find a spanning set for $\Nul A$, where
+\[
+A = \am{rrrrr}{1 & -2 & 0 & 3 & -1\\ 2 & -4 & 1 & 4 & 0\\ -1 & 2 & 1 & -5 & 3}.
+\]
+
+\textbf{Solution.} Row reduce $\left[\, A \mid \vb{0} \,\right]$ to reduced echelon form:
+\gen{ex3_3}
+The basic variables are $x_1$ and $x_3$; the free variables are $x_2$, $x_4$, $x_5$. The two nonzero rows say
+\[
+x_1 = 2x_2 - 3x_4 + x_5, \qquad x_3 = 2x_4 - 2x_5.
+\]
+Write the general solution and split it by the free variables:
+\[
+\cv{x_1\\ x_2\\ x_3\\ x_4\\ x_5} = \cv{2x_2 - 3x_4 + x_5\\ x_2\\ 2x_4 - 2x_5\\ x_4\\ x_5}
+= x_2\underbrace{\cv{2\\ 1\\ 0\\ 0\\ 0}}_{\vb{u}} + x_4\underbrace{\cv{-3\\ 0\\ 2\\ 1\\ 0}}_{\vb{v}} + x_5\underbrace{\cv{1\\ 0\\ -2\\ 0\\ 1}}_{\vb{w}}.
+\]
+So $\Nul A = \Span\{\vb{u}, \vb{v}, \vb{w}\}$, a subspace of $\R^5$.
+\end{example}
+
+Two facts about this method will be useful later.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item The spanning set found this way is \textbf{linearly independent}. Look at the free-variable entries ($2$nd, $4$th and $5$th): $\vb{u}$ has $1, 0, 0$ there, $\vb{v}$ has $0, 1, 0$, and $\vb{w}$ has $0, 0, 1$. So $x_2\vb{u} + x_4\vb{v} + x_5\vb{w} = \vb{0}$ forces $x_2 = x_4 = x_5 = 0$.
+\item The number of vectors in the spanning set equals the number of \textbf{free variables}. If $A\vb{x} = \vb{0}$ has no free variable, then $\Nul A = \{\vb{0}\}$.
+\end{itemize}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $\Nul A$ is a set of \emph{inputs} in $\R^n$, not of outputs. For a $3 \times 5$ matrix, the vectors of $\Nul A$ have $5$ entries.
+\item Do not stop at the echelon form. Write the solution in parametric vector form, and read off one vector for each free variable.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{3}
+\begin{practice}{3}
+\item \lev1 Let $A = \am{rrr}{2 & 1 & -1\\ 1 & -1 & 4}$. Is $\vb{u} = (1, -3, -1)$ in $\Nul A$? Is $\vb{v} = (1, 1, 1)$?
+\item \lev2 Find a spanning set for $\Nul A$, where $A = \am{rrrr}{1 & 3 & -2 & 4\\ 0 & 0 & 1 & -3}$.
+\item \lev2 Find a spanning set for $\Nul A$, where
+\[
+A = \am{rrrr}{1 & 2 & 1 & 0\\ 2 & 4 & 3 & 1\\ -1 & -2 & 1 & 2}.
+\]
+\item \lev2 Describe $\Nul A$ in geometric words (a point, a line or a plane), and give a spanning set.
+\[
+\text{(a) } A = \am{rrr}{1 & 1 & 1} \qquad \text{(b) } A = \am{rrr}{1 & 1 & 1\\ 1 & -1 & 0}
+\]
+\item \lev3 Let $H$ be the set of all vectors $(a, b, c, d)$ in $\R^4$ with
+\[
+a + 2c = b \qquad \text{and} \qquad d = 2a - 2b + 3c.
+\]
+Show that $H$ is a subspace of $\R^4$ by writing it as $\Nul A$ for a suitable matrix $A$, and find a spanning set for $H$.
+\end{practice}
+\end{checkpoint}

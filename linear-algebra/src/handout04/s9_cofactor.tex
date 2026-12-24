@@ -1,0 +1,105 @@
+\section{Computing Determinants: Cofactor Expansion}\label{sec:cofactor}
+
+\subsection{From $2 \times 2$ to larger matrices}
+
+For a $3 \times 3$ matrix we want a number that does the same job as $ad - bc$: its absolute value is the volume of the box built on the columns, and it is $0$ exactly when the matrix squashes space. The formula below does this. It builds a $3 \times 3$ determinant out of $2 \times 2$ determinants, a $4 \times 4$ out of $3 \times 3$ ones, and so on.
+
+\begin{defbox}{Minor and cofactor}
+Let $A$ be an $n \times n$ matrix with entries $a_{ij}$. The \textbf{minor} $A_{ij}$ is the $(n - 1) \times (n - 1)$ matrix left over when we delete \textbf{row $i$ and column $j$} of $A$. The \textbf{$(i, j)$-cofactor} of $A$ is the number
+\[
+C_{ij} = (-1)^{i + j} \det A_{ij}.
+\]
+\end{defbox}
+
+The sign $(-1)^{i + j}$ follows a checkerboard pattern, starting with $+$ in the top left corner:
+\[
+\am{ccc}{+ & - & +\\ - & + & -\\ + & - & +} \qquad\qquad
+\am{cccc}{+ & - & + & -\\ - & + & - & +\\ + & - & + & -\\ - & + & - & +}
+\]
+
+\begin{defbox}{Determinant of an $n \times n$ matrix}
+For $n \geq 2$, the determinant of $A$ is found by \textbf{cofactor expansion along the first row}:
+\[
+\det A = a_{11}C_{11} + a_{12}C_{12} + \cdots + a_{1n}C_{1n}.
+\]
+For a $1 \times 1$ matrix, $\det\,[\,a\,] = a$.
+\end{defbox}
+
+For a $2 \times 2$ matrix this gives $a\,(d) + b\,(-c) = ad - bc$, as before. For a $3 \times 3$ matrix it reads
+\[
+\det A = a_{11}\left|\begin{array}{rr} a_{22} & a_{23}\\ a_{32} & a_{33} \end{array}\right|
+- a_{12}\left|\begin{array}{rr} a_{21} & a_{23}\\ a_{31} & a_{33} \end{array}\right|
++ a_{13}\left|\begin{array}{rr} a_{21} & a_{22}\\ a_{31} & a_{32} \end{array}\right|.
+\]
+
+\begin{thmbox}{Expansion along any row or column}
+The determinant can be found by cofactor expansion along \emph{any} row or \emph{any} column, and the answer is always the same:
+\begin{align*}
+\det A &= a_{i1}C_{i1} + a_{i2}C_{i2} + \cdots + a_{in}C_{in} && (\text{along row } i),\\
+\det A &= a_{1j}C_{1j} + a_{2j}C_{2j} + \cdots + a_{nj}C_{nj} && (\text{down column } j).
+\end{align*}
+\end{thmbox}
+
+\textbf{Strategy:} expand along the row or column with the \textbf{most zeros}. A zero entry kills its whole term, so you do not need its minor.
+
+\begin{example}[A $3 \times 3$ determinant, two ways]
+Find $\det A$ for $A = \am{rrr}{1 & 5 & 0\\ 2 & 4 & -1\\ 0 & -2 & 0}$.
+
+\textbf{Solution 1 (first row).}
+\[
+\det A = 1\left|\begin{array}{rr} 4 & -1\\ -2 & 0 \end{array}\right|
+- 5\left|\begin{array}{rr} 2 & -1\\ 0 & 0 \end{array}\right|
++ 0 = 1(0 - 2) - 5(0 - 0) = -2.
+\]
+\textbf{Solution 2 (third row).} Row 3 has only one nonzero entry, $a_{32} = -2$, in a ``$-$'' position:
+\[
+\det A = -(-2)\left|\begin{array}{rr} 1 & 0\\ 2 & -1 \end{array}\right| = 2(-1 - 0) = -2.
+\]
+Both ways give $-2$, but the second is much shorter.
+\end{example}
+
+\begin{example}[A $4 \times 4$ determinant]
+Find $\det A$ for $A = \am{rrrr}{2 & 0 & 0 & 3\\ 1 & -1 & 0 & 2\\ 4 & 5 & 3 & 1\\ 0 & 0 & 0 & -2}$.
+
+\textbf{Solution.} Row 4 has one nonzero entry, $a_{44} = -2$, in a ``$+$'' position. Delete row 4 and column 4:
+\[
+\det A = (-2)\left|\begin{array}{rrr} 2 & 0 & 0\\ 1 & -1 & 0\\ 4 & 5 & 3 \end{array}\right|.
+\]
+The $3 \times 3$ determinant: expand along its first row, which has only one nonzero entry:
+\[
+2\left|\begin{array}{rr} -1 & 0\\ 5 & 3 \end{array}\right| = 2(-3 - 0) = -6, \qquad\text{so}\qquad \det A = (-2)(-6) = 12.
+\]
+\end{example}
+
+\subsection{Triangular matrices}
+
+In Example~9.2 the $3 \times 3$ matrix was lower triangular, and its determinant was just $2(-1)(3) = -6$, the product of the diagonal. This always happens: expanding down the first column (or along the first row) leaves one term each time.
+
+\begin{thmbox}{Determinant of a triangular matrix}
+If $A$ is upper or lower triangular, then $\det A$ is the \textbf{product of the entries on the main diagonal}.
+\end{thmbox}
+
+\begin{example}[A triangular determinant]
+\[
+\det\am{rrrr}{2 & 7 & -1 & 4\\ 0 & -1 & 5 & 3\\ 0 & 0 & 3 & 8\\ 0 & 0 & 0 & 2} = 2 \cdot (-1) \cdot 3 \cdot 2 = -12.
+\]
+\end{example}
+
+\textbf{How much work is cofactor expansion?} A $4 \times 4$ expansion needs four $3 \times 3$ determinants, each needing three $2 \times 2$ ones. For a $25 \times 25$ matrix with no zeros, the number of products is about $25! \approx 1.6 \times 10^{25}$, far too many to be practical. The next section gives a much faster method.
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Do not forget the checkerboard sign. The $(1, 2)$ and $(2, 1)$ positions are ``$-$''.
+\item The ``diagonal trick'' some books show for $3 \times 3$ matrices (copy the first two columns and add the down-diagonals) works \textbf{only} for $3 \times 3$. It is wrong for $4 \times 4$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{9}
+\begin{practice}{9}
+\item \lev1 Find $\det\am{rrr}{3 & 0 & 4\\ 2 & 3 & 2\\ 0 & 5 & -1}$ by expanding along the first row. Then do it again along the second column.
+\item \lev1 Find $\det\am{rrr}{4 & 0 & 0\\ 7 & -2 & 0\\ 1 & 9 & 3}$.
+\item \lev2 Find $\det\am{rrr}{1 & 2 & 3\\ 0 & 4 & 5\\ 1 & 0 & 6}$.
+\item \lev2 Find $\det\am{rrrr}{1 & 0 & 2 & 0\\ 3 & 2 & 1 & 4\\ 0 & 0 & 5 & 0\\ -1 & 0 & 1 & 1}$. Choose your rows and columns well.
+\item \lev3 Find all numbers $x$ with $\det\am{ccc}{x & 1 & 0\\ 1 & x & 1\\ 0 & 1 & x} = 0$.
+\end{practice}
+\end{checkpoint}

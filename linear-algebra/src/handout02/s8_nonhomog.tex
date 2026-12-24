@@ -1,0 +1,99 @@
+\section{Solution Sets of \texorpdfstring{$A\vb{x} = \vb{b}$}{Ax = b}}\label{sec:nonhomog}
+
+Now we compare $A\vb{x} = \vb{b}$ with the homogeneous system $A\vb{x} = \vb{0}$ that has the \emph{same} coefficient matrix. The answer is a simple picture: the solutions of $A\vb{x} = \vb{b}$ are a \emph{shifted copy} of the solutions of $A\vb{x} = \vb{0}$.
+
+\subsection{The picture: a parallel copy}
+
+Consider the single equation $x_1 + 2x_2 = 4$ and its homogeneous partner $x_1 + 2x_2 = 0$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78,>={Stealth[length=3mm]}]
+\draw[black!12] (-3.5,-1.5) grid (6.5,3.5);
+\draw[->,thick] (-3.5,0) -- (6.8,0) node[right] {$x_1$};
+\draw[->,thick] (0,-1.5) -- (0,3.8) node[above] {$x_2$};
+\draw[lA,very thick] (-3,1.5) -- (3,-1.5);
+\node[lA,font=\small,fill=white,inner sep=1pt,anchor=east] at (-2.4,0.6) {$x_1 + 2x_2 = 0$};
+\draw[lB,very thick] (-3,3.5) -- (6.5,-1.25);
+\node[lB,font=\small,fill=white,inner sep=1pt,anchor=west] at (2.3,2.6) {$x_1 + 2x_2 = 4$};
+\draw[->,very thick,black] (0,0) -- (4,0) node[below right,font=\small] {$\vb{p}$};
+\draw[->,very thick,lC] (0,0) -- (-2,1) node[above,font=\small] {$\vb{v}$};
+\draw[->,very thick,lC] (4,0) -- (2,1);
+\fill (2,1) circle (2pt) node[above right,font=\small] {$\vb{p} + \vb{v}$};
+\draw[->,dashed,black!60] (-1.2,0.6) -- (2.8,0.6);
+\draw[->,dashed,black!60] (1.2,-0.6) -- (5.2,-0.6);
+\end{tikzpicture}
+\end{center}
+
+The solutions of $x_1 + 2x_2 = 0$ form the blue line through the origin, $\Span\{\vb{v}\}$ with $\vb{v} = \cv{-2\\1}$. The solutions of $x_1 + 2x_2 = 4$ form the orange line, which is \emph{parallel} to it. One solution of the second equation is $\vb{p} = \cv{4\\0}$. Sliding the blue line by $\vb{p}$ (the dashed arrows) lands exactly on the orange line. In vector form, the orange line is
+\[
+\vb{x} = \vb{p} + t\vb{v} = \cv{4\\0} + t\cv{-2\\1}.
+\]
+
+\subsection{The theorem}
+
+\begin{thmbox}{Solutions of $A\vb{x} = \vb{b}$}
+Suppose $A\vb{x} = \vb{b}$ is consistent, and let $\vb{p}$ be any one solution (a \textbf{particular solution}). Then the solution set of $A\vb{x} = \vb{b}$ is the set of all vectors
+\[
+\vb{x} = \vb{p} + \vb{v}_h,
+\]
+where $\vb{v}_h$ is any solution of the homogeneous equation $A\vb{x} = \vb{0}$.
+\end{thmbox}
+
+\emph{Why?} Use the two rules for $A\vb{x}$ from Section~\ref{sec:axb}.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item If $A\vb{v}_h = \vb{0}$, then $A(\vb{p} + \vb{v}_h) = A\vb{p} + A\vb{v}_h = \vb{b} + \vb{0} = \vb{b}$. So every $\vb{p} + \vb{v}_h$ is a solution.
+\item If $\vb{w}$ is any solution, then $A(\vb{w} - \vb{p}) = A\vb{w} - A\vb{p} = \vb{b} - \vb{b} = \vb{0}$. So $\vb{v}_h = \vb{w} - \vb{p}$ solves the homogeneous equation, and $\vb{w} = \vb{p} + \vb{v}_h$. So every solution has this form.
+\end{itemize}
+
+Geometrically: \textbf{the solution set of $A\vb{x} = \vb{b}$ is the solution set of $A\vb{x} = \vb{0}$ shifted by $\vb{p}$.} A line through the origin becomes a parallel line through $\vb{p}$; a plane through the origin becomes a parallel plane through $\vb{p}$ (Figure~\ref{fig:shift}).
+
+\begin{example}[A parallel line in $\R^3$]
+Solve $A\vb{x} = \vb{b}$ for $A = \am{rrr}{1 & 2 & -1\\ 2 & 5 & 1\\ 1 & 3 & 2}$ (the matrix of Example 7.1) and $\vb{b} = \cv{1\\3\\2}$. Compare with Example 7.1.
+
+\textbf{Solution.}
+\gen{ex8_1}
+So $x_1 = -1 + 7x_3$, \;$x_2 = 1 - 3x_3$, and $x_3$ is free. In parametric vector form, with $t = x_3$:
+\[
+\vb{x} = \cv{-1 + 7t\\ 1 - 3t\\ t} = \underbrace{\cv{-1\\1\\0}}_{\vb{p}} + t\underbrace{\cv{7\\-3\\1}}_{\vb{v}}.
+\]
+The vector $\vb{v}$ is exactly the one from Example 7.1. The solution set is the line through $\vb{p} = (-1, 1, 0)$ \textbf{parallel} to the line of solutions of $A\vb{x} = \vb{0}$. \emph{Check} $\vb{p}$: \;$-1 + 2 - 0 = 1$, \;$-2 + 5 + 0 = 3$, \;$-1 + 3 + 0 = 2$~\checkmark.
+\end{example}
+
+\begin{example}[A parallel plane]
+Write the solution set of $x_1 - 3x_2 + 2x_3 = 6$ in parametric vector form and compare with Example 7.2.
+
+\textbf{Solution.} Solve for the basic variable: $x_1 = 6 + 3x_2 - 2x_3$, with $x_2 = s$ and $x_3 = t$ free:
+\[
+\vb{x} = \cv{6 + 3s - 2t\\ s\\ t} = \cv{6\\0\\0} + s\cv{3\\1\\0} + t\cv{-2\\0\\1}.
+\]
+This is the plane of Example 7.2 shifted by $\vb{p} = (6, 0, 0)$: a parallel plane that does not pass through the origin (Figure~\ref{fig:shift}).
+\end{example}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[height=6cm]{fig/shift.pdf}
+\caption{The plane $x_1 - 3x_2 + 2x_3 = 0$ (blue, through the origin) and the parallel plane $x_1 - 3x_2 + 2x_3 = 6$ (orange), which is the blue plane shifted by $\vb{p} = (6, 0, 0)$.}
+\label{fig:shift}
+\end{figure}
+
+\begin{keybox}[Key idea: writing solutions as $\vb{p}$ + span]
+To write the solutions of a consistent system in parametric vector form: row reduce $\left[\begin{array}{c|c} A & \vb{b}\end{array}\right]$ to RREF, solve for the basic variables, write $\vb{x}$ as a column, and split it into a \textbf{constant vector} (this is $\vb{p}$) plus one vector for each free variable (these span the solutions of $A\vb{x} = \vb{0}$).
+\end{keybox}
+
+\begin{warnbox}
+When $\vb{b} \neq \vb{0}$, the solution set of $A\vb{x} = \vb{b}$ is \textbf{not} a span: it does not contain $\vb{0}$, since $A\vb{0} = \vb{0} \neq \vb{b}$. It is a span \emph{shifted} by $\vb{p}$. Also, $\vb{p}$ is not unique: any one solution can be used as the particular solution.
+\end{warnbox}
+
+\begin{checkpoint}{8}
+\begin{practice}{8}
+\item \lev1 Suppose $\vb{p} = \cv{1\\2\\0}$ is a solution of $A\vb{x} = \vb{b}$, and the solution set of $A\vb{x} = \vb{0}$ is $\Span\left\{\cv{3\\-1\\1}\right\}$. Write the solution set of $A\vb{x} = \vb{b}$ in parametric vector form, and list two more solutions.
+\item \lev2 Sketch the solution sets of $2x_1 - x_2 = 0$ and $2x_1 - x_2 = 4$ on one set of axes. Write the second one in parametric vector form.
+\item \lev2 Write the solution set of $x_1 + 2x_2 - 4x_3 = 5$ in parametric vector form. How is it related to the solution set of Problem 7.3?
+\item \lev2 Solve $A\vb{x} = \vb{b}$ for $A = \am{rrr}{1 & -1 & 2\\ 2 & -1 & 5\\ -1 & 3 & 0}$ (the matrix of Problem 7.2) and $\vb{b} = \cv{1\\3\\1}$. Write the answer as $\vb{p} + t\vb{v}$ and compare with Problem 7.2.
+\item \lev3 Suppose $\vb{p}$ and $\vb{q}$ are both solutions of $A\vb{x} = \vb{b}$.
+  \begin{probs}
+  \item Show that $\vb{p} - \vb{q}$ is a solution of $A\vb{x} = \vb{0}$.
+  \item Suppose $A\vb{x} = \vb{b}$ has exactly one solution. Explain why $A\vb{x} = \vb{0}$ has only the trivial solution.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

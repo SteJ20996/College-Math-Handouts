@@ -1,0 +1,144 @@
+\section{Coordinate Systems}\label{sec:coords}
+
+\subsection{The picture: a new grid on the same plane}
+
+A basis does more than span. It gives each vector an \emph{address}. Take the basis $\cB = \{\vb{b}_1, \vb{b}_2\}$ of $\R^2$ with $\vb{b}_1 = (2, 1)$ and $\vb{b}_2 = (-1, 1)$. The lines in the directions of $\vb{b}_1$ and $\vb{b}_2$ make a slanted grid (Figure~\ref{fig:coords}b). The point $\vb{x} = (3, 3)$ sits on a crossing of this grid: to reach it, go $2$ steps of $\vb{b}_1$ and then $1$ step of $\vb{b}_2$.
+\[
+\vb{x} = 2\vb{b}_1 + 1\vb{b}_2 = (4, 2) + (-1, 1) = (3, 3).
+\]
+On the usual grid the address of $\vb{x}$ is $(3, 3)$. On the $\cB$-grid its address is $(2, 1)$. It is the same point, described with a different grid.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{3em}}c@{}}
+\begin{tikzpicture}[scale=0.7,>={Stealth[length=2.2mm]},baseline=(current bounding box.center)]
+\draw[black!20] (-1.5,-1.5) grid (4.5,4.5);
+\draw[->,black!60] (-1.6,0) -- (4.7,0);
+\draw[->,black!60] (0,-1.6) -- (0,4.7);
+\draw[dashed,thick,black!60] (0,0) -- (3,0) -- (3,3);
+\draw[vec,lA!80!black] (0,0) -- (1,0) node[below,font=\footnotesize,text=black] {$\vb{e}_1$};
+\draw[vec,lB] (0,0) -- (0,1) node[left,font=\footnotesize,text=black] {$\vb{e}_2$};
+\node[dot,warnc,inner sep=2pt] at (3,3) {};
+\node[font=\footnotesize,anchor=south west,inner sep=1pt] at (3.05,3.05) {$\vb{x}$};
+\end{tikzpicture} &
+\begin{tikzpicture}[scale=0.7,>={Stealth[length=2.2mm]},baseline=(current bounding box.center)]
+\begin{scope}\clip (-1.5,-1.5) rectangle (4.5,4.5);
+\draw[black!8] (-1.5,-1.5) grid (4.5,4.5);
+\begin{scope}[cm={2,1,-1,1,(0,0)}]\draw[lC!55] (-8,-8) grid (8,8);\end{scope}
+\end{scope}
+\draw[->,black!60] (-1.6,0) -- (4.7,0);
+\draw[->,black!60] (0,-1.6) -- (0,4.7);
+\draw[dashed,thick,black!60] (0,0) -- (4,2) -- (3,3);
+\draw[vec,lA!80!black] (0,0) -- (2,1) node[below right,font=\footnotesize,text=black] {$\vb{b}_1$};
+\draw[vec,lB] (0,0) -- (-1,1) node[left,font=\footnotesize,text=black] {$\vb{b}_2$};
+\node[dot,warnc,inner sep=2pt] at (3,3) {};
+\node[font=\footnotesize,anchor=south west,inner sep=1pt] at (3.05,3.05) {$\vb{x}$};
+\end{tikzpicture}\\[4pt]
+{\small (a) Standard grid: $\vb{x} = 3\vb{e}_1 + 3\vb{e}_2$} & {\small (b) $\cB$-grid: $\vb{x} = 2\vb{b}_1 + 1\vb{b}_2$}
+\end{tabular}
+\caption{The same point $\vb{x} = (3, 3)$ on two grids. Its standard coordinates are $(3, 3)$; its $\cB$-coordinates are $(2, 1)$. The dashed paths show the steps.}
+\label{fig:coords}
+\end{figure}
+
+Because $\cB$ is a basis, every point of the plane is reached by exactly one pair of $\cB$-steps (fractional steps allowed). Spanning means every point can be reached; independence means it can be reached in only one way.
+
+\subsection{The definition}
+
+\begin{thmbox}{The Unique Representation Theorem}
+Let $\cB = \{\vb{b}_1, \dots, \vb{b}_n\}$ be a basis for a vector space $V$. Then each $\vb{x}$ in $V$ can be written in exactly one way as
+\[
+\vb{x} = c_1\vb{b}_1 + \dots + c_n\vb{b}_n.
+\]
+\end{thmbox}
+
+\emph{Why.} Since $\cB$ spans $V$, at least one such way exists. If $\vb{x} = d_1\vb{b}_1 + \dots + d_n\vb{b}_n$ is another way, subtract: $\vb{0} = (c_1 - d_1)\vb{b}_1 + \dots + (c_n - d_n)\vb{b}_n$. Since $\cB$ is independent, every $c_i - d_i = 0$.
+
+\begin{defbox}{Coordinates}
+The numbers $c_1, \dots, c_n$ are the \textbf{coordinates of $\vb{x}$ relative to the basis $\cB$} (the $\cB$-coordinates of $\vb{x}$). The vector
+\[
+\crd{\vb{x}}{\cB} = \cv{c_1\\ \vdots\\ c_n}
+\]
+is the \textbf{coordinate vector} of $\vb{x}$ relative to $\cB$. The order of the basis vectors matters.
+\end{defbox}
+
+\textbf{Coordinates respect sums and multiples.} If $\vb{x} = c_1\vb{b}_1 + \dots + c_n\vb{b}_n$ and $\vb{y} = d_1\vb{b}_1 + \dots + d_n\vb{b}_n$, then
+\[
+\vb{x} + \vb{y} = (c_1 + d_1)\vb{b}_1 + \dots + (c_n + d_n)\vb{b}_n \qquad\text{and}\qquad k\vb{x} = (kc_1)\vb{b}_1 + \dots + (kc_n)\vb{b}_n,
+\]
+so $\crd{\vb{x} + \vb{y}}{\cB} = \crd{\vb{x}}{\cB} + \crd{\vb{y}}{\cB}$ and $\crd{k\vb{x}}{\cB} = k\crd{\vb{x}}{\cB}$. In words, the map $\vb{x} \mapsto \crd{\vb{x}}{\cB}$ is a \textbf{linear} map from $V$ to $\R^n$. By uniqueness, only $\vb{x} = \vb{0}$ has the address $(0, \dots, 0)$, so the map is one-to-one; and every list $(c_1, \dots, c_n)$ is the address of $c_1\vb{b}_1 + \dots + c_n\vb{b}_n$, so it is onto $\R^n$.
+
+\subsection{Coordinates in $\R^n$}
+
+Put the basis vectors into the columns of $P_\cB = \left[\, \vb{b}_1 \; \cdots \; \vb{b}_n \,\right]$. The vector equation $\vb{x} = c_1\vb{b}_1 + \dots + c_n\vb{b}_n$ is the same as
+\[
+\vb{x} = P_\cB\,\crd{\vb{x}}{\cB}.
+\]
+$P_\cB$ is called the \textbf{change-of-coordinates matrix} from $\cB$ to the standard basis. Its columns form a basis of $\R^n$, so it is invertible (Handout 4, Section 6), and
+\[
+\crd{\vb{x}}{\cB} = P_\cB^{-1}\vb{x}.
+\]
+So: \emph{from $\cB$-coordinates to standard coordinates, multiply by $P_\cB$}; to go back, multiply by $P_\cB^{-1}$ (or row reduce $\left[\, P_\cB \mid \vb{x} \,\right]$).
+
+\begin{example}[From $\cB$-coordinates to $\vb{x}$]
+With $\vb{b}_1 = (2, 1)$ and $\vb{b}_2 = (-1, 1)$ as in Figure~\ref{fig:coords}, find $\vb{x}$ if $\crd{\vb{x}}{\cB} = (-2, 3)$.
+
+\textbf{Solution.}
+\[
+\vb{x} = -2\vb{b}_1 + 3\vb{b}_2 = -2\cv{2\\ 1} + 3\cv{-1\\ 1} = \cv{-7\\ 1}.
+\]
+In matrix form: $\vb{x} = P_\cB\crd{\vb{x}}{\cB} = \am{rr}{2 & -1\\ 1 & 1}\cv{-2\\ 3} = \cv{-4 - 3\\ -2 + 3} = \cv{-7\\ 1}$.
+\end{example}
+
+\begin{example}[From $\vb{x}$ to $\cB$-coordinates]
+With the same $\cB$, find $\crd{\vb{x}}{\cB}$ for $\vb{x} = (1, 5)$.
+
+\textbf{Solution.} The matrix
+\[
+P_\cB = \am{rr}{2 & -1\\ 1 & 1}
+\]
+has determinant $2 + 1 = 3$, so by the $2 \times 2$ formula (Handout 4, Section 2.2)
+\[
+\crd{\vb{x}}{\cB} = P_\cB^{-1}\vb{x} = \dfrac{1}{3}\am{rr}{1 & 1\\ -1 & 2}\cv{1\\ 5} = \dfrac{1}{3}\cv{6\\ 9} = \cv{2\\ 3}.
+\]
+\emph{Check:} $2\vb{b}_1 + 3\vb{b}_2 = (4, 2) + (-3, 3) = (1, 5)$.~\checkmark
+\end{example}
+
+\subsection{Coordinates on a plane and in $\Pn{n}$}
+
+Coordinates also work inside a subspace. A plane through the origin in $\R^3$ with a basis $\{\vb{v}_1, \vb{v}_2\}$ gets its own grid, and each point of the plane gets an address with just \emph{two} numbers.
+
+\begin{example}[Coordinates on a plane in $\R^3$]
+Let $\vb{v}_1 = (1, 2, 0)$, $\vb{v}_2 = (0, 1, 1)$ and $H = \Span\{\vb{v}_1, \vb{v}_2\}$, a plane in $\R^3$ with basis $\cB = \{\vb{v}_1, \vb{v}_2\}$. Is $\vb{x} = (2, 7, 3)$ in $H$? If so, find $\crd{\vb{x}}{\cB}$.
+
+\textbf{Solution.} Solve $c_1\vb{v}_1 + c_2\vb{v}_2 = \vb{x}$:
+\gen{ex8_3}
+The system is consistent, so $\vb{x}$ is in $H$, with $c_1 = 2$ and $c_2 = 3$. Thus $\crd{\vb{x}}{\cB} = (2, 3)$, a vector in $\R^2$. \emph{Check:} $2(1, 2, 0) + 3(0, 1, 1) = (2, 7, 3)$.~\checkmark
+\end{example}
+
+\textbf{Polynomials as columns of numbers.} In $\Pn{2}$ with the standard basis $\cE = \{1, t, t^2\}$, the coordinate vector of $\vb{p} = a_0 + a_1t + a_2t^2$ is simply its list of coefficients: $\crd{\vb{p}}{\cE} = (a_0, a_1, a_2)$. The map $\vb{p} \mapsto \crd{\vb{p}}{\cE}$ is linear, one-to-one and onto $\R^3$. It turns every question about $\Pn{2}$ into a question about $\R^3$: sums, multiples, combinations and independence all match. (A linear map that is one-to-one and onto is called an \textbf{isomorphism}; ``iso-morph'' means ``same shape''.)
+
+\begin{example}[Independence of polynomials]
+Are $\vb{p}_1 = 1 + t$, $\vb{p}_2 = t + 2t^2$, $\vb{p}_3 = 2 + 5t + 6t^2$ linearly independent in $\Pn{2}$?
+
+\textbf{Solution.} Use their coordinate vectors $(1, 1, 0)$, $(0, 1, 2)$, $(2, 5, 6)$ as the columns of a matrix and row reduce:
+\gen{ex8_4}
+Only $2$ pivots, so the coordinate vectors are dependent, and so are the polynomials. The reduced matrix shows $\vb{p}_3 = 2\vb{p}_1 + 3\vb{p}_2$. \emph{Check:} $2(1 + t) + 3(t + 2t^2) = 2 + 5t + 6t^2$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $\crd{\vb{x}}{\cB}$ and $\vb{x}$ are different lists of numbers for the same point. Always say which basis the numbers refer to.
+\item $\vb{x} = P_\cB\crd{\vb{x}}{\cB}$, not the other way round: $P_\cB$ turns $\cB$-coordinates \emph{into} standard coordinates.
+\item The coordinate vector of a point on a plane in $\R^3$ has $2$ entries, not $3$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{8}
+\begin{practice}{8}
+\item \lev1 Let $\cB = \{(1, 1),\, (1, -1)\}$. Find $\vb{x}$ if $\crd{\vb{x}}{\cB} = (3, -2)$. Draw the $\cB$-grid and mark $\vb{x}$.
+\item \lev2 With the same $\cB$, find $\crd{\vb{x}}{\cB}$ for $\vb{x} = (5, 1)$.
+\item \lev2 Let $\cB = \{(1, 0, 1),\, (2, 1, 0),\, (0, 1, 1)\}$, a basis of $\R^3$. Find $\crd{\vb{x}}{\cB}$ for $\vb{x} = (5, 1, 0)$.
+\item \lev2 Let $\cB = \{1,\; 1 + t,\; 1 + t + t^2\}$, the basis of $\Pn{2}$ from Example~6.4. Find $\crd{\vb{p}}{\cB}$ for $\vb{p} = 3 + t - t^2$.
+\item \lev3 Use coordinate vectors to decide whether $1 + 2t$, $3 - t + t^2$ and $5 + 3t + t^2$ are linearly independent in $\Pn{2}$. If they are dependent, write one as a combination of the others.
+\end{practice}
+\end{checkpoint}

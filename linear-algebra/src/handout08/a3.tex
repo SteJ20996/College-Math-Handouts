@@ -1,0 +1,33 @@
+%==================================================
+\needspace{14\baselineskip}\subsection*{Checkpoint 3}
+
+\ansitem{3.1}
+For $\lambda = 5$: $A - 5I = \sm{-1 & -2\\ -2 & -4}$, so $x_1 = -2x_2$ and $\vb{u}_1 = \frac{1}{\sqrt{5}}(2, -1)$. For $\lambda = 0$: $\vb{u}_2 = \frac{1}{\sqrt{5}}(1, 2)$. So
+\[
+A = 5 \cdot \frac{1}{5}\am{rr}{4 & -2\\ -2 & 1} + 0 \cdot \frac{1}{5}\am{rr}{1 & 2\\ 2 & 4} = \am{rr}{4 & -2\\ -2 & 1}.
+\]
+Only one term is left, and a single term $\vb{u}\vb{u}^T$ has rank $1$. So $\rank A = 1$: the number of nonzero eigenvalues of a symmetric matrix is its rank.
+
+\ansitem{3.2}
+The eigenvalues are $2$ (on $(1, 1, 1)$) and $-1$ (twice, on the plane $x_1 + x_2 + x_3 = 0$). As in Example~\ref{ex:sd2},
+\[
+A = 2 \cdot \frac{1}{3}J + (-1)\Bigl(I - \frac{1}{3}J\Bigr) = J - I,
+\]
+which has $0$ on the diagonal and $1$ elsewhere.~\checkmark
+
+\ansitem{3.3}
+$\vb{u}_1 = \frac{1}{\sqrt{5}}(1, 2)$ and $\vb{u}_2 = \frac{1}{\sqrt{5}}(2, -1)$. So
+\[
+A = 3 \cdot \frac{1}{5}\am{rr}{1 & 2\\ 2 & 4} - 2 \cdot \frac{1}{5}\am{rr}{4 & -2\\ -2 & 1} = \frac{1}{5}\am{rr}{-5 & 10\\ 10 & 10} = \am{rr}{-1 & 2\\ 2 & 2}.
+\]
+\emph{Check:} $A(1, 2) = (3, 6)$ and $A(2, -1) = (-4, 2) = -2(2, -1)$.~\checkmark
+
+\ansitem{3.4}
+$\vb{u}_1\vb{u}_1^T = \frac{1}{2}\sm{1 & 1\\ 1 & 1}$ and $\vb{u}_2\vb{u}_2^T = \frac{1}{2}\sm{1 & -1\\ -1 & 1}$, so
+\[
+A^k = \frac{3^k}{2}\am{rr}{1 & 1\\ 1 & 1} + \frac{1}{2}\am{rr}{1 & -1\\ -1 & 1} = \frac{1}{2}\am{cc}{3^k + 1 & 3^k - 1\\ 3^k - 1 & 3^k + 1}.
+\]
+For $k = 2$ this gives $\frac{1}{2}\sm{10 & 8\\ 8 & 10} = \sm{5 & 4\\ 4 & 5}$, and indeed $A^2 = \sm{4 + 1 & 2 + 2\\ 2 + 2 & 1 + 4} = \sm{5 & 4\\ 4 & 5}$.~\checkmark
+
+\ansitem{3.5}
+$P_j^2 = \vb{u}_j(\vb{u}_j^T\vb{u}_j)\vb{u}_j^T = \vb{u}_j \cdot 1 \cdot \vb{u}_j^T = P_j$: projecting onto a line a second time changes nothing. For $i \neq j$, $P_iP_j = \vb{u}_i(\vb{u}_i^T\vb{u}_j)\vb{u}_j^T = \vb{u}_i \cdot 0 \cdot \vb{u}_j^T = 0$: a vector on the line through $\vb{u}_j$ projects to $\vb{0}$ on the perpendicular line through $\vb{u}_i$. Finally $P_1 + \cdots + P_n = PP^T = I$ for the orthogonal matrix $P = [\,\vb{u}_1 \cdots \vb{u}_n\,]$: the pieces of $\vb{x}$ on the $n$ perpendicular lines add back up to $\vb{x}$ (Handout 7, Section 4).

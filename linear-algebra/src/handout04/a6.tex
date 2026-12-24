@@ -1,0 +1,66 @@
+%==================================================
+\subsection*{Checkpoint 6}
+
+\ansitem{6.1}
+(a) Not invertible: the second column $(-6, 2)$ is $-2$ times the first column $(3, -1)$, so the columns are dependent (statement (e) fails).
+(b) Invertible: the matrix is triangular with nonzero diagonal entries $1$, $2$, $5$. Using each diagonal entry to clear the entries below it gives an echelon form with these three pivots, so statement (c) holds.
+
+\ansitem{6.2}
+\gen{c6_2}
+Only two pivots, so $A$ is not invertible. Back substitution with $x_3 = t$ free: $3x_2 + x_3 = 0$ gives $x_2 = -\dfrac{t}{3}$, and $x_1 = -2x_2 + x_3 = \dfrac{5t}{3}$. Taking $t = 3$ gives $\vb{x} = (5, -1, 3)$.
+\emph{Check:} $A\vb{x} = (5 - 2 - 3,\; 0 - 3 + 3,\; 10 - 1 - 9) = (0, 0, 0)$.~\checkmark
+
+\ansitem{6.3} No. $A$ is square and statement (d) holds, so by the Invertible Matrix Theorem $A$ is invertible, and $\vb{x} = A^{-1}\vb{b}$ solves $A\vb{x} = \vb{b}$ for every $\vb{b}$ (statement (g)).
+
+\ansitem{6.4}
+(a) True. If $A$ had $n$ pivots, it would be invertible, and $A^{-1}\vb{e}_1$ would be a solution.
+(b) False. Dependent columns means statement (e) fails, so $A$ is \emph{not} invertible.
+(c) True. For a square matrix, (i) and (f) are both in the theorem.
+(d) False. A $3 \times 2$ matrix is not square, so it has no inverse at all. The theorem is only about square matrices.
+
+\ansitem{6.5} Let $W = (AB)^{-1}$, so $(AB)W = I$ and $W(AB) = I$.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $A(BW) = I$, so $D = BW$ satisfies $AD = I$. By statement (k), $A$ is invertible.
+\item $(WA)B = I$, so $C = WA$ satisfies $CB = I$. By statement (j), $B$ is invertible.
+\end{itemize}
+
+%==================================================
+\subsection*{Checkpoint 7}
+
+\ansitem{7.1} Work from the top down:
+\[
+y_1 = 2, \qquad y_2 = 7 - 3y_1 = 1, \qquad y_3 = -3 + 2y_1 - 4y_2 = -3 + 4 - 4 = -3.
+\]
+So $\vb{y} = (2, 1, -3)$.
+
+\ansitem{7.2}
+\gen{c7_2}
+The multiplier is $3$, so
+\[
+L = \am{rr}{1 & 0\\ 3 & 1}, \qquad U = \am{rr}{1 & 2\\ 0 & 2}.
+\]
+\emph{Check:} $LU = \am{rr}{1 & 2\\ 3 & 6 + 2} = \am{rr}{1 & 2\\ 3 & 8}$.~\checkmark
+
+\ansitem{7.3}
+\gen{c7_3}
+The multipliers are $-2$ and $3$ in column 1 and $2$ in column 2, so
+\[
+L = \am{rrr}{1 & 0 & 0\\ -2 & 1 & 0\\ 3 & 2 & 1}, \qquad U = \am{rrr}{3 & -1 & 2\\ 0 & 2 & -1\\ 0 & 0 & 5}.
+\]
+\emph{Check} row 3 of $LU$: $3(3, -1, 2) + 2(0, 2, -1) + 1(0, 0, 5) = (9, 1, 9)$.~\checkmark
+
+\ansitem{7.4} With $L$ and $U$ from 7.3, first solve $L\vb{y} = \vb{b}$ from the top down:
+\[
+y_1 = 7, \qquad y_2 = -16 + 2y_1 = -2, \qquad y_3 = 17 - 3y_1 - 2y_2 = 17 - 21 + 4 = 0.
+\]
+Then solve $U\vb{x} = \vb{y}$ from the bottom up:
+\[
+5x_3 = 0 \Rightarrow x_3 = 0, \qquad 2x_2 - x_3 = -2 \Rightarrow x_2 = -1, \qquad 3x_1 - x_2 + 2x_3 = 7 \Rightarrow x_1 = 2.
+\]
+So $\vb{x} = (2, -1, 0)$. \emph{Check:} $A\vb{x} = (6 + 1,\; -12 - 4,\; 18 - 1) = (7, -16, 17)$.~\checkmark
+
+\ansitem{7.5}
+\[
+\am{rr}{1 & 0\\ \ell & 1}\am{rr}{u_{11} & u_{12}\\ 0 & u_{22}} = \am{cc}{u_{11} & u_{12}\\ \ell u_{11} & \ell u_{12} + u_{22}}.
+\]
+For this to equal $\sm{0 & 1\\ 1 & 1}$ we need $u_{11} = 0$ (top left) and $\ell u_{11} = 1$ (bottom left). But $\ell \cdot 0 = 0 \neq 1$, so no such $L$ and $U$ exist. Elimination fails because the first pivot position holds $0$: no multiple of row 1 can clear the $1$ below it. A row swap is needed first, which is why one writes $PA = LU$.

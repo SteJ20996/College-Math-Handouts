@@ -1,0 +1,46 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 2}
+
+\begin{keep}
+\ansitem{2.1}
+\begin{minipage}[t]{0.47\linewidth}
+For $\lambda = 1$:
+\gen{a2_1a}
+Row 1 says $3x_1 + 2x_2 = 0$. With $x_1 = 2$: $x_2 = -3$. So $\{(2, -3)\}$ is a basis of $\Ev{1}$.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.47\linewidth}
+For $\lambda = 5$:
+\gen{a2_1b}
+$x_1 = -2x_2$. With $x_2 = -1$: the vector $(2, -1)$. So $\{(2, -1)\}$ is a basis of $\Ev{5}$.
+\end{minipage}
+
+\emph{Check:} $A(2, -3) = (14 - 12,\; -6 + 3) = (2, -3)$ and $A(2, -1) = (14 - 4,\; -6 + 1) = (10, -5) = 5(2, -1)$.~\checkmark
+\end{keep}
+
+\ansitem{2.2}
+Both matrices are triangular, so the eigenvalues are the diagonal entries (Section 2.3).
+
+(a) The eigenvalues are $4$, $-2$ and $0$. Since $0$ is an eigenvalue, the matrix is \textbf{not} invertible.
+
+(b) The eigenvalues are $5$, $5$ and $1$. Since $0$ is not an eigenvalue, the matrix is invertible. (Also $\det = 5 \cdot 5 \cdot 1 = 25 \neq 0$.)
+
+\ansitem{2.3}
+Row reduce $[A - 2I \mid \vb{0}]$:
+\gen{a2_3}
+Only one equation is left: $x_1 = x_3$, with $x_2$ and $x_3$ free. So
+\[
+\vb{x} = \cv{x_3\\ x_2\\ x_3} = x_2\cv{0\\ 1\\ 0} + x_3\cv{1\\ 0\\ 1}, \qquad \Ev{2} = \Span\{(0, 1, 0),\; (1, 0, 1)\}.
+\]
+The two vectors are not multiples of each other, so they form a basis. $\Ev{2}$ is a \textbf{plane} through the origin in $\R^3$: every vector in this plane is stretched by $2$ and keeps its direction. The eigenvector $(1, 1, 1)$ of Problem~1.4 lies in it: $(1, 1, 1) = (0, 1, 0) + (1, 0, 1)$.
+
+\ansitem{2.4}
+(a) The eigenvalues $1$, $2$, $4$ are different, so the eigenvectors are linearly independent (Section 2.3). Three linearly independent vectors in $\R^3$ form a basis (Handout 5, Section 9).
+
+(b) $A(\vb{v}_1 + \vb{v}_2) = A\vb{v}_1 + A\vb{v}_2 = \vb{v}_1 + 2\vb{v}_2$. If this were $\lambda(\vb{v}_1 + \vb{v}_2)$, then $(1 - \lambda)\vb{v}_1 + (2 - \lambda)\vb{v}_2 = \vb{0}$. Since $\vb{v}_1$, $\vb{v}_2$ are independent, both weights are $0$: $\lambda = 1$ and $\lambda = 2$ at the same time, which is impossible. So $\vb{v}_1 + \vb{v}_2$ is \textbf{not} an eigenvector. In the picture, the $\vb{v}_2$ part is stretched more than the $\vb{v}_1$ part, so the sum turns.
+
+\ansitem{2.5}
+(a) $(A + cI)\vb{x} = A\vb{x} + c\vb{x} = \lambda\vb{x} + c\vb{x} = (\lambda + c)\vb{x}$.
+
+(b) $J(1, 1, 1) = (3, 3, 3) = 3(1, 1, 1)$, so $3$ is an eigenvalue with eigenvector $(1, 1, 1)$. All rows of $J$ are equal, so $\rank J = 1$, and by the Rank Theorem (Handout 5, Section 10) $\dim\Nul J = 3 - 1 = 2$. So $0$ is an eigenvalue with $\dim\Ev{0} = 2$. There is no other eigenvalue: one more eigenvector for a new eigenvalue would give $1 + 2 + 1 = 4$ independent vectors in $\R^3$. So the eigenvalues are $3$ (eigenspace of dimension $1$) and $0$ (eigenspace of dimension $2$).
+
+(c) The matrix is $J + 2I$. By (a), its eigenvalues are $3 + 2 = 5$ (eigenvector $(1, 1, 1)$) and $0 + 2 = 2$ (a plane of eigenvectors, $\Nul J$).

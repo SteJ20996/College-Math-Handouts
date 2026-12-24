@@ -1,0 +1,75 @@
+%==================================================
+\needspace{14\baselineskip}\subsection*{Mixed Review}
+
+\ansitem{M.1}
+$\det(A - \lambda I) = (4 - \lambda)^2 - 1 = (\lambda - 5)(\lambda - 3)$. For $\lambda = 5$: $A - 5I = \sm{-1 & -1\\ -1 & -1}$, so $(1, -1)$. For $\lambda = 3$: $(1, 1)$. So $P = \frac{1}{\sqrt{2}}\sm{1 & 1\\ -1 & 1}$ and $D = \diagm(5, 3)$.
+
+\ansitem{M.2}
+$A = \am{ccc}{2 & -3 & 0\\ -3 & -1 & \frac{1}{2}\\ 0 & \frac{1}{2} & 3}$, and $Q(1, 1, 1) = 2 - 1 + 3 - 6 + 1 = -1$.
+
+\ansitem{M.3}
+(a) $A = \sm{4 & -2\\ -2 & 1}$ has $\det A = 0$ and $\tr A = 5$: positive semidefinite. Indeed $Q = (2x_1 - x_2)^2$. (b) $A = \sm{-2 & 1\\ 1 & -3}$ has $\det A = 6 - 1 = 5 > 0$ and $a = -2 < 0$: negative definite.
+
+\ansitem{M.4}
+$A^TA = \sm{0 & 0 & 4\\ 3 & 0 & 0}\sm{0 & 3\\ 0 & 0\\ 4 & 0} = \sm{16 & 0\\ 0 & 9}$, so $\sigma_1 = 4$ and $\sigma_2 = 3$.
+
+\ansitem{M.5}
+$\det(A - \lambda I) = (3 - \lambda)\bigl[(1 - \lambda)^2 - 4\bigr] = (3 - \lambda)(\lambda - 3)(\lambda + 1)$, so $\lambda = 3$ (twice) and $\lambda = -1$. For $\lambda = 3$: $A - 3I = \sm{-2 & -2 & 0\\ -2 & -2 & 0\\ 0 & 0 & 0}$ gives $x_1 = -x_2$ with $x_2$, $x_3$ free: basis $(1, -1, 0)$, $(0, 0, 1)$, already orthogonal. For $\lambda = -1$: $A + I = \sm{2 & -2 & 0\\ -2 & 2 & 0\\ 0 & 0 & 4}$ gives $x_1 = x_2$, $x_3 = 0$: $(1, 1, 0)$. So
+\[
+P = \am{ccc}{\dfrac{1}{\sqrt{2}} & 0 & \dfrac{1}{\sqrt{2}}\rule[-2ex]{0pt}{5.2ex}\\ -\dfrac{1}{\sqrt{2}} & 0 & \dfrac{1}{\sqrt{2}}\rule[-2ex]{0pt}{5.2ex}\\ 0 & 1 & 0}, \qquad D = \am{rrr}{3 & 0 & 0\\ 0 & 3 & 0\\ 0 & 0 & -1}.
+\]
+
+\ansitem{M.6}
+$\vb{u}_1\vb{u}_1^T = \frac{1}{2}\sm{1 & 1\\ 1 & 1}$ and $\vb{u}_2\vb{u}_2^T = \frac{1}{2}\sm{1 & -1\\ -1 & 1}$. So
+\[
+A = 2 \cdot \frac{1}{2}\am{rr}{1 & 1\\ 1 & 1} + 6 \cdot \frac{1}{2}\am{rr}{1 & -1\\ -1 & 1} = \am{rr}{4 & -2\\ -2 & 4}.
+\]
+$A^{-1}$ has the same eigenvectors and eigenvalues $\frac{1}{2}$ and $\frac{1}{6}$, so
+\[
+A^{-1} = \frac{1}{2} \cdot \frac{1}{2}\am{rr}{1 & 1\\ 1 & 1} + \frac{1}{6} \cdot \frac{1}{2}\am{rr}{1 & -1\\ -1 & 1} = \am{cc}{\frac{1}{3} & \frac{1}{6}\\[3pt] \frac{1}{6} & \frac{1}{3}}.
+\]
+\emph{Check:} $\sm{4 & -2\\ -2 & 4}\sm{1/3 & 1/6\\ 1/6 & 1/3} = \sm{1 & 0\\ 0 & 1}$.~\checkmark
+
+\ansitem{M.7}
+$A = \sm{5 & -2\\ -2 & 5}$ has eigenvalues $3$ (unit eigenvector $\frac{1}{\sqrt{2}}(1, 1)$) and $7$ (unit eigenvector $\frac{1}{\sqrt{2}}(1, -1)$). The ellipse is $3y_1^2 + 7y_2^2 = 21$, that is, $\dfrac{y_1^2}{7} + \dfrac{y_2^2}{3} = 1$. Its principal axes are the lines through $(1, 1)$ and $(1, -1)$; the semi-axis along $(1, 1)$ has length $\sqrt{7}$, and the one along $(1, -1)$ has length $\sqrt{3}$.
+
+\ansitem{M.8}
+$A(1, 1, 0) = (4, 4, 0)$, $A(1, -1, 0) = (2, -2, 0)$ and $A(0, 0, 1) = (0, 0, 5)$, so the eigenvalues are $5$, $4$, $2$. The largest value is $5$, at $\pm(0, 0, 1)$; the smallest is $2$, at $\pm\frac{1}{\sqrt{2}}(1, -1, 0)$. The condition $x_3 = 0$ says $\vb{x} \perp \vb{u}_1 = (0, 0, 1)$, so the largest value there is $\lambda_2 = 4$, at $\pm\frac{1}{\sqrt{2}}(1, 1, 0)$.
+
+\ansitem{M.9}
+$A^TA = \sm{4 & -3\\ 4 & 3}\sm{4 & 4\\ -3 & 3} = \sm{25 & 7\\ 7 & 25}$, with eigenvalues $32$ (on $(1, 1)$) and $18$ (on $(1, -1)$). So $\sigma_1 = 4\sqrt{2}$, $\sigma_2 = 3\sqrt{2}$, $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, 1)$, $\vb{v}_2 = \frac{1}{\sqrt{2}}(1, -1)$. Then $\vb{u}_1 = \frac{1}{4\sqrt{2}} \cdot \frac{1}{\sqrt{2}}(8, 0) = (1, 0)$ and $\vb{u}_2 = \frac{1}{3\sqrt{2}} \cdot \frac{1}{\sqrt{2}}(0, -6) = (0, -1)$. So
+\[
+A = \am{rr}{1 & 0\\ 0 & -1}\am{cc}{4\sqrt{2} & 0\\ 0 & 3\sqrt{2}}\frac{1}{\sqrt{2}}\am{rr}{1 & 1\\ 1 & -1}.
+\]
+
+\ansitem{M.10}
+$A^TA = \sm{2 & -1 & 1\\ -1 & 1 & 0\\ 1 & 0 & 1}$. $A^TA(2, -1, 1) = (6, -3, 3)$, $A^TA(0, 1, 1) = (0, 1, 1)$, $A^TA(1, 1, -1) = \vb{0}$, so the eigenvalues are $3$, $1$, $0$ and $\sigma_1 = \sqrt{3}$, $\sigma_2 = 1$. With $\vb{v}_1 = \frac{1}{\sqrt{6}}(2, -1, 1)$, $\vb{v}_2 = \frac{1}{\sqrt{2}}(0, 1, 1)$, $\vb{v}_3 = \frac{1}{\sqrt{3}}(1, 1, -1)$:
+\[
+\vb{u}_1 = \frac{1}{\sqrt{3}}A\vb{v}_1 = \frac{1}{\sqrt{18}}(3, -3) = \frac{1}{\sqrt{2}}(1, -1), \qquad \vb{u}_2 = A\vb{v}_2 = \frac{1}{\sqrt{2}}(1, 1).
+\]
+\[
+A = \frac{1}{\sqrt{2}}\am{rr}{1 & 1\\ -1 & 1}\am{ccc}{\sqrt{3} & 0 & 0\\ 0 & 1 & 0}\am{ccc}{2/\sqrt{6} & -1/\sqrt{6} & 1/\sqrt{6}\\ 0 & 1/\sqrt{2} & 1/\sqrt{2}\\ 1/\sqrt{3} & 1/\sqrt{3} & -1/\sqrt{3}}.
+\]
+
+\ansitem{M.11}
+$\vb{u}_1 \cdot \vb{b} = \frac{4}{\sqrt{2}}$ and $\vb{u}_2 \cdot \vb{b} = 0$, so
+\[
+\xp = \frac{1}{\sqrt{3}} \cdot \frac{4}{\sqrt{2}}\,\vb{v}_1 = \frac{4}{\sqrt{6}} \cdot \frac{1}{\sqrt{6}}(2, -1, 1) = \Bigl(\frac{4}{3}, -\frac{2}{3}, \frac{2}{3}\Bigr).
+\]
+\emph{Check:} $A\xp = \bigl(\frac{4}{3} + \frac{2}{3}, -\frac{4}{3} - \frac{2}{3}\bigr) = (2, -2)$.~\checkmark\ All solutions are $\xp + t(1, 1, -1)$, since $(1, 1, -1)$ spans $\Nul A$.
+
+\ansitem{M.12}
+$A_1 = 4\sqrt{2}\,\vb{u}_1\vb{v}_1^T = 4\sqrt{2} \cdot \cv{1\\ 0}\frac{1}{\sqrt{2}}\am{cc}{1 & 1} = \am{rr}{4 & 4\\ 0 & 0}$. $\norm{A}^2 = 16 + 16 + 9 + 9 = 50 = 32 + 18$, so $A_1$ keeps $32/50 = 64\%$.
+
+\ansitem{M.13}
+The mean is $(3, 3)$, and the deviations are $(-2, -2)$, $(-1, 1)$, $(0, -1)$, $(1, 2)$, $(2, 0)$. So
+\[
+S = \frac{1}{4}\am{rr}{10 & 5\\ 5 & 10} = \am{cc}{\frac{5}{2} & \frac{5}{4}\\[3pt] \frac{5}{4} & \frac{5}{2}},
+\]
+with eigenvalues $\frac{15}{4}$ (on $(1, 1)$) and $\frac{5}{4}$ (on $(1, -1)$). The first principal direction is $\frac{1}{\sqrt{2}}(1, 1)$, and it carries $\frac{15}{4} \big/ 5 = 75\%$ of the total variance $\tr S = 5$.
+
+\ansitem{M.14}
+All eigenvalues of $A$ are positive (Section~\ref{sec:class}), so $0$ is not an eigenvalue and $A$ is invertible (Handout 6, Section 3, statement (t)). With $A = PDP^T$, $A^{-1} = PD^{-1}P^T$, which is symmetric with eigenvalues $1/\lambda_j > 0$. So $A^{-1}$ is positive definite.
+
+\ansitem{M.15}
+$\det A = \det U \cdot \det\Sig \cdot \det V^T = (\pm 1)(\sigma_1\cdots\sigma_n)(\pm 1)$, since orthogonal matrices have determinant $\pm 1$ (Handout 7, Section 7). So $|\det A| = \sigma_1\cdots\sigma_n$. For $\sm{3 & 0\\ 4 & 5}$: $\det A = 15$ and $\sigma_1\sigma_2 = 3\sqrt{5} \cdot \sqrt{5} = 15$.~\checkmark\ In Figure~\ref{fig:svdmap}, $A$ turns the unit circle (area $\pi$) into an ellipse with semi-axes $\sigma_1$, $\sigma_2$ (area $\pi\sigma_1\sigma_2$), and $|\det A|$ is exactly this area factor.

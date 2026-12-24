@@ -1,0 +1,160 @@
+\section{Determinants: Area, Volume and Orientation}\label{sec:detgeo}
+
+In Section~\ref{sec:inv2} the number $ad - bc$ decided whether a $2 \times 2$ matrix can be undone. In this section we see what this number \emph{means}: it is the factor by which the matrix changes areas.
+
+\subsection{The picture: how much does a matrix stretch area?}
+
+A $2 \times 2$ matrix $A$ sends the unit square (area $1$) to the parallelogram built on its two columns. Look at Figure~\ref{fig:undo} or at any grid picture from Handout 3: \emph{every} small square of the grid goes to a copy of the same parallelogram. So if the unit square goes to a parallelogram of area $3$, then every square goes to a shape of area $3$ times as big, and so does every region of the plane, as it can be filled with tiny squares.
+
+\begin{keybox}
+A $2 \times 2$ matrix $A$ multiplies \textbf{every area} by the same factor: the area of the parallelogram built on the columns of $A$.
+\end{keybox}
+
+There is a second thing to notice: whether the matrix \textbf{flips} the plane over. Turning from $\vb{e}_1$ to $\vb{e}_2$ is a counterclockwise turn. After the move, turn from $A\vb{e}_1$ to $A\vb{e}_2$ (the red arc in Figure~\ref{fig:det}).
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item If this turn is still \textbf{counterclockwise}, the move keeps the \textbf{orientation} of the plane, like a rotation or a shear.
+\item If it is \textbf{clockwise}, the move flips the plane over, like a mirror. The letter F turns into its mirror image.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\renewcommand{\Dfloor}{3.6}
+\begin{tabular}{@{}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{}}
+\Dpic[0.55]{2}{1}{1}{2}{} &
+\Dpic[0.55]{1}{2}{2}{1}{} &
+\Dpic[0.55]{1}{0}{1}{1}{} &
+\Dpic[0.55]{1}{2}{1}{2}{}\\[2pt]
+{\small (a) $\am{rr}{2 & 1\\ 1 & 2}$, $\det = 3$} &
+{\small (b) $\am{rr}{1 & 2\\ 2 & 1}$, $\det = -3$} &
+{\small (c) $\am{rr}{1 & 0\\ 1 & 1}$, $\det = 1$} &
+{\small (d) $\am{rr}{1 & 2\\ 1 & 2}$, $\det = 0$}\\[2pt]
+{\small area $3$, not flipped} & {\small area $3$, flipped} & {\small area $1$, not flipped} & {\small area $0$, flat}
+\end{tabular}
+\caption{The dashed unit square and its image (green) under four matrices. Blue: first column $A\vb{e}_1$. Orange: second column $A\vb{e}_2$. The red arc turns from the blue arrow to the orange one. In (a) and (c) it turns counterclockwise; in (b) it turns clockwise, so (b) flips the plane. In (d) the image is flat.}
+\label{fig:det}
+\end{figure}
+
+\subsection{The area of a parallelogram is $|ad - bc|$}
+
+Take the columns $(a, c)$ and $(b, d)$ with all four numbers positive, placed as in Figure~\ref{fig:boxarea}. The parallelogram sits inside a rectangle of width $a + b$ and height $c + d$. The rest of the rectangle is two triangles of area $\dfrac{1}{2}ac$, two triangles of area $\dfrac{1}{2}bd$ and two small rectangles of area $bc$. So
+\[
+\text{area} = (a + b)(c + d) - ac - bd - 2bc = ac + ad + bc + bd - ac - bd - 2bc = ad - bc.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.45,>={Stealth[length=2.4mm]}]
+\def\a{3}\def\b{1}\def\c{1}\def\d{2}
+\fill[black!6] (0,0) rectangle (\a+\b,\c+\d);
+\fill[lC!30,draw=lC!80!black,thick] (0,0) -- (\a,\c) -- (\a+\b,\c+\d) -- (\b,\d) -- cycle;
+\draw[black!60] (0,0) rectangle (\a+\b,\c+\d);
+\draw[black!60,dashed] (\a,0) -- (\a,\c) -- (\a+\b,\c);
+\draw[black!60,dashed] (0,\d) -- (\b,\d) -- (\b,\c+\d);
+\draw[->,line width=1.6pt,lA!80!black] (0,0) -- (\a,\c);
+\draw[->,line width=1.6pt,lB] (0,0) -- (\b,\d);
+\node[font=\small,fill=lC!30,inner sep=1pt,anchor=south east] at (2.95,1.05) {$(a, c)$};
+\node[font=\small,fill=lC!30,inner sep=1pt,anchor=north west] at (1.08,1.95) {$(b, d)$};
+\node[font=\small] at (2.2,1.75) {$ad - bc$};
+\node[font=\footnotesize] at (2.3,0.28) {$\tfrac{1}{2}ac$};
+\node[font=\footnotesize] at (1.7,2.72) {$\tfrac{1}{2}ac$};
+\node[font=\footnotesize] at (0.28,1.25) {$\tfrac{1}{2}bd$};
+\node[font=\footnotesize] at (3.72,1.75) {$\tfrac{1}{2}bd$};
+\node[font=\footnotesize] at (3.5,0.5) {$bc$};
+\node[font=\footnotesize] at (0.5,2.5) {$bc$};
+\draw[decorate,decoration={brace,amplitude=5pt,mirror}] (0,-0.1) -- (\a+\b,-0.1) node[midway,below=5pt,font=\small] {$a + b$};
+\draw[decorate,decoration={brace,amplitude=5pt}] (-0.1,0) -- (-0.1,\c+\d) node[midway,left=5pt,font=\small] {$c + d$};
+\end{tikzpicture}
+\caption{The parallelogram built on $(a, c)$ and $(b, d)$, cut out of a rectangle. Here $a = 3$, $b = 1$, $c = 1$, $d = 2$, so the area is $3 \cdot 2 - 1 \cdot 1 = 5$.}
+\label{fig:boxarea}
+\end{figure}
+
+If we swap the two columns, the picture is the same parallelogram but the formula gives $bc - ad$, the negative. So the formula carries the orientation in its sign, and in every case the area is $|ad - bc|$.
+
+\subsection{The determinant of a $2 \times 2$ matrix}
+
+\begin{defbox}{Determinant of a $2 \times 2$ matrix}
+The \textbf{determinant} of $A = \am{rr}{a & b\\ c & d}$ is the number
+\[
+\det A = \left|\begin{array}{rr} a & b\\ c & d \end{array}\right| = ad - bc.
+\]
+(The straight bars mean ``determinant'' here, not absolute value.)
+\end{defbox}
+
+\begin{thmbox}{Meaning of the determinant ($2 \times 2$)}
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $|\det A|$ is the area of the parallelogram built on the columns of $A$.
+\item For every region $S$ of the plane: $\text{area of } A(S) = |\det A| \cdot \text{area of } S$.
+\item $\det A > 0$: $A$ keeps the orientation. $\;\det A < 0$: $A$ flips the plane over.
+\item $\det A = 0$: $A$ squashes the plane onto a line or a point, and $A$ is \textbf{not invertible}.
+\end{enumerate}
+\end{thmbox}
+
+Check these against moves you know. A rotation keeps areas and orientation: $\det = \cos^2\theta + \sin^2\theta = 1$. A reflection keeps areas but flips: for $\sm{0 & 1\\ 1 & 0}$, $\det = 0 - 1 = -1$. A shear keeps areas (it slides layers of the plane): $\det \sm{1 & k\\ 0 & 1} = 1$. A projection squashes: $\det \sm{1 & 0\\ 0 & 0} = 0$.
+
+\subsection{Three dimensions: volume}
+
+A $3 \times 3$ matrix sends the unit cube to a slanted box, a \textbf{parallelepiped}, built on its three columns (Figure~\ref{fig:cube}). Again every volume is multiplied by the same factor. The $3 \times 3$ determinant (Section~\ref{sec:cofactor}) is that factor, with a sign: positive if the columns form a ``right-handed'' set like $\vb{e}_1, \vb{e}_2, \vb{e}_3$, and negative if the move turns space into its mirror image. If $\det A = 0$, the box is flat and $A$ squashes $\R^3$ onto a plane, a line or a point.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.86\textwidth]{fig/cube.pdf}
+\caption{A $3 \times 3$ matrix $A$ sends the unit cube (left) to the parallelepiped built on its columns $A\vb{e}_1$, $A\vb{e}_2$, $A\vb{e}_3$ (right). Its volume is $|\det A|$.}
+\label{fig:cube}
+\end{figure}
+
+\begin{example}[Area of a parallelogram]
+Find the area of the parallelogram with corners $(0, 0)$, $(3, 1)$, $(1, 4)$ and $(4, 5)$.
+
+\textbf{Solution.} The two sides from the origin are $(3, 1)$ and $(1, 4)$, and $(3, 1) + (1, 4) = (4, 5)$ is the far corner. Put the sides in the columns:
+\[
+\det\am{rr}{3 & 1\\ 1 & 4} = 3(4) - 1(1) = 11, \qquad \text{so the area is } 11.
+\]
+\end{example}
+
+\begin{example}[A parallelogram away from the origin]
+Find the area of the parallelogram with corners $(2, -1)$, $(6, 0)$, $(1, 2)$ and $(5, 3)$.
+
+\textbf{Solution.} Shifting the picture does not change the area, so subtract the corner $(2, -1)$ from every corner. The sides from $(2, -1)$ are $(6, 0) - (2, -1) = (4, 1)$ and $(1, 2) - (2, -1) = (-1, 3)$. The fourth corner checks: $(2, -1) + (4, 1) + (-1, 3) = (5, 3)$. So
+\[
+\text{area} = \left|\det\am{rr}{4 & -1\\ 1 & 3}\right| = |12 - (-1)| = 13.
+\]
+\end{example}
+
+\begin{example}[How a matrix changes an area]
+Let $A = \am{rr}{3 & 1\\ -1 & 2}$. The unit disk (radius $1$) has area $\pi$. Find the area of its image under $\vb{x} \mapsto A\vb{x}$. Does $A$ flip the plane?
+
+\textbf{Solution.} $\det A = 3(2) - 1(-1) = 7$. The image is an ellipse (an oval shape) of area $7\pi$. Since $\det A > 0$, $A$ does not flip the plane.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The determinant can be \textbf{negative}. The area is $|\det A|$, the absolute value.
+\item $\det A$ is $ad - bc$: main diagonal \emph{minus} the other diagonal, not plus.
+\item Only square matrices have determinants.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{8}
+\begin{practice}{8}
+\item \lev1 Find each determinant.
+\[
+\text{(a) } \am{rr}{4 & 1\\ 2 & 3} \qquad
+\text{(b) } \am{rr}{2 & 5\\ 1 & -3} \qquad
+\text{(c) } \am{rr}{6 & 4\\ 3 & 2} \qquad
+\text{(d) } \am{rr}{\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta}
+\]
+\item \lev1 Find the area of the parallelogram built on the vectors $(5, 2)$ and $(1, 3)$.
+\item \lev2 Find the area of the parallelogram with corners $(1, 0)$, $(4, 1)$, $(2, 3)$ and $(5, 4)$.
+\item \lev2 For each matrix, say by what factor it changes areas, and whether it keeps or flips the orientation of the plane.
+\[
+\text{(a) } \am{rr}{1 & 3\\ 0 & 1} \qquad
+\text{(b) } \am{rr}{2 & 0\\ 0 & -3} \qquad
+\text{(c) } \am{rr}{1 & -2\\ 2 & 1}
+\]
+\item \lev3
+  \begin{probs}
+  \item A square with side $2$ is moved by $A = \am{rr}{2 & 1\\ -1 & 3}$. Find the area of its image.
+  \item Find all $k$ for which $\am{rr}{k & 2\\ 3 & k - 1}$ squashes the plane onto a line.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

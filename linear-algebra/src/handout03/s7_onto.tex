@@ -1,0 +1,169 @@
+\section{One-to-One and Onto}\label{sec:onto}
+
+For a transformation $T: \R^n \to \R^m$ and a target $\vb{b}$ in $\R^m$, we can ask two questions about the equation $T(\vb{x}) = \vb{b}$.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Existence.} Is there \emph{at least one} input $\vb{x}$ that lands on $\vb{b}$?
+\item \textbf{Uniqueness.} Is there \emph{at most one} input $\vb{x}$ that lands on $\vb{b}$?
+\end{itemize}
+In Handout 1 these were the questions ``Is the system consistent?'' and ``Is the solution unique?''. Now we ask them for every target $\vb{b}$ at once.
+
+\subsection{The pictures}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[>={Stealth[length=2.2mm]},scale=0.8]
+\begin{scope}
+\fill[defc!8,draw=defc] (0,0) ellipse (0.9 and 1.3);
+\fill[lB!10,draw=lB] (3,0) ellipse (0.9 and 1.3);
+\fill (0,0.6) circle (2pt); \fill (0,-0.4) circle (2pt);
+\fill (3,0.1) circle (2pt);
+\draw[->,thick] (0.08,0.6) -- (2.9,0.15);
+\draw[->,thick] (0.08,-0.4) -- (2.9,0.05);
+\node[font=\small,align=center] at (1.5,-2) {(a) Not one-to-one:\\ two inputs, one output};
+\end{scope}
+\begin{scope}[xshift=5.6cm]
+\fill[defc!8,draw=defc] (0,0) ellipse (0.9 and 1.3);
+\fill[lB!10,draw=lB] (3,0) ellipse (0.9 and 1.3);
+\fill[lB!30,draw=lB,dashed] (3,0.35) ellipse (0.55 and 0.5);
+\fill (0,0.5) circle (2pt); \fill (3,0.4) circle (2pt);
+\draw[->,thick] (0.08,0.5) -- (2.9,0.4);
+\fill[red!70!black] (3.1,-0.75) circle (2pt);
+\node[font=\small,red!70!black,right] at (3.15,-0.75) {$\vb{b}$};
+\node[font=\small,align=center] at (1.5,-2) {(b) Not onto: $\vb{b}$\\ is never hit};
+\end{scope}
+\begin{scope}[xshift=11.2cm]
+\fill[defc!8,draw=defc] (0,0) ellipse (0.9 and 1.3);
+\fill[lB!30,draw=lB] (3,0) ellipse (0.9 and 1.3);
+\foreach \y in {0.7,0,-0.7} {\fill (0,\y) circle (2pt); \fill (3,\y) circle (2pt); \draw[->,thick] (0.08,\y) -- (2.9,\y);}
+\node[font=\small,align=center] at (1.5,-2) {(c) One-to-one and onto:\\ every output hit exactly once};
+\end{scope}
+\end{tikzpicture}
+\caption{The domain is on the left of each picture and the codomain on the right. The shaded part of the codomain is the range.}
+\label{fig:onto}
+\end{figure}
+
+\begin{defbox}{One-to-one and onto}
+Let $T: \R^n \to \R^m$ be a transformation.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $T$ is \textbf{onto} $\R^m$ if every $\vb{b}$ in $\R^m$ is the image of \emph{at least one} $\vb{x}$ in $\R^n$. In other words, the range is the whole codomain.
+\item $T$ is \textbf{one-to-one} if every $\vb{b}$ in $\R^m$ is the image of \emph{at most one} $\vb{x}$ in $\R^n$. In other words, different inputs always give different outputs.
+\end{itemize}
+\end{defbox}
+
+``At most one'' allows \emph{no} input at all. A one-to-one map may miss some targets; it just never hits a target twice.
+
+\subsection{Tests with pivots}
+
+For a linear transformation, one-to-one can be checked with a single target: the zero vector.
+
+\begin{thmbox}{One-to-one means only $\vb{0}$ goes to $\vb{0}$}
+A linear transformation $T$ is one-to-one if and only if the equation $T(\vb{x}) = \vb{0}$ has only the trivial solution $\vb{x} = \vb{0}$.
+\end{thmbox}
+
+\emph{Why?} We always have $T(\vb{0}) = \vb{0}$. If $T$ is one-to-one, no other input can go to $\vb{0}$. Conversely, suppose only $\vb{0}$ goes to $\vb{0}$, and $T(\vb{u}) = T(\vb{v})$. By linearity, $T(\vb{u} - \vb{v}) = T(\vb{u}) - T(\vb{v}) = \vb{0}$, so $\vb{u} - \vb{v} = \vb{0}$, that is, $\vb{u} = \vb{v}$.
+
+Now let $A$ be the $m \times n$ standard matrix of $T$. The equation $T(\vb{x}) = \vb{b}$ is the system $A\vb{x} = \vb{b}$, so the tests of Handouts 1 and 2 answer both questions.
+
+\begin{thmbox}{Onto and one-to-one, by counting pivots}
+Let $T(\vb{x}) = A\vb{x}$, where $A$ is $m \times n$.
+\begin{enumerate}[label=(\alph*),itemsep=2pt,topsep=2pt]
+\item $T$ is \textbf{onto} $\R^m$ $\iff$ the columns of $A$ span $\R^m$ $\iff$ $A$ has a \textbf{pivot in every row}.
+\item $T$ is \textbf{one-to-one} $\iff$ the columns of $A$ are linearly independent $\iff$ $A$ has a \textbf{pivot in every column}.
+\end{enumerate}
+\end{thmbox}
+
+Each pivot uses one row and one column, so the size of $A$ already tells us something:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item If $n > m$ (more columns than rows), some column has no pivot, so $T$ is \textbf{not one-to-one}. A big space cannot fit into a smaller one without some points landing together.
+\item If $n < m$ (fewer columns than rows), some row has no pivot, so $T$ is \textbf{not onto}. A small space cannot fill a bigger one.
+\item If $n = m$ (square $A$), a pivot in every row means $n$ pivots, which is a pivot in every column, and the other way round. So a square matrix gives a map that is \textbf{both or neither}.
+\end{itemize}
+
+\begin{example}[Onto but not one-to-one]
+Let $T(\vb{x}) = A\vb{x}$ with
+\[
+A = \am{rrrr}{1 & 3 & -1 & 2\\ 0 & 2 & 4 & 1\\ 0 & 0 & 0 & 3}.
+\]
+Is $T$ onto? Is it one-to-one?
+
+\textbf{Solution.} $A$ is $3 \times 4$, so $T: \R^4 \to \R^3$. The matrix is already in echelon form, with pivots in columns 1, 2 and 4.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item There is a pivot in every row (3 pivots, 3 rows), so $T$ is \textbf{onto} $\R^3$.
+\item Column 3 has no pivot, so $x_3$ is a free variable in $A\vb{x} = \vb{0}$. There are nonzero solutions, so $T$ is \textbf{not one-to-one}.
+\end{itemize}
+We could also see the second answer from the size: 4 columns and only 3 rows.
+\end{example}
+
+\begin{example}[One-to-one but not onto]
+Let $T(x_1, x_2) = (x_1 + 2x_2,\; 3x_1 - x_2,\; x_2)$. Is $T$ onto $\R^3$? Is it one-to-one?
+
+\textbf{Solution.} Row reduce the standard matrix $A$, whose columns are $T(\vb{e}_1) = (1, 3, 0)$ and $T(\vb{e}_2) = (2, -1, 1)$:
+\gen{ex7_2}
+There is a pivot in every column, so $T$ is \textbf{one-to-one}. The third row has no pivot, so $T$ is \textbf{not onto} $\R^3$.
+
+Geometrically, the range is the span of two independent columns, which is a plane through the origin in $\R^3$. $T$ lays the whole $x_1x_2$-plane onto that tilted plane without overlap, but most points of $\R^3$ are off the plane.
+\end{example}
+
+\begin{example}[Neither]
+Let $T(\vb{x}) = A\vb{x}$ with
+\[
+A = \am{rrr}{1 & 2 & 3\\ 2 & 4 & 6\\ 1 & 1 & 1}.
+\]
+Decide whether $T$ is onto and whether it is one-to-one. If it is not one-to-one, find a nonzero $\vb{x}$ with $T(\vb{x}) = \vb{0}$.
+
+\textbf{Solution.} Row reduce $A$:
+\gen{ex7_3}
+Only two pivots in a $3 \times 3$ matrix, so $T$ is \textbf{neither} onto nor one-to-one. From the reduced form, $x_3 = t$ is free, $x_2 = -2t$ and $x_1 = t$. Taking $t = 1$:
+\[
+A\cv{1\\-2\\1} = \cv{1 - 4 + 3\\ 2 - 8 + 6\\ 1 - 2 + 1} = \cv{0\\0\\0}.
+\]
+The second row of $A$ is twice the first, so every output $(y_1, y_2, y_3)$ has $y_2 = 2y_1$. A target such as $(1, 0, 0)$ is never hit.
+\end{example}
+
+\subsection{The moves of the plane}
+
+The pictures of Sections~\ref{sec:rotref} and \ref{sec:projshear} answer the two questions at a glance.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Rotations, reflections, shears} and \textbf{stretches by nonzero factors} are \textbf{one-to-one and onto}. Each one can be undone (rotate back, reflect again, shear back, shrink back), so every point of the plane is hit exactly once.
+\item A \textbf{projection} onto a line is \textbf{neither}. It flattens the plane onto the line: a whole perpendicular line lands on each point of the image, and points off the line are never reached.
+\end{itemize}
+Maps that can be undone are the subject of Handout 4.
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Onto is about \textbf{rows}; one-to-one is about \textbf{columns}. Count pivots in an \emph{echelon form}, not in $A$ itself (unless $A$ is already in echelon form).
+\item One-to-one does not mean onto. The map in Worked Example 7.2 is one-to-one, but its range is only a plane in $\R^3$.
+\item Onto depends on the codomain: $(x_1, x_2) \mapsto (x_1, x_2)$ is onto $\R^2$, but $(x_1, x_2) \mapsto (x_1, x_2, 0)$ is not onto $\R^3$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{7}
+\begin{practice}{7}
+\item \lev1 The standard matrix $A$ of a linear transformation $T$ has the size below. What can you say about $T$ from the size alone?
+  \begin{probs}
+  \item $A$ is $3 \times 5$
+  \item $A$ is $5 \times 3$
+  \item $A$ is $4 \times 4$
+  \end{probs}
+\item \lev1 For each transformation of the plane, say whether it is one-to-one and whether it is onto $\R^2$. Use the pictures; no row reduction is needed.
+  \begin{probs}
+  \item the reflection in the line $x_2 = x_1$
+  \item the projection onto the $x_2$-axis
+  \item the shear with matrix $\sm{1 & 3\\ 0 & 1}$
+  \item the zero transformation, $T(\vb{x}) = \vb{0}$ for every $\vb{x}$
+  \end{probs}
+\item \lev2 Let $T(\vb{x}) = A\vb{x}$ with
+\[
+A = \am{rrr}{1 & -2 & 3\\ 2 & -3 & 4\\ -1 & 3 & -5}.
+\]
+Is $T$ one-to-one? Is it onto $\R^3$? If it is not one-to-one, find a nonzero $\vb{x}$ with $T(\vb{x}) = \vb{0}$.
+\item \lev2 Let $T(x_1, x_2) = (x_1 - x_2,\; 2x_1 + x_2,\; x_1 + 3x_2)$. Is $T$ one-to-one? Is it onto $\R^3$?
+\item \lev3 True or false? Give a reason or a counterexample.
+  \begin{probs}
+  \item If a linear $T: \R^3 \to \R^3$ is onto, then it is one-to-one.
+  \item If a linear $T: \R^2 \to \R^3$ is one-to-one, then it is onto $\R^3$.
+  \item If $T$ is linear and $T(\vb{u}) = T(\vb{v})$ for some $\vb{u} \neq \vb{v}$, then $T(\vb{x}) = \vb{0}$ has a nontrivial solution.
+  \item For $h \neq 6$, the map $\vb{x} \mapsto \sm{1 & 2\\ 3 & h}\vb{x}$ is one-to-one.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,108 @@
+\section{Matrix Operations: Equality, Sums and Scalar Multiples}\label{sec:ops}
+
+So far each matrix has stood for a transformation. From now on we also treat matrices as objects in their own right, which we can add, scale and multiply. Each operation has a meaning for the transformations, and that meaning tells us which rules hold.
+
+\subsection{Notation}
+
+An $m \times n$ matrix has $m$ rows and $n$ columns. The entry in row $i$ and column $j$ is written $a_{ij}$ (row first, then column). We also write $A$ by its columns, $A = \left[\,\vb{a}_1 \;\; \vb{a}_2 \;\; \cdots \;\; \vb{a}_n\,\right]$.
+\[
+A = \am{cccc}{a_{11} & a_{12} & \cdots & a_{1n}\\ a_{21} & a_{22} & \cdots & a_{2n}\\ \vdots & \vdots & & \vdots\\ a_{m1} & a_{m2} & \cdots & a_{mn}}
+\qquad\qquad
+\text{for example, } \am{rrr}{4 & -1 & 0\\ 2 & 7 & 5} \text{ has } a_{12} = -1,\; a_{23} = 5.
+\]
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item The entries $a_{11}, a_{22}, a_{33}, \ldots$ form the \textbf{main diagonal}. A square matrix whose entries off the main diagonal are all $0$ is a \textbf{diagonal matrix}.
+\item The \textbf{zero matrix} $0$ has every entry $0$. It sends every vector to $\vb{0}$.
+\item The \textbf{identity matrix} $I_n$ is the $n \times n$ diagonal matrix with $1$s on the diagonal. Its columns are $\vb{e}_1, \ldots, \vb{e}_n$, so $I_n\vb{x} = \vb{x}$ for every $\vb{x}$: it is the transformation that does nothing. We write $I$ when the size is clear.
+\end{itemize}
+\[
+I_2 = \am{rr}{1 & 0\\ 0 & 1}, \qquad I_3 = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1}, \qquad \text{a diagonal matrix: } \am{rrr}{2 & 0 & 0\\ 0 & -1 & 0\\ 0 & 0 & 5}.
+\]
+
+\subsection{Equality, sums and scalar multiples}
+
+\begin{defbox}{Equality, sum and scalar multiple}
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Two matrices are \textbf{equal}, $A = B$, if they have the same size and the same entries in every position.
+\item If $A$ and $B$ have the \textbf{same size}, the \textbf{sum} $A + B$ is found by adding matching entries. Matrices of different sizes cannot be added.
+\item For a number $r$ (a \textbf{scalar}), the \textbf{scalar multiple} $rA$ is found by multiplying every entry of $A$ by $r$. We write $-A$ for $(-1)A$ and $A - B$ for $A + (-1)B$.
+\end{itemize}
+\end{defbox}
+
+\textbf{What these mean for transformations.} Adding matrices adds the outputs, and scaling a matrix scales the outputs:
+\[
+(A + B)\vb{x} = A\vb{x} + B\vb{x}, \qquad (rA)\vb{x} = r(A\vb{x}).
+\]
+To see the first rule, look at column $j$: the $j$th column of $A + B$ is $\vb{a}_j + \vb{b}_j$, which is $A\vb{e}_j + B\vb{e}_j$. So the transformation with matrix $A + B$ sends each $\vb{x}$ to the sum of its two images.
+
+\begin{keybox}[Rules for sums and scalar multiples]
+For matrices $A$, $B$, $C$ of the same size and scalars $r$, $s$:
+\[
+\begin{array}{@{}l@{\qquad\qquad}l@{}}
+A + B = B + A & r(A + B) = rA + rB\\[2pt]
+(A + B) + C = A + (B + C) & (r + s)A = rA + sA\\[2pt]
+A + 0 = A & r(sA) = (rs)A
+\end{array}
+\]
+Each rule holds because it holds for numbers in every single position.
+\end{keybox}
+
+\begin{example}[Sums and scalar multiples]
+Let
+\[
+A = \am{rrr}{2 & -1 & 0\\ 3 & 4 & -2}, \qquad B = \am{rrr}{1 & 5 & -3\\ 0 & -2 & 6}, \qquad C = \am{rr}{1 & 2\\ 3 & 4}.
+\]
+Find $A + B$, $3B$ and $A - 2B$. Is $A + C$ defined?
+
+\textbf{Solution.} $A$ and $B$ are both $2 \times 3$, so we add entry by entry:
+\[
+A + B = \am{rrr}{2 + 1 & -1 + 5 & 0 - 3\\ 3 + 0 & 4 - 2 & -2 + 6} = \am{rrr}{3 & 4 & -3\\ 3 & 2 & 4}, \qquad 3B = \am{rrr}{3 & 15 & -9\\ 0 & -6 & 18}.
+\]
+For $A - 2B$, first find $2B$, then subtract it entry by entry:
+\[
+A - 2B = \am{rrr}{2 & -1 & 0\\ 3 & 4 & -2} - \am{rrr}{2 & 10 & -6\\ 0 & -4 & 12} = \am{rrr}{0 & -11 & 6\\ 3 & 8 & -14}.
+\]
+$A$ is $2 \times 3$ but $C$ is $2 \times 2$, so $A + C$ is \textbf{not defined}.
+\end{example}
+
+\begin{example}[Solving a matrix equation]
+Find the matrix $X$ with $2X + A = B$, where $A = \am{rr}{1 & 3\\ -2 & 0}$ and $B = \am{rr}{5 & 1\\ 4 & 6}$.
+
+\textbf{Solution.} Work as with numbers: subtract $A$ from both sides, then multiply by $\frac{1}{2}$.
+\[
+X = \frac{1}{2}(B - A) = \frac{1}{2}\am{rr}{5 - 1 & 1 - 3\\ 4 + 2 & 6 - 0} = \frac{1}{2}\am{rr}{4 & -2\\ 6 & 6} = \am{rr}{2 & -1\\ 3 & 3}.
+\]
+\emph{Check:} $2X + A = \am{rr}{4 & -2\\ 6 & 6} + \am{rr}{1 & 3\\ -2 & 0} = \am{rr}{5 & 1\\ 4 & 6} = B$.~\checkmark
+\end{example}
+
+\begin{example}[Adding two transformations]
+Let $R = \am{rr}{0 & -1\\ 1 & 0}$ be the rotation by $90^\circ$. Find $I + R$ and describe what it does to $\vb{e}_1$ and $\vb{e}_2$.
+
+\textbf{Solution.}
+\[
+I + R = \am{rr}{1 & 0\\ 0 & 1} + \am{rr}{0 & -1\\ 1 & 0} = \am{rr}{1 & -1\\ 1 & 1}.
+\]
+This is the matrix of Figure~\ref{fig:moves}. Each vector is sent to itself plus its quarter turn: $\vb{e}_1 \mapsto \vb{e}_1 + \vb{e}_2 = (1, 1)$ and $\vb{e}_2 \mapsto \vb{e}_2 - \vb{e}_1 = (-1, 1)$. The two sides of the unit square become the two sides of a square turned by $45^\circ$, with side length $\sqrt{2}$.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item Only matrices of the \textbf{same size} can be added or compared.
+\item ``$A + 3$'' has no meaning for a matrix $A$. If you want to add $3$ on the diagonal, write $A + 3I$.
+\item $a_{ij}$ is row $i$, column $j$. The entry $a_{21}$ is in the \emph{second row}, first column.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{8}
+\begin{practice}{8}
+\item \lev1 Let $A = \am{rr}{1 & -2\\ 0 & 3}$ and $B = \am{rr}{4 & 1\\ -1 & 2}$. Find $A + B$, $3A$ and $2A - B$.
+\item \lev1 Let $A$ and $C$ be $2 \times 3$ matrices and $B$ a $3 \times 2$ matrix. Which of these are defined: $A + C$, $A + B$, $2A - 5C$, $B + B$?
+\item \lev2 Find $x$, $y$ and $z$ so that $\am{cc}{x + y & 2\\ x - y & z} = \am{rr}{7 & 2\\ 1 & 2}$.
+\item \lev2 Find the matrix $X$ with $3X - A = 2B$, where $A = \am{rr}{1 & 0\\ 2 & -3}$ and $B = \am{rr}{1 & 3\\ -1 & 0}$.
+\item \lev3 Let $R = \am{rr}{0 & 1\\ 1 & 0}$ be the reflection in the line $x_2 = x_1$.
+  \begin{probs}
+  \item Find $\frac{1}{2}(I + R)$. Which transformation from Section~\ref{sec:projshear} is it?
+  \item Explain with a picture: the point halfway between $\vb{x}$ and its mirror image $R\vb{x}$ lies on the mirror.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,47 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 6}
+
+\ansitem{6.1}
+Both matrices are triangular with $\lambda = 3$ twice, so the algebraic multiplicity is $2$ in both.
+
+For $\sm{3 & 1\\ 0 & 3}$: $A - 3I = \sm{0 & 1\\ 0 & 0}$ has rank $1$, so $\dim\Ev{3} = 2 - 1 = 1$. Geometric multiplicity $1$.
+
+For $3I$: $3I - 3I$ is the zero matrix, so $\Ev{3} = \R^2$. Geometric multiplicity $2$.
+
+Only $3I$ is diagonalizable (it is already diagonal). The first matrix is a shear with a stretch, like $S$ in Figure~\ref{fig:shear}.
+
+\ansitem{6.2}
+From Problem 3.3 the eigenvalues are $3$ (algebraic multiplicity $2$) and $1$. For $\lambda = 3$:
+\gen{a6_2a}
+One equation is left, $x_1 = x_2 - x_3$, with $x_2$ and $x_3$ free:
+\[
+\vb{x} = x_2\cv{1\\ 1\\ 0} + x_3\cv{-1\\ 0\\ 1}.
+\]
+The geometric multiplicity is $2$, equal to the algebraic multiplicity. For $\lambda = 1$:
+\gen{a6_2b}
+$x_1 = 0$ and $x_2 = -x_3$. With $x_3 = -1$: the eigenvector $(0, 1, -1)$. The multiplicities match for both eigenvalues, so $A$ is diagonalizable:
+\[
+P = \am{rrr}{1 & -1 & 0\\ 1 & 0 & 1\\ 0 & 1 & -1}, \qquad D = \am{rrr}{3 & 0 & 0\\ 0 & 3 & 0\\ 0 & 0 & 1}.
+\]
+\emph{Check:} $A(1, 1, 0) = (3, 3, 0)$, $A(-1, 0, 1) = (-3, 0, 3)$, $A(0, 1, -1) = (0, 1, -1)$.~\checkmark
+
+\ansitem{6.3}
+$A$ is triangular, so the eigenvalues are $4$ (algebraic multiplicity $2$) and $5$.
+\[
+A - 4I = \am{rrr}{0 & 0 & 0\\ 1 & 0 & 0\\ 0 & 0 & 1}
+\]
+has rank $2$, so $\dim\Ev{4} = 3 - 2 = 1$. For $\lambda = 5$ the geometric multiplicity is $1$ as well. In total there are only $1 + 1 = 2$ independent eigenvectors, fewer than $3$, so $A$ is \textbf{not} diagonalizable.
+
+\ansitem{6.4}
+$\sm{2 & h\\ 0 & 2}$ has only the eigenvalue $2$. It is diagonalizable exactly when $\dim\Ev{2} = 2$, that is, when $A - 2I = \sm{0 & h\\ 0 & 0}$ is the zero matrix. So only for $h = 0$.
+
+$\sm{1 & h\\ 0 & 2}$ has the two different eigenvalues $1$ and $2$ for every $h$, so it is diagonalizable for \textbf{all} $h$.
+
+\ansitem{6.5}
+(a) True. Three different eigenvalues give three independent eigenvectors (Section 2.3), which form a basis of $\R^3$.
+
+(b) False. $\sm{1 & 0\\ 0 & 0}$ is diagonal, so diagonalizable, but $0$ is an eigenvalue and it is not invertible.
+
+(c) False. $\sm{2 & 1\\ 0 & 2}$ has $\det = 4 \neq 0$, so it is invertible, but it is not diagonalizable (Problem 5.3(b)).
+
+(d) True. $A = PDP^{-1}$ where $D$ has only $2$ on its diagonal, so $D = 2I$ and $A = P(2I)P^{-1} = 2PP^{-1} = 2I$.

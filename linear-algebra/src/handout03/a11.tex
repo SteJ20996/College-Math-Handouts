@@ -1,0 +1,29 @@
+%==================================================
+\subsection*{Checkpoint 11}
+
+\ansitem{11.1} (a) $\am{rr}{1 & 4\\ -2 & 5\\ 0 & 3}$. \quad (b) $\am{rrr}{2 & -1 & 3}$. \quad (c) $\am{rr}{2 & 7\\ 7 & -1}$, the same matrix: only (c) is \textbf{symmetric}. (Matrix (a) is not even square.)
+
+\ansitem{11.2}
+\[
+AB = \am{rr}{3 & -1\\ 6 & 2}, \qquad (AB)^T = \am{rr}{3 & 6\\ -1 & 2},
+\]
+\[
+B^TA^T = \am{rr}{3 & 0\\ 1 & 2}\am{rr}{1 & 2\\ -1 & 0} = \am{rr}{3 & 6\\ -1 & 2}, \qquad
+A^TB^T = \am{rr}{1 & 2\\ -1 & 0}\am{rr}{3 & 0\\ 1 & 2} = \am{rr}{5 & 4\\ -3 & 0}.
+\]
+$(AB)^T = B^TA^T$, as the rule says; $A^TB^T$ is different.
+
+\ansitem{11.3} Entries that mirror each other across the main diagonal must be equal. The entry $a$ (row 1, column 2) must equal the entry in row 2, column 1, so $a = 2$. In the same way $b$ (row 2, column 3) must equal the entry in row 3, column 2, so $b = 5$, and $c$ (row 3, column 1) must equal the entry in row 1, column 3, so $c = 3$.
+
+\ansitem{11.4} Reverse the order and transpose each factor:
+\[
+(A^TB)^T = B^T(A^T)^T = B^TA, \qquad (ABC)^T = \big((AB)C\big)^T = C^T(AB)^T = C^TB^TA^T.
+\]
+
+\ansitem{11.5} (a) $S^T = \frac{1}{2}(A^T + (A^T)^T) = \frac{1}{2}(A^T + A) = S$, so $S$ is symmetric. $K^T = \frac{1}{2}(A^T - A) = -\frac{1}{2}(A - A^T) = -K$. Finally $S + K = \frac{1}{2}A + \frac{1}{2}A^T + \frac{1}{2}A - \frac{1}{2}A^T = A$.
+
+(b) $A^T = \am{rr}{1 & 2\\ 4 & 3}$, so
+\[
+S = \frac{1}{2}\am{rr}{2 & 6\\ 6 & 6} = \am{rr}{1 & 3\\ 3 & 3}, \qquad K = \frac{1}{2}\am{rr}{0 & 2\\ -2 & 0} = \am{rr}{0 & 1\\ -1 & 0}.
+\]
+\emph{Check:} $S + K = \am{rr}{1 & 4\\ 2 & 3} = A$.~\checkmark

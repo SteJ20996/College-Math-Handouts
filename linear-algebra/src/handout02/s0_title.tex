@@ -1,0 +1,35 @@
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.6in}
+{\color{notegray}\large Introductory Linear Algebra}\\[10pt]
+{\Huge\bfseries Handout 2}\\[10pt]
+{\LARGE Vectors, Span and Linear Independence}\\[18pt]
+{\large Vectors \textperiodcentered{} Linear combinations \textperiodcentered{} Span \textperiodcentered{} $A\vb{x} = \vb{b}$ \textperiodcentered{} Independence}
+\vspace{0.4in}
+\end{center}
+
+\begin{tcolorbox}[base,colback=defc!4,colframe=defc,title={What you will be able to do after this handout}]
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Draw vectors in $\R^2$ and $\R^3$ as arrows, write them as columns of numbers, and work with vectors in $\R^n$.
+\item Add vectors and multiply them by numbers, both with pictures and with numbers.
+\item Decide whether a vector is a linear combination of other vectors, and describe a span as a point, a line, a plane or all of space.
+\item Move freely between the three forms of a linear system: a system of equations, a vector equation and a matrix equation $A\vb{x} = \vb{b}$.
+\item Compute $A\vb{x}$ in two ways, and decide whether the columns of $A$ span $\R^m$.
+\item Write the solutions of $A\vb{x} = \vb{0}$ and $A\vb{x} = \vb{b}$ in parametric vector form, and describe them as lines and planes.
+\item Test a set of vectors for linear independence, and find a dependence relation when the set is dependent.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=black!3,colframe=black!45,title={How to use this handout}]
+As in Handout 1, each section follows the same pattern: a \textbf{picture first} (the geometric idea), then the \textbf{definition} (the algebra), then \textbf{worked examples}, and then a \textbf{Checkpoint} with practice problems. Stop at every Checkpoint and try the problems before reading on. Problems are marked by difficulty:
+\[
+\lev1 \text{warm-up} \qquad \lev2 \text{core skill} \qquad \lev3 \text{challenge}
+\]
+Answers and full worked solutions are in the back half of the handout. Row operations are written in {\color{opblue}blue}, for example \op{R_2 \leftarrow R_2 - 3R_1}.
+
+\textbf{What you need from Handout 1.} Augmented matrices, the three row operations, echelon form and reduced echelon form (RREF), pivots, basic and free variables, solutions in parametric form, and the existence and uniqueness test. You will use row reduction in almost every section. Vectors are written in \textbf{bold}, such as $\vb{u}$, $\vb{v}$, $\vb{b}$, and plain letters such as $c$ or $x_1$ stand for numbers (also called \emph{scalars}).
+\end{tcolorbox}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\newpage

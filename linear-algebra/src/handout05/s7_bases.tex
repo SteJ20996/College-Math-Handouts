@@ -1,0 +1,87 @@
+\section{Bases for $\Nul A$, $\Col A$ and $\Row A$}\label{sec:bases}
+
+\subsection{The idea: row operations keep the relations between columns}
+
+Look at this matrix in reduced echelon form, with columns $\vb{b}_1, \dots, \vb{b}_5$:
+\[
+B = \am{rrrrr}{1 & 3 & 0 & 2 & 0\\ 0 & 0 & 1 & -1 & 0\\ 0 & 0 & 0 & 0 & 1\\ 0 & 0 & 0 & 0 & 0}.
+\]
+Here the relations between the columns can be read at a glance:
+\[
+\vb{b}_2 = 3\vb{b}_1, \qquad \vb{b}_4 = 2\vb{b}_1 - \vb{b}_3.
+\]
+The non-pivot columns $\vb{b}_2$ and $\vb{b}_4$ are redundant. The pivot columns $\vb{b}_1, \vb{b}_3, \vb{b}_5$ are the vectors $\vb{e}_1, \vb{e}_2, \vb{e}_3$ of $\R^4$, so they are independent. By the Spanning Set Theorem, $\{\vb{b}_1, \vb{b}_3, \vb{b}_5\}$ is a basis for $\Col B$.
+
+Now the key point. If $A$ is row equivalent to $B$, then $A\vb{x} = \vb{0}$ and $B\vb{x} = \vb{0}$ have exactly the same solutions. A solution $\vb{x}$ is a relation $x_1(\text{column }1) + \dots + x_n(\text{column }n) = \vb{0}$. So \textbf{the columns of $A$ satisfy exactly the same relations as the columns of $B$}. If $\vb{b}_4 = 2\vb{b}_1 - \vb{b}_3$, then also $\vb{a}_4 = 2\vb{a}_1 - \vb{a}_3$.
+
+\begin{thmbox}{A basis for the column space}
+The pivot columns of $A$ form a basis for $\Col A$.
+\end{thmbox}
+
+\needspace{16\baselineskip}
+\begin{warnbox}[Use the columns of $A$, not of its echelon form]
+Row operations keep the \emph{relations} between columns, but they change the columns themselves, and usually they change the column space. For example,
+\[
+A = \am{rr}{1 & 2\\ 3 & 6} \sim B = \am{rr}{1 & 2\\ 0 & 0}.
+\]
+$\Col B$ is the $x_1$-axis, but $\Col A$ is the line through $(1, 3)$. The echelon form tells you \emph{which} columns are pivot columns. The basis is made of those columns of the \emph{original} $A$.
+\end{warnbox}
+
+\subsection{The three bases}
+
+\begin{keybox}[Recipe: bases for the three subspaces of $A$]
+Row reduce $A$ to an echelon form (to reduced echelon form if you need $\Nul A$).
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $\Col A$: the \textbf{pivot columns of $A$} itself.
+\item $\Nul A$: solve $A\vb{x} = \vb{0}$ in parametric vector form. The vectors that multiply the free variables form a basis (they are independent, as we saw in Section~\ref{sec:nul}).
+\item $\Row A$: the \textbf{nonzero rows of an echelon form}. They span $\Row A$, since row operations do not change the row space, and they are independent, since each one starts further to the right than the rows above it.
+\end{itemize}
+\end{keybox}
+
+\begin{example}[Bases for all three subspaces]
+Find bases for $\Col A$, $\Nul A$ and $\Row A$, where
+\[
+A = \am{rrrrr}{1 & 2 & 0 & -1 & 3\\ 2 & 4 & 1 & 1 & 4\\ -1 & -2 & 2 & 7 & -7\\ 3 & 6 & 1 & 0 & 8}.
+\]
+
+\textbf{Solution.} Row reduce $A$:
+\gen{ex7_1}
+The pivots are in columns $1$, $3$ and $5$.
+
+{\raggedright \emph{Column space.} Take columns $1$, $3$, $5$ of $A$ (not of the reduced matrix): $\{(1, 2, -1, 3),\; (0, 1, 2, 1),\; (3, 4, -7, 8)\}$.\par}
+
+{\raggedright \emph{Null space.} The free variables are $x_2$ and $x_4$. The rows say $x_1 = -2x_2 + x_4$, $x_3 = -3x_4$ and $x_5 = 0$, so $\vb{x} = x_2(-2, 1, 0, 0, 0) + x_4(1, 0, -3, 1, 0)$, and a basis is $\{(-2, 1, 0, 0, 0),\; (1, 0, -3, 1, 0)\}$.\par}
+
+{\raggedright \emph{Row space.} The three nonzero rows of the reduced matrix: $\{(1, 2, 0, -1, 0),\; (0, 0, 1, 3, 0),\; (0, 0, 0, 0, 1)\}$.\par}
+\end{example}
+
+\emph{Checking the relations in Example~7.1.} The reduced matrix shows column 2 $= 2\,$(column 1) and column 4 $= -$(column 1) $+ 3\,$(column 3). In $A$: $2(1, 2, -1, 3) = (2, 4, -2, 6)$, the second column~\checkmark, and $-(1, 2, -1, 3) + 3(0, 1, 2, 1) = (-1, 1, 7, 0)$, the fourth column.~\checkmark
+
+\begin{example}[Choosing a basis from a list of vectors]
+Let $\vb{v}_1 = (1, -1, 2)$, $\vb{v}_2 = (2, -2, 4)$, $\vb{v}_3 = (0, 1, 1)$, $\vb{v}_4 = (3, -1, 8)$. Find a basis for $H = \Span\{\vb{v}_1, \vb{v}_2, \vb{v}_3, \vb{v}_4\}$ made of some of these vectors, and write the other vectors in terms of it.
+
+\textbf{Solution.} $H$ is the column space of $A = \left[\, \vb{v}_1 \; \vb{v}_2 \; \vb{v}_3 \; \vb{v}_4 \,\right]$. Row reduce:
+\gen{ex7_2}
+The pivot columns are $1$ and $3$, so $\{\vb{v}_1, \vb{v}_3\}$ is a basis for $H$. The reduced columns give $\vb{v}_2 = 2\vb{v}_1$ and $\vb{v}_4 = 3\vb{v}_1 + 2\vb{v}_3$. \emph{Check:} $3(1, -1, 2) + 2(0, 1, 1) = (3, -1, 8)$.~\checkmark \;So $H$ is a plane through the origin in $\R^3$.
+\end{example}
+
+\begin{checkpoint}{7}
+\begin{practice}{7}
+\item \lev1 A matrix $A$ and its reduced echelon form are
+\[
+A = \am{rrrr}{1 & -2 & 1 & 3\\ 2 & -4 & 3 & 4\\ 3 & -6 & 5 & 5} \sim \am{rrrr}{1 & -2 & 0 & 5\\ 0 & 0 & 1 & -2\\ 0 & 0 & 0 & 0}.
+\]
+Without further row reduction, write a basis for $\Col A$ and a basis for $\Nul A$.
+\item \lev2 Find bases for $\Col A$, $\Nul A$ and $\Row A$, where
+\[
+A = \am{rrrr}{1 & 2 & 0 & 3\\ -1 & -2 & 1 & 1\\ 2 & 4 & 1 & 10}.
+\]
+\item \lev2 Let $\vb{v}_1 = (1, 2, -1)$, $\vb{v}_2 = (0, 1, 1)$, $\vb{v}_3 = (2, 3, -3)$, $\vb{v}_4 = (1, 4, 1)$. Find a basis for $\Span\{\vb{v}_1, \vb{v}_2, \vb{v}_3, \vb{v}_4\}$ chosen from these vectors, and write the other vectors as combinations of the basis.
+\item \lev2 Let
+\[
+A = \am{rr}{2 & -1\\ -4 & 2}.
+\]
+Find an echelon form $B$ of $A$. Show that $\Row A = \Row B$ but $\Col A \neq \Col B$.
+\item \lev3 In $\Pn{2}$, let $\vb{p}_1 = 1 + t$, $\vb{p}_2 = 2 + 2t$, $\vb{p}_3 = t - t^2$ and $\vb{p}_4 = 1 + 3t - 2t^2$. Find a basis for $\Span\{\vb{p}_1, \vb{p}_2, \vb{p}_3, \vb{p}_4\}$ chosen from these polynomials. (Hint: write each polynomial as the column of its coefficients.)
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,37 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage{tgpagella}
+\usepackage[margin=0.9in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+\definecolor{opblue}{HTML}{1F5FA6}
+\definecolor{notegray}{HTML}{6B6B6B}
+\definecolor{defc}{HTML}{1F5FA6}
+\definecolor{keyc}{HTML}{7B3FA0}
+\definecolor{exc}{HTML}{2E7D32}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\renewcommand{\headrulewidth}{0.4pt}
+\tcbset{base/.style={enhanced,breakable,boxrule=0.6pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,fonttitle=\bfseries,before skip=8pt,after skip=8pt}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vb}[1]{\mathbf{#1}}
+\newcommand{\cv}[1]{\left[\renewcommand{\arraystretch}{1.2}\begin{array}{r}#1\end{array}\right]}
+\newcommand{\Span}{\operatorname{Span}}
+\newcommand{\am}[2]{\left[\renewcommand{\arraystretch}{1.2}\begin{array}{#1}#2\end{array}\right]}
+\newcommand{\op}[1]{\mbox{\color{opblue}\ensuremath{#1}}}
+\newcommand{\gen}[1]{\input{gen/#1.tex}\ignorespaces}
+\newcommand{\pts}[1]{\unskip\nobreak\hfill\penalty50\hskip2em\hbox{}\nobreak\hfill{\small\color{notegray}[#1~pt\ifnum#1>1 s\fi]}}
+\newlist{parts}{enumerate}{1}
+\setlist[parts]{label=(\alph*),leftmargin=*,itemsep=5pt,topsep=4pt}
+% question heading: number, points
+\newcommand{\qhead}[2]{\par{\large\bfseries\color{defc} Question #1}\hfill{\bfseries #2 points}\par\smallskip}

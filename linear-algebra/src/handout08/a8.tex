@@ -1,0 +1,19 @@
+%==================================================
+\needspace{9\baselineskip}\subsection*{Checkpoint 8}
+
+\ansitem{8.1}
+(a) $A^TA = \sm{9 & 0\\ 0 & 4}$, so $\sigma_1 = 3$ and $\sigma_2 = 2$. (The eigenvalue $-3$ of $A$ gives the singular value $3$.)
+(b) $A^TA = \sm{0 & 1\\ -2 & 0}\sm{0 & -2\\ 1 & 0} = \sm{1 & 0\\ 0 & 4}$, so $\sigma_1 = 2$ and $\sigma_2 = 1$ (largest first).
+
+\ansitem{8.2}
+$A^TA = \sm{1 & 0 & 1\\ 1 & 1 & 0}\sm{1 & 1\\ 0 & 1\\ 1 & 0} = \sm{2 & 1\\ 1 & 2}$, with eigenvalues $3$ and $1$. So $\sigma_1 = \sqrt{3}$ and $\sigma_2 = 1$.
+
+\ansitem{8.3}
+$A^TA = \sm{2 & 2\\ -1 & 2}\sm{2 & -1\\ 2 & 2} = \sm{8 & 2\\ 2 & 5}$, and $\det(A^TA - \lambda I) = \lambda^2 - 13\lambda + 36 = (\lambda - 9)(\lambda - 4)$. For $\lambda = 9$: $\sm{-1 & 2\\ 2 & -4}$ gives $\vb{v}_1 = \frac{1}{\sqrt{5}}(2, 1)$. For $\lambda = 4$: $\sm{4 & 2\\ 2 & 1}$ gives $\vb{v}_2 = \frac{1}{\sqrt{5}}(1, -2)$. So $\sigma_1 = 3$ and $\sigma_2 = 2$. \emph{Check:} $A\vb{v}_1 = \frac{1}{\sqrt{5}}(3, 6)$ has length $\sqrt{45/5} = 3$, and $A\vb{v}_2 = \frac{1}{\sqrt{5}}(4, -2)$ has length $\sqrt{20/5} = 2$.~\checkmark
+
+\ansitem{8.4}
+$A^TA = \sm{9 & -9\\ -9 & 9}$, with eigenvalues $18$ and $0$. So $\sigma_1 = \sqrt{18} = 3\sqrt{2}$ and $\sigma_2 = 0$. There is one nonzero singular value, so $\rank A = 1$ (the second column is $-1$ times the first).
+
+\ansitem{8.5}
+(a) $A^TA = AA = A^2$, and $A^2\vb{v} = \lambda^2\vb{v}$ for each eigenvector, so the eigenvalues of $A^TA$ are the $\lambda_j^2$ and $\sigma_j = \sqrt{\lambda_j^2} = |\lambda_j|$. For $\sm{1 & 2\\ 2 & 1}$, the eigenvalues are $3$ and $-1$ (Problem~2.1), so the singular values are $3$ and $1$; indeed $A^TA = \sm{5 & 4\\ 4 & 5}$ has eigenvalues $9$ and $1$.~\checkmark
+(b) For an orthogonal matrix $U$, $U^TU = I$, whose eigenvalues are all $1$. So every singular value is $\sqrt{1} = 1$: $U$ turns the unit circle into the unit circle.

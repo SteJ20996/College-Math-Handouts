@@ -1,0 +1,149 @@
+\section{Echelon Form and Reduced Echelon Form}
+
+In Section 3 we aimed for a \emph{triangular} system, and then for the very simplest system $x = 1$, $y = 2$, $z = 3$. These two targets have precise names: echelon form and reduced echelon form. (``Echelon'' means a staircase formation.)
+
+\subsection{The staircase picture}
+
+In a matrix, the \textbf{leading entry} of a row is its first nonzero entry, reading from the left. A row of all zeros has no leading entry.
+
+\begin{defbox}{echelon form}
+A matrix is in \textbf{echelon form} (EF) if
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item all zero rows are at the bottom;
+\item each leading entry is in a column to the \emph{right} of the leading entry in the row above it;
+\item all entries in a column \emph{below} a leading entry are zero.
+\end{enumerate}
+It is in \textbf{reduced echelon form} (RREF) if, in addition,
+\begin{enumerate}[resume,itemsep=1pt,topsep=2pt]
+\item every leading entry is $1$;
+\item each leading $1$ is the only nonzero entry in its column.
+\end{enumerate}
+\end{defbox}
+
+In the two patterns that follow, $\blacksquare$ stands for a nonzero number and $*$ for any number (zero or not). The leading entries are circled.
+
+\begin{center}
+\begin{tikzpicture}
+\node at (0.00,0.00) {$\blacksquare$};
+\node at (0.62,0.00) {$*$};
+\node at (1.24,0.00) {$*$};
+\node at (1.86,0.00) {$*$};
+\node at (0.00,-0.62) {$0$};
+\node at (0.62,-0.62) {$\blacksquare$};
+\node at (1.24,-0.62) {$*$};
+\node at (1.86,-0.62) {$*$};
+\node at (0.00,-1.24) {$0$};
+\node at (0.62,-1.24) {$0$};
+\node at (1.24,-1.24) {$0$};
+\node at (1.86,-1.24) {$\blacksquare$};
+\node at (0.00,-1.86) {$0$};
+\node at (0.62,-1.86) {$0$};
+\node at (1.24,-1.86) {$0$};
+\node at (1.86,-1.86) {$0$};
+\draw[thick] (-0.24,0.36) -- (-0.36,0.36) -- (-0.36,-2.22) -- (-0.24,-2.22);
+\draw[thick] (2.10,0.36) -- (2.22,0.36) -- (2.22,-2.22) -- (2.10,-2.22);
+\draw[chc,very thick] (-0.31,0.31) -- (-0.31,-0.31) -- (0.31,-0.31) -- (0.31,-0.93) -- (1.55,-0.93) -- (1.55,-1.55) -- (2.17,-1.55);
+\draw[chc,thick] (0.00,0.00) circle (0.24);
+\draw[chc,thick] (0.62,-0.62) circle (0.24);
+\draw[chc,thick] (1.86,-1.24) circle (0.24);
+\node[font=\small\bfseries] at (0.93,-2.67) {Echelon form};
+\node at (5.20,0.00) {$1$};
+\node at (5.82,0.00) {$0$};
+\node at (6.44,0.00) {$*$};
+\node at (7.06,0.00) {$0$};
+\node at (5.20,-0.62) {$0$};
+\node at (5.82,-0.62) {$1$};
+\node at (6.44,-0.62) {$*$};
+\node at (7.06,-0.62) {$0$};
+\node at (5.20,-1.24) {$0$};
+\node at (5.82,-1.24) {$0$};
+\node at (6.44,-1.24) {$0$};
+\node at (7.06,-1.24) {$1$};
+\node at (5.20,-1.86) {$0$};
+\node at (5.82,-1.86) {$0$};
+\node at (6.44,-1.86) {$0$};
+\node at (7.06,-1.86) {$0$};
+\draw[thick] (4.96,0.36) -- (4.84,0.36) -- (4.84,-2.22) -- (4.96,-2.22);
+\draw[thick] (7.30,0.36) -- (7.42,0.36) -- (7.42,-2.22) -- (7.30,-2.22);
+\draw[chc,very thick] (4.89,0.31) -- (4.89,-0.31) -- (5.51,-0.31) -- (5.51,-0.93) -- (6.75,-0.93) -- (6.75,-1.55) -- (7.37,-1.55);
+\draw[chc,thick] (5.20,0.00) circle (0.24);
+\draw[chc,thick] (5.82,-0.62) circle (0.24);
+\draw[chc,thick] (7.06,-1.24) circle (0.24);
+\node[font=\small\bfseries] at (6.13,-2.67) {Reduced echelon form};
+\end{tikzpicture}
+\end{center}
+
+The leading entries form a staircase that steps down and to the right. A step may be wider than one column (here column 3 is skipped), but it never goes back to the left.
+
+\subsection{Pivots}
+
+\begin{defbox}{pivot position and pivot column}
+A \textbf{pivot position} of a matrix $A$ is a position that holds a leading entry in an echelon form of $A$ (equivalently, a leading $1$ in the reduced echelon form). A \textbf{pivot column} is a column of $A$ that contains a pivot position.
+\end{defbox}
+
+A matrix can be reduced to many different echelon forms, depending on which row operations you choose. But the reduced form is special:
+
+\begin{thmbox}{uniqueness of the reduced echelon form}
+Each matrix is row equivalent to \textbf{exactly one} matrix in reduced echelon form.
+\end{thmbox}
+
+So the pivot positions do not depend on the route you take. This is why the pivots tell us true facts about the system, as we will see in Sections 8 and 9.
+
+\begin{example}[Recognizing echelon forms]
+Classify each matrix as RREF, echelon form but not reduced, or not in echelon form.
+\[
+A = \left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr} 1 & 4 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0\end{array}\right]
+\qquad
+B = \left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr} 3 & -1 & 2\\ 0 & 2 & 5\\ 0 & 0 & 0\end{array}\right]
+\qquad
+C = \left[\renewcommand{\arraystretch}{1.25}\begin{array}{rrr} 1 & 2 & 3\\ 0 & 0 & 4\\ 0 & 5 & 6\end{array}\right]
+\]
+\textbf{Solution.}
+$A$ is in \textbf{RREF}: the leading entries are 1's (columns 1 and 3), each is the only nonzero entry in its column, and the zero row is at the bottom. The $4$ is fine because column 2 has no leading entry.
+
+$B$ is in \textbf{echelon form but not reduced}: the staircase is correct, but the leading entries $3$ and $2$ are not $1$, and there is a nonzero entry $-1$ above the second leading entry.
+
+$C$ is \textbf{not in echelon form}: the leading entry of row 3 (the $5$ in column 2) is to the \emph{left} of the leading entry of row 2 (column 3). Swapping rows 2 and 3 would fix it.
+\end{example}
+
+\subsection{From echelon form to reduced echelon form}
+
+Once a matrix is in echelon form, we can finish the job by creating zeros \emph{above} each pivot, working from the bottom pivot upward. This is the matrix version of back substitution.
+
+\begin{example}[Finishing the running example]
+In Worked Example 5.1 we reached the echelon form on the left below. Continue to RREF.
+\gen{ex6_back}
+\textbf{Reading the answer.} The final matrix stands for the system
+\[
+x = 1, \qquad y = 2, \qquad z = 3,
+\]
+so the solution is $(1, 2, 3)$, the same as before. In RREF the answer is simply the last column.
+\end{example}
+
+\begin{keybox}
+\textbf{Echelon form} answers the question ``\emph{Is} there a solution, and how many?'' \quad \textbf{Reduced echelon form} answers ``\emph{What} are the solutions?''
+\end{keybox}
+
+\begin{checkpoint}{6}
+\begin{practice}{6}
+\item \lev1 Classify each matrix as RREF, echelon form (not reduced), or neither.
+\[
+\text{(a)}\;\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr} 1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1\end{array}\right]
+\quad
+\text{(b)}\;\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrrr} 1 & 2 & 0 & 3\\ 0 & 0 & 1 & -1\\ 0 & 0 & 0 & 0\end{array}\right]
+\quad
+\text{(c)}\;\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr} 2 & 1 & 4\\ 0 & 3 & -1\\ 0 & 0 & 5\end{array}\right]
+\]
+\[
+\text{(d)}\;\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr} 1 & 0 & 2\\ 0 & 0 & 0\\ 0 & 1 & 3\end{array}\right]
+\quad
+\text{(e)}\;\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr} 1 & 3 & 0\\ 0 & 1 & 2\\ 0 & 0 & 0\end{array}\right]
+\quad
+\text{(f)}\;\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr} 0 & 1 & 4\\ 1 & 0 & 2\\ 0 & 0 & 0\end{array}\right]
+\]
+\item \lev2 Reduce $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr} 1 & 2 & 3\\ 2 & 4 & 7\\ 3 & 6 & 10\end{array}\right]$ to echelon form. Then list its pivot positions and its pivot columns.
+\item \lev2 Using $\blacksquare$ and $*$, list every possible echelon form pattern of a $2 \times 2$ matrix. Then list every possible reduced echelon form.
+\item \lev2 The augmented matrix $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr|r} 1 & 2 & -1 & 3\\ 0 & 1 & 2 & 1\\ 0 & 0 & 1 & 2\end{array}\right]$ is in echelon form. Reduce it to RREF and solve the system (unknowns $x, y, z$).
+\item \lev3 True or false: ``A matrix can have two different echelon forms, but only one reduced echelon form.'' Illustrate your answer with the matrix $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rr} 2 & 4\\ 1 & 3\end{array}\right]$.
+\end{practice}
+\end{checkpoint}

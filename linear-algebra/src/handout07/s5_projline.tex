@@ -1,0 +1,110 @@
+\section{Orthogonal Projection onto a Line}\label{sec:projline}
+
+\subsection{The picture: the shadow is the closest point}
+
+Let $L$ be a line through the origin and $\vb{y}$ a point that is not on it. Which point of $L$ is \textbf{closest} to $\vb{y}$? Shine a light straight down onto $L$ (Figure~\ref{fig:projline}): the shadow $\yh$ of $\vb{y}$ is the foot of the perpendicular from $\vb{y}$ to $L$. Any other point of $L$ is farther away, because the segment from $\vb{y}$ to it is the long side of a right triangle, while the segment from $\vb{y}$ to $\yh$ is a shorter leg.
+
+So the closest point is described by a right angle: $\yh$ is on $L$, and the \textbf{error} $\vb{z} = \vb{y} - \yh$ is orthogonal to $L$. In Handout 3, Section 6.1 we projected onto the axes and onto the line $x_2 = x_1$ by looking at the picture. Now we can project onto any line in any $\R^n$, with one formula.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]}]
+\draw[black!8] (-1.5,-1.5) grid (10.5,7.5);
+\draw[->,black!60] (-1.6,0) -- (10.7,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-1.6) -- (0,7.7) node[above,font=\footnotesize] {$x_2$};
+\draw[wline] (-2,-1) -- (10.6,5.3) node[above,font=\footnotesize,text=keyc] {$L = \Span\{\vb{u}\}$};
+\draw[resid] (8,4) -- (7,6);
+\draw[black!45,thin] (7,6) -- (10,5);
+\fill[black!45] (10,5) circle (2.2pt);
+\node[font=\scriptsize,text=black!60,below] at (10,4.85) {another point of $L$};
+\rmark{(8,4)}{(0,0)}{(7,6)}
+\draw[vec,lB] (0,0) -- (4,2) node[below right,font=\footnotesize,text=black] {$\vb{u}$};
+\draw[vec,lA!80!black] (0,0) -- (7,6) node[above,font=\footnotesize,text=black] {$\vb{y}$};
+\draw[vec,lC!80!black] (0,0) -- (-1,2) node[left,font=\footnotesize,text=black] {$\vb{z}$};
+\fill[lC!70!black] (8,4) circle (3pt) node[below right,font=\footnotesize,text=black] {$\yh = \proj_L\vb{y}$};
+\node[font=\footnotesize,text=warnc] at (8.25,5.35) {$\vb{z}$};
+\end{tikzpicture}
+\caption{Projecting $\vb{y} = (7, 6)$ onto the line $L$ through $\vb{u} = (4, 2)$. The projection is $\yh = (8, 4)$ and the error is $\vb{z} = \vb{y} - \yh = (-1, 2)$, which is orthogonal to $L$ (red dashed, with a parallel copy drawn at the origin in green). Any other point of $L$, such as the gray one, is farther from $\vb{y}$.}
+\label{fig:projline}
+\end{figure}
+
+\subsection{The formula}
+
+Let $L$ be spanned by a nonzero vector $\vb{u}$. The point $\yh$ is on $L$, so $\yh = \alpha\vb{u}$ for some number $\alpha$. The right angle says $(\vb{y} - \alpha\vb{u}) \cdot \vb{u} = 0$, that is $\vb{y} \cdot \vb{u} - \alpha\,(\vb{u} \cdot \vb{u}) = 0$. Solve for $\alpha$.
+
+\begin{defbox}{Orthogonal projection onto a line}
+Let $L = \Span\{\vb{u}\}$ with $\vb{u} \neq \vb{0}$. The \textbf{orthogonal projection} of $\vb{y}$ onto $L$ is
+\[
+\yh = \proj_L\vb{y} = \frac{\vb{y} \cdot \vb{u}}{\vb{u} \cdot \vb{u}}\,\vb{u}.
+\]
+Then $\vb{y} = \yh + \vb{z}$, where $\yh$ is on $L$ and $\vb{z} = \vb{y} - \yh$ is orthogonal to $L$. The vector $\vb{z}$ is called the \textbf{component of $\vb{y}$ orthogonal to $\vb{u}$}, and the distance from $\vb{y}$ to $L$ is $\norm{\vb{z}}$.
+\end{defbox}
+
+The answer depends only on the line, not on which vector $\vb{u}$ we chose on it: replacing $\vb{u}$ by $c\vb{u}$ multiplies the numerator by $c$, the denominator by $c^2$ and the vector by $c$, so nothing changes. The number $\dfrac{\vb{y} \cdot \vb{u}}{\vb{u} \cdot \vb{u}}$ is the same coefficient $c_j$ as in Section~\ref{sec:oset}: coordinates in an orthogonal basis are found by projecting onto each basis direction.
+
+\begin{example}[Projecting onto a line]\label{ex:projline}
+Let $\vb{y} = (7, 6)$ and $\vb{u} = (4, 2)$. Find the projection of $\vb{y}$ onto $L = \Span\{\vb{u}\}$, write $\vb{y}$ as the sum of a vector in $L$ and a vector orthogonal to $\vb{u}$, and find the distance from $\vb{y}$ to $L$.
+
+\textbf{Solution.} $\vb{y} \cdot \vb{u} = 28 + 12 = 40$ and $\vb{u} \cdot \vb{u} = 16 + 4 = 20$. So
+\[
+\yh = \frac{40}{20}\cv{4\\ 2} = \cv{8\\ 4}, \qquad \vb{z} = \vb{y} - \yh = \cv{7\\ 6} - \cv{8\\ 4} = \cv{-1\\ 2},
+\]
+and $\vb{y} = (8, 4) + (-1, 2)$. \emph{Check:} $\vb{z} \cdot \vb{u} = -4 + 4 = 0$.~\checkmark\ The distance from $\vb{y}$ to $L$ is $\norm{\vb{z}} = \sqrt{1 + 4} = \sqrt{5}$. This is Figure~\ref{fig:projline}.
+\end{example}
+
+\begin{example}[Splitting a force]
+A box sits on a ramp that rises $3$ units for every $4$ units across, so the ramp has direction $\vb{u} = (4, 3)$. Gravity pulls on the box with the force $\vb{y} = (0, -10)$. Split $\vb{y}$ into a part along the ramp (which makes the box slide) and a part perpendicular to the ramp (which presses the box into the ramp).
+
+\textbf{Solution.} $\vb{y} \cdot \vb{u} = -30$ and $\vb{u} \cdot \vb{u} = 25$, so the part along the ramp is
+\[
+\yh = -\frac{30}{25}\cv{4\\ 3} = \cv{-\dfrac{24}{5}\\[10pt] -\dfrac{18}{5}}, \qquad\text{and the rest is}\qquad \vb{z} = \vb{y} - \yh = \cv{\dfrac{24}{5}\\[10pt] -\dfrac{32}{5}}.
+\]
+Their lengths are $\norm{\yh} = 6$ and $\norm{\vb{z}} = 8$. Since $\yh \perp \vb{z}$, the Pythagorean theorem gives $6^2 + 8^2 = 10^2 = \norm{\vb{y}}^2$.~\checkmark
+\end{example}
+
+\subsection{The projection matrix}
+
+Projection onto a line is a linear transformation (Handout 3, Section 3), so it has a standard matrix. Write $\vb{y} \cdot \vb{u}$ as $\vb{u}^T\vb{y}$ and move the number to the other side of the vector:
+\[
+\proj_L\vb{y} = \vb{u}\,\frac{\vb{u}^T\vb{y}}{\vb{u}^T\vb{u}} = \frac{\vb{u}\vb{u}^T}{\vb{u}^T\vb{u}}\,\vb{y}, \qquad\text{so the matrix is}\qquad P = \frac{1}{\vb{u}^T\vb{u}}\,\vb{u}\vb{u}^T.
+\]
+Here $\vb{u}\vb{u}^T$ is a column times a row, an $n \times n$ matrix.
+
+\begin{example}[The matrix of a projection]
+(a) Find the matrix of the projection onto the line $x_2 = x_1$, and compare with Handout 3, Section 6.1.\quad
+(b) Find the matrix of the projection onto the line through $(1, 2)$, and use it to project $(5, 0)$.
+
+\textbf{Solution.} (a) The line is spanned by $\vb{u} = (1, 1)$, with $\vb{u}^T\vb{u} = 2$:
+\[
+P = \frac{1}{2}\cv{1\\ 1}\am{rr}{1 & 1} = \frac{1}{2}\am{rr}{1 & 1\\ 1 & 1} = \am{rr}{\dfrac{1}{2} & \dfrac{1}{2}\\[10pt] \dfrac{1}{2} & \dfrac{1}{2}}.
+\]
+This is the same matrix that Handout 3 found from the picture of the unit square.
+
+(b) Now $\vb{u} = (1, 2)$ and $\vb{u}^T\vb{u} = 5$:
+\[
+P = \frac{1}{5}\am{rr}{1 & 2\\ 2 & 4}, \qquad P\cv{5\\ 0} = \frac{1}{5}\cv{5\\ 10} = \cv{1\\ 2}.
+\]
+\emph{Check:} the error $(5, 0) - (1, 2) = (4, -2)$ is orthogonal to $(1, 2)$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Divide by $\vb{u} \cdot \vb{u} = \norm{\vb{u}}^2$, \textbf{not} by $\norm{\vb{u}}$. (If $\vb{u}$ is a unit vector the two are the same, which hides the mistake.)
+\item The projection $\yh$ is a \textbf{vector} on the line. The number $\dfrac{\vb{y} \cdot \vb{u}}{\vb{u} \cdot \vb{u}}$ is only its coefficient.
+\item Always check the right angle: $(\vb{y} - \yh) \cdot \vb{u}$ must be $0$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{5}
+\begin{practice}{5}
+\item \lev1 Find the projection of $\vb{y}$ onto the line spanned by $\vb{u}$: (a) $\vb{y} = (3, 1)$, $\vb{u} = (1, 2)$; (b) $\vb{y} = (2, 6)$, $\vb{u} = (7, 1)$.
+\item \lev2 Write $\vb{y} = (2, 3)$ as the sum of a vector on the line spanned by $\vb{u} = (4, -7)$ and a vector orthogonal to $\vb{u}$.
+\item \lev2 Find the distance from the point $\vb{y} = (-3, 9)$ to the line through the origin and $(1, 2)$.
+\item \lev2 Find the standard matrix of the projection onto (a) the line $x_2 = -x_1$; (b) the line through $(3, 4)$. In each case check that $P^2 = P$.
+\item \lev3 Let $P = \dfrac{1}{\vb{u}^T\vb{u}}\vb{u}\vb{u}^T$ with $\vb{u} \neq \vb{0}$.
+  \begin{probs}
+  \item Show that $P^2 = P$ and $P^T = P$. Explain $P^2 = P$ with a picture.
+  \item Without computing, give the eigenvalues of $P$ and an eigenvector for each (Handout 6, Section 1.3).
+  \end{probs}
+\end{practice}
+\end{checkpoint}

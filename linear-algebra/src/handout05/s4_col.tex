@@ -1,0 +1,127 @@
+\section{The Column Space and the Row Space}\label{sec:col}
+
+\subsection{The picture: where the outputs land}
+
+The null space looks at the \emph{inputs} of $A$. The column space looks at the \emph{outputs}. In Figure~\ref{fig:nul}, every output $A\vb{x}$ lies on the gray line through $(1, 2)$. That line is the column space of $A$.
+
+Here is a picture in $\R^3$. The $3 \times 2$ matrix
+\[
+A = \am{rr}{1 & -1\\ 2 & 1\\ 0 & 3}
+\]
+sends each $\vb{x} = (x_1, x_2)$ in $\R^2$ to $A\vb{x} = x_1\vb{a}_1 + x_2\vb{a}_2$, a combination of its two columns. All these outputs fill the plane through the origin spanned by $\vb{a}_1$ and $\vb{a}_2$ (Figure~\ref{fig:col}). A vector $\vb{b}$ on that plane is an output, so $A\vb{x} = \vb{b}$ can be solved. A vector off the plane is never an output, so $A\vb{x} = \vb{b}$ has no solution.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\textwidth]{fig/colspace.pdf}
+\caption{The column space of $A$ is the plane spanned by its columns $\vb{a}_1 = (1, 2, 0)$ and $\vb{a}_2 = (-1, 1, 3)$. The vector $\vb{b}_1 = (1, 5, 3)$ lies on the plane, so $A\vb{x} = \vb{b}_1$ has a solution. The vector $\vb{b}_2 = (1, -1, 2)$ is off the plane, so $A\vb{x} = \vb{b}_2$ has none.}
+\label{fig:col}
+\end{figure}
+
+\begin{keybox}
+The \textbf{column space} of $A$ is the set of all outputs $A\vb{x}$: the place where everything lands. The equation $A\vb{x} = \vb{b}$ has a solution exactly when $\vb{b}$ is in the column space.
+\end{keybox}
+
+\subsection{The definition}
+
+\begin{defbox}{Column space}
+The \textbf{column space} of an $m \times n$ matrix $A = \left[\, \vb{a}_1 \; \cdots \; \vb{a}_n \,\right]$, written $\Col A$, is the set of all linear combinations of the columns of $A$:
+\[
+\Col A = \Span\{\vb{a}_1, \dots, \vb{a}_n\} = \{A\vb{x} : \vb{x} \text{ in } \R^n\}.
+\]
+\end{defbox}
+
+The two descriptions agree because $A\vb{x} = x_1\vb{a}_1 + \dots + x_n\vb{a}_n$ (Handout 2, Section 5.1). Since $\Col A$ is a span, it is a subspace. It lives in $\R^m$, the space of \emph{outputs}: its vectors have as many entries as $A$ has rows.
+
+\begin{thmbox}{When is the column space everything?}
+For an $m \times n$ matrix $A$, $\Col A = \R^m$ exactly when $A\vb{x} = \vb{b}$ has a solution for every $\vb{b}$ in $\R^m$, that is, exactly when $A$ has a pivot in every row (Handout 2, Section 6.2).
+\end{thmbox}
+
+\begin{example}[Is a vector in the column space?]
+For $A$ in Figure~\ref{fig:col}, decide whether $\vb{b}_1 = (1, 5, 3)$ and $\vb{b}_2 = (1, -1, 2)$ are in $\Col A$.
+
+\textbf{Solution.} $\vb{b}$ is in $\Col A$ exactly when $A\vb{x} = \vb{b}$ is consistent. Row reduce both augmented matrices at once, with two columns after the bar:
+\gen{ex4_1}
+Read the last row with each right-hand column. For $\vb{b}_1$ it reads $0 = 0$, so $A\vb{x} = \vb{b}_1$ is consistent: $3x_2 = 3$ gives $x_2 = 1$, and $x_1 - x_2 = 1$ gives $x_1 = 2$. Indeed $2\vb{a}_1 + \vb{a}_2 = (2 - 1,\; 4 + 1,\; 0 + 3) = (1, 5, 3)$, so $\vb{b}_1$ is in $\Col A$. For $\vb{b}_2$ the last row reads $0 = 5$, which is impossible, so $\vb{b}_2$ is \textbf{not} in $\Col A$.
+\end{example}
+
+\begin{example}[Writing a subspace as a column space]
+Let $W$ be the set of all vectors $(a - 3b,\; 2b,\; a + b)$ with $a$ and $b$ any numbers. Find a matrix $A$ with $W = \Col A$.
+
+\textbf{Solution.} Split by the letters:
+\[
+\cv{a - 3b\\ 2b\\ a + b} = a\cv{1\\ 0\\ 1} + b\cv{-3\\ 2\\ 1} = \am{rr}{1 & -3\\ 0 & 2\\ 1 & 1}\cv{a\\ b}.
+\]
+So $W = \Col A$ with $A = \am{rr}{1 & -3\\ 0 & 2\\ 1 & 1}$. In particular, $W$ is a subspace of $\R^3$.
+\end{example}
+
+\subsection{The row space}
+
+Each row of an $m \times n$ matrix has $n$ entries, so we can read it as a vector in $\R^n$.
+
+\begin{defbox}{Row space}
+The \textbf{row space} of $A$, written $\Row A$, is the set of all linear combinations of the rows of $A$. It is a subspace of $\R^n$. Since the rows of $A$ are the columns of $A^T$, we have $\Row A = \Col A^T$.
+\end{defbox}
+
+\begin{thmbox}{Row operations do not change the row space}
+If $A$ and $B$ are row equivalent, then $\Row A = \Row B$.
+\end{thmbox}
+
+\emph{Why.} Each row operation makes new rows that are combinations of the old rows, so the new row space is inside the old one. Each row operation can be undone (Handout 1, Section 5.2), so the old row space is also inside the new one.
+
+\textbf{Warning in advance.} Row operations \emph{do} change the column space in general. We will see this in Section~\ref{sec:bases}.
+
+\subsection{Null space and column space side by side}
+
+\begin{example}[One matrix, two subspaces]
+Let $A = \am{rrrr}{1 & 3 & -1 & 2\\ 2 & 6 & 1 & 1\\ -1 & -3 & 4 & -5}$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $\Col A$ is a subspace of $\R^k$ and $\Nul A$ is a subspace of $\R^\ell$. What are $k$ and $\ell$?
+\item Find a nonzero vector in $\Col A$ and a nonzero vector in $\Nul A$.
+\end{enumerate}
+
+\textbf{Solution.} (a) $A$ is $3 \times 4$. The columns have $3$ entries, so $k = 3$. The vectors $\vb{x}$ in $A\vb{x}$ have $4$ entries, so $\ell = 4$.
+
+(b) Any column is in $\Col A$, for example $(1, 2, -1)$. No work needed! For $\Nul A$ we must solve $A\vb{x} = \vb{0}$:
+\gen{ex4_3}
+$x_1 = -3x_2 - x_4$ and $x_3 = x_4$, with $x_2, x_4$ free. Taking $x_2 = 1$, $x_4 = 0$ gives $(-3, 1, 0, 0)$. \emph{Check:} $-3(\text{column }1) + (\text{column }2) = \vb{0}$, since column 2 is $3$ times column 1.~\checkmark
+\end{example}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X@{}}
+\toprule
+$\Nul A$ \textbf{(inputs squashed to $\vb{0}$)} & $\Col A$ \textbf{(where outputs land)}\\
+\midrule
+A subspace of $\R^n$ ($n$ = number of columns). & A subspace of $\R^m$ ($m$ = number of rows).\\
+Defined by a test: $\vb{x}$ is in it when $A\vb{x} = \vb{0}$. & Defined by a list: all combinations of the columns.\\
+Easy to test a vector: compute $A\vb{x}$. & Testing $\vb{b}$ takes work: row reduce $\left[\, A \mid \vb{b} \,\right]$.\\
+Finding its vectors takes work: row reduce. & Its vectors are easy to find: the columns.\\
+$\Nul A = \{\vb{0}\}$ $\iff$ $\vb{x} \mapsto A\vb{x}$ is one-to-one. & $\Col A = \R^m$ $\iff$ $\vb{x} \mapsto A\vb{x}$ is onto $\R^m$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $\Col A$ and $\Nul A$ usually live in \emph{different} spaces ($\R^m$ and $\R^n$). Only for a square matrix can a vector be in both.
+\item To decide whether $\vb{b}$ is in $\Col A$, row reduce $\left[\, A \mid \vb{b} \,\right]$; to decide whether $\vb{x}$ is in $\Nul A$, just compute $A\vb{x}$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{4}
+\begin{practice}{4}
+\item \lev1 $A$ is a $5 \times 3$ matrix. $\Col A$, $\Nul A$ and $\Row A$ are subspaces of which spaces $\R^k$?
+\item \lev2 Let $A = \am{rrr}{1 & 2 & -1\\ 2 & 5 & 0\\ 3 & 7 & -1}$. Is $\vb{b}$ in $\Col A$?
+\[
+\text{(a) } \vb{b} = (1, 3, 4) \qquad \text{(b) } \vb{b} = (1, 3, 5)
+\]
+\item \lev2 Let $W$ be the set of all vectors $(a + 3b,\; 2a - b,\; b - a)$. Find a matrix $A$ with $W = \Col A$.
+\item \lev2 Let $A = \am{rrr}{1 & -2 & 3\\ 2 & -4 & 6}$.
+  \begin{probs}
+  \item Is $\vb{u} = (2, 1, 0)$ in $\Nul A$?
+  \item Is $\vb{v} = (3, 6)$ in $\Col A$? Is $\vb{w} = (3, 5)$?
+  \item Describe $\Col A$ and $\Nul A$ in geometric words.
+  \end{probs}
+\item \lev3 Let $A$ be $m \times n$ and $B$ be $n \times p$. Show that every vector in $\Col(AB)$ is in $\Col A$. (Hint: a vector of $\Col(AB)$ has the form $AB\vb{x}$.)
+\end{practice}
+\end{checkpoint}

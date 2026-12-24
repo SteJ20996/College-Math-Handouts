@@ -1,0 +1,38 @@
+%==================================================
+\subsection*{Checkpoint 8}
+
+\ansitem{8.1}
+\[
+A + B = \am{rr}{5 & -1\\ -1 & 5}, \qquad 3A = \am{rr}{3 & -6\\ 0 & 9}, \qquad 2A - B = \am{rr}{2 - 4 & -4 - 1\\ 0 + 1 & 6 - 2} = \am{rr}{-2 & -5\\ 1 & 4}.
+\]
+
+\ansitem{8.2} $A + C$: defined ($2 \times 3$). $A + B$: \textbf{not} defined (different sizes). $2A - 5C$: defined ($2 \times 3$). $B + B$: defined ($3 \times 2$; it equals $2B$).
+
+\ansitem{8.3} Equal matrices have equal entries: $x + y = 7$, $x - y = 1$ and $z = 2$. Adding the first two equations gives $2x = 8$, so $x = 4$ and $y = 3$. So $x = 4$, $y = 3$, $z = 2$.
+
+\ansitem{8.4} Add $A$ to both sides and multiply by $\frac{1}{3}$:
+\[
+X = \frac{1}{3}(A + 2B) = \frac{1}{3}\am{rr}{1 + 2 & 0 + 6\\ 2 - 2 & -3 + 0} = \frac{1}{3}\am{rr}{3 & 6\\ 0 & -3} = \am{rr}{1 & 2\\ 0 & -1}.
+\]
+\emph{Check:} $3X - A = \am{rr}{3 & 6\\ 0 & -3} - \am{rr}{1 & 0\\ 2 & -3} = \am{rr}{2 & 6\\ -2 & 0} = 2B$.~\checkmark
+
+\ansitem{8.5} (a)
+\[
+\frac{1}{2}(I + R) = \frac{1}{2}\am{rr}{1 & 1\\ 1 & 1} = \am{rr}{\frac{1}{2} & \frac{1}{2}\\[3pt] \frac{1}{2} & \frac{1}{2}},
+\]
+the matrix $P$ of the \textbf{projection onto the line $x_2 = x_1$} (Section~\ref{sec:projshear}).
+
+(b) $\frac{1}{2}(I + R)\vb{x} = \frac{1}{2}(\vb{x} + R\vb{x})$ is the midpoint of $\vb{x}$ and its mirror image. The segment from $\vb{x}$ to $R\vb{x}$ crosses the mirror at a right angle, and the mirror cuts it in half. So the midpoint is the point of the mirror straight across from $\vb{x}$, which is exactly the projection of $\vb{x}$ onto the line. For example, $\vb{x} = (3, 1)$ has mirror image $(1, 3)$, and the midpoint $(2, 2)$ is the projection we found in Worked Example 6.1.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75,>={Stealth[length=2.2mm]}]
+\draw[black!10] (-0.5,-0.5) grid (4,4);
+\draw[->,black!70] (-0.5,0) -- (4.2,0) node[right,font=\small] {$x_1$};
+\draw[->,black!70] (0,-0.5) -- (0,4.2) node[above,font=\small] {$x_2$};
+\draw[thick,lC] (-0.5,-0.5) -- (4,4) node[above right,font=\small,text=black] {mirror};
+\draw[dashed] (3,1) -- (1,3);
+\fill[lA] (3,1) circle (2.5pt) node[right,font=\small,text=black] {$\vb{x} = (3, 1)$};
+\fill[lB] (1,3) circle (2.5pt); \node[anchor=south west,font=\small,text=black] at (0.12,3.1) {$R\vb{x} = (1, 3)$};
+\fill[warnc] (2,2) circle (2.5pt) node[right=2pt,font=\small,text=black] {$(2, 2)$};
+\end{tikzpicture}
+\end{center}

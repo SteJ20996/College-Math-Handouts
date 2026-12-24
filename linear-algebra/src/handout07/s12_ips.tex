@@ -1,0 +1,75 @@
+\section{Inner Product Spaces}\label{sec:ips}
+
+\subsection{The idea: lengths and angles for other vector spaces}
+
+Handout 5 showed that polynomials are vectors too: we can add them and scale them. Continuous functions on an interval can be added and scaled in the same way, so they form a vector space as well. Can we also measure their lengths and the angles between them, and project one onto another? We can, once we have a rule that plays the part of the dot product. Everything in this handout (orthogonality, projections, Gram--Schmidt, best approximation) used only four rules of the dot product, so any rule with the same four properties works just as well.
+
+\begin{defbox}{Inner product}
+An \textbf{inner product} on a vector space $V$ is a rule that gives each pair $\vb{u}$, $\vb{v}$ in $V$ a number $\ipr{\vb{u}}{\vb{v}}$ such that, for all $\vb{u}$, $\vb{v}$, $\vb{w}$ in $V$ and all numbers $c$:
+\begin{enumerate}[label=(\arabic*),itemsep=1pt,topsep=2pt]
+\item $\ipr{\vb{u}}{\vb{v}} = \ipr{\vb{v}}{\vb{u}}$
+\item $\ipr{\vb{u} + \vb{v}}{\vb{w}} = \ipr{\vb{u}}{\vb{w}} + \ipr{\vb{v}}{\vb{w}}$
+\item $\ipr{c\vb{u}}{\vb{v}} = c\ipr{\vb{u}}{\vb{v}}$
+\item $\ipr{\vb{u}}{\vb{u}} \ge 0$, and $\ipr{\vb{u}}{\vb{u}} = 0$ only when $\vb{u} = \vb{0}$.
+\end{enumerate}
+A vector space with an inner product is an \textbf{inner product space}. We define length, distance and orthogonality as before: $\norm{\vb{u}} = \sqrt{\ipr{\vb{u}}{\vb{u}}}$, $\dist(\vb{u}, \vb{v}) = \norm{\vb{u} - \vb{v}}$, and $\vb{u} \perp \vb{v}$ when $\ipr{\vb{u}}{\vb{v}} = 0$.
+\end{defbox}
+
+These are rules (a)--(d) of Section~\ref{sec:dot}. The dot product on $\R^n$ is one inner product. The Cauchy--Schwarz inequality $|\ipr{\vb{u}}{\vb{v}}| \le \norm{\vb{u}}\,\norm{\vb{v}}$, the triangle inequality $\norm{\vb{u} + \vb{v}} \le \norm{\vb{u}} + \norm{\vb{v}}$, the projection formula and the Gram--Schmidt process all hold in every inner product space, with $\ipr{\ }{\ }$ in place of the dot.
+
+\subsection{Two examples}
+
+\emph{Polynomials by their values.} In $\Pn{2}$ (polynomials of degree at most $2$), let
+\[
+\ipr{p}{q} = p(-1)q(-1) + p(0)q(0) + p(1)q(1).
+\]
+This is the dot product of the value vectors $(p(-1), p(0), p(1))$ and $(q(-1), q(0), q(1))$. Rule (4) holds because a polynomial of degree at most $2$ that is $0$ at three points is the zero polynomial.
+
+\emph{Functions by integrals.} On the space $C[a, b]$ of continuous functions on $[a, b]$, let
+\[
+\ipr{f}{g} = \int_a^b f(t)g(t)\,dt.
+\]
+Think of it as a dot product with infinitely many entries, one for each $t$, added up by the integral.
+
+\begin{example}[Lengths and right angles of polynomials]\label{ex:ipP}
+In $\Pn{2}$ with $\ipr{p}{q} = p(-1)q(-1) + p(0)q(0) + p(1)q(1)$, show that $t$ and $t^2$ are orthogonal, and find $\norm{1}$, $\norm{t}$ and $\norm{t^2}$.
+
+\textbf{Solution.} The value vectors are $1 \mapsto (1, 1, 1)$, $t \mapsto (-1, 0, 1)$ and $t^2 \mapsto (1, 0, 1)$. So $\ipr{t}{t^2} = -1 + 0 + 1 = 0$: $t$ and $t^2$ are orthogonal. Also $\norm{1} = \sqrt{3}$, $\norm{t} = \sqrt{1 + 0 + 1} = \sqrt{2}$ and $\norm{t^2} = \sqrt{2}$.
+\end{example}
+
+\begin{example}[Gram--Schmidt for polynomials]\label{ex:ipGS}
+With the same inner product, apply Gram--Schmidt to $1, t, t^2$.
+
+\textbf{Solution.} $p_1 = 1$. Next $\ipr{t}{1} = -1 + 0 + 1 = 0$, so $t$ is already orthogonal to $1$ and $p_2 = t$. Last, $\ipr{t^2}{1} = 1 + 0 + 1 = 2$, $\ipr{1}{1} = 3$, and $\ipr{t^2}{t} = 0$ (Example~\ref{ex:ipP}), so
+\[
+p_3 = t^2 - \frac{2}{3}\cdot 1 - \frac{0}{2}\,t = t^2 - \frac{2}{3}.
+\]
+\emph{Check:} the values of $t^2 - \frac{2}{3}$ are $(\frac{1}{3}, -\frac{2}{3}, \frac{1}{3})$; dotted with $(1, 1, 1)$ and with $(-1, 0, 1)$ they give $0$.~\checkmark\ So $\{1,\ t,\ t^2 - \frac{2}{3}\}$ is an orthogonal basis of $\Pn{2}$.
+\end{example}
+
+\begin{example}[An angle between functions]\label{ex:ipC}
+In $C[0, 1]$ with $\ipr{f}{g} = \int_0^1 f(t)g(t)\,dt$, find $\norm{t}$ and the angle between the functions $1$ and $t$.
+
+\textbf{Solution.} $\norm{t}^2 = \int_0^1 t^2\,dt = \frac{1}{3}$, so $\norm{t} = \dfrac{1}{\sqrt{3}}$. Also $\norm{1}^2 = \int_0^1 1\,dt = 1$ and $\ipr{1}{t} = \int_0^1 t\,dt = \frac{1}{2}$. So
+\[
+\cos\theta = \frac{\ipr{1}{t}}{\norm{1}\,\norm{t}} = \frac{\tfrac{1}{2}}{1 \cdot \tfrac{1}{\sqrt{3}}} = \frac{\sqrt{3}}{2}, \qquad \theta = 30^\circ.
+\]
+\end{example}
+
+The Best Approximation Theorem also carries over: the projection of $f$ onto a subspace $W$ is the function in $W$ closest to $f$ in this sense. This is how a complicated function is approximated by a simpler one, such as a polynomial or a sum of sines and cosines.
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Lengths and angles depend on the inner product. With a different inner product, $t$ and $t^2$ need not be orthogonal (Problem~12.3).
+\item Check rule (4). For example, $p(0)q(0) + p(1)q(1)$ is \textbf{not} an inner product on $\Pn{2}$: the polynomial $t^2 - t$ is not zero, yet it gives $0 + 0 = 0$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{12}
+\begin{practice}{12}
+\item \lev1 In $\Pn{2}$ with the inner product of Example~\ref{ex:ipP}, compute $\ipr{1 + t}{t^2}$ and $\norm{1 + t}$.
+\item \lev2 With the same inner product, find the polynomial of degree at most $1$ closest to $t^2$, and the distance from $t^2$ to it. (Use the orthogonal basis $\{1, t\}$ of $\Pn{1}$.)
+\item \lev2 In $C[0, 1]$ with $\ipr{f}{g} = \int_0^1 f(t)g(t)\,dt$, compute $\ipr{t}{t^2}$ and $\norm{t^2}$. Find the number $c$ for which $t - c$ is orthogonal to the function $1$.
+\item \lev3 In $C[-1, 1]$ with $\ipr{f}{g} = \int_{-1}^{1} f(t)g(t)\,dt$, apply Gram--Schmidt to $1, t, t^2$.
+\end{practice}
+\end{checkpoint}

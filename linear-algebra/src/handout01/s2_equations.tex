@@ -1,0 +1,120 @@
+\section{Linear Equations and Their Solutions}
+
+\subsection{What makes an equation linear?}
+
+Geometrically, a linear equation in two unknowns is a straight line and a linear equation in three unknowns is a flat plane. Nothing is curved. Algebraically, this means each unknown appears only to the first power, multiplied by a constant, and the terms are simply added.
+
+\begin{defbox}{linear equation}
+A \textbf{linear equation} in the unknowns (variables) $x_1, x_2, \ldots, x_n$ is an equation that can be written in the form
+\[
+a_1 x_1 + a_2 x_2 + \cdots + a_n x_n = b,
+\]
+where the \textbf{coefficients} $a_1, \ldots, a_n$ and the \textbf{constant} $b$ are numbers.
+\end{defbox}
+
+When there are only two or three unknowns we usually call them $x, y$ or $x, y, z$. With more unknowns we use subscripts $x_1, x_2, x_3, \ldots$, because we would quickly run out of letters.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}l l l@{}}
+\toprule
+\textbf{Linear} & \textbf{Not linear} & \textbf{Why not?}\\
+\midrule
+$4x_1 - 5x_2 + 2 = x_1$ \;(rearranges to $3x_1 - 5x_2 = -2$) & $x_1 x_2 + x_3 = 1$ & product of two unknowns\\
+$x_2 = 2\big(\sqrt{6} - x_1\big) + x_3$ & $x_2 = 2\sqrt{x_1} - 6$ & square root of an unknown\\
+$\frac{1}{2}x - 7y = \pi$ & $\frac{1}{x} + y = 2$ & unknown in a denominator\\
+$3x + 0y = 5$ & $x^2 + y^2 = 1$ & squares (this is a circle)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Notice that coefficients may be any numbers, such as $\sqrt{6}$ or $\pi$. It is only the \emph{unknowns} that must appear in the simple form ``number times unknown.''
+
+\subsection{Systems and solutions}
+
+\begin{defbox}{system, solution, solution set}
+A \textbf{system of linear equations} (a \textbf{linear system}) is a collection of one or more linear equations in the same unknowns.
+
+A \textbf{solution} of the system is a list of numbers $(s_1, s_2, \ldots, s_n)$ that makes \emph{every} equation true when we substitute $x_1 = s_1$, $x_2 = s_2$, and so on.
+
+The \textbf{solution set} is the set of all solutions. Two systems are called \textbf{equivalent} if they have the same solution set.
+
+A system is \textbf{consistent} if it has at least one solution, and \textbf{inconsistent} if it has none.
+\end{defbox}
+
+\begin{keybox}
+Solving a system means finding its entire solution set. Our whole strategy will be to replace a system by a simpler \emph{equivalent} system, again and again, until the solutions can be read off directly.
+\end{keybox}
+
+\begin{example}[Checking a solution]
+Is $(x, y, z) = (1, 2, 3)$ a solution of the system below? Is $(4, 2, 0)$?
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x & + & y & + & z & = & 6\\
+2x & - & y & + & z & = & 3\\
+x & + & 2y & - & z & = & 2
+\end{array}
+\]
+\textbf{Solution.} Substitute $(1, 2, 3)$:\quad $1 + 2 + 3 = 6$ \checkmark,\quad $2 - 2 + 3 = 3$ \checkmark,\quad $1 + 4 - 3 = 2$ \checkmark. All three equations hold, so $(1, 2, 3)$ \textbf{is} a solution.
+
+Substitute $(4, 2, 0)$:\quad $4 + 2 + 0 = 6$ \checkmark,\quad but $8 - 2 + 0 = 6 \neq 3$. One equation fails, so $(4, 2, 0)$ is \textbf{not} a solution. (It lies on the first plane but not on the second.)
+\end{example}
+
+\begin{example}[Using slopes to count solutions]
+How many solutions does each system have?
+\[
+\text{(a)}\;\; \begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r} x & - & 2y & = & 4\\ 3x & - & 6y & = & 12\end{array}
+\qquad\qquad
+\text{(b)}\;\; \begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r} x & - & 2y & = & 4\\ 3x & - & 6y & = & 5\end{array}
+\]
+\textbf{Solution.} Solve each equation for $y$.
+(a) $y = \frac{1}{2}x - 2$ and $y = \frac{1}{2}x - 2$. The same line, so \textbf{infinitely many} solutions.
+(b) $y = \frac{1}{2}x - 2$ and $y = \frac{1}{2}x - \frac{5}{6}$. Same slope, different intercepts: parallel lines, so \textbf{no solution}.
+
+In general, two lines in the plane give exactly one solution when their slopes are different.
+\end{example}
+
+\begin{example}[A question that is itself a linear system]
+Find numbers $a$ and $b$ so that $(x, y) = (2, -1)$ is a solution of both $ax + by = 1$ and $bx + ay = 4$.
+
+\textbf{Solution.} Substitute $x = 2$, $y = -1$. The unknowns are now $a$ and $b$:
+\[
+2a - b = 1, \qquad 2b - a = 4.
+\]
+From the first equation $b = 2a - 1$. Then $2(2a - 1) - a = 4$, so $3a = 6$, giving $a = 2$ and $b = 3$.
+
+\emph{Check:} $2(2) + 3(-1) = 1$ \checkmark\; and $3(2) + 2(-1) = 4$ \checkmark.
+\end{example}
+
+\begin{checkpoint}{2}
+\begin{practice}{2}
+\item \lev1 Which equations are linear? For each one that is not, say why.
+  \begin{multicols}{3}
+  \begin{probs}
+  \item $3x_1 - 5x_2 + x_3 = 7$
+  \item $x_1 x_2 + x_3 = 1$
+  \item $\sqrt{2}\,x - \pi y = 0$
+  \item $\frac{2}{x} + y = 3$
+  \item $x_1 = 4 - x_3$
+  \item $\sin x + y = 0$
+  \end{probs}
+  \end{multicols}
+\item \lev1 Consider the system
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+x_1 & + & x_2 & + & x_3 & = & 2\\
+2x_1 & - & x_2 & + & x_3 & = & 7\\
+x_1 & + & 3x_2 & - & x_3 & = & -8
+\end{array}
+\]
+Is $(1, -2, 3)$ a solution? Is $(2, 0, 0)$ a solution?
+\item \lev1 Find $k$ so that the point $(2, k)$ lies on the line $3x - y = 4$.
+\item \lev2 Without solving completely, decide how many solutions each system has. If there is exactly one, find it.
+  \begin{probs}
+  \item $2x - 3y = 6$, \quad $4x - 6y = 12$
+  \item $x + 2y = 1$, \quad $3x + 6y = 2$
+  \item $5x - y = 2$, \quad $x + y = 4$
+  \end{probs}
+\item \lev3 Find $a$ and $b$ so that $(x, y) = (1, 2)$ is a solution of both $ax + by = 7$ and $bx - ay = -4$.
+\end{practice}
+\end{checkpoint}

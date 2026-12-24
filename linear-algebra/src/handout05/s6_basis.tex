@@ -1,0 +1,136 @@
+\section{Linearly Independent Sets and Bases}\label{sec:basis}
+
+\subsection{The picture: just enough directions}
+
+To describe every point of a plane, how many directions do we need? Figure~\ref{fig:basis} shows three tries in $\R^2$.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{}}
+\Ppic[0.55]{
+\draw[lA!50,line width=1.2pt,dashed] (-5.2,-2.6) -- (5.2,2.6);
+\draw[vec,lA!80!black] (0,0) -- (2,1) node[above left,font=\footnotesize,text=black] {$\vb{v}_1$};
+} &
+\Ppic[0.55]{
+\draw[dashed,black!45] (2,1) -- (1,2) -- (-1,1);
+\draw[vec,lA!80!black] (0,0) -- (2,1) node[below,font=\footnotesize,text=black] {$\vb{v}_1$};
+\draw[vec,lB] (0,0) -- (-1,1) node[left,font=\footnotesize,text=black] {$\vb{v}_2$};
+\draw[vec,warnc] (0,0) -- (1,2) node[right,font=\footnotesize,text=black] {$\vb{v}_3$};
+} &
+\begin{tikzpicture}[scale=0.55,>={Stealth[length=2mm]},baseline=(current bounding box.center)]
+\begin{scope}\clip (-2.6,-2.6) rectangle (2.6,2.6);
+\draw[black!8] (-2.6,-2.6) grid (2.6,2.6);
+\begin{scope}[cm={2,1,-1,1,(0,0)}]\draw[lC!45] (-6,-6) grid (6,6);\end{scope}
+\end{scope}
+\draw[->,black!60] (-2.7,0) -- (2.8,0);
+\draw[->,black!60] (0,-2.7) -- (0,2.8);
+\draw[vec,lA!80!black] (0,0) -- (2,1) node[right,font=\footnotesize,text=black] {$\vb{v}_1$};
+\draw[vec,lB] (0,0) -- (-1,1) node[left,font=\footnotesize,text=black] {$\vb{v}_2$};
+\end{tikzpicture}\\[2pt]
+\parbox{4.6cm}{\centering\small (a) Too few: $\vb{v}_1$ alone reaches only a line.} &
+\parbox{4.6cm}{\centering\small (b) Too many: $\vb{v}_3 = \vb{v}_1 + \vb{v}_2$ is redundant.} &
+\parbox{4.6cm}{\centering\small (c) Just right: $\vb{v}_1, \vb{v}_2$ reach every point, each in exactly one way.}
+\end{tabular}
+\caption{Building the plane from directions. In (c), the green grid made from $\vb{v}_1$ and $\vb{v}_2$ covers the whole plane.}
+\label{fig:basis}
+\end{figure}
+
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item With $\vb{v}_1$ alone we only reach a line. The set is independent but does not span.
+\item With $\vb{v}_1, \vb{v}_2, \vb{v}_3$ we reach every point, but $\vb{v}_3$ adds nothing new: anything we can reach with $\vb{v}_3$ we can already reach with $\vb{v}_1 + \vb{v}_2$. The set spans but is dependent.
+\item With $\vb{v}_1, \vb{v}_2$ we reach every point and nothing is wasted. This set is a \textbf{basis} of $\R^2$.
+\end{itemize}
+
+\subsection{The definition}
+
+\begin{defbox}{Basis}
+Let $H$ be a subspace of a vector space $V$. A set of vectors $\cB = \{\vb{b}_1, \dots, \vb{b}_p\}$ in $H$ is a \textbf{basis} for $H$ if
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item $\cB$ is linearly independent, and
+\item $\cB$ spans $H$: $H = \Span\{\vb{b}_1, \dots, \vb{b}_p\}$.
+\end{enumerate}
+\end{defbox}
+
+Linear independence in any vector space means the same as in Handout 2, Section 9: the only way to write $c_1\vb{b}_1 + \dots + c_p\vb{b}_p = \vb{0}$ is with all $c_i = 0$. Some standard bases:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item The \textbf{standard basis} of $\R^n$ is $\{\vb{e}_1, \dots, \vb{e}_n\}$, the columns of $I_n$.
+\item The \textbf{standard basis} of $\Pn{n}$ is $\{1, t, t^2, \dots, t^n\}$. It spans, since every polynomial is $a_0 \cdot 1 + a_1t + \dots + a_nt^n$, and it is independent, since this is the zero polynomial only when all $a_i = 0$.
+\item The columns of an \emph{invertible} $n \times n$ matrix form a basis of $\R^n$. By the Invertible Matrix Theorem (Handout 4, Section 6), they are independent (statement (e)) and they span $\R^n$ (statement (h)).
+\end{itemize}
+
+\begin{example}[A basis of $\R^3$]
+Is $\{(1, 0, 2),\; (2, 1, 0),\; (0, 3, 1)\}$ a basis of $\R^3$?
+
+\textbf{Solution.} Put the vectors in the columns of a $3 \times 3$ matrix and count pivots:
+\gen{ex6_1}
+There are $3$ pivots, so the matrix is invertible, and its columns form a basis of $\R^3$.
+\end{example}
+
+\begin{example}[Too few and too many]
+Explain why neither set is a basis of $\R^3$.
+\[
+\text{(a) } \{(1, 2, 3),\; (4, 5, 6)\} \qquad \text{(b) } \{\vb{e}_1,\; \vb{e}_2,\; \vb{e}_3,\; (1, 1, 1)\}
+\]
+
+\textbf{Solution.} (a) The two vectors are independent (not multiples of each other), but a $3 \times 2$ matrix has at most $2$ pivots, so it cannot have a pivot in all $3$ rows. The vectors do not span $\R^3$: they span only a plane.
+
+(b) The set spans $\R^3$ (it contains $\vb{e}_1, \vb{e}_2, \vb{e}_3$), but it is dependent: $(1, 1, 1) = \vb{e}_1 + \vb{e}_2 + \vb{e}_3$. Any $4$ vectors in $\R^3$ are dependent (Handout 2, Section 10.2).
+\end{example}
+
+\subsection{Removing redundant vectors}
+
+\begin{thmbox}{The Spanning Set Theorem}
+Let $H = \Span\{\vb{v}_1, \dots, \vb{v}_p\}$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item If one of the vectors, say $\vb{v}_k$, is a linear combination of the others, then removing $\vb{v}_k$ does not change the span.
+\item If $H \neq \{\vb{0}\}$, then some subset of $\{\vb{v}_1, \dots, \vb{v}_p\}$ is a basis for $H$.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why (a).} Say $\vb{v}_3 = 2\vb{v}_1 - \vb{v}_2$. Any combination $c_1\vb{v}_1 + c_2\vb{v}_2 + c_3\vb{v}_3$ equals $(c_1 + 2c_3)\vb{v}_1 + (c_2 - c_3)\vb{v}_2$, which uses only $\vb{v}_1$ and $\vb{v}_2$. For (b): keep removing redundant vectors until the set left is independent. It still spans $H$, so it is a basis.
+
+\begin{keybox}[A basis is just right]
+A basis is a spanning set that is as \textbf{small} as possible: remove any vector and it no longer spans. It is also an independent set that is as \textbf{large} as possible: add any vector of $H$ and it becomes dependent.
+\end{keybox}
+
+\begin{example}[Trimming a spanning set]
+Let $\vb{v}_1 = (1, 1, 0)$, $\vb{v}_2 = (0, 1, 1)$, $\vb{v}_3 = (2, 3, 1)$ and $H = \Span\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$. Find a basis for $H$.
+
+\textbf{Solution.} Notice that $\vb{v}_3 = 2\vb{v}_1 + \vb{v}_2$: indeed $(2, 2, 0) + (0, 1, 1) = (2, 3, 1)$. By the Spanning Set Theorem, $H = \Span\{\vb{v}_1, \vb{v}_2\}$. The vectors $\vb{v}_1$ and $\vb{v}_2$ are not multiples of each other, so they are independent. Thus $\{\vb{v}_1, \vb{v}_2\}$ is a basis for $H$, and $H$ is a plane through the origin. (Section~\ref{sec:bases} gives a method that finds such relations for us.)
+\end{example}
+
+\begin{example}[A basis of $\Pn{2}$]
+Show that $\cB = \{1,\; 1 + t,\; 1 + t + t^2\}$ is a basis of $\Pn{2}$.
+
+\textbf{Solution.} \emph{Independent.} Suppose $c_1 \cdot 1 + c_2(1 + t) + c_3(1 + t + t^2) = 0$ for all $t$. Collect powers of $t$:
+\[
+(c_1 + c_2 + c_3) + (c_2 + c_3)t + c_3t^2 = 0.
+\]
+Every coefficient must be $0$: the $t^2$ term gives $c_3 = 0$, then the $t$ term gives $c_2 = 0$, then the constant gives $c_1 = 0$.
+
+\emph{Spans.} For any $a + bt + ct^2$ in $\Pn{2}$, one can check that
+\[
+a + bt + ct^2 = (a - b) \cdot 1 + (b - c)(1 + t) + c(1 + t + t^2).
+\]
+So $\cB$ is a basis of $\Pn{2}$.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item A basis needs \emph{both} properties. Independent alone is not enough (too few vectors), and spanning alone is not enough (too many).
+\item A subspace has many different bases. ``The'' standard basis is just the simplest one.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{6}
+\begin{practice}{6}
+\item \lev1 Which of these sets are bases of $\R^2$? Give a reason for each.
+\[
+\text{(a) } \{(1, 2)\} \quad \text{(b) } \{(1, 2),\, (3, 4)\} \quad \text{(c) } \{(1, 2),\, (2, 4)\} \quad \text{(d) } \{(1, 0),\, (0, 1),\, (1, 1)\}
+\]
+\item \lev2 Is $\{(1, 2, -1),\; (0, 1, 3),\; (2, 5, 1)\}$ a basis of $\R^3$? Explain.
+\item \lev2 Let $\vb{v}_1 = (1, 0, 1)$, $\vb{v}_2 = (2, 0, 2)$, $\vb{v}_3 = (0, 1, 1)$ and $\vb{v}_4 = (1, 1, 2)$. Find a basis for $H = \Span\{\vb{v}_1, \vb{v}_2, \vb{v}_3, \vb{v}_4\}$ by removing redundant vectors.
+\item \lev2 Find a basis for the plane $x_1 - 3x_2 + 2x_3 = 0$ in $\R^3$.
+\item \lev3 Is $\{1 + t,\; t + t^2,\; 1 + t^2\}$ a basis of $\Pn{2}$? Explain.
+\end{practice}
+\end{checkpoint}

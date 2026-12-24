@@ -1,0 +1,119 @@
+\section{Existence and Uniqueness}
+
+Two questions can be asked about any linear system:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item \textbf{Existence:} Is there at least one solution? (Is the system consistent?)
+\item \textbf{Uniqueness:} If there is a solution, is it the only one?
+\end{itemize}
+An echelon form answers both, often before we finish the reduction.
+
+\subsection{When is there no solution?}
+
+\begin{example}[An inconsistent system]
+Solve \;$x + y + z = 1$, \;$x + 2y + 3z = 2$, \;$2x + 3y + 4z = 4$.
+
+\textbf{Solution.}
+\gen{ex9_1}
+The last row means $0x + 0y + 0z = 1$, that is, $0 = 1$. No choice of $x, y, z$ can make this true, so the system has \textbf{no solution}. We can stop here; there is no need to reach RREF.
+
+\textbf{Picture.} No two of these planes are parallel, yet there is no common point: the three planes form a ``tent'' as in Figure~\ref{fig:planes}(c). Each pair meets in a line, and the three lines are parallel.
+\end{example}
+
+A row of the form $\left[\begin{array}{ccc|c} 0 & \cdots & 0 & b\end{array}\right]$ with $b \neq 0$ is the \emph{only} way a system can fail to have a solution. In the language of pivots: such a row puts a pivot in the last (right-hand side) column.
+
+\subsection{The existence and uniqueness theorem}
+
+\begin{thmbox}{existence and uniqueness}
+Reduce the augmented matrix of a linear system to echelon form.
+\begin{enumerate}[itemsep=2pt,topsep=2pt]
+\item The system is \textbf{consistent} if and only if the rightmost column is \emph{not} a pivot column, that is, there is no row $\left[\begin{array}{ccc|c} 0 & \cdots & 0 & b\end{array}\right]$ with $b \neq 0$.
+\item If the system is consistent, it has
+  \begin{itemize}[itemsep=1pt,topsep=1pt]
+  \item \textbf{exactly one solution} when there are no free variables (every coefficient column is a pivot column);
+  \item \textbf{infinitely many solutions} when there is at least one free variable.
+  \end{itemize}
+\end{enumerate}
+\end{thmbox}
+
+\begin{center}
+\begin{tikzpicture}[node distance=1.0cm and 1.6cm,>={Stealth[length=2.5mm]},
+  box/.style={draw,rounded corners,fill=black!3,align=center,font=\small,minimum height=0.9cm,inner sep=5pt},
+  q/.style={draw,diamond,aspect=2.6,fill=keyc!8,align=center,font=\small,inner sep=1pt},
+  res/.style={draw,rounded corners,align=center,font=\small\bfseries,minimum height=0.8cm,inner sep=5pt}]
+\node[box] (start) {Reduce the augmented matrix\\ to echelon form};
+\node[q,below=0.7cm of start] (q1) {Is there a row\\ $[\,0 \;\cdots\; 0 \mid b\,]$ with $b\neq 0$?};
+\node[res,fill=warnc!8,right=1.3cm of q1] (none) {No solution\\ (inconsistent)};
+\node[q,below=0.8cm of q1] (q2) {Is there a free\\ variable?};
+\node[res,fill=exc!8,right=1.3cm of q2] (inf) {Infinitely many\\ solutions};
+\node[res,fill=defc!8,below=0.7cm of q2] (one) {Exactly one solution};
+\draw[->] (start) -- (q1);
+\draw[->] (q1) -- node[above,font=\small]{yes} (none);
+\draw[->] (q1) -- node[left,font=\small]{no} (q2);
+\draw[->] (q2) -- node[above,font=\small]{yes} (inf);
+\draw[->] (q2) -- node[left,font=\small]{no} (one);
+\end{tikzpicture}
+\end{center}
+
+Count the free variables in the coefficient part: a system with $n$ unknowns and $p$ pivots in the coefficient columns has $n - p$ free variables. Since there can be at most one pivot in each row, this gives a useful fact.
+
+\begin{keybox}[Key idea: more unknowns than equations]
+If a system has \textbf{more unknowns than equations}, then it can \textbf{never} have exactly one solution. There are fewer pivots than unknowns, so if the system is consistent there must be a free variable, and then there are infinitely many solutions. (It may also have no solution at all.)
+\end{keybox}
+
+\subsection{Systems with a parameter}
+
+Sometimes a system contains a letter such as $h$ or $k$ whose value is not known. Row reduction still works, as long as we never divide by an expression that might be zero.
+
+\begin{example}[When is the system consistent?]
+For which values of $h$ is the system with augmented matrix $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rr|r} 1 & -3 & h\\ -2 & 6 & -5\end{array}\right]$ consistent?
+
+\textbf{Solution.}
+\gen{ex9_2}
+The second row reads $0 = 2h - 5$. The system is consistent exactly when $2h - 5 = 0$, that is, $h = \frac{5}{2}$. (In that case $x_2$ is free and there are infinitely many solutions.) Geometrically: both equations describe lines with slope $\frac{1}{3}$; they are the same line when $h = \frac{5}{2}$ and parallel otherwise.
+\end{example}
+
+\begin{example}[One solution or none?]
+For which values of $h$ does the system with augmented matrix $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rr|r} 1 & h & 4\\ 3 & 6 & 8\end{array}\right]$ have (a) no solution, (b) exactly one solution, (c) infinitely many solutions?
+
+\textbf{Solution.}
+\gen{ex9_3}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item If $6 - 3h \neq 0$, that is, $h \neq 2$, the entry $6 - 3h$ is a pivot. Both coefficient columns are pivot columns: \textbf{exactly one solution}.
+\item If $h = 2$, the second row is $\left[\begin{array}{rr|r} 0 & 0 & -4\end{array}\right]$, which means $0 = -4$: \textbf{no solution}.
+\item There is no value of $h$ that gives \textbf{infinitely many} solutions, because the right-hand entry $-4$ is never zero.
+\end{itemize}
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item A zero row $\left[\begin{array}{ccc|c} 0 & \cdots & 0 & 0\end{array}\right]$ does \emph{not} mean ``infinitely many solutions.'' It only means one equation was redundant. Count the pivots in the coefficient columns instead.
+\item With a parameter, never scale by $\frac{1}{h - 2}$ (or similar) without first saying ``assume $h \neq 2$.'' The case $h = 2$ must be handled separately.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{9}
+\begin{practice}{9}
+\item \lev1 Each augmented matrix is in echelon form. Decide whether the system has no solution, exactly one, or infinitely many.
+\[
+\text{(a)}\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr|r} 1 & 2 & -1 & 3\\ 0 & 1 & 4 & 2\\ 0 & 0 & 5 & 0\end{array}\right]
+\quad
+\text{(b)}\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr|r} 1 & -3 & 2 & 1\\ 0 & 0 & 1 & 4\\ 0 & 0 & 0 & 0\end{array}\right]
+\]
+\[
+\text{(c)}\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr|r} 2 & 1 & 0 & 4\\ 0 & 3 & -1 & 1\\ 0 & 0 & 0 & 6\end{array}\right]
+\quad
+\text{(d)}\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrrr|r} 1 & 0 & 5 & 2 & -1\\ 0 & 1 & -2 & 0 & 3\end{array}\right]
+\]
+\item \lev2 Solve, or show that there is no solution: \;$x + 2y - z = 3$, \;$2x + 5y + z = 7$, \;$x + 3y + 2z = 5$.
+\item \lev2 For which values of $h$ is the system with augmented matrix $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rr|r} 1 & h & -3\\ -2 & 4 & 6\end{array}\right]$ consistent? For which values does it have exactly one solution?
+\item \lev2 Consider $x + 3y = 2$, \;$3x + hy = k$. Find all values of $h$ and $k$ for which the system has (a) no solution, (b) exactly one solution, (c) infinitely many solutions.
+\item \lev3 Consider the system with augmented matrix $\left[\renewcommand{\arraystretch}{1.2}\begin{array}{rrr|r} 1 & 2 & 1 & 1\\ 2 & 3 & 1 & 0\\ 1 & 1 & a & b\end{array}\right]$. For which values of $a$ and $b$ does it have no solution, exactly one solution, or infinitely many? In the last case, find all solutions.
+\item \lev3 True or false? Give a reason or an example.
+  \begin{probs}
+  \item A system of 3 equations in 5 unknowns can have exactly one solution.
+  \item A system with more equations than unknowns must be inconsistent.
+  \item If an echelon form of the augmented matrix has a row of zeros, the system has infinitely many solutions.
+  \item If the coefficient matrix of a system of 3 equations in 3 unknowns has 3 pivot positions, the system has exactly one solution, whatever the right-hand sides are.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

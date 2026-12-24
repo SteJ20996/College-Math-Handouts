@@ -1,0 +1,91 @@
+\section{Rules for Inverses}\label{sec:props}
+
+\subsection{The picture: socks and shoes}
+
+In the morning you put on your socks, \emph{then} your shoes. At night you undo this in the \textbf{opposite order}: shoes off first, then socks.
+
+Matrices work the same way. The product $AB$ means ``first $B$, then $A$''. To undo it, we must first undo the \emph{last} move, $A$, and then undo $B$:
+\[
+\vb{x} \;\xrightarrow{\;B\;}\; B\vb{x} \;\xrightarrow{\;A\;}\; AB\vb{x}
+\qquad\text{is undone by}\qquad
+AB\vb{x} \;\xrightarrow{\;A^{-1}\;}\; B\vb{x} \;\xrightarrow{\;B^{-1}\;}\; \vb{x}.
+\]
+``First $A^{-1}$, then $B^{-1}$'' is the product $B^{-1}A^{-1}$. So $(AB)^{-1} = B^{-1}A^{-1}$, with the order reversed.
+
+\subsection{The algebra}
+
+\begin{thmbox}{Rules for inverses}
+Let $A$ and $B$ be invertible $n \times n$ matrices and let $c \neq 0$ be a number.
+\begin{enumerate}[label=(\alph*),itemsep=2pt,topsep=2pt]
+\item $A^{-1}$ is invertible and $(A^{-1})^{-1} = A$.
+\item $AB$ is invertible and $(AB)^{-1} = B^{-1}A^{-1}$.
+\item $A^T$ is invertible and $(A^T)^{-1} = (A^{-1})^T$.
+\item $cA$ is invertible and $(cA)^{-1} = \dfrac{1}{c}A^{-1}$.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why.} For each rule, multiply the claimed inverse by the matrix and check that you get $I$.
+\begin{enumerate}[label=(\alph*),itemsep=2pt,topsep=2pt]
+\item $A^{-1}A = I$ and $AA^{-1} = I$ say exactly that $A$ undoes $A^{-1}$.
+\item $(B^{-1}A^{-1})(AB) = B^{-1}(A^{-1}A)B = B^{-1}IB = B^{-1}B = I$. The product in the other order is $(AB)(B^{-1}A^{-1}) = A(BB^{-1})A^{-1} = AA^{-1} = I$.
+\item By the rule $(XY)^T = Y^TX^T$ from Handout 3: $(A^{-1})^TA^T = (AA^{-1})^T = I^T = I$. The other order is similar.
+\item $\left(\dfrac{1}{c}A^{-1}\right)(cA) = \dfrac{1}{c}\,c\,A^{-1}A = I$.
+\end{enumerate}
+Rule (b) extends to longer products: $(ABC)^{-1} = C^{-1}B^{-1}A^{-1}$.
+
+\begin{example}[The order matters]
+Let $A = \am{rr}{1 & 1\\ 0 & 1}$ (a shear) and $B = \am{rr}{0 & -1\\ 1 & 0}$ (the rotation by $90^\circ$). Find $(AB)^{-1}$ directly, and compare it with $B^{-1}A^{-1}$ and with $A^{-1}B^{-1}$.
+
+\textbf{Solution.} First,
+\[
+AB = \am{rr}{1 & 1\\ 0 & 1}\am{rr}{0 & -1\\ 1 & 0} = \am{rr}{1 & -1\\ 1 & 0}.
+\]
+Here $ad - bc = 1(0) - (-1)(1) = 1$, so by the formula of Section~\ref{sec:inv2}, $(AB)^{-1} = \am{rr}{0 & 1\\ -1 & 1}$.
+
+From the earlier sections, $A^{-1} = \sm{1 & -1\\ 0 & 1}$ (shear back) and $B^{-1} = \sm{0 & 1\\ -1 & 0}$ (rotate by $-90^\circ$). Then
+\begin{align*}
+B^{-1}A^{-1} &= \am{rr}{0 & 1\\ -1 & 0}\am{rr}{1 & -1\\ 0 & 1} = \am{rr}{0 & 1\\ -1 & 1},\\[4pt]
+A^{-1}B^{-1} &= \am{rr}{1 & -1\\ 0 & 1}\am{rr}{0 & 1\\ -1 & 0} = \am{rr}{1 & 1\\ -1 & 0}.
+\end{align*}
+$B^{-1}A^{-1}$ matches $(AB)^{-1}$. The product in the ``natural'' order, $A^{-1}B^{-1}$, is a different matrix and is \textbf{wrong}.
+\end{example}
+
+\subsection{Solving matrix equations}
+
+Inverses let us solve equations in which the unknown is a whole matrix $X$. Because $AB \neq BA$ in general, we must keep track of the side.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $AX = B$: multiply on the \textbf{left} by $A^{-1}$ to get $X = A^{-1}B$.
+\item $XA = B$: multiply on the \textbf{right} by $A^{-1}$ to get $X = BA^{-1}$.
+\end{itemize}
+
+\begin{example}[Solving $AX = B$]
+Let $A = \am{rr}{2 & 1\\ 1 & 1}$ and $B = \am{rr}{3 & 1\\ 2 & 0}$. Find the $2 \times 2$ matrix $X$ with $AX = B$.
+
+\textbf{Solution.} Here $ad - bc = 2 - 1 = 1$, so $A^{-1} = \sm{1 & -1\\ -1 & 2}$, and
+\[
+X = A^{-1}B = \am{rr}{1 & -1\\ -1 & 2}\am{rr}{3 & 1\\ 2 & 0} = \am{rr}{3 - 2 & 1 - 0\\ -3 + 4 & -1 + 0} = \am{rr}{1 & 1\\ 1 & -1}.
+\]
+\emph{Check:} $AX = \am{rr}{2 & 1\\ 1 & 1}\am{rr}{1 & 1\\ 1 & -1} = \am{rr}{3 & 1\\ 2 & 0} = B$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $(AB)^{-1}$ is $B^{-1}A^{-1}$, \textbf{not} $A^{-1}B^{-1}$. Reverse the order.
+\item $(A + B)^{-1}$ is \textbf{not} $A^{-1} + B^{-1}$. In fact $A + B$ can be singular even when $A$ and $B$ are both invertible: try $A = I$ and $B = -I$.
+\item From $AX = B$ we get $X = A^{-1}B$, \textbf{not} $BA^{-1}$. Multiply on the same side on both sides of the equation.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{3}
+\begin{practice}{3}
+\item \lev1 Suppose $A^{-1} = \am{rr}{2 & 1\\ 1 & 1}$. Find $A$.
+\item \lev2 Let $A = \am{rr}{1 & 2\\ 0 & 1}$ and $B = \am{rr}{3 & 0\\ 0 & 1}$. Find $(AB)^{-1}$ in two ways: by computing $AB$ and using the formula, and by computing $B^{-1}A^{-1}$.
+\item \lev2 Suppose $A^{-1} = \am{rr}{3 & -1\\ 2 & 1}$. Find $(A^T)^{-1}$ and $(2A)^{-1}$ without finding $A$.
+\item \lev2 Let $A = \am{rr}{2 & 1\\ 1 & 1}$ and $B = \am{rr}{1 & 0\\ 4 & 3}$. Find the matrix $X$ with $XA = B$. Check your answer.
+\item \lev3
+  \begin{probs}
+  \item Let $A$, $B$ and $C$ be invertible $n \times n$ matrices. Show that $(ABC)^{-1} = C^{-1}B^{-1}A^{-1}$.
+  \item Explain with a picture why every reflection $F$ of the plane satisfies $F^{-1} = F$. Check this for $F = \am{rr}{0 & 1\\ 1 & 0}$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

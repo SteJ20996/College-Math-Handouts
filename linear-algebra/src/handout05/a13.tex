@@ -1,0 +1,35 @@
+%==================================================
+\subsection*{Checkpoint 13}
+
+\ansitem{13.1} C: $x_1 - x_3 = 0$; H: $4x_1 - 2x_4 = 0$; O: $2x_2 - 2x_3 - x_4 = 0$.
+\gen{a13_1}
+Three pivots, so $\dim \Nul A = 4 - 3 = 1$. Take $x_4 = 2$: row 3 gives $x_3 = 1$, row 2 gives $2x_2 = 2 + 2$, so $x_2 = 2$, and row 1 gives $x_1 = 1$. A basis is $\{(1, 2, 1, 2)\}$:
+\[
+\mathrm{CH_4} + 2\,\mathrm{O_2} \longrightarrow \mathrm{CO_2} + 2\,\mathrm{H_2O}.
+\]
+\emph{Check:} C: $1 = 1$; H: $4 = 4$; O: $4 = 2 + 2$.~\checkmark
+
+\ansitem{13.2} C: $x_1 - x_3 - x_4 = 0$; O: $2x_2 - x_3 - 2x_4 = 0$. The coefficient matrix
+\[
+A = \am{rrrr}{1 & 0 & -1 & -1\\ 0 & 2 & -1 & -2}
+\]
+is already in echelon form, with $2$ pivots. So $\dim \Nul A = 4 - 2 = 2$. With $x_3$ and $x_4$ free: $x_1 = x_3 + x_4$ and $x_2 = \dfrac{x_3}{2} + x_4$.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $x_3 = 2$, $x_4 = 0$: $(2, 1, 2, 0)$, that is $2\,\mathrm{C} + \mathrm{O_2} \longrightarrow 2\,\mathrm{CO}$.
+\item $x_3 = 0$, $x_4 = 1$: $(1, 1, 0, 1)$, that is $\mathrm{C} + \mathrm{O_2} \longrightarrow \mathrm{CO_2}$.
+\end{itemize}
+Every balanced equation is a combination of these two basic reactions.
+
+\ansitem{13.3} ``In $=$ out'' at each town, listed in the order $B$, $C$, $D$, $A$: $B$: $x_1 = x_2$; $C$: $x_2 + x_5 = x_3$; $D$: $x_3 = x_4$; $A$: $x_4 = x_1 + x_5$. Move everything to the left and row reduce the coefficient matrix:
+\gen{a13_3}
+Three pivots, so the rank is $3$ and the set of circulations has dimension $5 - 3 = 2$. With $x_4$ and $x_5$ free: $x_1 = x_4 - x_5$, $x_2 = x_4 - x_5$, $x_3 = x_4$:
+\[
+\vb{x} = x_4\cv{1\\ 1\\ 1\\ 1\\ 0} + x_5\cv{-1\\ -1\\ 0\\ 0\\ 1}.
+\]
+The first loop goes once around the outside, $A \to B \to C \to D \to A$. The second goes $A \to C$ on road $x_5$ and comes back $C \to B \to A$ against the arrows of $x_2$ and $x_1$. (Another loop basis: $(1, 1, 1, 1, 0)$ and $(0, 0, 1, 1, 1)$, the loop $A \to C \to D \to A$, which is the sum of the two loops above.)
+
+\ansitem{13.4} Write $1 - t + 2t^2 = a + b(t - 2) + c(t - 2)^2 = (a - 2b + 4c) + (b - 4c)t + ct^2$. Then $c = 2$; $b - 8 = -1$, so $b = 7$; $a - 14 + 8 = 1$, so $a = 7$. The coordinates are $(7, 7, 2)$:
+\[
+1 - t + 2t^2 = 7 + 7(t - 2) + 2(t - 2)^2.
+\]
+\emph{Check:} $\vb{p}(2) = 1 - 2 + 8 = 7$, the first coordinate.~\checkmark

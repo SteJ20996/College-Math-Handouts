@@ -1,0 +1,29 @@
+%==================================================
+\subsection*{Checkpoint 5}
+
+\ansitem{5.1} $T(\vb{x}) = \vb{0}$ means $x_1 + x_2 = 0$ (the second entry is twice the first). So the kernel is $\Span\{(1, -1)\}$, a line. Every output is $(x_1 + x_2)(1, 2)$, so the range is $\Span\{(1, 2)\}$, another line. $T$ is not one-to-one (the kernel is not $\{\vb{0}\}$; for example $T(1, -1) = T(0, 0)$), and not onto $\R^2$ (for example $(1, 0)$ is not an output).
+
+\ansitem{5.2} $T(\vb{x}) = \vb{0}$ exactly when $x_1 = x_2 = 0$. The kernel is the $x_3$-axis, $\Span\{(0, 0, 1)\}$: the points that are squashed onto the origin. The range is the $x_1x_2$-plane, $\{(x_1, x_2, 0)\}$: every output has third entry $0$, and every such point is an output (it is its own image).
+
+\ansitem{5.3}
+(a) For $\vb{p}$, $\vb{q}$ in $\Pn{2}$ and a number $c$:
+\[
+T(\vb{p} + \vb{q}) = \bigl(\vb{p}(0) + \vb{q}(0),\; \vb{p}(1) + \vb{q}(1)\bigr) = T(\vb{p}) + T(\vb{q}), \qquad T(c\vb{p}) = \bigl(c\vb{p}(0),\; c\vb{p}(1)\bigr) = cT(\vb{p}).
+\]
+(b) Let $\vb{p} = a + bt + ct^2$. Then $\vb{p}(0) = a$ and $\vb{p}(1) = a + b + c$. $T(\vb{p}) = \vb{0}$ means $a = 0$ and $b = -c$, so $\vb{p} = c(t^2 - t)$. The kernel is $\Span\{t^2 - t\}$.
+(c) For any $(u, v)$ in $\R^2$, the polynomial $\vb{p} = u + (v - u)t$ has $\vb{p}(0) = u$ and $\vb{p}(1) = v$. So every vector of $\R^2$ is an output, and the range is $\R^2$.
+
+\ansitem{5.4} The kernel of $T$ is $\Nul A$:
+\gen{a5_4}
+$x_1 = -2x_2 + x_4$ and $x_3 = -3x_4$, so the kernel is $\Span\{(-2, 1, 0, 0),\; (1, 0, -3, 1)\}$. The echelon form has a zero row, so there is no pivot in row 3, and $T$ is not onto $\R^3$ (Handout 2, Section 6.2).
+
+\ansitem{5.5} \emph{Linear:} $(A + B)^T = A^T + B^T$ and $(cA)^T = cA^T$, so
+\[
+T(A + B) = (A + B) - (A^T + B^T) = T(A) + T(B), \qquad T(cA) = cA - cA^T = cT(A).
+\]
+\emph{Kernel:} $T(A) = 0$ means $A = A^T$. The kernel is the set of symmetric matrices $\sm{a & b\\ b & d}$.
+\emph{Range:} for~$A = \sm{a & b\\ c & d}$,
+\[
+T(A) = \am{rr}{a & b\\ c & d} - \am{rr}{a & c\\ b & d} = \am{cc}{0 & b - c\\ c - b & 0},
+\]
+which has the form $\sm{0 & k\\ -k & 0}$ with $k = b - c$. Every such matrix is an output: $T\sm{0 & k\\ 0 & 0} = \sm{0 & k\\ -k & 0}$.

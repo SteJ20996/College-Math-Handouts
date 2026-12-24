@@ -1,0 +1,39 @@
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.6in}
+{\color{notegray}\large Introductory Linear Algebra}\\[10pt]
+{\Huge\bfseries Handout 4}\\[10pt]
+{\LARGE Inverses and Determinants}\\[18pt]
+{\large Undoing a matrix \textperiodcentered{} Elementary matrices \textperiodcentered{} The Invertible Matrix Theorem \textperiodcentered{} LU \textperiodcentered{} Determinants \textperiodcentered{} Cramer's rule}
+\vspace{0.4in}
+\end{center}
+
+\begin{tcolorbox}[base,colback=defc!4,colframe=defc,title={What you will be able to do after this handout}]
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item Explain the inverse of a matrix as the move that \emph{undoes} it, and explain why a matrix that squashes the plane onto a line has no inverse.
+\item Find the inverse of a $2 \times 2$ matrix with a formula, and the inverse of any square matrix by row reducing $\left[\, A \mid I \,\right]$.
+\item Use the rules for inverses, such as $(AB)^{-1} = B^{-1}A^{-1}$, and solve $A\vb{x} = \vb{b}$ with $A^{-1}$.
+\item Write a row operation as multiplication by an elementary matrix.
+\item Use the Invertible Matrix Theorem to connect inverses, pivots, span, independence, one-to-one and onto.
+\item Factor a matrix as $A = LU$ and use the factors to solve systems.
+\item Explain the determinant as the factor by which a matrix changes areas and volumes, with its sign telling whether the plane is flipped.
+\item Compute determinants by cofactor expansion and by row reduction, and use $\det(AB) = \det A \det B$.
+\item Solve small systems with Cramer's rule, and find areas, volumes and inverses with determinants.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{tcolorbox}[base,colback=black!3,colframe=black!45,title={How to use this handout}]
+As in Handouts 1 to 3, each section follows the same pattern: a \textbf{picture first} (the geometric idea), then the \textbf{definition} (the algebra), then \textbf{worked examples}, and then a \textbf{Checkpoint} with practice problems. Stop at every Checkpoint and try the problems before reading on. Problems are marked by difficulty:
+\[
+\lev1 \text{warm-up} \qquad \lev2 \text{core skill} \qquad \lev3 \text{challenge}
+\]
+Answers and full worked solutions are in the back half of the handout. Row operations are written in {\color{opblue}blue}, for example \op{R_2 \leftarrow R_2 - 3R_1}.
+
+\textbf{What you need from earlier handouts.} Row reduction, pivots and the existence and uniqueness test (Handout 1). The product $A\vb{x}$, span, the identity matrix $I_n$, homogeneous systems and linear independence (Handout 2). Linear transformations, the standard matrix, the rotations, reflections, projections, stretches and shears of the plane, one-to-one and onto, matrix multiplication as ``first $B$, then $A$'', and the transpose (Handout 3).
+
+\textbf{Square matrices.} Almost every matrix in this handout is \textbf{square}, that is, $n \times n$. A square matrix sends $\R^n$ to the \emph{same} space $\R^n$, so it makes sense to ask whether we can move back again.
+\end{tcolorbox}
+
+\setcounter{tocdepth}{1}
+{\small\tableofcontents}
+\newpage

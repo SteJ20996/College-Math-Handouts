@@ -1,0 +1,162 @@
+\section{Subspaces of $\R^n$}\label{sec:sub}
+
+\subsection{The picture: flat sets through the origin}
+
+In Handout 2 we met many sets of vectors: the span of one vector (a line through the origin), the span of two vectors (a plane through the origin), and the solutions of a homogeneous system $A\vb{x} = \vb{0}$ (again a line or a plane through the origin). These sets have something in common. If you take two vectors in the set and add them, or stretch one of them, you \textbf{never leave the set}. Sets with this property are called \emph{subspaces}.
+
+Figure~\ref{fig:sub2} shows one set in the plane that has this property and three that do not.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{2.5em}}c@{}}
+\Ppic[0.62]{
+\draw[lA!80!black,line width=2.2pt] (-3,-1.5) -- (3,1.5);
+\draw[vec,lB] (0,0) -- (2,1) node[above left,font=\footnotesize,text=black] {$\vb{u}$};
+\draw[vec,lC!80!black] (0,0) -- (-1.6,-0.8) node[below right,font=\footnotesize,text=black] {$-0.8\vb{u}$};
+\node[dot,black] at (0,0) {};
+} &
+\Ppic[0.62]{
+\draw[lA!80!black,line width=2.2pt] (-3,-0.5) -- (3,2.5);
+\draw[vec,lB] (0,0) -- (-2,0) node[above,font=\footnotesize,text=black] {$\vb{u}$};
+\draw[vec,lB] (0,0) -- (1,1.5) node[right,font=\footnotesize,text=black] {$\vb{v}$};
+\draw[vec,warnc] (0,0) -- (-1,1.5) node[above left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$\vb{u}+\vb{v}$};
+\draw[warnc,thick] (0,0) circle (4pt);
+}\\[2pt]
+\parbox{6.5cm}{\centering\small (a) A line through $\vb{0}$. Any multiple of $\vb{u}$ stays on the line, and so does any sum. \textbf{A subspace.}} &
+\parbox{6.5cm}{\centering\small (b) A line \emph{not} through $\vb{0}$. The sum $\vb{u} + \vb{v}$ leaves the line, and $\vb{0}$ is not on it. \textbf{Not a subspace.}}\\[14pt]
+\Ppic[0.62]{
+\fill[lA!25] (0,0) rectangle (2.7,2.7);
+\draw[lA!80!black,line width=1.6pt] (2.7,0) -- (0,0) -- (0,2.7);
+\draw[vec,lB] (0,0) -- (1.5,1) node[above,font=\footnotesize,text=black] {$\vb{u}$};
+\draw[vec,warnc] (0,0) -- (-1.5,-1) node[below,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$-\vb{u}$};
+} &
+\Ppic[0.62]{
+\draw[lA!80!black,line width=2.2pt] (-3,0) -- (3,0);
+\draw[lA!80!black,line width=2.2pt] (0,-3) -- (0,3);
+\draw[vec,lB] (0,0) -- (1.6,0) node[below,font=\footnotesize,text=black] {$\vb{u}$};
+\draw[vec,lB] (0,0) -- (0,1.6) node[left,font=\footnotesize,text=black] {$\vb{v}$};
+\draw[vec,warnc] (0,0) -- (1.6,1.6) node[above,xshift=-6pt,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$\vb{u}+\vb{v}$};
+}\\[2pt]
+\parbox{6.5cm}{\centering\small (c) The first quadrant ($x \ge 0$, $y \ge 0$). Adding stays inside, but $-\vb{u}$ leaves it. \textbf{Not a subspace.}} &
+\parbox{6.5cm}{\centering\small (d) The two axes together. Stretching stays inside, but $\vb{u} + \vb{v}$ leaves the set. \textbf{Not a subspace.}}
+\end{tabular}
+\caption{Four sets of vectors in $\R^2$ (shown in blue). Only the line through the origin is closed under adding and stretching.}
+\label{fig:sub2}
+\end{figure}
+
+In $\R^3$ the picture is the same. A plane through the origin and a line through the origin are subspaces (Figure~\ref{fig:sub3}). A plane that misses the origin is not.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.82\textwidth]{fig/sub3d.pdf}
+\caption{Subspaces of $\R^3$. (a) A plane through the origin: with $\vb{u}$ and $\vb{v}$ in the plane, the sum $\vb{u} + \vb{v}$ is in the plane too. (b) A line through the origin.}
+\label{fig:sub3}
+\end{figure}
+
+\begin{keybox}
+A subspace is a ``flat'' set through the origin: the point $\vb{0}$ alone, a line through $\vb{0}$, a plane through $\vb{0}$, and so on, up to the whole space. Adding and stretching vectors of a subspace can never take you out of it.
+\end{keybox}
+
+\subsection{The definition}
+
+\begin{defbox}{Subspace of $\R^n$}
+A \textbf{subspace} of $\R^n$ is a set $H$ of vectors in $\R^n$ with three properties:
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item The zero vector is in $H$.
+\item $H$ is \textbf{closed under addition}: if $\vb{u}$ and $\vb{v}$ are in $H$, then $\vb{u} + \vb{v}$ is in $H$.
+\item $H$ is \textbf{closed under scalar multiplication}: if $\vb{u}$ is in $H$ and $c$ is any number, then $c\vb{u}$ is in $H$.
+\end{enumerate}
+\end{defbox}
+
+Two subspaces are always there: the set $\{\vb{0}\}$ that holds only the zero vector (the \textbf{zero subspace}), and the whole space $\R^n$.
+
+\textbf{How to show a set is a subspace.} Check (i), (ii) and (iii) for \emph{general} vectors of the set, not for one example.
+
+\textbf{How to show a set is not a subspace.} One failure is enough. Often the quickest test is (i): if $\vb{0}$ is not in the set, it is not a subspace. Otherwise, give one specific example where (ii) or (iii) fails.
+
+\begin{example}[A plane through the origin]
+Show that $H = \{(x_1, x_2, x_3) : x_1 - 2x_2 + x_3 = 0\}$ is a subspace of $\R^3$.
+
+\textbf{Solution.} We check the three properties.
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item $\vb{0} = (0, 0, 0)$ gives $0 - 0 + 0 = 0$, so $\vb{0}$ is in $H$.
+\item Let $\vb{u} = (u_1, u_2, u_3)$ and $\vb{v} = (v_1, v_2, v_3)$ be in $H$, so $u_1 - 2u_2 + u_3 = 0$ and $v_1 - 2v_2 + v_3 = 0$. For $\vb{u} + \vb{v}$:
+\[
+(u_1 + v_1) - 2(u_2 + v_2) + (u_3 + v_3) = (u_1 - 2u_2 + u_3) + (v_1 - 2v_2 + v_3) = 0 + 0 = 0.
+\]
+So $\vb{u} + \vb{v}$ is in $H$.
+\item For any number $c$: $cu_1 - 2(cu_2) + cu_3 = c(u_1 - 2u_2 + u_3) = c \cdot 0 = 0$. So $c\vb{u}$ is in $H$.
+\end{enumerate}
+All three hold, so $H$ is a subspace. Geometrically, $H$ is a plane through the origin.
+\end{example}
+
+\begin{example}[Three sets that are not subspaces]
+Show that none of these sets is a subspace of $\R^2$.
+\[
+\text{(a) } \{(x, y) : x + y = 1\} \qquad
+\text{(b) } \{(x, y) : x \ge 0 \text{ and } y \ge 0\} \qquad
+\text{(c) } \{(x, y) : y = x^2\}
+\]
+
+\textbf{Solution.}
+(a) $\vb{0} = (0, 0)$ gives $0 + 0 = 0 \neq 1$. The zero vector is not in the set (a line that misses the origin).
+
+(b) $\vb{u} = (1, 1)$ is in the set, but $(-1)\vb{u} = (-1, -1)$ is not. Property (iii) fails (Figure~\ref{fig:sub2}c).
+
+(c) $\vb{u} = (1, 1)$ is in the set, since $1 = 1^2$. But $2\vb{u} = (2, 2)$ is not, since $2 \neq 2^2 = 4$. Property (iii) fails. (A curved set is never a subspace.)
+\end{example}
+
+\subsection{Every span is a subspace}
+
+\begin{thmbox}{A span is a subspace}
+If $\vb{v}_1, \dots, \vb{v}_p$ are vectors in $\R^n$, then $\Span\{\vb{v}_1, \dots, \vb{v}_p\}$ is a subspace of $\R^n$. We call it the subspace \textbf{spanned} (or generated) by $\vb{v}_1, \dots, \vb{v}_p$.
+\end{thmbox}
+
+\emph{Why.} $\vb{0} = 0\vb{v}_1 + \dots + 0\vb{v}_p$ is in the span. The sum of two linear combinations is again a linear combination:
+\[
+(a_1\vb{v}_1 + \dots + a_p\vb{v}_p) + (b_1\vb{v}_1 + \dots + b_p\vb{v}_p) = (a_1 + b_1)\vb{v}_1 + \dots + (a_p + b_p)\vb{v}_p,
+\]
+and $c(a_1\vb{v}_1 + \dots + a_p\vb{v}_p) = (ca_1)\vb{v}_1 + \dots + (ca_p)\vb{v}_p$.
+
+This theorem gives a fast way to show that a set is a subspace: write it as a span.
+
+\begin{example}[Writing a set as a span]
+Let $H$ be the set of all vectors of the form $(a + 2b,\; b,\; a - b)$, where $a$ and $b$ are any numbers. Show that $H$ is a subspace of $\R^3$.
+
+\textbf{Solution.} Split the vector by the letters:
+\[
+\cv{a + 2b\\ b\\ a - b} = a\cv{1\\ 0\\ 1} + b\cv{2\\ 1\\ -1}.
+\]
+So $H = \Span\{(1, 0, 1),\, (2, 1, -1)\}$, and a span is a subspace. Since the two vectors are not multiples of each other, $H$ is a plane through the origin.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Checking (ii) and (iii) for \emph{one} pair of vectors does not prove anything. To show a set \emph{is} a subspace, use letters for general vectors.
+\item Containing $\vb{0}$ is necessary but not enough. The two axes in Figure~\ref{fig:sub2}d contain $\vb{0}$, but they do not form a subspace.
+\item The plane $\{(x, y, 0)\}$ inside $\R^3$ is a subspace of $\R^3$, but it is not ``$\R^2$''. Its vectors have three entries.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{1}
+\begin{practice}{1}
+\item \lev1 Which of these sets are subspaces? For each set that is not, name a property that fails.
+  \begin{probs}
+  \item $\{(x, y) : y = 3x\}$ in $\R^2$
+  \item $\{(x, y) : y = 3x + 2\}$ in $\R^2$
+  \item $\{(x, y, z) : z = 0\}$ in $\R^3$
+  \end{probs}
+\item \lev2 Show that $W = \{(x_1, x_2, x_3) : 2x_1 + x_2 - x_3 = 0\}$ is a subspace of $\R^3$ by checking the three properties.
+\item \lev2 Show that each set is not a subspace of $\R^2$ by giving a specific example.
+  \begin{probs}
+  \item $\{(x, y) : xy \ge 0\}$
+  \item $\{(x, y) : x^2 + y^2 \le 1\}$ (a disk)
+  \end{probs}
+\item \lev2 Let $H$ be the set of all vectors $(2s - t,\; s,\; 3t)$ with $s$ and $t$ any numbers. Write $H$ as a span, and explain why $H$ is a subspace of $\R^3$.
+\item \lev3 Let $H$ and $K$ be subspaces of $\R^n$.
+  \begin{probs}
+  \item Show that the set of vectors that lie in both $H$ and $K$ (the \emph{intersection} $H \cap K$) is a subspace.
+  \item Is the set of vectors that lie in $H$ or in $K$ (the \emph{union} $H \cup K$) always a subspace? Use Figure~\ref{fig:sub2}d.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

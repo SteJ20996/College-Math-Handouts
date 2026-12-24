@@ -1,0 +1,145 @@
+%==================================================
+\needspace{9\baselineskip}\subsection*{Checkpoint 6}
+
+\ansitem{6.1}
+$(1, 1, 1) \cdot (1, -2, 1) = 1 - 2 + 1 = 0$, so the basis is orthogonal. Then $\vb{y} \cdot \vb{u}_1 = 9$, $\vb{u}_1 \cdot \vb{u}_1 = 3$, $\vb{y} \cdot \vb{u}_2 = 6 + 0 + 3 = 9$, $\vb{u}_2 \cdot \vb{u}_2 = 6$, so
+\[
+\proj_W\vb{y} = 3\cv{1\\ 1\\ 1} + \frac{3}{2}\cv{1\\ -2\\ 1} = \cv{\dfrac{9}{2}\\[10pt] 0\\[4pt] \dfrac{9}{2}}.
+\]
+\emph{Check:} $\vb{y} - \yh = \left(\dfrac{3}{2}, 0, -\dfrac{3}{2}\right)$ has dot product $0$ with both basis vectors.~\checkmark
+
+\ansitem{6.2}
+$\vb{u}_1 \cdot \vb{u}_2 = 5 + 3 - 8 = 0$. Then
+\[
+\frac{\vb{y} \cdot \vb{u}_1}{\vb{u}_1 \cdot \vb{u}_1} = \frac{3 - 3 - 14}{14} = -1, \qquad \frac{\vb{y} \cdot \vb{u}_2}{\vb{u}_2 \cdot \vb{u}_2} = \frac{15 - 1 + 28}{42} = 1,
+\]
+so $\yh = -\vb{u}_1 + \vb{u}_2 = (4, -2, 6)$ and $\vb{z} = \vb{y} - \yh = (-1, 1, 1)$. So $\vb{y} = (4, -2, 6) + (-1, 1, 1)$. \emph{Check:} $\vb{z} \cdot \vb{u}_1 = -1 + 3 - 2 = 0$ and $\vb{z} \cdot \vb{u}_2 = -5 + 1 + 4 = 0$.~\checkmark
+
+\ansitem{6.3}
+The basis is orthogonal ($1 - 2 + 1 = 0$). With $\vb{u}_1 = (1, -2, 1)$ and $\vb{u}_2 = (1, 1, 1)$,
+\[ \frac{\vb{y} \cdot \vb{u}_1}{\vb{u}_1 \cdot \vb{u}_1} = \frac{0 + 6 + 6}{6} = 2, \qquad \frac{\vb{y} \cdot \vb{u}_2}{\vb{u}_2 \cdot \vb{u}_2} = \frac{0 - 3 + 6}{3} = 1. \]
+So the closest point is
+\[
+\yh = 2\,(1, -2, 1) + 1\,(1, 1, 1) = (3, -3, 3),
+\]
+and $\vb{y} - \yh = (-3, 0, 3)$. The distance is $\sqrt{9 + 0 + 9} = 3\sqrt{2}$.
+
+\ansitem{6.4}
+Each column has length $\frac{1}{2}\sqrt{4} = 1$, and $\vb{u}_1 \cdot \vb{u}_2 = \frac{1}{4}(1 - 1 + 1 - 1) = 0$. With $U = [\,\vb{u}_1\ \vb{u}_2\,]$:
+\[
+P = UU^T = \frac{1}{4}\left(\am{rrrr}{1 & 1 & 1 & 1\\ 1 & 1 & 1 & 1\\ 1 & 1 & 1 & 1\\ 1 & 1 & 1 & 1} + \am{rrrr}{1 & -1 & 1 & -1\\ -1 & 1 & -1 & 1\\ 1 & -1 & 1 & -1\\ -1 & 1 & -1 & 1}\right) = \frac{1}{2}\am{rrrr}{1 & 0 & 1 & 0\\ 0 & 1 & 0 & 1\\ 1 & 0 & 1 & 0\\ 0 & 1 & 0 & 1},
+\]
+and $P\vb{y} = \frac{1}{2}(1 + 3,\; 2 + 4,\; 1 + 3,\; 2 + 4) = (2, 3, 2, 3)$. \emph{Check:} $\vb{y} - P\vb{y} = (-1, -1, 1, 1)$ is orthogonal to $(1, 1, 1, 1)$ and to $(1, -1, 1, -1)$.~\checkmark
+
+\ansitem{6.5}
+(a) The projection onto the line through $(1, 0, 0)$ is $0 \cdot (1, 0, 0) = \vb{0}$, and onto the line through $(1, 1, 0)$ it is $\frac{1}{2}(1, 1, 0)$. The sum is $\left(\frac{1}{2}, \frac{1}{2}, 0\right)$. But $\vb{y}$ is already in $W$, so $\proj_W\vb{y} = \vb{y} = (0, 1, 0)$. The sum is wrong because the two basis vectors are not orthogonal: the two line projections overlap, and adding them does not rebuild $\vb{y}$.
+
+(b) $P^2 = UU^TUU^T = U(U^TU)U^T = UIU^T = UU^T = P$, and $P^T = (U^T)^TU^T = UU^T = P$. $P^2 = P$ says that projecting twice is the same as projecting once: after the first projection the point is already in $W$, and the second does not move it.
+
+%==================================================
+\needspace{9\baselineskip}\subsection*{Checkpoint 7}
+
+\ansitem{7.1}
+(a) Yes: the columns have length $\sqrt{\frac{9}{25} + \frac{16}{25}} = 1$ and dot product $-\frac{12}{25} + \frac{12}{25} = 0$. (It is a rotation.)
+
+(b) No: the columns are orthogonal but have length $\sqrt{2}$.
+
+(c) Yes: the columns are $\vb{e}_2$, $\vb{e}_3$, $\vb{e}_1$, which are orthonormal. (It moves the coordinate axes around.)
+
+\needspace{15\baselineskip}
+\ansitem{7.2}
+\[
+U^TU = \am{cc}{\dfrac{1}{2} + \dfrac{1}{2} + 0 & \dfrac{1}{\sqrt{6}} - \dfrac{1}{\sqrt{6}} + 0\\[10pt] \dfrac{1}{\sqrt{6}} - \dfrac{1}{\sqrt{6}} + 0 & \dfrac{1}{3} + \dfrac{1}{3} + \dfrac{1}{3}} = \am{cc}{1 & 0\\ 0 & 1}.
+\]
+$U\vb{x} = (1 + 1,\; 1 - 1,\; 0 + 1) = (2, 0, 1)$, so $\norm{U\vb{x}} = \sqrt{5}$, and $\norm{\vb{x}} = \sqrt{2 + 3} = \sqrt{5}$.~\checkmark\ But
+\[
+UU^T = \frac{1}{6}\am{rrr}{5 & 1 & 2\\ 1 & 5 & -2\\ 2 & -2 & 2} \neq I.
+\]
+$U$ is $3 \times 2$, so it is not square, and $UU^T$ is the projection onto the plane $\Col U$, not the identity.
+
+\ansitem{7.3}
+The columns $(2, 3, 6)$, $(3, -6, 2)$, $(6, 2, -3)$ have dot products $6 - 18 + 12 = 0$, $12 + 6 - 18 = 0$, $18 - 12 - 6 = 0$, and each has length $\sqrt{49} = 7$. So $U$ is orthogonal and $\vb{x} = U^T\vb{b}$:
+\[
+\vb{x} = \frac{1}{7}\cv{14 + 0 + 42\\ 21 + 0 + 14\\ 42 + 0 - 21} = \cv{8\\ 5\\ 3}.
+\]
+\emph{Check:} $\norm{\vb{x}}^2 = 64 + 25 + 9 = 98 = 49 + 0 + 49 = \norm{\vb{b}}^2$.~\checkmark
+
+\ansitem{7.4}
+The second column must be a unit vector orthogonal to $\left(\dfrac{1}{\sqrt{2}}, \dfrac{1}{\sqrt{2}}\right)$: $a + b = 0$ and $a^2 + b^2 = 1$. So $(a, b) = \left(-\dfrac{1}{\sqrt{2}}, \dfrac{1}{\sqrt{2}}\right)$ or $\left(\dfrac{1}{\sqrt{2}}, -\dfrac{1}{\sqrt{2}}\right)$.
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $\am{cc}{\dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{2}}\\[10pt] \dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}}}$ has determinant $\dfrac{1}{2} + \dfrac{1}{2} = 1$: the rotation by $45^\circ$.
+\item $\am{cc}{\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}}\\[10pt] \dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{2}}}$ has determinant $-\dfrac{1}{2} - \dfrac{1}{2} = -1$: a reflection (across the line through the origin at angle $22.5^\circ$).
+\end{itemize}
+
+\ansitem{7.5}
+(a) $(UV)^T(UV) = V^TU^TUV = V^TIV = V^TV = I$, and $UV$ is square, so $UV$ is orthogonal. Also $U^{-1} = U^T$, and $(U^T)^TU^T = UU^T = I$ because $U$ is square; so $U^{-1}$ is orthogonal.
+
+(b) $U$ keeps lengths, so $\norm{\vb{x}} = \norm{U\vb{x}} = \norm{\lambda\vb{x}} = |\lambda|\,\norm{\vb{x}}$. Since $\vb{x} \neq \vb{0}$, $|\lambda| = 1$, so $\lambda = 1$ or $\lambda = -1$.
+
+%==================================================
+\needspace{16\baselineskip}\subsection*{Checkpoint 8}
+
+\ansitem{8.1}
+$\vb{v}_1 = (1, 1, 0)$. $\vb{x}_2 \cdot \vb{v}_1 = 1$ and $\vb{v}_1 \cdot \vb{v}_1 = 2$, so
+\[
+\vb{v}_2 = \cv{1\\ 0\\ 1} - \frac{1}{2}\cv{1\\ 1\\ 0} = \cv{\dfrac{1}{2}\\[10pt] -\dfrac{1}{2}\\[10pt] 1}; \qquad\text{scale by 2:}\quad \vb{v}_2' = \cv{1\\ -1\\ 2}.
+\]
+Orthonormal basis: $\dfrac{1}{\sqrt{2}}(1, 1, 0)$ and $\dfrac{1}{\sqrt{6}}(1, -1, 2)$.
+
+\ansitem{8.2}
+$\vb{v}_1 = (3, 4)$, $\vb{x}_2 \cdot \vb{v}_1 = 6 + 44 = 50$, $\vb{v}_1 \cdot \vb{v}_1 = 25$, so
+\[
+\vb{v}_2 = (2, 11) - 2\,(3, 4) = (-4, 3).
+\]
+In the picture, $\vb{x}_2 = (2, 11)$ drops a perpendicular onto the line through $(3, 4)$ at the point $(6, 8)$; the red segment from $(6, 8)$ to $(2, 11)$ is a copy of $\vb{v}_2 = (-4, 3)$, which is perpendicular to $(3, 4)$.
+
+\ansitem{8.3}
+$\vb{v}_1 = (1, 1, 1)$. $\vb{x}_2 \cdot \vb{v}_1 = 2$, so $\vb{v}_2 = (0, 1, 1) - \frac{2}{3}(1, 1, 1) = \left(-\frac{2}{3}, \frac{1}{3}, \frac{1}{3}\right)$; scale to $\vb{v}_2' = (-2, 1, 1)$, with $\vb{v}_2' \cdot \vb{v}_2' = 6$. Then $\vb{x}_3 \cdot \vb{v}_1 = 1$ and $\vb{x}_3 \cdot \vb{v}_2' = 1$, so
+\[
+\vb{v}_3 = \cv{0\\ 0\\ 1} - \frac{1}{3}\cv{1\\ 1\\ 1} - \frac{1}{6}\cv{-2\\ 1\\ 1} = \cv{0\\[4pt] -\dfrac{1}{2}\\[10pt] \dfrac{1}{2}}; \qquad\text{scale by 2:}\quad \vb{v}_3' = \cv{0\\ -1\\ 1}.
+\]
+Orthogonal basis: $\{(1, 1, 1), (-2, 1, 1), (0, -1, 1)\}$.
+
+\ansitem{8.4}
+$\vb{v}_1 = (1, 1, 1, 1)$. $\vb{x}_2 \cdot \vb{v}_1 = 1 + 3 + 5 + 7 = 16$ and $\vb{v}_1 \cdot \vb{v}_1 = 4$, so
+\[
+\vb{v}_2 = (1, 3, 5, 7) - 4\,(1, 1, 1, 1) = (-3, -1, 1, 3).
+\]
+Orthogonal basis of $\Col A$: $\{(1, 1, 1, 1), (-3, -1, 1, 3)\}$. (Subtracting $4$, the average of $1, 3, 5, 7$, from each entry is what made it orthogonal to $(1, 1, 1, 1)$.)
+
+\ansitem{8.5}
+$\vb{v}_1 = (1, 1, 0)$ and $\vb{v}_2 = (2, 2, 0) - \frac{4}{2}(1, 1, 0) = \vb{0}$. This happens because $\vb{x}_2 = 2\vb{x}_1$ is already in $\Span\{\vb{x}_1\}$: nothing is left after removing its projection. Drop $\vb{x}_2$ and go on with $\vb{x}_3$:
+\[
+\vb{v}_3 = (1, 0, 1) - \frac{1}{2}(1, 1, 0) = \left(\frac{1}{2}, -\frac{1}{2}, 1\right), \quad\text{or } (1, -1, 2) \text{ after scaling}.
+\]
+An orthogonal basis of the span is $\{(1, 1, 0), (1, -1, 2)\}$, and the dimension is $2$.
+
+%==================================================
+\needspace{16\baselineskip}\subsection*{Checkpoint 9}
+
+\ansitem{9.1}
+From Problem 8.2, normalize $(3, 4)$ and $(-4, 3)$ (both have length $5$):
+\[
+Q = \am{rr}{\dfrac{3}{5} & -\dfrac{4}{5}\\[10pt] \dfrac{4}{5} & \dfrac{3}{5}}, \qquad
+R = Q^TA = \am{rr}{\dfrac{3}{5} & \dfrac{4}{5}\\[10pt] -\dfrac{4}{5} & \dfrac{3}{5}}\am{rr}{3 & 2\\ 4 & 11} = \am{rr}{5 & 10\\ 0 & 5}.
+\]
+Here $Q$ is square, an orthogonal matrix.
+
+\ansitem{9.2}
+From Problem 8.1, $\vb{q}_1 = \dfrac{1}{\sqrt{2}}(1, 1, 0)$ and $\vb{q}_2 = \dfrac{1}{\sqrt{6}}(1, -1, 2)$. Then $\vb{q}_1 \cdot \vb{x}_1 = \dfrac{2}{\sqrt{2}} = \sqrt{2}$, $\vb{q}_1 \cdot \vb{x}_2 = \dfrac{1}{\sqrt{2}} = \dfrac{\sqrt{2}}{2}$ and $\vb{q}_2 \cdot \vb{x}_2 = \dfrac{1 + 0 + 2}{\sqrt{6}} = \dfrac{\sqrt{6}}{2}$:
+\[
+Q = \am{cc}{\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{6}}\\[10pt] \dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{6}}\\[10pt] 0 & \dfrac{2}{\sqrt{6}}}, \qquad
+R = \am{cc}{\sqrt{2} & \dfrac{\sqrt{2}}{2}\\[10pt] 0 & \dfrac{\sqrt{6}}{2}}.
+\]
+
+\ansitem{9.3}
+From Problem 8.4, normalize $(1, 1, 1, 1)$ (length $2$) and $(-3, -1, 1, 3)$ (length $\sqrt{20} = 2\sqrt{5}$). Then $\vb{q}_1 \cdot \vb{x}_1 = 2$, $\vb{q}_1 \cdot \vb{x}_2 = \dfrac{16}{2} = 8$ and $\vb{q}_2 \cdot \vb{x}_2 = \dfrac{-3 - 3 + 5 + 21}{2\sqrt{5}} = \dfrac{20}{2\sqrt{5}} = 2\sqrt{5}$:
+\[
+Q = \am{cc}{\dfrac{1}{2} & -\dfrac{3}{2\sqrt{5}}\\[10pt] \dfrac{1}{2} & -\dfrac{1}{2\sqrt{5}}\\[10pt] \dfrac{1}{2} & \dfrac{1}{2\sqrt{5}}\\[10pt] \dfrac{1}{2} & \dfrac{3}{2\sqrt{5}}}, \qquad
+R = \am{cc}{2 & 8\\ 0 & 2\sqrt{5}}.
+\]
+
+\ansitem{9.4}
+(a) $A^TA = (QR)^T(QR) = R^TQ^TQR = R^TIR = R^TR$.
+
+(b) If $R\vb{x} = \vb{0}$, then $A\vb{x} = Q(R\vb{x}) = \vb{0}$. The columns of $A$ are independent, so the only solution of $A\vb{x} = \vb{0}$ is $\vb{x} = \vb{0}$. So $R\vb{x} = \vb{0}$ has only the trivial solution, and the square matrix $R$ is invertible (by the Invertible Matrix Theorem of Handout 4).

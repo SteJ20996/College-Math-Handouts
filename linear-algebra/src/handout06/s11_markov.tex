@@ -1,0 +1,120 @@
+\section{Markov Chains}\label{sec:markov}
+
+\subsection{The picture: where do the people settle?}
+
+Handout 3, Section 12.2 followed the people of a city and its suburbs. Each year $5\%$ of the city moves to the suburbs and $3\%$ of the suburbs moves to the city (Figure~\ref{fig:markov}a), so
+\[
+\vb{x}_{k+1} = M\vb{x}_k, \qquad M = \am{cc}{0.95 & 0.03\\ 0.05 & 0.97}, \qquad \vb{x}_0 = \cv{600{,}000\\ 400{,}000}.
+\]
+Handout 3 computed $\vb{x}_1 = (582{,}000,\; 418{,}000)$ and $\vb{x}_2 = (565{,}440,\; 434{,}560)$, and promised to explain where the populations settle. Figure~\ref{fig:markov}b continues the sequence: the city shrinks, the suburbs grow, and both level off. Once the populations stop changing, $M\vb{x} = \vb{x}$: the final state is an \textbf{eigenvector for the eigenvalue $1$}.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{1em}}c@{}}
+\begin{tikzpicture}[>={Stealth[length=2.4mm]},baseline=(c.south)]
+\node[circle,draw=lA,very thick,minimum size=1.4cm,font=\small] (c) at (0,0) {City};
+\node[circle,draw=lB,very thick,minimum size=1.5cm,font=\small] (s) at (3.2,0) {Suburbs};
+\draw[->,thick] (c) to[bend left=25] node[above,font=\footnotesize] {$0.05$} (s);
+\draw[->,thick] (s) to[bend left=25] node[below,font=\footnotesize] {$0.03$} (c);
+\draw[->,thick] (c.north west) to[out=135,in=-135,looseness=6] node[left,font=\footnotesize] {$0.95$} (c.south west);
+\draw[->,thick] (s.north east) to[out=45,in=-45,looseness=6] node[right,font=\footnotesize] {$0.97$} (s.south east);
+\end{tikzpicture} &
+\begin{tikzpicture}[baseline]
+\begin{axis}[width=6.0cm,height=5cm,xmin=0,xmax=60,ymin=300,ymax=700,
+  xlabel={year $k$},ylabel={thousands of people},tick label style={font=\footnotesize},label style={font=\footnotesize},
+  legend style={font=\footnotesize,at={(0.98,0.5)},anchor=east,draw=none,fill=white}]
+\addplot[lA,very thick,domain=0:60,samples=61] {375+225*0.92^x};
+\addplot[lB,very thick,domain=0:60,samples=61] {625-225*0.92^x};
+\addplot[black!50,dashed,domain=0:60] {375};
+\addplot[black!50,dashed,domain=0:60] {625};
+\legend{City,Suburbs}
+\end{axis}
+\end{tikzpicture}\\[4pt]
+{\small (a) Each arrow shows the fraction that moves per year.} & {\small (b) The populations approach $375{,}000$ and $625{,}000$.}
+\end{tabular}
+\caption{The city--suburbs Markov chain from Handout 3, Section 12.2.}
+\label{fig:markov}
+\end{figure}
+
+\subsection{The definitions}
+
+\begin{defbox}{Markov chain}
+A \textbf{probability vector} has entries that are $\ge 0$ and add up to $1$. A \textbf{stochastic matrix} is a square matrix whose columns are probability vectors. A \textbf{Markov chain} is a sequence of probability vectors with $\vb{x}_{k+1} = M\vb{x}_k$ for a stochastic matrix $M$. A \textbf{steady-state vector} for $M$ is a probability vector $\vb{q}$ with
+\[
+M\vb{q} = \vb{q}.
+\]
+\end{defbox}
+
+The entry in row $i$, column $j$ of $M$ is the chance of moving from state $j$ to state $i$ in one step. Each column adds up to $1$ because whoever is in state $j$ must go somewhere. We often use fractions of the total instead of head counts: dividing $\vb{x}_0$ by $1{,}000{,}000$ gives the probability vector $(0.6,\, 0.4)$.
+
+\begin{thmbox}{Steady states}
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Every stochastic matrix has $1$ as an eigenvalue.
+\item If some power $M^m$ has only positive entries (we call $M$ \textbf{regular}), then $M$ has exactly one steady-state vector $\vb{q}$, and $\vb{x}_k \to \vb{q}$ for \textbf{every} starting probability vector $\vb{x}_0$.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why (a).} The columns of $M$ add up to $1$, so $M^T(1, 1, \dots, 1) = (1, 1, \dots, 1)$: the number $1$ is an eigenvalue of $M^T$. A matrix and its transpose have the same eigenvalues (Problem 3.6). We use (b) without proof. For the city--suburbs chain, the next example shows it directly.
+
+\begin{keybox}[How to find the steady state]
+Solve $(M - I)\vb{x} = \vb{0}$, take one nonzero solution, and divide it by the sum of its entries so that the entries add up to $1$. (Multiplying $M - I$ by $10$ or $100$ first clears the decimals and does not change the solutions.)
+\end{keybox}
+
+\begin{example}[City and suburbs in the long run]\label{ex:city}
+Find the steady-state vector of $M = \am{cc}{0.95 & 0.03\\ 0.05 & 0.97}$ and the long-run populations. Then find a formula for $\vb{x}_k$.
+
+\textbf{Solution.} Subtract $I$, then multiply by $100$ and row reduce:
+\[ M - I = \begin{bmatrix} -0.05 & 0.03\\ 0.05 & -0.03\end{bmatrix}, \qquad 100(M-I) = \begin{bmatrix} -5 & 3\\ 5 & -3\end{bmatrix} \sim \begin{bmatrix} -5 & 3\\ 0 & 0\end{bmatrix}. \]
+So $5x_1 = 3x_2$, and $(3, 5)$ is a solution. Its entries add up to $8$, so
+\[
+\vb{q} = \cv{3/8\\ 5/8} = \cv{0.375\\ 0.625}.
+\]
+In the long run $37.5\%$ of the $1{,}000{,}000$ people live in the city: $375{,}000$ in the city and $625{,}000$ in the suburbs.
+
+For the formula: the other eigenvalue is $\tr M - 1 = 1.92 - 1 = 0.92$ (Section~\ref{sec:chareq}), with eigenvector $(1, -1)$: $M(1, -1) = (0.92,\, -0.92)$.~\checkmark{} Since $(600{,}000,\; 400{,}000) = (375{,}000,\; 625{,}000) + 225{,}000(1, -1)$,
+\[
+\vb{x}_k = \cv{375{,}000\\ 625{,}000} + 225{,}000\,(0.92)^k\cv{1\\ -1}.
+\]
+\emph{Check} $k = 1$: $225{,}000 \times 0.92 = 207{,}000$, so $\vb{x}_1 = (582{,}000,\; 418{,}000)$, as in Handout 3.~\checkmark{} The second part shrinks by $8\%$ a year, which is why the curves in Figure~\ref{fig:markov}b level off.
+\end{example}
+
+\begin{example}[Bike-share stations]\label{ex:bikes}
+A bike-share system has stations $A$, $B$ and $C$. Each day, a bike at $A$ stays there with probability $0.8$ and goes to $B$ with probability $0.2$; a bike at $B$ goes to $A$, stays, or goes to $C$ with probabilities $0.2$, $0.6$, $0.2$; a bike at $C$ goes to $A$ with probability $0.1$ and stays with probability $0.9$. In the long run, what fraction of the bikes is at each station?
+
+\textbf{Solution.} Column $j$ lists where a bike at station $j$ goes:
+\[
+M = \am{ccc}{0.8 & 0.2 & 0.1\\ 0.2 & 0.6 & 0\\ 0 & 0.2 & 0.9}.
+\]
+Each column adds up to $1$.~\checkmark{} Row reduce $10(M - I)$:
+\gen{ex11_2}
+The last matrix says $x_1 = x_3$ and $-2x_2 + x_3 = 0$, so $x_2 = \frac{1}{2}x_3$. Taking $x_3 = 2$ gives the solution $(2, 1, 2)$, whose entries add up to $5$:
+\[
+\vb{q} = \cv{2/5\\ 1/5\\ 2/5} = \cv{0.4\\ 0.2\\ 0.4}.
+\]
+\emph{Check:} $M\vb{q} = (0.32 + 0.04 + 0.04,\;\; 0.08 + 0.12,\;\; 0.04 + 0.36) = (0.4,\, 0.2,\, 0.4)$.~\checkmark{} In the long run $40\%$ of the bikes are at $A$, $20\%$ at $B$ and $40\%$ at $C$, wherever they start. (Here $M^2$ has only positive entries, so $M$ is regular.)
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item In this handout the \textbf{columns} of a stochastic matrix add up to $1$, and column $j$ says where state $j$ goes. Some books use rows instead; then the matrix is the transpose.
+\item A steady-state vector must be a \textbf{probability vector}. After solving $(M - I)\vb{x} = \vb{0}$, divide by the sum of the entries.
+\item The steady state does not depend on $\vb{x}_0$ (for a regular $M$). Only the speed of the approach does.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{11}
+\begin{practice}{11}
+\item \lev1 Which are probability vectors, and which are stochastic matrices?
+  \[
+  \cv{0.3\\ 0.7}, \quad \cv{0.5\\ 0.6}, \quad \am{cc}{0.4 & 0.5\\ 0.6 & 0.5}, \quad \am{cc}{0.4 & 0.6\\ 0.5 & 0.5}, \quad \am{cc}{1 & 0.2\\ 0 & 0.8}.
+  \]
+\item \lev1 Find the steady-state vector of $M = \am{cc}{0.6 & 0.3\\ 0.4 & 0.7}$.
+\item \lev2 Each day is sunny or rainy. After a sunny day, the next day is sunny with probability $0.8$; after a rainy day, the next day is sunny with probability $0.4$. Write the stochastic matrix (state 1 = sunny). If today is sunny, find the probabilities for tomorrow and the day after. In the long run, what fraction of days is sunny?
+\item \lev2 Find the steady-state vector of $M = \am{ccc}{0.7 & 0.1 & 0.1\\ 0.1 & 0.9 & 0\\ 0.2 & 0 & 0.9}$.
+\item \lev3 Let $M = \am{cc}{1 - a & b\\ a & 1 - b}$ with $0 < a < 1$ and $0 < b < 1$.
+  \begin{probs}
+  \item Show that the steady-state vector is $\vb{q} = \dfrac{1}{a + b}\cv{b\\ a}$.
+  \item Show that the other eigenvalue is $1 - a - b$, with eigenvector $(1, -1)$. Use this to explain why $\vb{x}_k \to \vb{q}$, and check your answer against Example~\ref{ex:city}.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,62 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 5}
+
+\ansitem{5.1}
+For $\lambda = 5$:
+\gen{a5_1a}
+$x_1 = x_2$: eigenvector $(1, 1)$.
+
+For $\lambda = -2$:
+\gen{a5_1b}
+$4x_1 + 3x_2 = 0$: eigenvector $(3, -4)$. So
+\[
+P = \am{rr}{1 & 3\\ 1 & -4}, \qquad D = \am{rr}{5 & 0\\ 0 & -2}, \qquad
+AP = \am{rr}{5 & -6\\ 5 & 8} = PD.~\checkmark
+\]
+
+\ansitem{5.2}
+From Problem 2.1, $(2, -3)$ is an eigenvector for $1$ and $(2, -1)$ for $5$. So
+\[
+P = \am{rr}{2 & 2\\ -3 & -1}, \qquad D = \am{rr}{1 & 0\\ 0 & 5}, \qquad
+AP = \am{rr}{2 & 10\\ -3 & -5} = PD.~\checkmark
+\]
+
+\ansitem{5.3}
+(a) Diagonalizable. The matrix is triangular with eigenvalues $3$, $-1$, $2$. These are three different eigenvalues for a $3 \times 3$ matrix (Section 5).
+
+(b) Not diagonalizable. The only eigenvalue is $2$, and $A - 2I = \sm{0 & 1\\ 0 & 0}$ has rank $1$, so $\Ev{2}$ is only a line. We cannot find two independent eigenvectors.
+
+(c) Diagonalizable: it is already diagonal ($P = I$, $D = 2I$).
+
+\ansitem{5.4}
+Expand $\det(A - \lambda I)$ along row 1:
+\[
+\det(A - \lambda I) = (2 - \lambda)\det\am{cc}{2 - \lambda & 3\\ 0 & 5 - \lambda} = (2 - \lambda)^2(5 - \lambda).
+\]
+So the eigenvalues are $2$ (algebraic multiplicity $2$) and $5$. Problem 2.3 gave a basis $(0, 1, 0)$, $(1, 0, 1)$ of $\Ev{2}$, and Problem 1.4 gave the eigenvector $(0, 1, 1)$ for $5$. That is three eigenvectors. They are independent, because $\det P = -1 \neq 0$ (see the check below), so
+\[
+P = \am{rrr}{0 & 1 & 0\\ 1 & 0 & 1\\ 0 & 1 & 1}, \qquad D = \am{rrr}{2 & 0 & 0\\ 0 & 2 & 0\\ 0 & 0 & 5}.
+\]
+\emph{Check:} $A(0, 1, 0) = (0, 2, 0)$, $A(1, 0, 1) = (2, 0, 2)$, $A(0, 1, 1) = (0, 5, 5)$, and $\det P = -1 \neq 0$.~\checkmark
+
+\ansitem{5.5}
+$A = PDP^{-1}$ with
+\[
+P = \am{rr}{1 & -2\\ 2 & 1}, \quad D = \am{rr}{1 & 0\\ 0 & -1}, \quad P^{-1} = \frac{1}{5}\am{rr}{1 & 2\\ -2 & 1}.
+\]
+\[
+PD = \am{rr}{1 & 2\\ 2 & -1}, \qquad A = PDP^{-1} = \frac{1}{5}\am{rr}{1 - 4 & 2 + 2\\ 2 + 2 & 4 - 1} = \frac{1}{5}\am{rr}{-3 & 4\\ 4 & 3}.
+\]
+The line through $(1, 2)$, which is $y = 2x$, does not move, and the perpendicular line through $(-2, 1)$ is flipped. So $A$ is the \textbf{reflection in the line} $y = 2x$.
+
+\ansitem{5.6}
+(a) $A = PDP^{-1}$ with
+\[
+P = \am{rr}{1 & -3\\ 3 & 1}, \quad D = \am{rr}{1 & 0\\ 0 & 0}, \quad P^{-1} = \frac{1}{10}\am{rr}{1 & 3\\ -3 & 1}.
+\]
+\[
+PD = \am{rr}{1 & 0\\ 3 & 0}, \qquad A = PDP^{-1} = \frac{1}{10}\am{rr}{1 & 3\\ 3 & 9}.
+\]
+Points on the line $y = 3x$ do not move, and the perpendicular direction $(-3, 1)$ is sent to $\vb{0}$. So $A$ is the \textbf{projection onto the line} $y = 3x$.
+
+(b) $A^2 = PDP^{-1}PDP^{-1} = PD^2P^{-1}$, and $D^2 = D$ because $1^2 = 1$ and $0^2 = 0$. So $A^2 = PDP^{-1} = A$. In the picture, once a point has been dropped onto the line, projecting it again does not move it.

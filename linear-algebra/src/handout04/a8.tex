@@ -1,0 +1,55 @@
+%==================================================
+\subsection*{Checkpoint 8}
+
+\ansitem{8.1}
+(a) $12 - 2 = 10$.
+(b) $-6 - 5 = -11$.
+(c) $12 - 12 = 0$.
+(d) $\cos^2\theta + \sin^2\theta = 1$: a rotation keeps areas and orientation.
+
+\ansitem{8.2} Put the vectors in the columns: $\det\am{rr}{5 & 1\\ 2 & 3} = 15 - 2 = 13$. The area is $13$.
+
+\ansitem{8.3} From the corner $(1, 0)$ the two edges go to $(4, 1)$ and $(2, 3)$: they are $(3, 1)$ and $(1, 3)$. (The fourth corner is $(1, 0) + (3, 1) + (1, 3) = (5, 4)$.~\checkmark) The area is $\left|\det\am{rr}{3 & 1\\ 1 & 3}\right| = 9 - 1 = 8$.
+
+\ansitem{8.4}
+(a) $\det = 1$: areas stay the same and orientation is kept. (It is a shear.)
+(b) $\det = -6$: areas are multiplied by $6$, and orientation is flipped.
+(c) $\det = 1 + 4 = 5$: areas are multiplied by $5$, and orientation is kept.
+
+\ansitem{8.5}
+(a) $\det A = 6 + 1 = 7$. The square has area $4$, so its image has area $7 \cdot 4 = 28$.
+(b) The plane is squashed onto a line exactly when the determinant is $0$:
+\[
+k(k - 1) - 6 = k^2 - k - 6 = (k - 3)(k + 2) = 0, \qquad\text{so } k = 3 \text{ or } k = -2.
+\]
+\emph{Check} $k = 3$: the columns $(3, 3)$ and $(2, 2)$ lie on one line.~\checkmark
+
+%==================================================
+\subsection*{Checkpoint 9}
+
+\ansitem{9.1} Along row 1:
+\[
+3\left|\begin{array}{rr} 3 & 2\\ 5 & -1 \end{array}\right| - 0 + 4\left|\begin{array}{rr} 2 & 3\\ 0 & 5 \end{array}\right| = 3(-3 - 10) + 4(10 - 0) = -39 + 40 = 1.
+\]
+Along column 2 (signs $-$, $+$, $-$; the $0$ drops out):
+\[
++3\left|\begin{array}{rr} 3 & 4\\ 0 & -1 \end{array}\right| - 5\left|\begin{array}{rr} 3 & 4\\ 2 & 2 \end{array}\right| = 3(-3) - 5(6 - 8) = -9 + 10 = 1.~\checkmark
+\]
+
+\ansitem{9.2} The matrix is triangular: $\det = 4 \cdot (-2) \cdot 3 = -24$.
+
+\ansitem{9.3} Column 1 has a zero. Expand along it:
+\[
+1\left|\begin{array}{rr} 4 & 5\\ 0 & 6 \end{array}\right| - 0 + 1\left|\begin{array}{rr} 2 & 3\\ 4 & 5 \end{array}\right| = 24 + (10 - 12) = 22.
+\]
+
+\ansitem{9.4} Row 3 has one nonzero entry, $5$, in position $(3, 3)$ with sign $+$. Then the $3 \times 3$ minor has only one nonzero entry in its first row:
+\[
+\det A = 5\left|\begin{array}{rrr} 1 & 0 & 0\\ 3 & 2 & 4\\ -1 & 0 & 1 \end{array}\right| = 5 \cdot 1 \cdot \left|\begin{array}{rr} 2 & 4\\ 0 & 1 \end{array}\right| = 5 \cdot 2 = 10.
+\]
+
+\ansitem{9.5} Along row 1:
+\[
+x\left|\begin{array}{cc} x & 1\\ 1 & x \end{array}\right| - 1\left|\begin{array}{cc} 1 & 1\\ 0 & x \end{array}\right| + 0 = x(x^2 - 1) - x = x^3 - 2x = x(x^2 - 2).
+\]
+This is $0$ for $x = 0$, $x = \sqrt{2}$ and $x = -\sqrt{2}$.

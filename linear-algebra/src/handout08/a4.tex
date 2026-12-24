@@ -1,0 +1,20 @@
+%==================================================
+\needspace{9\baselineskip}\subsection*{Checkpoint 4}
+
+\ansitem{4.1}
+$\vb{x}^TA\vb{x} = 5x_1^2 + 2x_1x_2 - 2x_2^2$. At $(2, 3)$: $20 + 12 - 18 = 14$. With matrices: $A\vb{x} = (10 + 3, 2 - 6) = (13, -4)$, and $\vb{x} \cdot A\vb{x} = 26 - 12 = 14$.~\checkmark
+
+\ansitem{4.2}
+(a) $\am{rr}{3 & 5\\ 5 & -7}$. \quad (b) $\am{rrr}{1 & 0 & 2\\ 0 & 0 & 3\\ 2 & 3 & -1}$ (there is no $x_2^2$, $x_1x_2$ term, so those positions hold $0$).
+
+\ansitem{4.3}
+$Q = 2x_1^2 + 3x_2^2 - 5x_3^2 - 2x_1x_2 + 8x_2x_3$ (the pair of $-1$'s gives $-2x_1x_2$, the pair of $4$'s gives $8x_2x_3$). $Q(1, 1, 1) = 2 + 3 - 5 - 2 + 8 = 6$.
+
+\ansitem{4.4}
+$Q(c\vb{x}) = (c\vb{x})^TA(c\vb{x}) = c^2\,\vb{x}^TA\vb{x} = c^2Q(\vb{x})$. Here $Q(1, 1) = 6 - 4 + 9 = 11$, so $Q(3, 3) = 9 \cdot 11 = 99$. (Directly: $54 - 36 + 81 = 99$.~\checkmark)
+
+\ansitem{4.5}
+$\vb{x}^TB\vb{x}$ is a number, so it equals its transpose $\vb{x}^TB^T\vb{x}$. Hence $\vb{x}^TB\vb{x} = \frac{1}{2}(\vb{x}^TB\vb{x} + \vb{x}^TB^T\vb{x}) = \vb{x}^T\bigl(\tfrac{1}{2}(B + B^T)\bigr)\vb{x}$, and $\frac{1}{2}(B + B^T)$ is symmetric. For the given $B$,
+\[
+A = \frac{1}{2}\left(\am{rr}{1 & 4\\ 0 & 3} + \am{rr}{1 & 0\\ 4 & 3}\right) = \am{rr}{1 & 2\\ 2 & 3}, \qquad Q = x_1^2 + 4x_1x_2 + 3x_2^2.
+\]

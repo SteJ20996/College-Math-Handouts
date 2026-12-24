@@ -1,0 +1,22 @@
+%==================================================
+\subsection*{Checkpoint 4}
+
+\ansitem{4.1} $A$ has $5$ rows and $3$ columns. $\Col A$ is in $\R^5$ (the columns have $5$ entries). $\Nul A$ is in $\R^3$ (the $\vb{x}$ in $A\vb{x}$ have $3$ entries). $\Row A$ is in $\R^3$ (the rows have $3$ entries).
+
+\ansitem{4.2} Row reduce $A$ with both right-hand sides:
+\gen{a4_2}
+(a) The last row reads $0 = 0$, so $A\vb{x} = (1, 3, 4)$ is consistent and $(1, 3, 4)$ is in $\Col A$. With $x_3 = 0$: $x_2 = 1$ and $x_1 = 1 - 2 = -1$. \emph{Check:} $-(1, 2, 3) + (2, 5, 7) = (1, 3, 4)$.~\checkmark{}
+(b) The last row reads $0 = 1$, so $(1, 3, 5)$ is \textbf{not} in $\Col A$.
+(The third column of $A$ is $-5$ times column 1 plus $2$ times column 2, so $\Col A$ is a plane: the plane $b_3 = b_1 + b_2$. Indeed $4 = 1 + 3$ but $5 \neq 1 + 3$.)
+
+\ansitem{4.3}
+\[
+\cv{a + 3b\\ 2a - b\\ b - a} = a\cv{1\\ 2\\ -1} + b\cv{3\\ -1\\ 1}, \qquad A = \am{rr}{1 & 3\\ 2 & -1\\ -1 & 1}.
+\]
+
+\ansitem{4.4}
+(a) $A\vb{u} = (2 - 2 + 0,\; 4 - 4 + 0) = (0, 0)$, so yes.
+(b) Every column of $A$ is a multiple of $(1, 2)$, so $\Col A = \Span\{(1, 2)\}$. $\vb{v} = (3, 6) = 3(1, 2)$ is in $\Col A$ (for example $A(3, 0, 0) = (3, 6)$). $\vb{w} = (3, 5)$ is not a multiple of $(1, 2)$, so it is not in $\Col A$.
+(c) $\Col A$ is the line through the origin in the direction $(1, 2)$, in $\R^2$. $\Nul A$ is the solution set of the single equation $x_1 - 2x_2 + 3x_3 = 0$ (row 2 is twice row 1), a plane through the origin in $\R^3$.
+
+\ansitem{4.5} A vector $\vb{y}$ in $\Col(AB)$ has the form $\vb{y} = AB\vb{x} = A(B\vb{x})$ for some $\vb{x}$ in $\R^p$. Put $\vb{z} = B\vb{x}$, a vector in $\R^n$. Then $\vb{y} = A\vb{z}$, which is in $\Col A$.

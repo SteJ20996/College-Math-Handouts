@@ -1,0 +1,51 @@
+%==================================================
+\subsection*{Checkpoint 6}
+
+\ansitem{6.1}
+\[
+\text{(a) } \am{rr}{0 & 0\\ 0 & 1} \qquad
+\text{(b) } \am{rr}{\dfrac{1}{2} & 0\rule[-2.2ex]{0pt}{5.6ex}\\ 0 & \dfrac{1}{2}\rule[-2.2ex]{0pt}{5.6ex}} \qquad
+\text{(c) } \am{rr}{3 & 0\\ 0 & 1}
+\]
+
+\ansitem{6.2} $\vb{e}_1 \mapsto (1, 0)$ and $\vb{e}_2 \mapsto (3, 1)$, so $A = \sm{1 & 3\\ 0 & 1}$ and $A(x_1, x_2) = (x_1 + 3x_2,\; x_2)$.
+
+\begin{minipage}[c]{0.45\textwidth}
+\[
+\begin{array}{r@{\;\mapsto\;}l}
+(0, 0) & (0, 0)\\
+(1, 0) & (1, 0)\\
+(1, 1) & (4, 1)\\
+(0, 1) & (3, 1)
+\end{array}
+\]
+\end{minipage}\hfill
+\begin{minipage}[c]{0.52\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.8]
+\draw[black!8] (-0.5,-0.5) grid (4.5,1.5);
+\draw[->,black!60] (-0.5,0) -- (4.7,0); \draw[->,black!60] (0,-0.5) -- (0,1.7);
+\draw[thick,lC,fill=lC!15] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;
+\draw[thick,lB,fill=lB!15,fill opacity=0.6] (0,0) -- (1,0) -- (4,1) -- (3,1) -- cycle;
+\fill (4,1) circle (1.5pt) node[right,font=\scriptsize] {$(4,1)$};
+\fill (3,1) circle (1.5pt) node[above,font=\scriptsize] {$(3,1)$};
+\end{tikzpicture}
+\end{minipage}
+
+\ansitem{6.3} $P(x_1, x_2)$ has both entries equal to the average $\dfrac{x_1 + x_2}{2}$.
+\[
+P\cv{4\\0} = \cv{2\\2}, \qquad P\cv{1\\3} = \cv{2\\2}, \qquad P\cv{-2\\2} = \cv{0\\0}.
+\]
+$(4, 0)$ and $(1, 3)$ both lie on the line $x_1 + x_2 = 4$, which has slope $-1$ and so is perpendicular to the line $x_2 = x_1$. The whole of that perpendicular line drops onto the same point $(2, 2)$. (The point $(-2, 2)$ lies on the perpendicular line through the origin, so it drops to $\vb{0}$.)
+
+\ansitem{6.4} A vertical shear has matrix $\sm{1 & 0\\ k & 1}$ and sends $\vb{e}_1$ to $(1, k)$. So $k = -2$:
+\[
+A = \am{rr}{1 & 0\\ -2 & 1}, \qquad A\cv{3\\1} = \cv{3\\ -6 + 1} = \cv{3\\-5}.
+\]
+
+\ansitem{6.5} (a) The corner opposite the origin is the image of $\vb{e}_1 + \vb{e}_2$, so $T(\vb{e}_1) + T(\vb{e}_2) = (3, 3)$. Then $T(\vb{e}_2) = (3, 3) - (2, 1) = \mathbf{(1, 2)}$, and
+\[
+A = \am{rr}{2 & 1\\ 1 & 2}.
+\]
+(b) \textbf{Not a rotation:} a rotation keeps lengths, but $\vb{e}_1$ has length $1$ while $T(\vb{e}_1) = (2, 1)$ has length $\sqrt{5}$.
+\textbf{Not a shear:} a horizontal shear keeps $\vb{e}_1$ fixed and a vertical shear keeps $\vb{e}_2$ fixed, but $T$ moves both.

@@ -1,0 +1,124 @@
+\section{Symmetric Matrices}\label{sec:sym}
+
+\subsection{The picture: stretching along perpendicular axes}
+
+In Handout 6 we saw that an eigenvector of $A$ is an arrow whose direction $A$ does not change; $A$ only stretches it. Look at what two matrices do to the unit circle (Figure~\ref{fig:sym}). The matrix $A = \am{rr}{2 & 1\\ 1 & 2}$ turns the circle into an ellipse whose two axes lie along its two eigenvector lines, and these two lines are \textbf{perpendicular}. The matrix $B = \am{rr}{2 & 1\\ 0 & 1}$ also has two eigenvector lines, but they meet at $45^\circ$, and the axes of its ellipse lie along neither of them.
+
+What makes $A$ so tidy? Its entries are a mirror image of each other across the main diagonal: the entry in row $1$, column $2$ equals the entry in row $2$, column $1$. Such a matrix is called \emph{symmetric}. This whole handout grows out of one fact: \textbf{a symmetric matrix stretches space along perpendicular axes}.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.9,>={Stealth[length=2.2mm]}]
+\begin{scope}
+\draw[black!8] (-3,-3) grid (3,3);
+\draw[->,black!60] (-3.1,0) -- (3.3,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-3.1) -- (0,3.3) node[above,font=\footnotesize] {$x_2$};
+\draw[eigl] (-2.9,-2.9) -- (2.9,2.9);
+\draw[eigl] (-2.9,2.9) -- (2.9,-2.9);
+\draw[ucirc] (0,0) circle (1);
+\draw[icirc,cm={2,1,1,2,(0,0)}] (0,0) circle (1);
+\draw[vec,lB] (0,0) -- (0.7071,0.7071);
+\draw[vec,lA!80!black] (0,0) -- (2.1213,2.1213) node[pos=0.78,above left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$3\vb{v}$};
+\draw[vec,lB] (0,0) -- (0.7071,-0.7071) node[below left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$\vb{w}$};
+\draw[black!75,thin] (0.18,0.18) -- (0.36,0) -- (0.18,-0.18);
+\node[font=\footnotesize,fill=white,inner sep=1pt] at (0.95,0.42) {$\vb{v}$};
+\node[font=\small] at (0,-3.6) {(a) $A = \am{rr}{2 & 1\\ 1 & 2}$: axes at a right angle};
+\end{scope}
+\begin{scope}[xshift=7.6cm]
+\draw[black!8] (-3,-3) grid (3,3);
+\draw[->,black!60] (-3.1,0) -- (3.3,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-3.1) -- (0,3.3) node[above,font=\footnotesize] {$x_2$};
+\draw[eigl] (-3,0) -- (3,0);
+\draw[eigl] (-2.9,2.9) -- (2.9,-2.9);
+\draw[ucirc] (0,0) circle (1);
+\draw[icirc,cm={2,0,1,1,(0,0)}] (0,0) circle (1);
+\draw[vec,lA!80!black] (0,0) -- (2,0) node[pos=0.8,below,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$2\vb{v}$};
+\draw[vec,lB] (0,0) -- (1,0) node[pos=0.6,above,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$\vb{v}$};
+\draw[vec,lB] (0,0) -- (0.7071,-0.7071) node[below left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$\vb{w}$};
+\draw[black!50,->] (0.55,0) arc (0:-45:0.55);
+\node[font=\scriptsize] at (0.85,-0.3) {$45^\circ$};
+\node[font=\small] at (0,-3.6) {(b) $B = \am{rr}{2 & 1\\ 0 & 1}$: axes not at a right angle};
+\end{scope}
+\end{tikzpicture}
+\caption[]{The unit circle (gray dashed) and its image (blue). The purple dashed lines are the eigenvector lines. (a) $A$ is symmetric: $A\vb{v} = 3\vb{v}$ and $A\vb{w} = \vb{w}$ for $\vb{v} = \frac{1}{\sqrt{2}}(1, 1)$ and $\vb{w} = \frac{1}{\sqrt{2}}(1, -1)$, and the ellipse has its long axis along $\vb{v}$ and its short axis along $\vb{w}$. (b) $B$ is not symmetric: $B\vb{v} = 2\vb{v}$ for $\vb{v} = (1, 0)$ and $B\vb{w} = \vb{w}$ for $\vb{w} = \frac{1}{\sqrt{2}}(1, -1)$. These two lines meet at $45^\circ$, and the axes of the ellipse are not along them.}
+\label{fig:sym}
+\end{figure}
+
+\subsection{The definition}
+
+\begin{defbox}{Symmetric matrix}
+A square matrix $A$ is \textbf{symmetric} if $A^T = A$, that is, $a_{ij} = a_{ji}$ for every $i$ and $j$. The entries are a mirror image of each other across the main diagonal.
+\end{defbox}
+
+The diagonal entries can be anything; only the entries off the diagonal must match in pairs. A matrix that is not square cannot be symmetric, because $A^T$ has a different size from $A$.
+
+\begin{example}[Spotting symmetric matrices]\label{ex:spot}
+Which of these matrices are symmetric?
+\[
+\text{(a) } \am{rr}{1 & 0\\ 0 & -3} \qquad \text{(b) } \am{rrr}{0 & -1 & 4\\ -1 & 5 & 8\\ 4 & 8 & -7} \]\[\text{(c) } \am{rrr}{1 & 2 & 3\\ 2 & 1 & 2\\ 3 & 4 & 1} \qquad \text{(d) } \am{rr}{1 & 2\\ 2 & 1\\ 0 & 0}
+\]
+
+\textbf{Solution.} (a) Yes: every diagonal matrix is symmetric. (b) Yes: $a_{12} = a_{21} = -1$, $a_{13} = a_{31} = 4$ and $a_{23} = a_{32} = 8$. (c) No: $a_{23} = 2$ but $a_{32} = 4$. (d) No: it is not square.
+\end{example}
+
+\subsection{Eigenvectors of a symmetric matrix are perpendicular}
+
+\begin{thmbox}{Eigenvectors of a symmetric matrix}
+Let $A$ be symmetric. If $\vb{v}_1$ and $\vb{v}_2$ are eigenvectors of $A$ for two \textbf{different} eigenvalues $\lambda_1 \neq \lambda_2$, then $\vb{v}_1 \cdot \vb{v}_2 = 0$.
+\end{thmbox}
+
+\emph{Why.} We compute $\vb{v}_1^TA\vb{v}_2$ in two ways. Since $A\vb{v}_2 = \lambda_2\vb{v}_2$, it equals $\lambda_2\,\vb{v}_1^T\vb{v}_2 = \lambda_2\,(\vb{v}_1 \cdot \vb{v}_2)$. Since $A^T = A$, it also equals $(A^T\vb{v}_1)^T\vb{v}_2 = (A\vb{v}_1)^T\vb{v}_2 = \lambda_1\,(\vb{v}_1 \cdot \vb{v}_2)$. So $(\lambda_1 - \lambda_2)(\vb{v}_1 \cdot \vb{v}_2) = 0$, and because $\lambda_1 - \lambda_2 \neq 0$, we get $\vb{v}_1 \cdot \vb{v}_2 = 0$.
+
+There is a second good fact, which we state without proof: \textbf{every eigenvalue of a symmetric matrix is a real number}. A symmetric matrix never turns every line, as the rotations of Handout 6, Section 9 do. (Problem~1.5 proves this for $2 \times 2$ matrices.)
+
+\begin{example}[Perpendicular eigenvectors]\label{ex:sym2}
+Find the eigenvalues and eigenvectors of $A = \am{rr}{6 & -2\\ -2 & 9}$, and check that the eigenvectors are orthogonal.
+
+\textbf{Solution.} The characteristic equation (Handout 6, Section 3) is
+\[
+\det(A - \lambda I) = (6 - \lambda)(9 - \lambda) - 4 = \lambda^2 - 15\lambda + 50 = (\lambda - 5)(\lambda - 10) = 0,
+\]
+so $\lambda_1 = 5$ and $\lambda_2 = 10$. For $\lambda = 5$: $A - 5I = \am{rr}{1 & -2\\ -2 & 4}$, so $x_1 = 2x_2$ and $\vb{v}_1 = (2, 1)$. For $\lambda = 10$: $A - 10I = \am{rr}{-4 & -2\\ -2 & -1}$, so $x_2 = -2x_1$ and $\vb{v}_2 = (1, -2)$. \emph{Check:} $\vb{v}_1 \cdot \vb{v}_2 = 2 - 2 = 0$.~\checkmark
+\end{example}
+
+\begin{example}[A $3 \times 3$ symmetric matrix]\label{ex:sym3}
+Let \[A = \am{rrr}{3 & 2 & 0\\ 2 & 4 & 2\\ 0 & 2 & 5}.\] Show that $\vb{v}_1 = (1, 2, 2)$, $\vb{v}_2 = (2, 1, -2)$ and $\vb{v}_3 = (2, -2, 1)$ are eigenvectors of $A$, find their eigenvalues, and check that the three vectors are orthogonal to each other.
+
+\textbf{Solution.}
+\[
+A\vb{v}_1 = \cv{3 + 4 + 0\\ 2 + 8 + 4\\ 0 + 4 + 10} = \cv{7\\ 14\\ 14} = 7\vb{v}_1, \quad
+A\vb{v}_2 = \cv{6 + 2 + 0\\ 4 + 4 - 4\\ 0 + 2 - 10} = \cv{8\\ 4\\ -8} = 4\vb{v}_2,
+\]
+\[
+A\vb{v}_3 = \cv{6 - 4 + 0\\ 4 - 8 + 2\\ 0 - 4 + 5} = \cv{2\\ -2\\ 1} = 1\vb{v}_3.
+\]
+So the eigenvalues are $7$, $4$ and $1$. The dot products are $\vb{v}_1 \cdot \vb{v}_2 = 2 + 2 - 4 = 0$, $\vb{v}_1 \cdot \vb{v}_3 = 2 - 4 + 2 = 0$ and $\vb{v}_2 \cdot \vb{v}_3 = 4 - 2 - 2 = 0$.~\checkmark\ As the theorem predicts, eigenvectors for different eigenvalues are perpendicular.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The theorem is about eigenvectors for \textbf{different} eigenvalues. Two eigenvectors for the \emph{same} eigenvalue need not be orthogonal: for $A = I$, every nonzero vector is an eigenvector for $\lambda = 1$.
+\item Do not test symmetry by looking at the rows alone. Compare each entry $a_{ij}$ with its mirror entry $a_{ji}$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{1}
+\begin{practice}{1}
+\item \lev1 Which of these matrices are symmetric? Then find $a$, $b$ and $c$ so that the matrix in (d) is symmetric.
+\[
+\text{(a) } \am{rr}{1 & 4\\ 4 & 1} \qquad \text{(b) } \am{rr}{1 & 4\\ -4 & 1} \]\[ \text{(c) } \am{rrr}{2 & 0 & 3\\ 0 & 5 & -1\\ 3 & -1 & 0} \qquad \text{(d) } \am{rrr}{1 & a & 2\\ 3 & 4 & b\\ c & 5 & 6}
+\]
+\item \lev2 Find the eigenvalues and eigenvectors of $A = \am{rr}{1 & 2\\ 2 & -2}$, and check that the eigenvectors are orthogonal.
+\item \lev2 Let $A = \sm{2 & 2 & 0\\ 2 & 1 & 2\\ 0 & 2 & 0}$.
+  \begin{probs}
+  \item Show that $(2, 2, 1)$ and $(2, -1, -2)$ are eigenvectors of $A$, and find their eigenvalues.
+  \item Without solving another system, find a third eigenvector. (Hint: it must be orthogonal to both.) Use the trace (Handout 6, Section 3.3) to find its eigenvalue, and then check $A\vb{x} = \lambda\vb{x}$.
+  \end{probs}
+\item \lev2 Let $B$ be any $m \times n$ matrix and $C$ any $n \times n$ matrix. Show that $B^TB$, $BB^T$ and $C + C^T$ are symmetric. Then compute $B^TB$ for $B = \sm{1 & 2\\ 0 & 1\\ 1 & 0}$.
+\item \lev3 Let $A = \am{cc}{a & b\\ b & d}$ be any symmetric $2 \times 2$ matrix.
+  \begin{probs}
+  \item Show that the characteristic equation has discriminant $(a - d)^2 + 4b^2$, so both eigenvalues are real.
+  \item Show that the two eigenvalues are equal only when $A = aI$.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

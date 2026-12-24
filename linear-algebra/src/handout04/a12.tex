@@ -1,0 +1,76 @@
+%==================================================
+\subsection*{Checkpoint 12}
+
+\ansitem{12.1} $\det A = \left|\begin{array}{rr} 2 & 1\\ -3 & 1 \end{array}\right| = 2 + 3 = 5$. Then
+\[
+x_1 = \frac{\left|\begin{array}{rr} 7 & 1\\ -8 & 1 \end{array}\right|}{5} = \frac{7 + 8}{5} = 3, \qquad
+x_2 = \frac{\left|\begin{array}{rr} 2 & 7\\ -3 & -8 \end{array}\right|}{5} = \frac{-16 + 21}{5} = 1.
+\]
+\emph{Check:} $2(3) + 1 = 7$ and $-3(3) + 1 = -8$.~\checkmark
+
+\ansitem{12.2} Here $A = \am{rrr}{1 & 1 & 0\\ 0 & 1 & 1\\ 1 & 0 & 1}$ and $\vb{b} = (3, 5, 4)$. Expanding along row 1 each time:
+\begin{align*}
+\det A &= 1(1 - 0) - 1(0 - 1) + 0 = 2,\\
+\det A_1(\vb{b}) &= \left|\begin{array}{rrr} 3 & 1 & 0\\ 5 & 1 & 1\\ 4 & 0 & 1 \end{array}\right| = 3(1 - 0) - 1(5 - 4) + 0 = 2,\\
+\det A_2(\vb{b}) &= \left|\begin{array}{rrr} 1 & 3 & 0\\ 0 & 5 & 1\\ 1 & 4 & 1 \end{array}\right| = 1(5 - 4) - 3(0 - 1) + 0 = 4,\\
+\det A_3(\vb{b}) &= \left|\begin{array}{rrr} 1 & 1 & 3\\ 0 & 1 & 5\\ 1 & 0 & 4 \end{array}\right| = 1(4 - 0) - 1(0 - 5) + 3(0 - 1) = 6.
+\end{align*}
+So $\vb{x} = \left(\dfrac{2}{2}, \dfrac{4}{2}, \dfrac{6}{2}\right) = (1, 2, 3)$. \emph{Check:} $1 + 2 = 3$, $2 + 3 = 5$, $1 + 3 = 4$.~\checkmark
+
+\ansitem{12.3} $\det A = 1(4 - 0) - 0 + 1(0 - 2) = 2$. The cofactors are
+\[
+\begin{array}{lll}
+C_{11} = +(4 - 0) = 4, & C_{12} = -(0 - 0) = 0, & C_{13} = +(0 - 2) = -2,\\[3pt]
+C_{21} = -(0 - 0) = 0, & C_{22} = +(2 - 1) = 1, & C_{23} = -(0 - 0) = 0,\\[3pt]
+C_{31} = +(0 - 2) = -2, & C_{32} = -(0 - 0) = 0, & C_{33} = +(2 - 0) = 2.
+\end{array}
+\]
+The cofactor matrix is symmetric, so the transpose changes nothing here:
+\[
+A^{-1} = \frac{1}{2}\am{rrr}{4 & 0 & -2\\ 0 & 1 & 0\\ -2 & 0 & 2} = \am{rrr}{2 & 0 & -1\\ 0 & \dfrac{1}{2} & 0\rule[-2.2ex]{0pt}{5.6ex}\\ -1 & 0 & 1}.
+\]
+\emph{Check:} row 1 of $A$ times column 1 of $A^{-1}$ is $1(2) + 0 + 1(-1) = 1$, and row 2 times column 2 is $2 \cdot \dfrac{1}{2} = 1$.~\checkmark
+
+\ansitem{12.4} $\det A = s^2 - 4 = (s - 2)(s + 2)$, so there is exactly one solution when $s \neq 2$ and $s \neq -2$. Then
+\[
+x_1 = \frac{\left|\begin{array}{cc} 1 & 1\\ 2 & s \end{array}\right|}{s^2 - 4} = \frac{s - 2}{(s - 2)(s + 2)} = \frac{1}{s + 2}, \qquad
+x_2 = \frac{\left|\begin{array}{cc} s & 1\\ 4 & 2 \end{array}\right|}{s^2 - 4} = \frac{2(s - 2)}{(s - 2)(s + 2)} = \frac{2}{s + 2}.
+\]
+
+\ansitem{12.5}
+(a) Now compare the parallelogram on $\vb{a}_1$ and $\vb{b}$ with the one on $\vb{a}_1$ and $x_2\vb{a}_2$. Going from $x_2\vb{a}_2$ to $\vb{b} = x_2\vb{a}_2 + x_1\vb{a}_1$ adds a multiple of $\vb{a}_1$: a shear along $\vb{a}_1$, which keeps area. So
+\[
+\det\left[\, \vb{a}_1 \;\; \vb{b} \,\right] = \det\left[\, \vb{a}_1 \;\; x_2\vb{a}_2 \,\right] = x_2 \det A, \qquad x_2 = \frac{\det A_2(\vb{b})}{\det A}.
+\]
+(b) Each cofactor is $\pm$ the determinant of a smaller matrix of whole numbers, and such a determinant is made from whole numbers by multiplying, adding and subtracting. So $\operatorname{adj} A$ has whole-number entries, and $A^{-1} = \dfrac{1}{\pm 1}\operatorname{adj} A = \pm\operatorname{adj} A$ does too.
+
+%==================================================
+\subsection*{Checkpoint 13}
+
+\ansitem{13.1} $\dfrac{1}{2}\left|\det\am{rr}{4 & 1\\ 1 & 3}\right| = \dfrac{1}{2}(12 - 1) = \dfrac{11}{2}$.
+
+\ansitem{13.2} From $(-1, 2)$ the edges go to the other corners: $(3, 0) - (-1, 2) = (4, -2)$ and $(2, 5) - (-1, 2) = (3, 3)$.
+\[
+\text{area} = \frac{1}{2}\left|\det\am{rr}{4 & 3\\ -2 & 3}\right| = \frac{1}{2}\,|12 + 6| = 9.
+\]
+
+\ansitem{13.3} Use the edges as rows and expand along row 1:
+\[
+\det\am{rrr}{1 & 1 & 0\\ 0 & 2 & 1\\ 3 & 0 & 1} = 1(2 - 0) - 1(0 - 3) + 0 = 5.
+\]
+The volume is $5$.
+
+\ansitem{13.4} Decode with $A^{-1} = \am{rr}{3 & -1\\ -5 & 2}$:
+\[
+A^{-1}\cv{21\\60} = \cv{63 - 60\\ -105 + 120} = \cv{3\\15}, \qquad A^{-1}\cv{13\\35} = \cv{39 - 35\\ -65 + 70} = \cv{4\\5}.
+\]
+The numbers $3, 15, 4, 5$ spell \textbf{CODE}.
+
+\ansitem{13.5}
+(a) The ellipse is the image of the unit disk under $\sm{3 & 0\\ 0 & 2}$, so its area is $3 \cdot 2 \cdot \pi = 6\pi$.
+
+(b) $\det B = 6 - 4 = 2$, so
+\[
+B^{-1} = \frac{1}{2}\am{rr}{3 & -1\\ -4 & 2} = \am{rr}{\dfrac{3}{2} & -\dfrac{1}{2}\rule[-2.2ex]{0pt}{5.6ex}\\ -2 & 1}.
+\]
+Decoding now means working with halves. Worse, if one coded number is copied wrongly, decoding can give a fraction, which is no letter at all. With $\det = \pm 1$ (Problem~12.5(b)) decoding always gives whole numbers.

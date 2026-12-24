@@ -1,0 +1,153 @@
+\section{The Dot Product, Length and Distance}\label{sec:dot}
+
+\subsection{The picture: length comes from Pythagoras}
+
+How long is the arrow $\vb{v} = (3, 4)$ in the plane? It goes $3$ units across and $4$ units up, so it is the long side of a right triangle with legs $3$ and $4$ (Figure~\ref{fig:length}a). By the Pythagorean theorem its length is
+\[
+\sqrt{3^2 + 4^2} = \sqrt{25} = 5.
+\]
+In space the same idea works twice. The arrow $\vb{v} = (2, 3, 6)$ goes $2$ across, $3$ back and $6$ up. The floor part $(2, 3)$ has length $\sqrt{2^2 + 3^2}$, and then the vertical part $6$ makes a second right triangle. So the length is $\sqrt{2^2 + 3^2 + 6^2} = \sqrt{49} = 7$. In every case:
+\begin{center}
+\emph{length} $=$ square root of the \emph{sum of the squares of the entries}.
+\end{center}
+The sum $v_1^2 + v_2^2 + \cdots + v_n^2$ is a special case of a product of two vectors, the \emph{dot product}, which this whole handout is built on.
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{3em}}c@{}}
+\begin{tikzpicture}[scale=0.75,>={Stealth[length=2.2mm]}]
+\draw[black!8] (-0.5,-0.5) grid (4.5,4.5);
+\draw[->,black!60] (-0.6,0) -- (4.7,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-0.6) -- (0,4.7) node[above,font=\footnotesize] {$x_2$};
+\draw[lB,line width=1pt] (0,0) -- (3,0) node[midway,below,font=\footnotesize,text=black] {$3$};
+\draw[lB,line width=1pt] (3,0) -- (3,4) node[midway,right,font=\footnotesize,text=black] {$4$};
+\rmark{(3,0)}{(0,0)}{(3,4)}
+\draw[vec,lA!80!black] (0,0) -- (3,4) node[above,font=\footnotesize,text=black] {$\vb{v} = (3, 4)$};
+\node[font=\footnotesize,rotate=53,fill=white,inner sep=1pt] at (1.15,2.15) {$\norm{\vb{v}} = 5$};
+\end{tikzpicture} &
+\begin{tikzpicture}[scale=0.75,>={Stealth[length=2.2mm]}]
+\draw[black!8] (-0.5,-2.5) grid (4.5,3.5);
+\draw[->,black!60] (-0.6,0) -- (4.7,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-2.6) -- (0,3.7) node[above,font=\footnotesize] {$x_2$};
+\draw[vec,lA!80!black] (0,0) -- (4,1) node[right,font=\footnotesize,text=black] {$\vb{u}$};
+\draw[vec,lB] (0,0) -- (1,3) node[above,font=\footnotesize,text=black] {$\vb{v}$};
+\draw[resid] (1,3) -- (4,1);
+\node[font=\footnotesize,fill=white,inner sep=1pt] at (3.25,2.45) {$\norm{\vb{u} - \vb{v}}$};
+\draw[vec,lC!80!black] (0,0) -- (3,-2) node[right,font=\footnotesize,text=black] {$\vb{u} - \vb{v}$};
+\draw[black!40,densely dotted] (3,-2) -- (4,1);
+\end{tikzpicture}\\[2pt]
+{\small (a) The length of $(3, 4)$ is $5$.} & {\small (b) The distance between $\vb{u}$ and $\vb{v}$ is the length of $\vb{u} - \vb{v}$.}
+\end{tabular}
+\caption{Length and distance. In (b) the red dashed segment joins the tips of $\vb{u} = (4, 1)$ and $\vb{v} = (1, 3)$. It is a parallel copy of the green arrow $\vb{u} - \vb{v} = (3, -2)$, so both have length $\sqrt{13}$.}
+\label{fig:length}
+\end{figure}
+
+\subsection{The dot product}
+
+\begin{defbox}{Dot product (inner product)}
+For vectors $\vb{u} = (u_1, \ldots, u_n)$ and $\vb{v} = (v_1, \ldots, v_n)$ in $\R^n$, the \textbf{dot product} (or \textbf{inner product}) is the \emph{number}
+\[
+\vb{u} \cdot \vb{v} = u_1v_1 + u_2v_2 + \cdots + u_nv_n.
+\]
+Multiply matching entries and add. In matrix language (Handout 3, Section 11), $\vb{u} \cdot \vb{v} = \vb{u}^T\vb{v}$, a $1 \times 1$ matrix that we treat as a number.
+\end{defbox}
+
+You have already met dot products: in the row-vector rule (Handout 2, Section 5.2), each entry of $A\vb{x}$ is the dot product of a row of $A$ with $\vb{x}$. The dot product of two vectors is a \textbf{number}, not a vector.
+
+\begin{example}[Computing dot products]
+Let $\vb{u} = (2, -5, -1)$ and $\vb{v} = (3, 2, -3)$. Find $\vb{u} \cdot \vb{v}$, $\vb{v} \cdot \vb{u}$ and $\vb{u} \cdot \vb{u}$.
+
+\textbf{Solution.}
+\begin{align*}
+\vb{u} \cdot \vb{v} &= 2 \cdot 3 + (-5) \cdot 2 + (-1)(-3) = 6 - 10 + 3 = -1,\\
+\vb{v} \cdot \vb{u} &= 3 \cdot 2 + 2 \cdot (-5) + (-3)(-1) = 6 - 10 + 3 = -1,\\
+\vb{u} \cdot \vb{u} &= 2^2 + (-5)^2 + (-1)^2 = 4 + 25 + 1 = 30.
+\end{align*}
+The order does not matter, and $\vb{u} \cdot \vb{u}$ is the sum of the squares of the entries of $\vb{u}$.
+\end{example}
+
+\begin{keybox}[Rules for the dot product]
+For $\vb{u}$, $\vb{v}$, $\vb{w}$ in $\R^n$ and any number $c$:
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $\vb{u} \cdot \vb{v} = \vb{v} \cdot \vb{u}$
+\item $(\vb{u} + \vb{v}) \cdot \vb{w} = \vb{u} \cdot \vb{w} + \vb{v} \cdot \vb{w}$
+\item $(c\vb{u}) \cdot \vb{v} = c(\vb{u} \cdot \vb{v}) = \vb{u} \cdot (c\vb{v})$
+\item $\vb{u} \cdot \vb{u} \ge 0$, and $\vb{u} \cdot \vb{u} = 0$ only when $\vb{u} = \vb{0}$.
+\end{enumerate}
+Rules (a)--(c) say that you can expand dot products like ordinary products, for example $(\vb{u} + \vb{v}) \cdot (\vb{u} + \vb{v}) = \vb{u} \cdot \vb{u} + 2\,\vb{u} \cdot \vb{v} + \vb{v} \cdot \vb{v}$. Rule (d) holds because a sum of squares is never negative, and it is zero only if every entry is zero.
+\end{keybox}
+
+\subsection{Length}
+
+\begin{defbox}{Length (norm) and unit vector}
+The \textbf{length} (or \textbf{norm}) of $\vb{v}$ in $\R^n$ is the number
+\[
+\norm{\vb{v}} = \sqrt{\vb{v} \cdot \vb{v}} = \sqrt{v_1^2 + v_2^2 + \cdots + v_n^2}, \qquad\text{so}\qquad \norm{\vb{v}}^2 = \vb{v} \cdot \vb{v}.
+\]
+A \textbf{unit vector} is a vector of length $1$. Dividing a nonzero vector by its length, $\vb{u} = \dfrac{1}{\norm{\vb{v}}}\,\vb{v}$, gives the unit vector in the same direction. This step is called \textbf{normalizing} $\vb{v}$.
+\end{defbox}
+
+Stretching a vector by $c$ stretches its length by $|c|$: $\norm{c\vb{v}} = |c|\,\norm{\vb{v}}$. (Flipping it with a negative $c$ does not change its length.) This is why normalizing works: $\norm{\vb{v}/\norm{\vb{v}}} = \norm{\vb{v}}/\norm{\vb{v}} = 1$.
+
+\begin{example}[Length and a unit vector]
+Let $\vb{v} = (1, -2, 2, 0)$ in $\R^4$. Find $\norm{\vb{v}}$ and the unit vector in the direction of $\vb{v}$.
+
+\textbf{Solution.} $\norm{\vb{v}}^2 = 1 + 4 + 4 + 0 = 9$, so $\norm{\vb{v}} = 3$. The unit vector is
+\[
+\vb{u} = \frac{1}{3}\,\vb{v} = \left(\frac{1}{3},\, -\frac{2}{3},\, \frac{2}{3},\, 0\right).
+\]
+\emph{Check:} $\norm{\vb{u}}^2 = \dfrac{1}{9} + \dfrac{4}{9} + \dfrac{4}{9} + 0 = 1$.~\checkmark
+\end{example}
+
+\begin{example}[A unit vector for a line]
+Let $W$ be the line through the origin in $\R^2$ that contains the point $\left(\frac{2}{3}, 1\right)$. Find a unit vector $\vb{z}$ that spans $W$.
+
+\textbf{Solution.} Any nonzero vector on the line spans it, so first clear the fractions: $\vb{x} = 3\left(\frac{2}{3}, 1\right) = (2, 3)$ also spans $W$. Its length is $\sqrt{4 + 9} = \sqrt{13}$, so
+\[
+\vb{z} = \frac{1}{\sqrt{13}}\cv{2\\ 3} = \cv{\dfrac{2}{\sqrt{13}}\\[10pt] \dfrac{3}{\sqrt{13}}}.
+\]
+The vector $-\vb{z}$ is a second correct answer: it spans the same line.
+\end{example}
+
+\subsection{Distance}
+
+In Figure~\ref{fig:length}b the distance between the tips of $\vb{u}$ and $\vb{v}$ is the length of the segment joining them, and that segment is a copy of the arrow $\vb{u} - \vb{v}$. This is the same as the usual distance formula from coordinate geometry.
+
+\begin{defbox}{Distance}
+The \textbf{distance} between $\vb{u}$ and $\vb{v}$ in $\R^n$ is
+\[
+\dist(\vb{u}, \vb{v}) = \norm{\vb{u} - \vb{v}}.
+\]
+\end{defbox}
+
+\begin{example}[Distances]
+(a) Find the distance between $\vb{u} = (4, 1)$ and $\vb{v} = (1, 3)$ (Figure~\ref{fig:length}b).\quad
+(b) Find the distance between $\vb{u} = (5, 1, -2)$ and $\vb{v} = (3, -1, -1)$.
+
+\textbf{Solution.} (a) $\vb{u} - \vb{v} = (3, -2)$, so $\dist(\vb{u}, \vb{v}) = \sqrt{9 + 4} = \sqrt{13}$.
+
+(b) $\vb{u} - \vb{v} = (2, 2, -1)$, so $\dist(\vb{u}, \vb{v}) = \sqrt{4 + 4 + 1} = \sqrt{9} = 3$.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $\vb{u} \cdot \vb{v}$ is a \textbf{number}. There is no such thing as ``the dot product of three vectors'' $\vb{u} \cdot \vb{v} \cdot \vb{w}$.
+\item The length is the square root of the sum of the \textbf{squares}: $\norm{(3, -4)} = 5$, not $3 + (-4) = -1$ and not $3 + 4 = 7$.
+\item In general $\norm{\vb{u} + \vb{v}} \neq \norm{\vb{u}} + \norm{\vb{v}}$. Two sides of a triangle are together longer than the third side.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{1}
+\begin{practice}{1}
+\item \lev1 Let $\vb{u} = (-1, 2)$, $\vb{v} = (4, 6)$, $\vb{w} = (3, -1, -5)$ and $\vb{x} = (6, -2, 3)$. Compute $\vb{u} \cdot \vb{v}$, $\vb{v} \cdot \vb{v}$, $\vb{w} \cdot \vb{x}$ and $\norm{\vb{x}}$.
+\item \lev1 Find the unit vector in the direction of each vector: (a) $(8, -15)$; (b) $(6, -2, 3)$.
+\item \lev1 Find the distance between the two points: (a) $(10, -3)$ and $(-1, -5)$; (b) $(0, -5, 2)$ and $(-4, -1, 8)$.
+\item \lev2 Find all numbers $c$ with $\norm{c\,(1, 2, 2)} = 6$. Describe the answer with a picture.
+\item \lev2 Use the rules for the dot product to show that
+\[
+\norm{\vb{u} + \vb{v}}^2 = \norm{\vb{u}}^2 + 2\,\vb{u} \cdot \vb{v} + \norm{\vb{v}}^2.
+\]
+Then find $\norm{\vb{u} + \vb{v}}$ if $\norm{\vb{u}} = 3$, $\norm{\vb{v}} = 4$ and $\vb{u} \cdot \vb{v} = 6$.
+\item \lev3 Show the \textbf{parallelogram law}: $\norm{\vb{u} + \vb{v}}^2 + \norm{\vb{u} - \vb{v}}^2 = 2\norm{\vb{u}}^2 + 2\norm{\vb{v}}^2$. What does it say about the sides and the diagonals of a parallelogram?
+\end{practice}
+\end{checkpoint}

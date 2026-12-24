@@ -1,0 +1,20 @@
+%==================================================
+\needspace{14\baselineskip}\subsection*{Checkpoint 6}
+
+\ansitem{6.1}
+(a) $A = \sm{2 & 1\\ 1 & 3}$: $\det A = 5 > 0$ and $a = 2 > 0$, so positive definite.
+(b) $A = \sm{-1 & 2\\ 2 & -5}$: $\det A = 5 - 4 = 1 > 0$ and $a = -1 < 0$, so negative definite.
+(c) $A = \sm{1 & 2\\ 2 & 4}$: $\det A = 0$ and $\tr A = 5 > 0$, so positive semidefinite (not definite). Indeed $Q = (x_1 + 2x_2)^2$, which is $0$ on the line $x_1 = -2x_2$.
+(d) $A = \sm{2 & 3\\ 3 & 1}$: $\det A = 2 - 9 = -7 < 0$, so indefinite.
+
+\ansitem{6.2}
+$A(1, 1, 1) = (6, 6, 6)$, $A(1, -1, 0) = (5, -5, 0)$, $A(1, 1, -2) = (3, 3, -6)$. The eigenvalues are $6$, $5$, $3$, all positive, so $A$ is positive definite. (\emph{Check:} $6 + 5 + 3 = 14 = \tr A$.)
+
+\ansitem{6.3}
+$A(1, 1, 1) = (2, 2, 2)$, $A(1, -1, 0) = (1, -1, 0)$, $A(1, 1, -2) = (-1, -1, 2)$. The eigenvalues are $2$, $1$, $-1$, so $A$ is indefinite. For the eigenvector $\vb{x} = (1, 1, -2)$, $\vb{x}^TA\vb{x} = -1 \cdot \norm{\vb{x}}^2 = -6 < 0$. (Directly: $Q = x_1^2 + x_2^2 + 2x_1x_3 + 2x_2x_3 = 1 + 1 - 4 - 4 = -6$.~\checkmark)
+
+\ansitem{6.4}
+$A(1, 1, 1) = (6, 6, 6)$, $A(1, -1, 0) = (2, -2, 0)$, $A(1, 1, -2) = (0, 0, 0)$. The eigenvalues are $6$, $2$, $0$: all $\geq 0$ and one is $0$, so $A$ is positive semidefinite but not positive definite. The vector $\vb{x} = (1, 1, -2)$ has $A\vb{x} = \vb{0}$, so $\vb{x}^TA\vb{x} = 0$.
+
+\ansitem{6.5}
+The matrix is $\sm{1 & k\\ k & 4}$, with $a = 1 > 0$ and $\det = 4 - k^2$. So $Q$ is positive definite exactly when $4 - k^2 > 0$, that is, $-2 < k < 2$. For $k = 2$, $Q = x_1^2 + 4x_1x_2 + 4x_2^2 = (x_1 + 2x_2)^2$, which is $0$ exactly on the line $x_1 = -2x_2$, that is, for $\vb{x} = t(-2, 1)$.

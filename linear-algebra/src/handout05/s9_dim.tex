@@ -1,0 +1,126 @@
+\section{The Dimension of a Vector Space}\label{sec:dim}
+
+\subsection{The picture: how many independent directions?}
+
+On a line you can move in only one independent direction (forward or back along the line). On a plane you can move in two: Figure~\ref{fig:basis} showed that two vectors $\vb{v}_1, \vb{v}_2$ are enough (part c) and a third adds nothing (part b). In space you can move in three. This count, the number of independent directions, is the \textbf{dimension}. The subspaces of $\R^3$ in Figure~\ref{fig:sub3} have dimension $2$ (the plane) and $1$ (the line).
+
+For this count to make sense, every basis of the same space must have the same number of vectors. A plane cannot have one basis with $2$ vectors and another with $3$. The next theorem says this never happens.
+
+\subsection{The theorems}
+
+\begin{thmbox}{Every basis has the same size}
+Suppose a vector space $V$ has a basis of $n$ vectors. Then
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item any set in $V$ with more than $n$ vectors is linearly dependent, and
+\item every basis of $V$ has exactly $n$ vectors.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why.} (a) Use coordinates relative to the basis. More than $n$ vectors in $V$ give more than $n$ coordinate vectors in $\R^n$, and more than $n$ vectors in $\R^n$ are always dependent (a matrix with more columns than rows has a free variable). A dependence among the coordinate vectors is the same dependence among the vectors. (b) A basis is independent, so by (a) it has at most $n$ vectors. If some basis had fewer than $n$ vectors, then by (a) applied to that smaller basis, our original $n$ vectors would be dependent, which is false.
+
+\begin{defbox}{Dimension}
+If a vector space $V$ is spanned by a finite set, the number of vectors in any basis of $V$ is called the \textbf{dimension} of $V$, written $\dim V$. The zero space $\{\vb{0}\}$ has dimension $0$. If $V$ is not spanned by any finite set (for example, the space of \emph{all} polynomials), $V$ is called \textbf{infinite-dimensional}.
+\end{defbox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Space} & \textbf{A basis} & \textbf{Dimension}\\
+\midrule
+$\R^n$ & $\vb{e}_1, \dots, \vb{e}_n$ & $n$\\
+$\Pn{n}$ & $1, t, \dots, t^n$ & $n + 1$\\
+$\M{2}{2}$ & $\sm{1 & 0\\ 0 & 0}, \sm{0 & 1\\ 0 & 0}, \sm{0 & 0\\ 1 & 0}, \sm{0 & 0\\ 0 & 1}$ & $4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\needspace{9\baselineskip}
+\textbf{The subspaces of $\R^3$, by dimension.} Every subspace of $\R^3$ is one of these:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}cl@{}}
+\toprule
+\textbf{Dimension} & \textbf{Subspace}\\
+\midrule
+$0$ & the origin $\{\vb{0}\}$ alone\\
+$1$ & a line through the origin\\
+$2$ & a plane through the origin\\
+$3$ & all of $\R^3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{thmbox}{The Basis Theorem}
+Let $H$ be a subspace of a vector space $V$ with $\dim V = n$. Then $\dim H \le n$. If $\dim H = p$, then
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item any $p$ linearly independent vectors in $H$ form a basis for $H$, and
+\item any $p$ vectors that span $H$ form a basis for $H$.
+\end{itemize}
+\end{thmbox}
+
+So once you know the dimension, you only need to check \emph{one} of the two basis conditions. For example, any $3$ independent vectors in $\R^3$ automatically span $\R^3$.
+
+\subsection{The dimensions of $\Nul A$ and $\Col A$}
+
+From the recipe of Section~\ref{sec:bases}:
+\begin{keybox}[Reading dimensions from an echelon form]
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $\dim \Nul A$ = the number of \textbf{free variables} in $A\vb{x} = \vb{0}$ (one basis vector per free variable).
+\item $\dim \Col A$ = the number of \textbf{pivot columns} of $A$ (one basis vector per pivot column).
+\end{itemize}
+\end{keybox}
+
+\begin{example}[The dimension of a subspace given by a formula]
+Let $H$ be the set of all vectors $(a + 2b - c,\; 2a + 4b + c,\; -a - 2b + 2c)$, with $a, b, c$ any numbers. Find $\dim H$.
+
+\textbf{Solution.} Split by the letters: $H = \Span\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$ with
+\[
+\vb{v}_1 = \cv{1\\ 2\\ -1}, \qquad \vb{v}_2 = \cv{2\\ 4\\ -2}, \qquad \vb{v}_3 = \cv{-1\\ 1\\ 2}.
+\]
+Three letters do not mean three dimensions! Here $\vb{v}_2 = 2\vb{v}_1$ is redundant. The vectors $\vb{v}_1$ and $\vb{v}_3$ are not multiples of each other, so $\{\vb{v}_1, \vb{v}_3\}$ is a basis and $\dim H = 2$: $H$ is a plane through the origin.
+\end{example}
+
+\begin{example}[Dimensions from an echelon form]
+Find $\dim \Nul A$ and $\dim \Col A$ for
+\[
+A = \am{rrrrr}{1 & -2 & 0 & 3 & -1\\ 2 & -4 & 1 & 4 & 0\\ -1 & 2 & 1 & -5 & 3}.
+\]
+
+\textbf{Solution.} This is the matrix of Example~3.3, whose reduced echelon form has pivots in columns $1$ and $3$. So $\dim \Col A = 2$ (two pivot columns) and $\dim \Nul A = 3$ (three free variables $x_2, x_4, x_5$). $\Col A$ is a plane in $\R^3$, and $\Nul A$ is a $3$-dimensional subspace of $\R^5$.
+\end{example}
+
+\begin{example}[Using the Basis Theorem]
+Let $H$ be the plane $x_1 - x_2 + x_3 = 0$ in $\R^3$. Show that $\vb{u} = (1, 1, 0)$ and $\vb{v} = (0, 1, 1)$ form a basis for $H$.
+
+\textbf{Solution.} $H = \Nul\am{rrr}{1 & -1 & 1}$ has one pivot and two free variables, so $\dim H = 2$. Both vectors lie in $H$: $1 - 1 + 0 = 0$ and $0 - 1 + 1 = 0$. They are not multiples of each other, so they are independent. Two independent vectors in a $2$-dimensional space form a basis, by the Basis Theorem. We did not need to check that they span $H$.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The dimension of a subspace is \emph{not} the number of entries of its vectors. A plane in $\R^3$ has vectors with $3$ entries but dimension $2$.
+\item The dimension is not the number of vectors in a spanning set unless that set is independent. Remove the redundant vectors first.
+\item $\dim \Pn{n} = n + 1$, not $n$: do not forget the constant term.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{9}
+\begin{practice}{9}
+\item \lev1 Give the dimension of each space.
+\\[2pt] (a) $\R^5$ \qquad (b) $\Pn{4}$ \qquad (c) $\M{2}{3}$ \qquad (d) the plane $x + y + z = 0$ in $\R^3$ \qquad (e) $\Span\{(1, 2, 3)\}$
+\item \lev2 Find a basis and the dimension of the set of all vectors $(a - 3b + c,\; 2a - 6b + 2c,\; b + c)$.
+\item \lev2 An echelon form of a matrix $A$ is shown, where $\ast$ stands for any number.
+\[
+\am{ccccc}{2 & \ast & \ast & \ast & \ast\\ 0 & 0 & 5 & \ast & \ast\\ 0 & 0 & 0 & 0 & -1\\ 0 & 0 & 0 & 0 & 0}
+\]
+Find $\dim \Col A$ and $\dim \Nul A$. Is $\Col A = \R^4$?
+\item \lev2 Let $H$ be the plane $2x_1 + x_2 - x_3 = 0$ in $\R^3$. Show that $(1, 0, 2)$ and $(0, 1, 1)$ form a basis for $H$ without checking that they span $H$.
+\item \lev3 True or false? Give a reason.
+  \begin{probs}
+  \item Four vectors in $\R^3$ can be linearly independent.
+  \item A $3$-dimensional subspace of $\R^3$ is all of $\R^3$.
+  \item If five vectors span $\R^5$, they form a basis of $\R^5$.
+  \item $\Pn{2}$ has a basis made of two polynomials.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

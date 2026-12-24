@@ -1,0 +1,128 @@
+\section{Orthogonal Projection onto a Subspace}\label{sec:proj}
+
+\subsection{The picture: dropping a perpendicular onto a plane}
+
+Section~\ref{sec:projline} found the point of a \emph{line} that is closest to $\vb{y}$. Now let $W$ be a plane through the origin in $\R^3$ (or any subspace of $\R^n$), and let $\vb{y}$ be a point that is not in $W$. Hold $\vb{y}$ above the floor $W$ and drop a plumb line straight down. It hits $W$ at a point $\yh$, and the plumb line $\vb{z} = \vb{y} - \yh$ is orthogonal to the whole floor (Figure~\ref{fig:projplane}). The same right-triangle argument as before shows that $\yh$ is the point of $W$ closest to $\vb{y}$: for any other point $\vb{v}$ of $W$, the segment from $\vb{y}$ to $\vb{v}$ is the long side of a right triangle.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.5\textwidth]{fig/projplane.pdf}
+\caption{Projecting $\vb{y}$ onto the plane $W = \Span\{\vb{u}_1, \vb{u}_2\}$ (Example~\ref{ex:projdist}). The error $\vb{z} = \vb{y} - \yh$ (red dashed) is orthogonal to $W$, with the right angle at $\yh$. The gray point $\vb{v}$ is another point of $W$; the gray segment from $\vb{y}$ to $\vb{v}$ is longer than $\vb{z}$.}
+\label{fig:projplane}
+\end{figure}
+
+How do we find $\yh$? If we have an \emph{orthogonal} basis $\{\vb{u}_1, \vb{u}_2\}$ of $W$, the answer is simple: project $\vb{y}$ onto each basis direction separately, as in Section~\ref{sec:projline}, and add. The right angles between $\vb{u}_1$ and $\vb{u}_2$ make sure the two pieces do not get in each other's way.
+
+\needspace{12\baselineskip}\subsection{The Orthogonal Decomposition Theorem}
+
+\begin{thmbox}{The Orthogonal Decomposition Theorem}
+Let $W$ be a subspace of $\R^n$. Every $\vb{y}$ in $\R^n$ can be written in exactly one way as
+\[
+\vb{y} = \yh + \vb{z}, \qquad \yh \text{ in } W, \qquad \vb{z} \text{ in } W^\perp.
+\]
+If $\{\vb{u}_1, \ldots, \vb{u}_p\}$ is any \textbf{orthogonal} basis of $W$, then
+\[
+\yh = \proj_W\vb{y} = \frac{\vb{y} \cdot \vb{u}_1}{\vb{u}_1 \cdot \vb{u}_1}\,\vb{u}_1 + \cdots + \frac{\vb{y} \cdot \vb{u}_p}{\vb{u}_p \cdot \vb{u}_p}\,\vb{u}_p
+\qquad\text{and}\qquad \vb{z} = \vb{y} - \yh.
+\]
+The vector $\yh$ is called the \textbf{orthogonal projection} of $\vb{y}$ onto $W$.
+\end{thmbox}
+
+\emph{Why.} The vector $\yh$ is a combination of $\vb{u}_1, \ldots, \vb{u}_p$, so it is in $W$. Write $c_j = \dfrac{\vb{y} \cdot \vb{u}_j}{\vb{u}_j \cdot \vb{u}_j}$. Dotting $\vb{z} = \vb{y} - c_1\vb{u}_1 - \cdots - c_p\vb{u}_p$ with $\vb{u}_1$ kills every term with $\vb{u}_2, \ldots, \vb{u}_p$ (they are orthogonal to $\vb{u}_1$), so
+\[
+\vb{z} \cdot \vb{u}_1 = \vb{y} \cdot \vb{u}_1 - c_1\,(\vb{u}_1 \cdot \vb{u}_1) = 0.
+\]
+In the same way $\vb{z} \cdot \vb{u}_j = 0$ for every $j$, so $\vb{z}$ is orthogonal to a spanning set of $W$ and is in $W^\perp$ (Fact (1) in Section~\ref{sec:comp}). The split is unique because a vector in both $W$ and $W^\perp$ must be $\vb{0}$. In particular, $\yh$ does not depend on which orthogonal basis of $W$ we use.
+
+Two special cases are worth remembering: if $\vb{y}$ is already in $W$, then $\proj_W\vb{y} = \vb{y}$; if $\vb{y}$ is in $W^\perp$, then $\proj_W\vb{y} = \vb{0}$.
+
+\begin{example}[Projecting onto a plane]\label{ex:projW}
+Let $\vb{u}_1 = (2, 5, -1)$, $\vb{u}_2 = (-2, 1, 1)$, $W = \Span\{\vb{u}_1, \vb{u}_2\}$ and $\vb{y} = (1, 2, 3)$. Write $\vb{y}$ as the sum of a vector in $W$ and a vector in $W^\perp$.
+
+\textbf{Solution.} First check that the basis is orthogonal: $\vb{u}_1 \cdot \vb{u}_2 = -4 + 5 - 1 = 0$. Next,
+\[
+\vb{y} \cdot \vb{u}_1 = 2 + 10 - 3 = 9, \quad \vb{u}_1 \cdot \vb{u}_1 = 30, \qquad \vb{y} \cdot \vb{u}_2 = -2 + 2 + 3 = 3, \quad \vb{u}_2 \cdot \vb{u}_2 = 6.
+\]
+So
+\[
+\yh = \frac{9}{30}\cv{2\\ 5\\ -1} + \frac{3}{6}\cv{-2\\ 1\\ 1} = \cv{\dfrac{3}{5}\\[10pt] \dfrac{3}{2}\\[10pt] -\dfrac{3}{10}} + \cv{-1\\[4pt] \dfrac{1}{2}\\[10pt] \dfrac{1}{2}} = \cv{-\dfrac{2}{5}\\[10pt] 2\\[4pt] \dfrac{1}{5}}, \qquad
+\vb{z} = \vb{y} - \yh = \cv{\dfrac{7}{5}\\[10pt] 0\\[4pt] \dfrac{14}{5}}.
+\]
+\emph{Check:} $\vb{z} \cdot \vb{u}_1 = \frac{14}{5} + 0 - \frac{14}{5} = 0$ and $\vb{z} \cdot \vb{u}_2 = -\frac{14}{5} + 0 + \frac{14}{5} = 0$.~\checkmark\ So $\vb{y} = \yh + \vb{z}$ with $\yh$ in $W$ and $\vb{z}$ in $W^\perp$.
+\end{example}
+
+\subsection{The Best Approximation Theorem}
+
+The picture promised that $\yh$ is the point of $W$ closest to $\vb{y}$. Here is the statement and the reason.
+
+\begin{thmbox}{The Best Approximation Theorem}
+Let $W$ be a subspace of $\R^n$, $\vb{y}$ a vector in $\R^n$ and $\yh = \proj_W\vb{y}$. Then $\yh$ is the point of $W$ closest to $\vb{y}$:
+\[
+\norm{\vb{y} - \yh} < \norm{\vb{y} - \vb{v}} \qquad\text{for every } \vb{v} \text{ in } W \text{ with } \vb{v} \neq \yh.
+\]
+The number $\norm{\vb{y} - \yh}$ is the \textbf{distance from $\vb{y}$ to $W$}.
+\end{thmbox}
+
+\emph{Why.} Write $\vb{y} - \vb{v} = (\vb{y} - \yh) + (\yh - \vb{v})$. The first piece is in $W^\perp$ and the second is in $W$ (both $\yh$ and $\vb{v}$ are), so the two pieces are orthogonal. By the Pythagorean Theorem,
+\[
+\norm{\vb{y} - \vb{v}}^2 = \norm{\vb{y} - \yh}^2 + \norm{\yh - \vb{v}}^2 > \norm{\vb{y} - \yh}^2,
+\]
+because $\yh - \vb{v} \neq \vb{0}$. This is the gray triangle in Figure~\ref{fig:projplane}.
+
+This theorem is why projections matter. Whenever we want the vector of a subspace that is ``as close as possible'' to a given vector, the answer is the orthogonal projection. Section~\ref{sec:ls} uses this to solve systems that have no solution.
+
+\begin{example}[Distance from a point to a plane]\label{ex:projdist}
+Let $\vb{u}_1 = (5, -2, 1)$, $\vb{u}_2 = (1, 2, -1)$, $W = \Span\{\vb{u}_1, \vb{u}_2\}$ and $\vb{y} = (-1, -5, 10)$. Find the point of $W$ closest to $\vb{y}$ and the distance from $\vb{y}$ to $W$.
+
+\textbf{Solution.} $\vb{u}_1 \cdot \vb{u}_2 = 5 - 4 - 1 = 0$, so the basis is orthogonal. Then $\vb{y} \cdot \vb{u}_1 = -5 + 10 + 10 = 15$, $\vb{u}_1 \cdot \vb{u}_1 = 30$, $\vb{y} \cdot \vb{u}_2 = -1 - 10 - 10 = -21$ and $\vb{u}_2 \cdot \vb{u}_2 = 6$, so
+\[
+\yh = \frac{15}{30}\cv{5\\ -2\\ 1} - \frac{21}{6}\cv{1\\ 2\\ -1} = \frac{1}{2}\cv{5\\ -2\\ 1} - \frac{7}{2}\cv{1\\ 2\\ -1} = \cv{-1\\ -8\\ 4}, \qquad
+\vb{y} - \yh = \cv{0\\ 3\\ 6}.
+\]
+The closest point is $\yh = (-1, -8, 4)$, and the distance is $\norm{(0, 3, 6)} = \sqrt{0 + 9 + 36} = \sqrt{45} = 3\sqrt{5}$. \emph{Check:} $(0, 3, 6) \cdot \vb{u}_1 = -6 + 6 = 0$ and $(0, 3, 6) \cdot \vb{u}_2 = 6 - 6 = 0$.~\checkmark\ This is the picture in Figure~\ref{fig:projplane}.
+\end{example}
+
+\subsection{Orthonormal bases and the projection matrix}
+
+If the basis $\{\vb{u}_1, \ldots, \vb{u}_p\}$ of $W$ is \emph{orthonormal}, every denominator $\vb{u}_j \cdot \vb{u}_j$ is $1$ and the formula becomes
+\[
+\proj_W\vb{y} = (\vb{y} \cdot \vb{u}_1)\vb{u}_1 + \cdots + (\vb{y} \cdot \vb{u}_p)\vb{u}_p.
+\]
+Put the basis vectors into the columns of $U = [\,\vb{u}_1\ \cdots\ \vb{u}_p\,]$. The numbers $\vb{y} \cdot \vb{u}_j = \vb{u}_j^T\vb{y}$ are the entries of $U^T\vb{y}$, and a combination of the columns of $U$ is $U$ times a vector. So
+\[
+\proj_W\vb{y} = UU^T\vb{y}.
+\]
+The $n \times n$ matrix $P = UU^T$ is the standard matrix of the projection onto $W$. For a line ($p = 1$) it is the matrix $\vb{u}\vb{u}^T$ of Section~\ref{sec:projline}, with $\vb{u}^T\vb{u} = 1$.
+
+\begin{example}[The matrix of a projection onto a plane]\label{ex:projmat}
+The vectors $\vb{u}_1 = \frac{1}{3}(1, 2, 2)$ and $\vb{u}_2 = \frac{1}{3}(2, 1, -2)$ form an orthonormal basis of a plane $W$ in $\R^3$. Find the matrix of the projection onto $W$, and project $\vb{y} = (9, 0, 0)$.
+
+\textbf{Solution.} $\vb{u}_1 \cdot \vb{u}_2 = \frac{1}{9}(2 + 2 - 4) = 0$ and both have length $\frac{1}{3}\sqrt{9} = 1$. With $U = [\,\vb{u}_1\ \vb{u}_2\,]$:
+\[
+P = UU^T = \frac{1}{9}\am{rr}{1 & 2\\ 2 & 1\\ 2 & -2}\am{rrr}{1 & 2 & 2\\ 2 & 1 & -2} = \frac{1}{9}\am{rrr}{5 & 4 & -2\\ 4 & 5 & 2\\ -2 & 2 & 8}, \qquad
+P\cv{9\\ 0\\ 0} = \cv{5\\ 4\\ -2}.
+\]
+\emph{Check:} the error $(9, 0, 0) - (5, 4, -2) = (4, -4, 2)$ has dot product $\frac{1}{3}(4 - 8 + 4) = 0$ with $\vb{u}_1$ and $\frac{1}{3}(8 - 4 - 4) = 0$ with $\vb{u}_2$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The formula $\yh = \sum \dfrac{\vb{y} \cdot \vb{u}_j}{\vb{u}_j \cdot \vb{u}_j}\vb{u}_j$ needs an \textbf{orthogonal} basis. With a basis that is not orthogonal it gives a wrong answer (Problem~6.5). Section~\ref{sec:gs} shows how to make any basis orthogonal.
+\item $P = UU^T$ needs orthonormal columns. With orthogonal columns that are not unit vectors, use the formula with denominators instead.
+\item Always check that $\vb{y} - \yh$ is orthogonal to \textbf{every} basis vector of $W$, not just one.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{6}
+\begin{practice}{6}
+\item \lev1 Let $W = \Span\{(1, 1, 1), (1, -2, 1)\}$ and $\vb{y} = (6, 0, 3)$. Check that the basis is orthogonal, and find $\proj_W\vb{y}$.
+\item \lev2 Let $\vb{u}_1 = (1, 3, -2)$, $\vb{u}_2 = (5, 1, 4)$ and $\vb{y} = (3, -1, 7)$. Write $\vb{y}$ as the sum of a vector in $W = \Span\{\vb{u}_1, \vb{u}_2\}$ and a vector orthogonal to $W$.
+\item \lev2 Find the point of $W = \Span\{(1, -2, 1), (1, 1, 1)\}$ closest to $\vb{y} = (0, -3, 6)$, and the distance from $\vb{y}$ to $W$.
+\item \lev2 The vectors $\vb{u}_1 = \frac{1}{2}(1, 1, 1, 1)$ and $\vb{u}_2 = \frac{1}{2}(1, -1, 1, -1)$ form an orthonormal basis of a subspace $W$ of $\R^4$. Find the matrix $P = UU^T$ of the projection onto $W$, and use it to project $\vb{y} = (1, 2, 3, 4)$.
+\item \lev3 Let $W = \Span\{(1, 0, 0), (1, 1, 0)\}$, the $x_1x_2$-plane, and $\vb{y} = (0, 1, 0)$.
+  \begin{probs}
+  \item Add up the projections of $\vb{y}$ onto the two lines spanned by $(1, 0, 0)$ and by $(1, 1, 0)$. Is the sum equal to $\proj_W\vb{y}$? Why not?
+  \item Let $U$ have orthonormal columns. Show that $P = UU^T$ satisfies $P^2 = P$ and $P^T = P$. Why does $P^2 = P$ make sense for a projection?
+  \end{probs}
+\end{practice}
+\end{checkpoint}

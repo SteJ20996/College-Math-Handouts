@@ -1,0 +1,108 @@
+\section{Linear Independence}\label{sec:indep}
+
+In Section~\ref{sec:span} we saw that adding a vector to a list does not always make the span bigger: in Example 4.1(b) the second vector lay on the line of the first, so it added nothing new. Linear independence makes this idea precise: a set of vectors is independent when \emph{none of them is redundant}.
+
+\subsection{The picture: is any direction redundant?}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.75,>={Stealth[length=3mm]}]
+\begin{scope}
+\draw[black!12] (-2.5,-1.5) grid (3.5,3.5);
+\draw[->,thick] (-2.5,0) -- (3.8,0) node[right,font=\small] {$x_1$};
+\draw[->,thick] (0,-1.5) -- (0,3.8) node[above,font=\small] {$x_2$};
+\draw[black!35] (-2.5,-1.25) -- (3.5,1.75);
+\draw[->,very thick,lA] (0,0) -- (2,1) node[below right,font=\small] {$\vb{u}$};
+\draw[->,very thick,lB] (0,0) -- (-2,-1) node[above left,font=\small] {$\vb{v} = -\vb{u}$};
+\node[font=\small\bfseries,align=center] at (0.5,-2.4) {(a) Dependent: $\vb{v}$ is on the line of $\vb{u}$};
+\end{scope}
+\begin{scope}[xshift=8.2cm]
+\draw[black!12] (-2.5,-1.5) grid (3.5,3.5);
+\draw[->,thick] (-2.5,0) -- (3.8,0) node[right,font=\small] {$x_1$};
+\draw[->,thick] (0,-1.5) -- (0,3.8) node[above,font=\small] {$x_2$};
+\draw[->,very thick,lA] (0,0) -- (2,1) node[below right,font=\small] {$\vb{u}$};
+\draw[->,very thick,lB] (0,0) -- (1,3) node[left,font=\small] {$\vb{w}$};
+\node[font=\small\bfseries,align=center] at (0.5,-2.4) {(b) Independent: two different directions};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+In (a), $\vb{v}$ is a multiple of $\vb{u}$, so $\Span\{\vb{u}, \vb{v}\}$ is just the line of $\vb{u}$: the vector $\vb{v}$ is redundant. In (b), neither vector is a multiple of the other; removing either one makes the span smaller. In $\R^3$ (Figure~\ref{fig:indep3d}), three vectors are dependent when one of them lies in the plane spanned by the other two, and independent when they point ``in three different directions.''
+
+\begin{figure}[ht]
+\centering
+\begin{minipage}[b]{0.48\textwidth}\centering\includegraphics[height=4.3cm,width=\linewidth,keepaspectratio]{fig/indep_a.pdf}\\[2pt]{\small\bfseries (a) $\vb{w}$ in the plane: dependent}\end{minipage}\hfill
+\begin{minipage}[b]{0.48\textwidth}\centering\includegraphics[height=4.3cm,width=\linewidth,keepaspectratio]{fig/indep_b.pdf}\\[2pt]{\small\bfseries (b) $\vb{w}$ out of the plane: independent}\end{minipage}
+\caption{(a) $\vb{w}$ lies in the plane $\Span\{\vb{u}, \vb{v}\}$, so $\{\vb{u}, \vb{v}, \vb{w}\}$ is linearly dependent and still spans only a plane. (b) $\vb{w}$ sticks out of the plane, so the set is linearly independent and spans all of $\R^3$.}
+\label{fig:indep3d}
+\end{figure}
+
+\subsection{The definition}
+
+How do we turn ``redundant'' into algebra? If $\vb{v} = -\vb{u}$, as in (a), then $\vb{u} + \vb{v} = \vb{0}$: there is a way to combine the vectors to get $\vb{0}$ \emph{without} using all zero weights. With independent vectors this is impossible.
+
+\begin{defbox}{Linear independence}
+A set of vectors $\{\vb{v}_1, \ldots, \vb{v}_p\}$ in $\R^n$ is \textbf{linearly independent} if the vector equation
+\[
+x_1\vb{v}_1 + x_2\vb{v}_2 + \cdots + x_p\vb{v}_p = \vb{0}
+\]
+has \emph{only} the trivial solution $x_1 = x_2 = \cdots = x_p = 0$. The set is \textbf{linearly dependent} if there are weights $c_1, \ldots, c_p$, \emph{not all zero}, with
+\[
+c_1\vb{v}_1 + c_2\vb{v}_2 + \cdots + c_p\vb{v}_p = \vb{0}.
+\]
+Such an equation is called a \textbf{linear dependence relation}.
+\end{defbox}
+
+\subsection{The test: a pivot in every column}
+
+The vector equation in the definition is the homogeneous system $A\vb{x} = \vb{0}$, where $A = \left[\begin{array}{ccc} \vb{v}_1 & \cdots & \vb{v}_p\end{array}\right]$. By Section~\ref{sec:homog}, it has only the trivial solution exactly when there are no free variables.
+
+\begin{thmbox}{Testing independence}
+The columns of a matrix $A$ are linearly independent
+\[
+\Longleftrightarrow\quad A\vb{x} = \vb{0} \text{ has only the trivial solution}
+\quad\Longleftrightarrow\quad A \text{ has a pivot position in every column}.
+\]
+\end{thmbox}
+
+Compare with Section~\ref{sec:spanrm}: \textbf{spanning} $\R^m$ needs a pivot in every \emph{row}; \textbf{independence} needs a pivot in every \emph{column}.
+
+\begin{example}[A dependent set]
+Determine whether $\vb{v}_1 = \cv{1\\-1\\2}$, \;$\vb{v}_2 = \cv{2\\1\\1}$, \;$\vb{v}_3 = \cv{0\\3\\-3}$ are linearly independent. If not, find a linear dependence relation.
+
+\textbf{Solution.} Row reduce $\left[\begin{array}{ccc|c} \vb{v}_1 & \vb{v}_2 & \vb{v}_3 & \vb{0}\end{array}\right]$:
+\gen{ex9_1}
+Column 3 has no pivot, so $x_3$ is free and there are nontrivial solutions: the set is \textbf{linearly dependent}. From the RREF, $x_1 = 2x_3$ and $x_2 = -x_3$. Choosing $x_3 = 1$ gives $x_1 = 2$, $x_2 = -1$:
+\[
+2\vb{v}_1 - \vb{v}_2 + \vb{v}_3 = \vb{0}.
+\]
+\emph{Check:}
+\[
+2\cv{1\\-1\\2} - \cv{2\\1\\1} + \cv{0\\3\\-3} = \cv{2 - 2 + 0\\ -2 - 1 + 3\\ 4 - 1 - 3} = \cv{0\\0\\0} \;\checkmark
+\]
+We can also solve the relation for one vector, for example $\vb{v}_3 = \vb{v}_2 - 2\vb{v}_1$: the vector $\vb{v}_3$ is redundant, since it lies in the plane spanned by $\vb{v}_1$ and $\vb{v}_2$.
+\end{example}
+
+\begin{example}[An independent set]
+Determine whether $\vb{v}_1 = \cv{1\\0\\2}$, \;$\vb{v}_2 = \cv{2\\1\\0}$, \;$\vb{v}_3 = \cv{0\\1\\1}$ are linearly independent.
+
+\textbf{Solution.} It is enough to row reduce $A = \left[\begin{array}{ccc} \vb{v}_1 & \vb{v}_2 & \vb{v}_3\end{array}\right]$ to an echelon form (the zero column on the right would stay zero anyway):
+\gen{ex9_2}
+There is a pivot in every column, so $A\vb{x} = \vb{0}$ has only the trivial solution: the set is \textbf{linearly independent}. (There is also a pivot in every row, so these three vectors span $\R^3$.)
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Every set of vectors satisfies $0\vb{v}_1 + \cdots + 0\vb{v}_p = \vb{0}$. That says nothing. Independence asks whether this is the \emph{only} way to get $\vb{0}$.
+\item For independence, check for a pivot in every \emph{column} of $A$. A pivot in every row is a different property (spanning).
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{9}
+\begin{practice}{9}
+\item \lev2 Determine whether the vectors $\cv{1\\2\\0}$, $\cv{0\\1\\3}$, $\cv{1\\0\\1}$ are linearly independent.
+\item \lev2 Show that $\vb{v}_1 = \cv{1\\2\\3}$, \;$\vb{v}_2 = \cv{2\\-1\\1}$, \;$\vb{v}_3 = \cv{4\\3\\7}$ are linearly dependent by finding a linear dependence relation. Then write $\vb{v}_3$ as a combination of $\vb{v}_1$ and $\vb{v}_2$.
+\item \lev2 Determine whether the columns of $A = \am{rrr}{1 & 2 & 0\\ 3 & 6 & 1\\ -1 & -2 & 4}$ are linearly independent. If not, find a dependence relation among the columns.
+\item \lev2 For which values of $h$ are the vectors $\cv{1\\-1\\2}$, $\cv{3\\-2\\5}$, $\cv{1\\0\\h}$ linearly dependent?
+\item \lev3 Suppose $\{\vb{v}_1, \vb{v}_2, \vb{v}_3\}$ is linearly independent. Show that $\{\vb{v}_1,\; \vb{v}_1 + \vb{v}_2,\; \vb{v}_1 + \vb{v}_2 + \vb{v}_3\}$ is also linearly independent. \emph{Hint:} start from $c_1\vb{v}_1 + c_2(\vb{v}_1 + \vb{v}_2) + c_3(\vb{v}_1 + \vb{v}_2 + \vb{v}_3) = \vb{0}$ and collect the terms.
+\end{practice}
+\end{checkpoint}

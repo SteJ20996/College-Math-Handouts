@@ -1,0 +1,51 @@
+%==================================================
+\needspace{10\baselineskip}\subsection*{Checkpoint 7}
+
+\ansitem{7.1}
+Raise each diagonal entry to the power:
+\[
+D^5 = \am{rr}{2^5 & 0\\ 0 & (-1)^5} = \am{rr}{32 & 0\\ 0 & -1}, \qquad
+D^{100} = \am{cc}{2^{100} & 0\\ 0 & (-1)^{100}} = \am{cc}{2^{100} & 0\\ 0 & 1}.
+\]
+
+\ansitem{7.2}
+$A$ is triangular with eigenvalues $1$ and $2$. For $\lambda = 1$: $A - I = \sm{0 & 1\\ 0 & 1}$ gives $x_2 = 0$, eigenvector $(1, 0)$. For $\lambda = 2$: $A - 2I = \sm{-1 & 1\\ 0 & 0}$ gives $x_1 = x_2$, eigenvector $(1, 1)$. So
+\[
+P = \am{rr}{1 & 1\\ 0 & 1}, \quad D = \am{rr}{1 & 0\\ 0 & 2}, \quad P^{-1} = \am{rr}{1 & -1\\ 0 & 1},
+\]
+\[
+A^k = PD^kP^{-1} = \am{cc}{1 & 2^k\\ 0 & 2^k}\am{rr}{1 & -1\\ 0 & 1} = \am{cc}{1 & 2^k - 1\\ 0 & 2^k}.
+\]
+\emph{Check} for $k = 2$: the formula gives $\sm{1 & 3\\ 0 & 4}$, and
+\[ A^2 = \begin{bmatrix}1 & 1\\ 0 & 2\end{bmatrix}\begin{bmatrix}1 & 1\\ 0 & 2\end{bmatrix} = \begin{bmatrix}1 & 1 + 2\\ 0 & 4\end{bmatrix} = \begin{bmatrix}1 & 3\\ 0 & 4\end{bmatrix}.~\checkmark \]
+
+\ansitem{7.3}
+From Problem 5.1, $P = \sm{1 & 3\\ 1 & -4}$ and $D = \sm{5 & 0\\ 0 & -2}$. $\det P = -4 - 3 = -7$, so
+\[
+P^{-1} = \frac{1}{-7}\am{rr}{-4 & -3\\ -1 & 1} = \frac{1}{7}\am{rr}{4 & 3\\ 1 & -1}.
+\]
+\[
+PD^3 = \am{rr}{1 & 3\\ 1 & -4}\am{rr}{125 & 0\\ 0 & -8} = \am{rr}{125 & -24\\ 125 & 32},
+\]
+\[
+A^3 = PD^3P^{-1} = \frac{1}{7}\am{cc}{500 - 24 & 375 + 24\\ 500 + 32 & 375 - 32} = \frac{1}{7}\am{rr}{476 & 399\\ 532 & 343} = \am{rr}{68 & 57\\ 76 & 49}.
+\]
+\emph{Check:} $A^2 = \sm{16 & 9\\ 12 & 13}$ and
+\[ A^2 A = \begin{bmatrix}32 + 36 & 48 + 9\\ 24 + 52 & 36 + 13\end{bmatrix} = \begin{bmatrix}68 & 57\\ 76 & 49\end{bmatrix}.~\checkmark \]
+
+\ansitem{7.4}
+$A = PDP^{-1}$ with $D = \sm{1 & 0\\ 0 & -1}$. Then $D^{100} = \sm{1 & 0\\ 0 & (-1)^{100}} = I$, so
+\[
+A^{100} = PD^{100}P^{-1} = PIP^{-1} = I.
+\]
+In the picture, $A$ is the reflection in $y = 2x$. Reflecting twice brings every point back, and $100$ reflections are $50$ such pairs.
+
+\ansitem{7.5}
+Solve $\vb{x}_0 = c_1(1, 1) + c_2(3, -4)$: $c_1 + 3c_2 = 4$ and $c_1 - 4c_2 = -3$. Subtracting gives $7c_2 = 7$, so $c_2 = 1$ and $c_1 = 1$:
+\[
+\vb{x}_0 = \cv{1\\ 1} + \cv{3\\ -4}, \qquad
+A^k\vb{x}_0 = 5^k\cv{1\\ 1} + (-2)^k\cv{3\\ -4}.
+\]
+\emph{Check} $k = 1$: $5(1, 1) - 2(3, -4) = (-1, 13)$, and $A(4, -3) = (8 - 9,\; 16 - 3) = (-1, 13)$.~\checkmark
+
+For large $k$, $5^k$ is much larger than $2^k$, so the first term wins: $A^k\vb{x}_0$ points almost along the line through $(1, 1)$, the line $y = x$.

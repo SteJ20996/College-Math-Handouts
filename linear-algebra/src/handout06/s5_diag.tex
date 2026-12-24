@@ -1,0 +1,156 @@
+\section{Diagonalization}\label{sec:diag}
+
+\subsection{The picture: in the right grid, the move is only stretching}
+
+Section~\ref{sec:similar} showed that one move can be written in many coordinate systems. Which grid gives the \emph{simplest} matrix? For $A = \sm{4 & -2\\ 1 & 1}$, use the grid made from the two eigenvectors $\vb{v}_1 = (1, 1)$ and $\vb{v}_2 = (2, 1)$. Along $\vb{v}_1$ the move stretches by $2$, along $\vb{v}_2$ by $3$, and nothing else happens. Each cell of the eigenvector grid is carried to a cell that is twice as long in the $\vb{v}_1$ direction and three times as long in the $\vb{v}_2$ direction (Figure~\ref{fig:diaggrid}). In eigenvector coordinates the matrix of the move is simply
+\[
+D = \am{cc}{2 & 0\\ 0 & 3}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tabular}{@{}c@{\hspace{2.5em}}c@{}}
+\begin{tikzpicture}[scale=0.5,>={Stealth[length=2.2mm]}]
+\begin{scope}\clip (-2.5,-2.5) rectangle (7.5,4.5);
+\draw[black!8] (-3,-3) grid (8,5);
+\begin{scope}[cm={1,1,2,1,(0,0)}]\draw[keyc!40] (-8,-8) grid (8,8);
+\fill[lC!35,draw=lC,thick] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;\end{scope}
+\end{scope}
+\draw[->,black!60] (-2.6,0) -- (7.7,0);
+\draw[->,black!60] (0,-2.6) -- (0,4.7);
+\draw[eigv,lC!70!black] (0,0) -- (1,1) node[left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$\vb{v}_1$};
+\draw[eigv] (0,0) -- (2,1) node[below right,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$\vb{v}_2$};
+\end{tikzpicture} &
+\begin{tikzpicture}[scale=0.5,>={Stealth[length=2.2mm]}]
+\begin{scope}\clip (-2.5,-2.5) rectangle (7.5,4.5);
+\draw[black!8] (-3,-3) grid (8,5);
+\begin{scope}[cm={1,1,2,1,(0,0)}]\draw[keyc!40] (-8,-8) grid (8,8);\end{scope}
+\begin{scope}[cm={2,2,6,3,(0,0)}]
+\fill[lC!35,draw=lC,thick] (0,0) -- (1,0) -- (1,1) -- (0,1) -- cycle;\end{scope}
+\end{scope}
+\draw[->,black!60] (-2.6,0) -- (7.7,0);
+\draw[->,black!60] (0,-2.6) -- (0,4.7);
+\draw[eigv,lC!70!black] (0,0) -- (2,2) node[left,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$A\vb{v}_1 = 2\vb{v}_1$};
+\draw[eigv] (0,0) -- (6,3) node[below,font=\footnotesize,text=black,fill=white,inner sep=1pt] {$A\vb{v}_2 = 3\vb{v}_2$};
+\end{tikzpicture}\\[2pt]
+{\small (a) The eigenvector grid and one cell.} & {\small (b) $A$ stretches the cell by $2$ along $\vb{v}_1$ and $3$ along $\vb{v}_2$.}
+\end{tabular}
+\caption{The grid of the eigenvectors $\vb{v}_1 = (1, 1)$ and $\vb{v}_2 = (2, 1)$ of $A = \sm{4 & -2\\ 1 & 1}$. In this grid the move does nothing but stretch, so its matrix in these coordinates is diagonal.}
+\label{fig:diaggrid}
+\end{figure}
+
+By Section~\ref{sec:similar}, with $P = \left[\, \vb{v}_1 \;\; \vb{v}_2 \,\right]$ this says $P^{-1}AP = D$, or
+\[
+A = PDP^{-1}.
+\]
+
+\subsection{The definition and the theorem}
+
+\begin{defbox}{Diagonalizable}
+A square matrix $A$ is \textbf{diagonalizable} if $A$ is similar to a diagonal matrix, that is, if
+\[
+A = PDP^{-1}
+\]
+for some invertible matrix $P$ and some diagonal matrix $D$.
+\end{defbox}
+
+\begin{thmbox}{The Diagonalization Theorem}
+An $n \times n$ matrix $A$ is diagonalizable if and only if $A$ has $n$ linearly independent eigenvectors.
+
+In fact $A = PDP^{-1}$, with $D$ diagonal, exactly when the columns of $P$ are $n$ linearly independent eigenvectors of $A$. The diagonal entries of $D$ are the eigenvalues for these eigenvectors, \textbf{in the same order}.
+\end{thmbox}
+
+\emph{Why.} Let $P = \left[\, \vb{v}_1 \; \cdots \; \vb{v}_n \,\right]$ and let $D$ have diagonal entries $\lambda_1, \dots, \lambda_n$. Column by column (Handout 3, Section 9),
+\[
+AP = \left[\, A\vb{v}_1 \; \cdots \; A\vb{v}_n \,\right], \qquad PD = \left[\, \lambda_1\vb{v}_1 \; \cdots \; \lambda_n\vb{v}_n \,\right].
+\]
+So $AP = PD$ says exactly that $A\vb{v}_i = \lambda_i\vb{v}_i$ for every $i$. And $P$ is invertible exactly when its $n$ columns are linearly independent (Invertible Matrix Theorem). Multiply $AP = PD$ on the right by $P^{-1}$ to get $A = PDP^{-1}$.
+
+\begin{keybox}[How to diagonalize an $n \times n$ matrix $A$]
+\begin{enumerate}[itemsep=1pt,topsep=2pt,label=\arabic*.]
+\item Find the eigenvalues from $\det(A - \lambda I) = 0$.
+\item For each eigenvalue, find a basis of its eigenspace $\Nul(A - \lambda I)$.
+\item If these bases contain $n$ vectors in total, put them as the columns of $P$. If fewer, $A$ is \textbf{not} diagonalizable.
+\item Put the eigenvalues on the diagonal of $D$, each one in the column of its eigenvector.
+\item Check $AP = PD$. (This needs no inverse.)
+\end{enumerate}
+\end{keybox}
+
+\begin{example}[A $2 \times 2$ matrix]\label{ex:diag2}
+Diagonalize $A = \am{rr}{4 & -2\\ 1 & 1}$, and check by multiplying out $PDP^{-1}$.
+
+\textbf{Solution.} Steps 1 and 2 were done in Example~\ref{ex:espace2}: $\lambda = 2$ with eigenvector $(1, 1)$, and $\lambda = 3$ with eigenvector $(2, 1)$. So
+\[
+P = \am{rr}{1 & 2\\ 1 & 1}, \qquad D = \am{rr}{2 & 0\\ 0 & 3}.
+\]
+\emph{Check:}
+\[
+AP = \am{rr}{4 & -2\\ 1 & 1}\am{rr}{1 & 2\\ 1 & 1} = \am{rr}{2 & 6\\ 2 & 3}, \qquad
+PD = \am{rr}{1 & 2\\ 1 & 1}\am{rr}{2 & 0\\ 0 & 3} = \am{rr}{2 & 6\\ 2 & 3}.~\checkmark
+\]
+Also $\det P = 1 - 2 = -1$, so
+\[
+P^{-1} = \frac{1}{-1}\am{rr}{1 & -2\\ -1 & 1} = \am{rr}{-1 & 2\\ 1 & -1}
+\]
+(Handout 4, Section 2), and
+\[
+PDP^{-1} = \am{rr}{2 & 6\\ 2 & 3}\am{rr}{-1 & 2\\ 1 & -1} = \am{rr}{-2 + 6 & 4 - 6\\ -2 + 3 & 4 - 3} = \am{rr}{4 & -2\\ 1 & 1} = A.~\checkmark
+\]
+Another order works too: $P = \sm{2 & 1\\ 1 & 1}$ with $D = \sm{3 & 0\\ 0 & 2}$. What matters is that each eigenvalue in $D$ sits in the column of its own eigenvector.
+\end{example}
+
+\begin{example}[A $3 \times 3$ matrix with a repeated eigenvalue]\label{ex:diag3}
+Diagonalize $B = \am{rrr}{5 & 3 & -3\\ 3 & 5 & -3\\ 3 & 3 & -1}$.
+
+\textbf{Solution.} The eigenvalues are $2$ (twice) and $5$ (Example~\ref{ex:cpB}). Examples~\ref{ex:espace3} and~\ref{ex:espace3b} found the bases
+\[
+\Ev{2}: \ \vb{v}_1 = \cv{-1\\ 1\\ 0},\ \vb{v}_2 = \cv{1\\ 0\\ 1}; \qquad \Ev{5}: \ \vb{v}_3 = \cv{1\\ 1\\ 1}.
+\]
+That is $3$ vectors in total, and vectors from different eigenspaces are independent (Section~\ref{sec:espace}), so
+\[
+P = \am{rrr}{-1 & 1 & 1\\ 1 & 0 & 1\\ 0 & 1 & 1}, \qquad D = \am{rrr}{2 & 0 & 0\\ 0 & 2 & 0\\ 0 & 0 & 5}.
+\]
+\emph{Check:} the columns of $BP$ are $B\vb{v}_1 = (-2, 2, 0)$, $B\vb{v}_2 = (2, 0, 2)$, $B\vb{v}_3 = (5, 5, 5)$, which are $2\vb{v}_1$, $2\vb{v}_2$, $5\vb{v}_3$, the columns of $PD$.~\checkmark
+\end{example}
+
+\subsection{A shortcut: different eigenvalues}
+
+\begin{thmbox}{Distinct eigenvalues}
+An $n \times n$ matrix with $n$ \textbf{different} eigenvalues is diagonalizable.
+\end{thmbox}
+
+\emph{Why.} Take one eigenvector for each eigenvalue. Eigenvectors for different eigenvalues are linearly independent (Section~\ref{sec:espace}), so we have $n$ independent eigenvectors. The theorem only goes one way: $B$ in Example~\ref{ex:diag3} has a repeated eigenvalue and is still diagonalizable.
+
+\begin{example}[No computation needed]\label{ex:nocomp}
+Is $A = \am{rrr}{5 & -8 & 1\\ 0 & 0 & 7\\ 0 & 0 & -2}$ diagonalizable?
+
+\textbf{Solution.} Yes. $A$ is triangular, so its eigenvalues are $5$, $0$ and $-2$: three different eigenvalues for a $3 \times 3$ matrix. (Notice that $A$ is not invertible, since $0$ is an eigenvalue. Diagonalizable and invertible are different questions.)
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The order matters: the $i$th column of $P$ must be an eigenvector for the $i$th diagonal entry of $D$.
+\item $P$ is not unique. Any nonzero multiples of the eigenvectors, in any order (with $D$ reordered to match), give a correct answer.
+\item Check $AP = PD$, not $A = PDP^{-1}$: you avoid computing $P^{-1}$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{5}
+\begin{practice}{5}
+\item \lev1 Diagonalize $A = \am{rr}{2 & 3\\ 4 & 1}$. (Its eigenvalues are $5$ and $-2$.) Check $AP = PD$.
+\item \lev1 Diagonalize $A = \am{rr}{7 & 4\\ -3 & -1}$ using your work in Problem 2.1.
+\item \lev2 Decide which matrices are diagonalizable, with a reason.
+  \begin{probs}
+  \item $\am{rrr}{3 & 1 & 4\\ 0 & -1 & 5\\ 0 & 0 & 2}$
+  \item $\am{rr}{2 & 1\\ 0 & 2}$
+  \item $\am{rr}{2 & 0\\ 0 & 2}$
+  \end{probs}
+\item \lev2 Diagonalize $A = \am{rrr}{2 & 0 & 0\\ -3 & 2 & 3\\ -3 & 0 & 5}$ from Problems 1.4 and 2.3.
+\item \lev2 Find the $2 \times 2$ matrix $A$ that has eigenvalue $1$ with eigenvector $(1, 2)$ and eigenvalue $-1$ with eigenvector $(-2, 1)$. What move of the plane is $A$?
+\item \lev3 Let $A$ have eigenvalue $1$ with eigenvector $(1, 3)$ and eigenvalue $0$ with eigenvector $(-3, 1)$.
+  \begin{probs}
+  \item Find $A$, and say what move of the plane it is.
+  \item Use $A = PDP^{-1}$ to show that $A^2 = A$, and explain the result with the picture.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

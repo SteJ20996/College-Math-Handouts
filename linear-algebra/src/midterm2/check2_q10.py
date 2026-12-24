@@ -1,0 +1,11 @@
+from sympy import *
+A=Matrix([[5,1,4],[5,7,-2]]); AAt=A*A.T; print(AAt, AAt.eigenvals(), factor(AAt.charpoly().as_expr()))
+s1=3*sqrt(10); s2=sqrt(30); u1=Matrix([1,2])/sqrt(5); u2=Matrix([2,-1])/sqrt(5)
+print(simplify(AAt*u1-90*u1), simplify(AAt*u2-30*u2))
+v1=simplify(A.T*u1/s1); v2=simplify(A.T*u2/s2); v3=Matrix([1,-1,-1])/sqrt(3); print(v1.T,v2.T, A*v3)
+U=Matrix.hstack(u1,u2); V=Matrix.hstack(v1,v2,v3); S=Matrix([[s1,0,0],[0,s2,0]])
+print('SVD',simplify(U*S*V.T-A)==zeros(2,3), simplify(V.T*V)==eye(3))
+Ap=simplify(V[:,:2]*diag(1/s1,1/s2)*U.T); print('A+*30',Ap*30, simplify(Ap-A.pinv())==zeros(3,2))
+print('parts', simplify(v1*u1.T/s1*30), simplify(v2*u2.T/s2*30))
+xp=Ap*Matrix([12,9]); print('x+',xp.T, A*xp, sqrt(xp.dot(xp)), 'in row space', simplify(xp.dot(v3)))
+print('ATu1',(A.T*Matrix([1,2])).T,'ATu2',(A.T*Matrix([2,-1])).T)

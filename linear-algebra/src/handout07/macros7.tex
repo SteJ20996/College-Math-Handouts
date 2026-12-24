@@ -1,0 +1,14 @@
+% ---- Handout 7 notation ----
+\newcommand{\norm}[1]{\lVert #1 \rVert}
+\newcommand{\proj}{\operatorname{proj}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\yh}{\hat{\vb{y}}}
+\newcommand{\bh}{\hat{\vb{b}}}
+\newcommand{\xh}{\hat{\vb{x}}}
+\newcommand{\ipr}[2]{\langle #1, #2 \rangle}
+\tikzset{resid/.style={line width=1.2pt,warnc,densely dashed},
+         wline/.style={keyc,line width=1.3pt}}
+% right-angle mark: \rmark[size]{(corner)}{(point on side 1)}{(point on side 2)}
+\newcommand{\rmark}[4][0.25cm]{%
+\coordinate (rmA) at ($#2!#1!#3$); \coordinate (rmB) at ($#2!#1!#4$);
+\draw[black!75,thin] (rmA) -- ($(rmA)+(rmB)-#2$) -- (rmB);}

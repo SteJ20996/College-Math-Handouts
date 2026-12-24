@@ -1,0 +1,438 @@
+\documentclass[11pt,letterpaper]{article}
+\input{common}
+\newcommand{\Aspace}[1]{}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{notegray} Linear Algebra \textperiodcentered{} Final Exam (Handouts 1--8)}
+\fancyhead[R]{\small\color{notegray} Answer Key and Marking Scheme}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+\input{questions}
+\tcbset{base/.style={enhanced,breakable,boxrule=0.6pt,arc=2pt,left=8pt,right=8pt,top=6pt,bottom=6pt,fonttitle=\bfseries,before skip=8pt,after skip=8pt}}
+\newtcolorbox{qbox}{base,unbreakable,colback=black!3,colframe=black!45}
+\newtcolorbox{markbox}{base,unbreakable,colback=chc!4,colframe=chc,title={Marking scheme}}
+\newcommand{\Sol}[1]{\par\medskip\needspace{5\baselineskip}\textbf{(#1)}\;}
+\newcommand{\QK}[1]{\par\bigskip\needspace{14\baselineskip}\begin{qbox}\small #1\end{qbox}\needspace{9\baselineskip}\textbf{\color{exc}Solution}\par\nopagebreak}
+\begin{document}
+\thispagestyle{fancy}
+\begin{center}
+{\color{defc}\LARGE\bfseries Linear Algebra}\\[4pt]
+{\Large\bfseries Final Exam \textperiodcentered{} Handouts 1--8}\\[4pt]
+{\large Answer Key and Marking Scheme}
+\end{center}
+
+\begin{tcolorbox}[colback=defc!4,colframe=defc,boxrule=0.6pt,arc=2pt,title={\bfseries How to use this key}]
+\begin{itemize}[itemsep=2pt,topsep=0pt,leftmargin=*]
+\item Each question is repeated in a grey box, followed by a full worked solution and a marking scheme that says where the points go.
+\item Accept any correct method. Where a scheme says ``method'', give that point for a correct set-up even if a later arithmetic slip spoils the final answer.
+\item Follow-through: if a student carries an earlier wrong answer correctly into a later part, give the later method points. Do not take off points twice for the same mistake.
+\item Eigenvectors may be any nonzero multiples of the ones shown, and a basis of an eigenspace, null space or column space may be any correct basis of that space. Unit vectors may have the opposite sign; in an SVD, $\vb{u}_i$ and $\vb{v}_i$ flip sign together, so that $A\vb{v}_i = \sigma_i\vb{u}_i$ still holds. The order of eigenvalues in $D$ may differ, as long as the columns of $P$ are listed in the matching order.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}cllcc@{}}
+\toprule
+\textbf{Q} & \textbf{Topic} & \textbf{Handouts} & \textbf{Points} & \textbf{Minutes}\\
+\midrule
+1 & True or false & 1, 3, 4, 6, 8 & 10 & 8\\
+2 & Curves through given points & 1, 2 & 8 & 9\\
+3 & A projection of the plane & 3, 4 (and 7) & 7 & 6\\
+4 & Cofactors, Cramer's rule and the inverse & 4 & 9 & 11\\
+5 & Rank and the fundamental subspaces & 5 (and 3) & 9 & 8\\
+6 & Coordinates of polynomials & 5 & 6 & 7\\
+7 & Diagonalization & 6 & 9 & 11\\
+8 & Two cafeterias (Markov chain) & 6 & 7 & 8\\
+9 & A least-squares curve through the origin & 7 & 7 & 8\\
+10 & Projecting onto a plane & 7 & 8 & 10\\
+11 & A quadratic form and its level curve & 8 & 6 & 7\\
+12 & A singular value decomposition & 8 (and 7) & 7 & 9\\
+13 & Connecting the ideas & 5, 6, 7 & 7 & 8\\
+\midrule
+ & \textbf{Total} & & \textbf{100} & \textbf{110}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Balance.} About $32$ points test Handouts 1--4 directly (Questions 2, 3 and 4, parts (a)--(c) of Question 1, and part (d) of Question 5) and about $68$ points test Handouts 5--8. The later questions also use the earlier tools all the time: row reduction, solving systems, span, independence and invertibility.
+
+\clearpage
+\QK{\QOne}
+\Sol{a} \textbf{False.} A linear system has no solution, exactly one solution, or infinitely many. If $\vb{x}$ and $\vb{y}$ are two different solutions of $A\vb{x} = \vb{b}$, then $\vb{x} + t(\vb{y} - \vb{x})$ is a solution for every number $t$, because $A\big(\vb{x} + t(\vb{y} - \vb{x})\big) = \vb{b} + t(\vb{b} - \vb{b}) = \vb{b}$.
+
+\Sol{b} \textbf{False.} The correct rule is $(AB)^{-1} = B^{-1}A^{-1}$ (reverse order), and $A^{-1}B^{-1} \ne B^{-1}A^{-1}$ in general. Example:
+\[
+A = \am{cc}{1 & 1\\ 0 & 1},\quad B = \am{cc}{1 & 0\\ 1 & 1}:\qquad
+(AB)^{-1} = \am{cc}{2 & 1\\ 1 & 1}^{-1} = \am{rr}{1 & -1\\ -1 & 2},
+\]
+\[
+\text{but}\qquad A^{-1}B^{-1} = \am{rr}{1 & -1\\ 0 & 1}\am{rr}{1 & 0\\ -1 & 1} = \am{rr}{2 & -1\\ -1 & 1}.
+\]
+
+\Sol{c} \textbf{False.} $\det A = 0$ means the rows are linearly dependent, but the dependence may involve more than two rows. Example: $A = \am{ccc}{1 & 0 & 1\\ 0 & 1 & 1\\ 1 & 1 & 2}$ has row $3$ equal to row $1$ plus row $2$, so $\det A = 0$ (check: $1(2 - 1) - 0 + 1(0 - 1) = 0$), yet no row is a multiple of another row.
+
+\Sol{d} \textbf{False.} The characteristic polynomial of a real matrix has real coefficients, so complex eigenvalues come in conjugate pairs: with $1 + i$ the other eigenvalue must be $1 - i$. (Or: the product of the eigenvalues is $\det A$, which is real, but $(1 + i)(2 - i) = 3 + i$ is not real.)
+
+\Sol{e} \textbf{True.} For a symmetric matrix, eigenvectors that belong to different eigenvalues are orthogonal (Spectral Theorem). Directly: $2\,\vb{u} \cdot \vb{w} = (A\vb{u})^{T}\vb{w} = \vb{u}^{T}A\vb{w} = 5\,\vb{u} \cdot \vb{w}$, so $3\,\vb{u} \cdot \vb{w} = 0$.
+
+\begin{markbox}
+Each part: \textbf{1} point for the correct T/F, \textbf{1} point for a valid reason. A correct choice with no reason or a wrong reason earns 1 point. A wrong choice earns 0 for that part, whatever the reason.
+\end{markbox}
+
+\QK{\QTwo}
+\Sol{a} Each point gives one equation $a + bx + cx^2 = y$:
+\[
+\begin{array}{rcrcrcl}
+a & - & b & + & c & = & 6\\
+a & + & b & + & c & = & 2\\
+a & + & 2b & + & 4c & = & 3
+\end{array}
+\qquad\qquad
+\am{rrr|r}{1 & -1 & 1 & 6\\ 1 & 1 & 1 & 2\\ 1 & 2 & 4 & 3}.
+\]
+
+\Sol{b}
+\[
+\xrightarrow[R_3 - R_1]{R_2 - R_1}
+\am{rrr|r}{1 & -1 & 1 & 6\\ 0 & 2 & 0 & -4\\ 0 & 3 & 3 & -3}
+\xrightarrow{\frac{1}{2}R_2}
+\am{rrr|r}{1 & -1 & 1 & 6\\ 0 & 1 & 0 & -2\\ 0 & 3 & 3 & -3}
+\xrightarrow{R_3 - 3R_2}
+\am{rrr|r}{1 & -1 & 1 & 6\\ 0 & 1 & 0 & -2\\ 0 & 0 & 3 & 3}.
+\]
+So $c = 1$, $b = -2$, and $a = 6 + b - c = 3$. The parabola is $\boldsymbol{y = 3 - 2x + x^2}$.
+
+\emph{Check:} $x = -1$: $3 + 2 + 1 = 6$; $\;x = 1$: $3 - 2 + 1 = 2$; $\;x = 2$: $3 - 4 + 4 = 3$.~$\checkmark$
+
+\Sol{c} The new system adds the row $(1,\ 3,\ 9 \mid k)$. Continue the same reduction: $R_4 - R_1 = (0,\ 4,\ 8 \mid k - 6)$, then subtract $4R_2$ to get $(0,\ 0,\ 8 \mid k + 2)$, then subtract $\frac{8}{3}R_3$ to get
+\[
+(0,\ 0,\ 0 \mid k - 6).
+\]
+The system is consistent exactly when this row is not $0 = $ nonzero, so there is a parabola through all four points \textbf{only when $k = 6$}. (This agrees with the parabola from (b): $3 - 2 \cdot 3 + 9 = 6$. Three points already fix the parabola.)
+
+\Sol{d} The three equations are now $a - b + c - d = 6$, $\;a + b + c + d = 2$, $\;a + 2b + 4c + 8d = 3$, with $d$ free. One solution is $(3, -2, 1, 0)$ from (b). For the homogeneous system: the first two give $b = -d$ and $a = -c$; the third gives $-c - 2d + 4c + 8d = 0$, so $c = -2d$ and $a = 2d$. Hence
+\[
+\cv{a\\ b\\ c\\ d} = \cv{3\\ -2\\ 1\\ 0} + d\cv{2\\ -1\\ -2\\ 1}, \qquad d \in \R.
+\]
+So the polynomials are $y = (3 - 2x + x^2) + d\,(2 - x - 2x^2 + x^3)$; the value $d = 0$ gives back the parabola of (b). (The added cubic is $(x + 1)(x - 1)(x - 2)$, which is $0$ at all three $x$-values.)
+
+\begin{markbox}
+(a) 1 for the system and augmented matrix.\\
+(b) 2 for a correct reduction to echelon form (1 if one arithmetic slip); 1 for $y = 3 - 2x + x^2$.\\
+(c) 1 for a correct last row (or a correct argument from the parabola of (b)); 1 for $k = 6$ only.\\
+(d) 1 for a correct particular solution (any solution of the three equations); 1 for the direction vector (any nonzero multiple of $(2, -1, -2, 1)$). Any correct choice of free variable is fine.
+\end{markbox}
+
+\QK{\QThree}
+\Sol{a} The projection onto the line spanned by $\vb{u}$ is $T(\vb{x}) = \dfrac{\vb{x} \cdot \vb{u}}{\vb{u} \cdot \vb{u}}\,\vb{u}$, with $\vb{u} \cdot \vb{u} = 5$:
+\[
+T(\vb{e}_1) = \frac{1}{5}\cv{1\\ 2} = \cv{\frac{1}{5}\\[3pt] \frac{2}{5}}, \qquad
+T(\vb{e}_2) = \frac{2}{5}\cv{1\\ 2} = \cv{\frac{2}{5}\\[3pt] \frac{4}{5}}, \qquad
+A = \frac{1}{5}\am{cc}{1 & 2\\ 2 & 4}.
+\]
+
+\Sol{b}
+\[
+A^2 = \frac{1}{25}\am{cc}{1 & 2\\ 2 & 4}\am{cc}{1 & 2\\ 2 & 4} = \frac{1}{25}\am{cc}{5 & 10\\ 10 & 20} = \frac{1}{5}\am{cc}{1 & 2\\ 2 & 4} = A.
+\]
+Geometrically: after the first projection the point already lies on $L$, and projecting a point of $L$ onto $L$ does not move it. So projecting twice is the same as projecting once.
+
+\Sol{c} $\det A = \frac{1}{25}(1 \cdot 4 - 2 \cdot 2) = 0$. $T$ is \textbf{not one-to-one}: for example $T(2, -1) = \vb{0} = T(\vb{0})$, since $(2, -1)$ is orthogonal to $\vb{u}$. (Also: $\det A = 0$, so $A$ is not invertible; the whole plane is squashed onto the line $L$.)
+
+\begin{markbox}
+(a) 1 for the projection formula (or a correct geometric argument); 1 for $T(\vb{e}_1)$ and $T(\vb{e}_2)$; 1 for $A$.\\
+(b) 1 for the product; 1 for the geometric explanation. Follow-through from a wrong $A$ for the product point only if the student's work is correct.\\
+(c) 1 for $\det A = 0$; 1 for ``not one-to-one'' with a reason (a nonzero vector sent to $\vb{0}$, or $\det A = 0$ so $A$ is not invertible).
+\end{markbox}
+
+\QK{\QFour}
+\Sol{a} Along the first row:
+\[
+\det A = 2\det\am{cc}{1 & 1\\ 1 & 3} - 1\det\am{cc}{1 & 1\\ 0 & 3} + 0 = 2(3 - 1) - (3 - 0) = 4 - 3 = 1.
+\]
+
+\Sol{b} Replace column $2$ of $A$ by $\vb{b}$:
+\[
+\det A_2(\vb{b}) = \det\am{ccc}{2 & 1 & 0\\ 1 & 0 & 1\\ 0 & 2 & 3} = 2(0 - 2) - 1(3 - 0) + 0 = -7,
+\qquad x_2 = \frac{\det A_2(\vb{b})}{\det A} = \frac{-7}{1} = -7.
+\]
+
+\Sol{c} The cofactors $C_{ij} = (-1)^{i+j}\det A_{ij}$:
+\[
+\begin{array}{lll}
+C_{11} = +(3 - 1) = 2, & C_{12} = -(3 - 0) = -3, & C_{13} = +(1 - 0) = 1,\\
+C_{21} = -(3 - 0) = -3, & C_{22} = +(6 - 0) = 6, & C_{23} = -(2 - 0) = -2,\\
+C_{31} = +(1 - 0) = 1, & C_{32} = -(2 - 0) = -2, & C_{33} = +(2 - 1) = 1.
+\end{array}
+\]
+The adjugate is the \emph{transpose} of the cofactor matrix (here the cofactor matrix is symmetric, because $A$ is). With $\det A = 1$:
+\[
+A^{-1} = \frac{1}{1}\operatorname{adj} A = \am{rrr}{2 & -3 & 1\\ -3 & 6 & -2\\ 1 & -2 & 1}.
+\]
+\emph{Check one row:} row $1$ of $A$ times $A^{-1}$ is $(4 - 3,\; -6 + 6,\; 2 - 2) = (1, 0, 0)$.~$\checkmark$
+
+\Sol{d} $\vb{x} = A^{-1}\vb{b} = (2 + 0 + 2,\; -3 + 0 - 4,\; 1 + 0 + 2) = (4,\, -7,\, 3)$. The second entry is $-7$, as in (b).~$\checkmark$ (Check: $A\vb{x} = (8 - 7,\; 4 - 7 + 3,\; -7 + 9) = (1, 0, 2)$.)
+
+\begin{markbox}
+(a) 1 for a correct expansion set-up; 1 for $\det A = 1$.\\
+(b) 1 for the matrix $A_2(\vb{b})$ (column $2$ replaced); 1 for $x_2 = -7$.\\
+(c) 2 for the nine cofactors with correct signs (1 if one or two are wrong); 1 for using the transpose (adjugate); 1 for $A^{-1}$. Finding $A^{-1}$ by row reducing $[\,A \mid I\,]$ instead (no cofactors) earns 2 of the 4 points: 1 for a correct reduction and 1 for the correct $A^{-1}$.\\
+(d) 1 for $\vb{x} = (4, -7, 3)$.
+\end{markbox}
+
+\QK{\QFive}
+\Sol{a} $R$ has $3$ pivot positions, in columns $1$, $2$ and $4$, so $\rank A = 3$. Column $3$ has no pivot, so there is $1$ free variable and $\dim\Nul A = 1$. Rank Theorem: $\rank A + \dim\Nul A = 3 + 1 = 4 = $ number of columns.~$\checkmark$
+
+\Sol{b} The pivot columns \emph{of $A$} form a basis for $\Col A$:
+\[
+\left\{\; \cv{1\\ 1\\ 0\\ 2\\ -1},\;\; \cv{0\\ 1\\ 1\\ 0\\ 1},\;\; \cv{0\\ 0\\ 1\\ 1\\ 0} \;\right\}.
+\]
+
+\Sol{c} From $R$: $x_1 + 2x_3 = 0$, $\;x_2 - x_3 = 0$, $\;x_4 = 0$, with $x_3$ free. So every solution of $A\vb{x} = \vb{0}$ is $\vb{x} = x_3(-2, 1, 1, 0)$, and a basis for $\Nul A$ is $\{(-2,\, 1,\, 1,\, 0)\}$.
+
+\emph{Check:} $-2\vb{a}_1 + \vb{a}_2 + \vb{a}_3 = (-2 + 0 + 2,\; -2 + 1 + 1,\; 0 + 1 - 1,\; -4 + 0 + 4,\; 2 + 1 - 3) = \vb{0}$.~$\checkmark$
+
+\Sol{d} \textbf{Not one-to-one}: $\Nul A \ne \{\vb{0}\}$ (there is a free variable), so for example $(-2, 1, 1, 0)$ and $\vb{0}$ have the same image. \textbf{Not onto $\R^5$}: $\rank A = 3 < 5$ (rows $4$ and $5$ of $R$ have no pivot), so $\Col A$ is a $3$-dimensional subspace of $\R^5$. (Four vectors can never span $\R^5$ anyway.)
+
+\Sol{e} $A^{T}$ is $4 \times 5$ and $\rank A^{T} = \rank A = 3$. By the Rank Theorem for $A^{T}$: $\dim\Nul A^{T} = 5 - 3 = 2$.
+
+\begin{markbox}
+(a) 1 for $\rank A = 3$; 1 for $\dim\Nul A = 1$ with the check $3 + 1 = 4$.\\
+(b) 2 for three columns of $A$ that form a basis (the pivot columns $\vb{a}_1, \vb{a}_2, \vb{a}_4$, or another correct choice such as $\vb{a}_2, \vb{a}_3, \vb{a}_4$ or $\vb{a}_1, \vb{a}_3, \vb{a}_4$). Columns taken from $R$ instead of $A$ earn 1 if the pivot positions $1, 2, 4$ are correct (row operations change the column space, so those columns are not a basis of $\Col A$).\\
+(c) 1 for the general solution $\vb{x} = x_3(-2, 1, 1, 0)$; 1 for the basis vector (any nonzero multiple).\\
+(d) 1 for each answer with a reason.\\
+(e) 1 for $2$ with a reason.
+\end{markbox}
+
+\QK{\QSix}
+Use coordinates relative to the standard basis $\{1, t, t^2\}$: $\;1 + t \to (1, 1, 0)$, $\;1 - t^2 \to (1, 0, -1)$, $\;t + 2t^2 \to (0, 1, 2)$.
+
+\Sol{a} Put these columns in a matrix and compute its determinant:
+\[
+P_{\cB} = \am{rrr}{1 & 1 & 0\\ 1 & 0 & 1\\ 0 & -1 & 2}, \qquad
+\det P_{\cB} = 1\,(0 \cdot 2 - 1 \cdot (-1)) - 1\,(1 \cdot 2 - 1 \cdot 0) + 0 = 1 - 2 = -1 \ne 0.
+\]
+So the three coordinate vectors are linearly independent, so the three polynomials are linearly independent. Three independent vectors in the $3$-dimensional space $\Pn{2}$ form a basis.
+
+\Sol{b} Solve $c_1(1 + t) + c_2(1 - t^2) + c_3(t + 2t^2) = 1 + 5t + 7t^2$. Matching coefficients:
+\[
+\begin{array}{rl}
+\text{constant:} & c_1 + c_2 = 1\\
+t: & c_1 + c_3 = 5\\
+t^2: & -c_2 + 2c_3 = 7
+\end{array}
+\]
+From the first two, $c_2 = 1 - c_1$ and $c_3 = 5 - c_1$. Then $-(1 - c_1) + 2(5 - c_1) = 7$, so $9 - c_1 = 7$ and $c_1 = 2$, $c_2 = -1$, $c_3 = 3$:
+\[
+\crd{\vb{p}}{\cB} = \cv{2\\ -1\\ 3}.
+\]
+\emph{Check:} $2(1 + t) - (1 - t^2) + 3(t + 2t^2) = 1 + 5t + 7t^2$.~$\checkmark$
+
+\Sol{c} $\vb{q} = 1\cdot(1 + t) + 1\cdot(1 - t^2) - 1\cdot(t + 2t^2) = 2 - 3t^2$.
+
+\begin{markbox}
+(a) 1 for the coordinate vectors (or matrix); 1 for showing independence (determinant, pivots, or solving the homogeneous system) and concluding ``basis'' using $\dim\Pn{2} = 3$ or spanning.\\
+(b) 1 for the system of equations; 2 for $\crd{\vb{p}}{\cB} = (2, -1, 3)$ (1 if one entry is wrong after a correct set-up).\\
+(c) 1 for $2 - 3t^2$.
+\end{markbox}
+
+\QK{\QSeven}
+\Sol{a} Expand $\det(A - \lambda I)$ along the second row, which has two zeros:
+\[
+\det\am{ccc}{-1 - \lambda & 3 & 0\\ 0 & 2 - \lambda & 0\\ 3 & -3 & 2 - \lambda}
+= (2 - \lambda)\det\am{cc}{-1 - \lambda & 0\\ 3 & 2 - \lambda} = (2 - \lambda)^2(-1 - \lambda).
+\]
+Characteristic polynomial: $-(\lambda - 2)^2(\lambda + 1) = -\lambda^3 + 3\lambda^2 - 4$ (the convention $\det(\lambda I - A)$ gives its negative, which is just as good). Eigenvalues: $\lambda = 2$ (algebraic multiplicity $2$) and $\lambda = -1$ (multiplicity $1$).
+
+\Sol{b} For $\lambda = 2$:
+\[
+A - 2I = \am{rrr}{-3 & 3 & 0\\ 0 & 0 & 0\\ 3 & -3 & 0} \sim \am{rrr}{1 & -1 & 0\\ 0 & 0 & 0\\ 0 & 0 & 0},
+\]
+so $x_1 = x_2$ with $x_2, x_3$ free: $\vb{x} = x_2(1, 1, 0) + x_3(0, 0, 1)$. Basis for $E_2$: $\{(1, 1, 0),\, (0, 0, 1)\}$.
+
+For $\lambda = -1$:
+\[
+A + I = \am{rrr}{0 & 3 & 0\\ 0 & 3 & 0\\ 3 & -3 & 3} \sim \am{rrr}{1 & 0 & 1\\ 0 & 1 & 0\\ 0 & 0 & 0},
+\]
+so $x_2 = 0$ and $x_1 = -x_3$ with $x_3$ free. Basis for $E_{-1}$: $\{(-1, 0, 1)\}$.
+
+\emph{Check:} $A(1, 1, 0) = (2, 2, 0)$, $\;A(0, 0, 1) = (0, 0, 2)$ and $A(-1, 0, 1) = (1, 0, -1)$.~$\checkmark$
+
+\Sol{c} \textbf{Yes.} $\dim E_2 = 2$ equals the algebraic multiplicity $2$, and $\dim E_{-1} = 1$; so there are $2 + 1 = 3$ linearly independent eigenvectors in $\R^3$. Hence $A$ is diagonalizable, with
+\[
+P = \am{rrr}{1 & 0 & -1\\ 1 & 0 & 0\\ 0 & 1 & 1}, \qquad D = \am{rrr}{2 & 0 & 0\\ 0 & 2 & 0\\ 0 & 0 & -1}.
+\]
+(Any order works if the columns of $P$ match the diagonal of $D$, and any basis of $E_2$ may be used for the first two columns. Here $\det P = -1 \ne 0$.)
+
+\Sol{d} $0$ is not an eigenvalue (equivalently $\det A = 2 \cdot 2 \cdot (-1) = -4 \ne 0$), so $A$ is invertible. If $A\vb{v} = \lambda\vb{v}$, then $A^{-1}\vb{v} = \frac{1}{\lambda}\vb{v}$ and $(A^2 - 2I)\vb{v} = (\lambda^2 - 2)\vb{v}$. So:
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item eigenvalues of $A^{-1}$: $\frac{1}{2}$ (twice) and $-1$;
+\item eigenvalues of $A^2 - 2I$: $2^2 - 2 = 2$ (twice) and $(-1)^2 - 2 = -1$.
+\end{itemize}
+
+\begin{markbox}
+(a) 1 for the characteristic polynomial (accept either convention, $\det(A - \lambda I)$ or $\det(\lambda I - A) = (\lambda - 2)^2(\lambda + 1)$); 1 for the eigenvalues with multiplicities.\\
+(b) 2 for a basis of $E_2$ (any two independent vectors with $x_1 = x_2$); 1 for a basis of $E_{-1}$.\\
+(c) 1 for the reason (three independent eigenvectors, or geometric = algebraic multiplicity for each eigenvalue); 1 for matching $P$ and $D$.\\
+(d) 1 for the reason $A$ is invertible; 1 for both lists of eigenvalues (``twice'' not required).
+\end{markbox}
+
+\QK{\QEight}
+\Sol{a} Column $1$ says where East students go, column $2$ where West students go:
+\[
+M = \am{cc}{\dfrac{3}{4} & \dfrac{1}{2}\\[8pt] \dfrac{1}{4} & \dfrac{1}{2}}.
+\]
+
+\Sol{b} Solve $(M - I)\vb{x} = \vb{0}$: $\;-\frac{1}{4}x_1 + \frac{1}{2}x_2 = 0$, so $x_1 = 2x_2$. The solution $(2, 1)$ has entries adding up to $3$, so
+\[
+\vb{q} = \cv{\frac{2}{3}\\[3pt] \frac{1}{3}}.
+\]
+\emph{Check:} $M\vb{q} = \left(\frac{1}{2} + \frac{1}{6},\; \frac{1}{6} + \frac{1}{6}\right) = \left(\frac{2}{3}, \frac{1}{3}\right)$.~$\checkmark$
+
+\Sol{c} The eigenvalues of $M$ are $1$ and $\operatorname{tr} M - 1 = \frac{5}{4} - 1 = \frac{1}{4}$. For $\lambda = \frac{1}{4}$: $(M - \frac{1}{4}I)\vb{x} = \vb{0}$ gives $\frac{1}{2}x_1 + \frac{1}{2}x_2 = 0$, so $\vb{v} = (1, -1)$. Write $\vb{x}_0$ in terms of $\vb{q}$ and $\vb{v}$:
+\[
+\cv{1\\ 0} = \cv{\frac{2}{3}\\[3pt] \frac{1}{3}} + \frac{1}{3}\cv{1\\ -1}.
+\]
+Applying $M$ $k$ times multiplies $\vb{q}$ by $1$ and $\vb{v}$ by $\frac{1}{4}$ each time:
+\[
+\vb{x}_k = \cv{\frac{2}{3}\\[3pt] \frac{1}{3}} + \frac{1}{3}\left(\frac{1}{4}\right)^{k}\cv{1\\ -1}.
+\]
+As $k \to \infty$, $\left(\frac{1}{4}\right)^k \to 0$ and $\vb{x}_k \to \vb{q}$.
+
+\Sol{d} Fraction at West on day $2$: $\frac{1}{3} - \frac{1}{3}\cdot\frac{1}{16} = \frac{1}{3}\cdot\frac{15}{16} = \frac{5}{16}$.
+
+\emph{Check directly:} $\vb{x}_1 = M\vb{x}_0 = \left(\frac{3}{4}, \frac{1}{4}\right)$ and
+\[
+\vb{x}_2 = M\vb{x}_1 = \left(\tfrac{9}{16} + \tfrac{1}{8},\;\; \tfrac{3}{16} + \tfrac{1}{8}\right) = \left(\tfrac{11}{16},\;\; \tfrac{5}{16}\right).~\checkmark
+\]
+
+\begin{markbox}
+(a) 1 for $M$ (columns add up to $1$). The transpose earns 0 here, but follow-through applies later.\\
+(b) 1 for solving $(M - I)\vb{x} = \vb{0}$; 1 for scaling to a probability vector.\\
+(c) 1 for the second eigenvalue $\frac{1}{4}$ and an eigenvector; 1 for writing $\vb{x}_0$ as $\vb{q} + \frac{1}{3}\vb{v}$; 1 for the formula for $\vb{x}_k$.\\
+(d) 1 for $\frac{5}{16}$ (accept $0.3125$).
+\end{markbox}
+
+\QK{\QNine}
+\Sol{a} Each row of $X$ is $(x,\; x^2)$:
+\[
+X = \am{rr}{-2 & 4\\ -1 & 1\\ 1 & 1\\ 2 & 4}, \qquad \vb{y} = \cv{1\\ 2\\ 0\\ 7}, \qquad
+X^{T}X = \am{cc}{10 & 0\\ 0 & 34}, \qquad X^{T}\vb{y} = \cv{-2 - 2 + 0 + 14\\ 4 + 2 + 0 + 28} = \cv{10\\ 34}.
+\]
+Normal equations: $\;10\beta_1 = 10$, $\;34\beta_2 = 34$. (The two columns of $X$ are orthogonal, so $X^{T}X$ is diagonal.)
+
+\Sol{b} $\bh = (1,\, 1)$. The least-squares curve is $\boldsymbol{y = x + x^2}$.
+
+\Sol{c} Predicted values: $X\bh = (-2 + 4,\; -1 + 1,\; 1 + 1,\; 2 + 4) = (2, 0, 2, 6)$. Residual and error:
+\[
+\vb{y} - X\bh = \cv{-1\\ 2\\ -2\\ 1}, \qquad \norm{\vb{y} - X\bh} = \sqrt{1 + 4 + 4 + 1} = \sqrt{10}.
+\]
+Orthogonal to column $1$: $2 - 2 - 2 + 2 = 0$.~$\checkmark$ Orthogonal to column $2$: $-4 + 2 - 2 + 4 = 0$.~$\checkmark$
+
+\begin{markbox}
+(a) 1 for $X$ and $\vb{y}$; 1 for $X^{T}X$; 1 for $X^{T}\vb{y}$.\\
+(b) 1 for solving; 1 for the curve $y = x + x^2$.\\
+(c) 1 for the residual vector and the error $\sqrt{10}$; 1 for both orthogonality checks.
+\end{markbox}
+
+\QK{\QTen}
+\Sol{a} $W$ is the null space of the $1 \times 3$ matrix $[\,1 \;\; 1 \;\; -2\,]$, so $W^{\perp}$ is its row space: $\vb{n} = (1,\, 1,\, -2)$. (Every $\vb{x}$ in $W$ satisfies $\vb{n} \cdot \vb{x} = 0$, and $W^{\perp}$ is a line because $\dim W^{\perp} = 3 - 2 = 1$.)
+
+\Sol{b} $\vb{v}_1 = \vb{w}_1 = (-1, 1, 0)$. Since $\vb{w}_2 \cdot \vb{v}_1 = -2$ and $\vb{v}_1 \cdot \vb{v}_1 = 2$,
+\[
+\vb{v}_2 = \vb{w}_2 - \frac{-2}{2}\vb{v}_1 = (2, 0, 1) + (-1, 1, 0) = (1,\, 1,\, 1).
+\]
+\emph{Check:} $\vb{v}_1 \cdot \vb{v}_2 = 0$, and $\vb{v}_2$ lies in $W$ ($1 + 1 - 2 = 0$).~$\checkmark$
+
+\Sol{c} $\vb{y} \cdot \vb{v}_1 = -4$ and $\vb{y} \cdot \vb{v}_2 = 9$, with $\vb{v}_1 \cdot \vb{v}_1 = 2$ and $\vb{v}_2 \cdot \vb{v}_2 = 3$:
+\[
+\yh = \frac{-4}{2}\vb{v}_1 + \frac{9}{3}\vb{v}_2 = (2, -2, 0) + (3, 3, 3) = (5,\, 1,\, 3).
+\]
+Then $\vb{y} - \yh = (-1, -1, 2)$ and
+\[
+\dist(\vb{y}, W) = \norm{\vb{y} - \yh} = \sqrt{1 + 1 + 4} = \sqrt{6}.
+\]
+
+\Sol{d} The part of $\vb{y}$ in $W^{\perp}$ is $\proj_{\vb{n}}\vb{y} = \dfrac{\vb{y} \cdot \vb{n}}{\vb{n} \cdot \vb{n}}\vb{n} = \dfrac{4 + 0 - 10}{6}\vb{n} = -\vb{n} = (-1, -1, 2)$, so $\yh = \vb{y} - \proj_{\vb{n}}\vb{y} = (4, 0, 5) - (-1, -1, 2) = (5, 1, 3)$.~$\checkmark$ (Also: $\yh$ lies in $W$, since $5 + 1 - 6 = 0$.)
+
+\begin{markbox}
+(a) 1 for $\vb{n}$ (any nonzero multiple) with a reason.\\
+(b) 1 for the coefficient $\frac{-2}{2}$; 1 for $\vb{v}_2$; 1 for the check or a correct orthogonal pair.\\
+(c) 1 for the two coefficients; 1 for $\yh$; 1 for the distance $\sqrt{6}$.\\
+(d) 1 for a correct second method (projection onto $\vb{n}$, or checking that $\yh$ lies in $W$ and that $\vb{y} - \yh$ is a multiple of $\vb{n}$).
+\end{markbox}
+
+\QK{\QEleven}
+\Sol{a} $A = \am{rr}{1 & 4\\ 4 & -5}$ (the cross term $8x_1x_2$ is split equally between the two off-diagonal entries).
+
+\Sol{b} $\det(A - \lambda I) = (1 - \lambda)(-5 - \lambda) - 16 = \lambda^2 + 4\lambda - 21 = (\lambda - 3)(\lambda + 7)$.
+
+For $\lambda = 3$: $-2x_1 + 4x_2 = 0$, so $(2, 1)$. For $\lambda = -7$: $8x_1 + 4x_2 = 0$, so $(1, -2)$. These are orthogonal; each has length $\sqrt{5}$. So
+\[
+P = \frac{1}{\sqrt{5}}\am{rr}{2 & 1\\ 1 & -2}, \qquad D = \am{rr}{3 & 0\\ 0 & -7}, \qquad Q = 3y_1^2 - 7y_2^2.
+\]
+
+\Sol{c} \textbf{Indefinite}: $A$ has a positive eigenvalue ($3$) and a negative one ($-7$). (For example $Q(1, 0) = 1 > 0$ and $Q(0, 1) = -5 < 0$.)
+
+\Sol{d} $Q(\vb{x}) = 21$ becomes $3y_1^2 - 7y_2^2 = 21$, that is,
+\[\frac{y_1^2}{7} - \frac{y_2^2}{3} = 1,\]
+a \textbf{hyperbola}. Its principal axes are along the columns of $P$, the unit vectors $\frac{1}{\sqrt{5}}(2, 1)$ and $\frac{1}{\sqrt{5}}(1, -2)$. The points closest to the origin are the vertices $y_1 = \pm\sqrt{7}$, $y_2 = 0$, that is,
+\[
+\vb{x} = \pm\sqrt{7}\cdot\frac{1}{\sqrt{5}}\cv{2\\ 1} = \pm\frac{\sqrt{35}}{5}\cv{2\\ 1}, \qquad \text{at distance } \sqrt{7} \text{ from the origin.}
+\]
+\emph{Check:} $Q(2, 1) = 4 + 16 - 5 = 15$, so $Q\!\left(\sqrt{7/5}\,(2, 1)\right) = \frac{7}{5} \cdot 15 = 21$.~$\checkmark$
+
+\begin{markbox}
+(a) 1 for $A$ (an entry $8$ off the diagonal earns 0).\\
+(b) 1 for the eigenvalues $3$ and $-7$ with orthonormal eigenvectors in $P$; 1 for $Q = 3y_1^2 - 7y_2^2$ matching the order of the columns of $P$.\\
+(c) 1 for ``indefinite'' with a reason.\\
+(d) 1 for ``hyperbola'' with the axis directions; 1 for the two closest points. Follow-through from (b) is allowed.
+\end{markbox}
+
+\QK{\QTwelve}
+\Sol{a} $A^{T}A = \am{rrr}{2 & 1 & 2\\ 2 & 1 & 2}\am{cc}{2 & 2\\ 1 & 1\\ 2 & 2} = \am{cc}{9 & 9\\ 9 & 9}$, and $\det(A^{T}A - \lambda I) = (9 - \lambda)^2 - 81 = \lambda(\lambda - 18)$. The eigenvalues are $18$ and $0$, so
+\[
+\sigma_1 = \sqrt{18} = 3\sqrt{2}, \qquad \sigma_2 = 0, \qquad \rank A = 1 \;\;(\text{one nonzero singular value}).
+\]
+
+\Sol{b} A unit eigenvector of $A^{T}A$ for $18$ is $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, 1)$. Then
+\[
+\vb{u}_1 = \frac{1}{\sigma_1}A\vb{v}_1 = \frac{1}{3\sqrt{2}}\cdot\frac{1}{\sqrt{2}}\cv{4\\ 2\\ 4} = \frac{1}{3}\cv{2\\ 1\\ 2},
+\qquad
+A = 3\sqrt{2}\;\cdot\;\frac{1}{3}\cv{2\\ 1\\ 2}\;\cdot\;\frac{1}{\sqrt{2}}\am{cc}{1 & 1}.
+\]
+($\vb{u}_1$ has length $\frac{1}{3}\sqrt{4 + 1 + 4} = 1$.~$\checkmark$) The second right singular vector is the unit eigenvector of $A^{T}A$ for the eigenvalue $0$: $\vb{v}_2 = \frac{1}{\sqrt{2}}(1, -1)$. Since $\norm{A\vb{v}_2} = \sigma_2 = 0$, $A\vb{v}_2 = \vb{0}$ (indeed $A(1, -1) = \vb{0}$); and $\dim\Nul A = 2 - \rank A = 1$, so $\vb{v}_2$ spans $\Nul A$.
+
+\Sol{c}
+\[
+A^{+} = \frac{1}{\sigma_1}\vb{v}_1\vb{u}_1^{T} = \frac{1}{3\sqrt{2}}\cdot\frac{1}{\sqrt{2}}\cv{1\\ 1}\cdot\frac{1}{3}\am{ccc}{2 & 1 & 2} = \frac{1}{18}\am{ccc}{2 & 1 & 2\\ 2 & 1 & 2}.
+\]
+Least-squares solutions solve $A^{T}A\vb{x} = A^{T}\vb{b}$: $\;A^{T}\vb{b} = (12, 12)$, so $9x_1 + 9x_2 = 12$, that is, $x_1 + x_2 = \frac{4}{3}$:
+\[
+\xh = \cv{\frac{2}{3}\\[3pt] \frac{2}{3}} + s\cv{1\\ -1}, \qquad s \in \R.
+\]
+$\vb{x}^{+} = A^{+}\vb{b} = \frac{1}{18}(6 + 0 + 6,\; 6 + 0 + 6) = \left(\frac{2}{3}, \frac{2}{3}\right)$, the case $s = 0$. It is the shortest, because it is orthogonal to the direction $(1, -1)$ of $\Nul A$: $\norm{\xh}^2 = \frac{8}{9} + 2s^2$, which is smallest at $s = 0$.
+
+\begin{markbox}
+(a) 1 for $A^{T}A$ and its eigenvalues; 1 for $\sigma_1 = 3\sqrt{2}$, $\sigma_2 = 0$ and rank $1$ (the question asks for both singular values).\\
+(b) 1 for $\vb{v}_1$ and $\vb{u}_1$ (signs may both flip); 1 for $\vb{v}_2 = \pm\frac{1}{\sqrt{2}}(1, -1)$ with the reason ($\sigma_2 = 0$ gives $A\vb{v}_2 = \vb{0}$, and $\dim\Nul A = 2 - 1 = 1$).\\
+(c) 1 for $A^{+}$; 1 for the family of least-squares solutions; 1 for $\vb{x}^{+} = (\frac{2}{3}, \frac{2}{3})$ with a reason it is the shortest.
+\end{markbox}
+
+\QK{\QThirteen}
+\Sol{a} (i) The eigenspace for $2$ is $\Nul(A - 2I)$, so $\dim\Nul(A - 2I) = 2$. By the Rank Theorem for the $6 \times 6$ matrix $A - 2I$: $\rank(A - 2I) = 6 - 2 = 4$.
+
+(ii) \textbf{No.} A matrix is diagonalizable only when, for every eigenvalue, the dimension of the eigenspace equals the algebraic multiplicity. For $\lambda = 2$ the eigenspace has dimension $2 < 3$, so $A$ cannot have $6$ linearly independent eigenvectors.
+
+\Sol{b} (i) $\norm{U\vb{x}}^2 = (U\vb{x})^{T}(U\vb{x}) = \vb{x}^{T}U^{T}U\vb{x} = \vb{x}^{T}\vb{x} = \norm{\vb{x}}^2$; lengths are not negative, so $\norm{U\vb{x}} = \norm{\vb{x}}$.
+
+(ii) Let $U\vb{v} = \lambda\vb{v}$ with $\vb{v} \ne \vb{0}$ and $\lambda$ real. By (i), $\norm{\vb{v}} = \norm{U\vb{v}} = \norm{\lambda\vb{v}} = |\lambda|\,\norm{\vb{v}}$. Since $\norm{\vb{v}} \ne 0$, $|\lambda| = 1$, so $\lambda = 1$ or $\lambda = -1$.
+
+\begin{markbox}
+(a) (i) 1 for $\rank(A - 2I) = 4$ with the Rank Theorem; (ii) 2 for ``no'' with the multiplicity reason (1 for ``no'' with a vague reason).\\
+(b) (i) 1 for writing $\norm{U\vb{x}}^2$ as $\vb{x}^{T}U^{T}U\vb{x}$; 1 for finishing with $U^{T}U = I$.\\
+\phantom{(b)} (ii) 1 for $\norm{\lambda\vb{v}} = |\lambda|\,\norm{\vb{v}}$ together with (i); 1 for concluding $\lambda = \pm 1$, using $\vb{v} \ne \vb{0}$. A student who could not do (i) may still use it in (ii).
+\end{markbox}
+
+\vfill
+\begin{center}\small\itshape All questions in this exam were written for this course. No figures are used, so no image credits are needed.\end{center}
+\end{document}

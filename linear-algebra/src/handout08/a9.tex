@@ -1,0 +1,40 @@
+%==================================================
+\needspace{9\baselineskip}\subsection*{Checkpoint 9}
+
+\ansitem{9.1}
+From Problem~8.3, $\vb{u}_1 = \frac{1}{3}A\vb{v}_1 = \frac{1}{3\sqrt{5}}(3, 6) = \frac{1}{\sqrt{5}}(1, 2)$ and $\vb{u}_2 = \frac{1}{2}A\vb{v}_2 = \frac{1}{2\sqrt{5}}(4, -2) = \frac{1}{\sqrt{5}}(2, -1)$. So
+\[
+A = \frac{1}{\sqrt{5}}\am{rr}{1 & 2\\ 2 & -1}\am{rr}{3 & 0\\ 0 & 2}\frac{1}{\sqrt{5}}\am{rr}{2 & 1\\ 1 & -2}.
+\]
+\emph{Check:} $\frac{1}{5}\sm{3 & 4\\ 6 & -2}\sm{2 & 1\\ 1 & -2} = \frac{1}{5}\sm{10 & -5\\ 10 & 10} = A$.~\checkmark
+
+\ansitem{9.2}
+$A^TA = \diagm(1, 4)$. The largest eigenvalue $4$ comes \emph{second}, so $\sigma_1 = 2$ with $\vb{v}_1 = \vb{e}_2$, and $\sigma_2 = 1$ with $\vb{v}_2 = \vb{e}_1$. Then $\vb{u}_1 = \frac{1}{2}A\vb{e}_2 = \frac{1}{2}(-2, 0) = (-1, 0)$ and $\vb{u}_2 = A\vb{e}_1 = (0, 1)$. So
+\[
+A = \am{rr}{-1 & 0\\ 0 & 1}\am{rr}{2 & 0\\ 0 & 1}\am{rr}{0 & 1\\ 1 & 0}.
+\]
+\emph{Check:} $\sm{-2 & 0\\ 0 & 1}\sm{0 & 1\\ 1 & 0} = \sm{0 & -2\\ 1 & 0}$.~\checkmark
+
+\ansitem{9.3}
+$A^TA = \sm{2 & 1\\ 1 & 2}$ gives $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, 1)$, $\vb{v}_2 = \frac{1}{\sqrt{2}}(1, -1)$, $\sigma_1 = \sqrt{3}$, $\sigma_2 = 1$. Then
+\[
+\vb{u}_1 = \frac{1}{\sqrt{3}}A\vb{v}_1 = \frac{1}{\sqrt{6}}(2, 1, 1), \qquad \vb{u}_2 = A\vb{v}_2 = \frac{1}{\sqrt{2}}(0, -1, 1).
+\]
+For $\vb{u}_3$, solve $2x_1 + x_2 + x_3 = 0$ and $-x_2 + x_3 = 0$: $x_3 = x_2$ and $x_1 = -x_2$, so $\vb{u}_3 = \frac{1}{\sqrt{3}}(1, -1, -1)$. So
+\[
+A = \am{ccc}{\dfrac{2}{\sqrt{6}} & 0 & \dfrac{1}{\sqrt{3}}\rule[-2ex]{0pt}{5.2ex}\\ \dfrac{1}{\sqrt{6}} & -\dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{3}}\rule[-2ex]{0pt}{5.2ex}\\ \dfrac{1}{\sqrt{6}} & \dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{3}}\rule[-2ex]{0pt}{5.2ex}}\am{cc}{\sqrt{3} & 0\\ 0 & 1\\ 0 & 0}\frac{1}{\sqrt{2}}\am{rr}{1 & 1\\ 1 & -1}.
+\]
+
+\ansitem{9.4}
+From Problem~8.4, $\sigma_1 = 3\sqrt{2}$ with $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, -1)$, and $\vb{v}_2 = \frac{1}{\sqrt{2}}(1, 1)$. Then $\vb{u}_1 = \frac{1}{3\sqrt{2}} \cdot \frac{1}{\sqrt{2}}(2, -4, 4) = \frac{1}{3}(1, -2, 2)$. To complete $U$: $(2, 2, 1)$ solves $x_1 - 2x_2 + 2x_3 = 0$, and solving $x_1 - 2x_2 + 2x_3 = 0$, $2x_1 + 2x_2 + x_3 = 0$ gives $(2, -1, -2)$. All three have length $3$, so
+\[
+A = \frac{1}{3}\am{rrr}{1 & 2 & 2\\ -2 & 2 & -1\\ 2 & 1 & -2}\am{cc}{3\sqrt{2} & 0\\ 0 & 0\\ 0 & 0}\frac{1}{\sqrt{2}}\am{rr}{1 & -1\\ 1 & 1}.
+\]
+Any other orthonormal pair $\vb{u}_2, \vb{u}_3$ orthogonal to $\vb{u}_1$ is also correct.
+
+\ansitem{9.5}
+(a) $A^T = (U\Sig V^T)^T = V\Sig^TU^T$. Here $V$ and $U$ are orthogonal, and $\Sig^T$ is $n \times m$ with the same $\sigma_j$ in its top-left corner, so this is an SVD of $A^T$, with the same singular values. Since $\sm{3 & 4\\ 0 & 5}$ is the transpose of the matrix in Example~\ref{ex:svd1},
+\[
+\am{rr}{3 & 4\\ 0 & 5} = \frac{1}{\sqrt{2}}\am{rr}{1 & 1\\ 1 & -1}\am{cc}{3\sqrt{5} & 0\\ 0 & \sqrt{5}}\frac{1}{\sqrt{10}}\am{rr}{1 & 3\\ 3 & -1}.
+\]
+(b) $AA^T = U\Sig V^TV\Sig^TU^T = U(\Sig\Sig^T)U^T$, and $\Sig\Sig^T$ is the $m \times m$ diagonal matrix with $\sigma_1^2, \dots, \sigma_r^2$ and then zeros. So $AA^TU = U(\Sig\Sig^T)$, which says column by column that $AA^T\vb{u}_j = \sigma_j^2\vb{u}_j$.

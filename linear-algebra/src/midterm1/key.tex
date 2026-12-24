@@ -1,0 +1,375 @@
+\input{preamble}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{notegray} Introductory Linear Algebra \textperiodcentered{} Midterm 1}
+\fancyhead[R]{\small\color{notegray} Answer Key and Marking Scheme}
+\fancyfoot[C]{\small Page \thepage\ of \pageref{LastPage}}
+\newtcolorbox{markbox}{base,unbreakable,colback=keyc!5,colframe=keyc,title={Marking},fontupper=\small}
+\newcommand{\sol}[1]{\par\medskip\needspace{5\baselineskip}\textbf{(#1)}\;}
+\newcommand{\qkey}[3]{\par\bigskip\needspace{18\baselineskip}\par{\large\bfseries\color{defc} Question #1}\hfill{\bfseries #2 points \textperiodcentered{} about #3 minutes}\par\smallskip}
+\begin{document}
+\thispagestyle{empty}
+\begin{center}
+\vspace*{0.2in}
+{\color{notegray}\large Introductory Linear Algebra}\\[8pt]
+{\Huge\bfseries Midterm Exam 1}\\[8pt]
+{\LARGE Answer Key and Marking Scheme}\\[6pt]
+{\large Handouts 1--4}
+\end{center}
+\vspace{0.05in}
+
+\begin{tcolorbox}[base,colback=defc!4,colframe=defc,title={How to use this key}]
+\begin{itemize}[itemsep=3pt,topsep=2pt]
+\item Each question has full worked solutions and a marking box that says where the points go. Give partial credit for correct method even when an arithmetic slip spoils the final number, and follow a student's error through: if a later step is done correctly from an earlier wrong result, give the later points.
+\item Row operations are written in {\color{opblue}blue}. A student may use a different sequence of row operations; any correct sequence earns full credit, and the final reduced echelon form, inverse, determinant and solution sets must agree with this key.
+\item The time column is an estimate for a student who has worked through Handouts 1 to 4. The total is 120 minutes.
+\end{itemize}
+\end{tcolorbox}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{clcc}
+\toprule
+\textbf{Q} & \textbf{Topic (handout)} & \textbf{Points} & \textbf{Minutes}\\\midrule
+1 & Row reduction, free variables, parametric vector form (1, 2) & 8 & 10\\
+2 & A system with parameters: existence and uniqueness (1) & 8 & 10\\
+3 & Linear combinations and span (2) & 8 & 8\\
+4 & Linear independence with a parameter (2) & 8 & 10\\
+5 & Matrix sizes and products; rules that fail (3) & 8 & 8\\
+6 & Standard matrix; one-to-one and onto; range (3) & 8 & 10\\
+7 & Shear, reflection, composition, rotation (3, 4) & 10 & 12\\
+8 & Inverse by row reduction; solving with $A^{-1}$ (4) & 10 & 12\\
+9 & LU factorization (4) & 8 & 10\\
+10 & Determinants: computation and properties (4) & 10 & 12\\
+11 & Determinants as area and volume (4) & 6 & 8\\
+12 & True or false with reasons (2, 4) & 8 & 10\\\midrule
+ & \textbf{Total} & \textbf{100} & \textbf{120}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{center}\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Handout} & \textbf{Main questions} & \textbf{Points}\\\midrule
+1 \ Linear systems and row reduction & 1, 2 & 16\\
+2 \ Vectors, span and independence & 3, 4, 12(a)(b) & 20\\
+3 \ Linear transformations and matrix algebra & 5, 6, 7 & 26\\
+4 \ Inverses, LU and determinants & 8, 9, 10, 11, 12(c)(d) & 38\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+%=========================== Q1
+\qkey{1}{8}{10}
+\sol{a} One sequence of row operations:
+\gen{q1}
+\sol{b} The pivots are in columns 1, 2 and 4, so $x_1, x_2, x_4$ are basic and $x_3$ is free.
+
+\sol{c} The reduced echelon form says $x_1 = 1 - 2x_3$, $x_2 = -2 + x_3$, $x_4 = 4$, with $x_3$ free. Writing $x_3 = t$,
+\[
+\vb{x} = \cv{x_1\\x_2\\x_3\\x_4} = \cv{1\\-2\\0\\4} + t\cv{-2\\1\\1\\0}, \qquad t \text{ in } \R.
+\]
+One free variable gives one direction, so the solution set is a \textbf{line} in $\R^4$ (through the point $(1, -2, 0, 4)$, parallel to $(-2, 1, 1, 0)$).
+
+\begin{markbox}
+(a) 4 pts: 1 for each correct stage (first column cleared, second pivot made, third row reduced to $0\;0\;0\;1 \mid 4$, entries above pivots cleared). Deduct 1 if the final matrix is only in echelon form, not reduced echelon form.\\
+(b) 1 pt: both lists correct.\\
+(c) 3 pts: 1 for the particular point $(1,-2,0,4)$, 1 for the direction $(-2,1,1,0)$ (any non-zero multiple), 1 for ``a line''.
+\end{markbox}
+
+%=========================== Q2
+\qkey{2}{8}{10}
+\sol{a}
+\gen{q2}
+\sol{b} The first two rows always have pivots in columns 1 and 2. Everything depends on the last row $\left[\,0\;\;0\;\;h-2 \mid k-5\,\right]$.
+\begin{itemize}[itemsep=2pt,topsep=2pt]
+\item If $h \neq 2$, the last row has a pivot in column 3. Every column of the coefficient matrix has a pivot and there is no pivot in the last column, so there is \textbf{exactly one solution} (for every value of $k$).
+\item If $h = 2$ and $k \neq 5$, the last row reads $0 = k - 5 \neq 0$, so there is \textbf{no solution}.
+\item If $h = 2$ and $k = 5$, the last row is all zeros, $x_3$ is free and there are \textbf{infinitely many solutions}.
+\end{itemize}
+\sol{c} With $h = 2$, $k = 5$ the echelon form is
+\[
+\am{rrr|r}{1 & 2 & -1 & 2\\ 0 & 1 & 3 & 3\\ 0 & 0 & 0 & 0},
+\]
+so $x_2 = 3 - 3x_3$ and $x_1 = 2 - 2x_2 + x_3 = -4 + 7x_3$. With $x_3 = t$,
+\[
+\vb{x} = \cv{-4\\3\\0} + t\cv{7\\-3\\1}, \qquad t \text{ in } \R.
+\]
+The three planes all pass through one common \textbf{line} (they meet like pages of a book along its spine).
+
+\begin{markbox}
+(a) 3 pts: 2 for the first elimination step, 1 for the last row $0\;\;0\;\;h-2 \mid k-5$.\\
+(b) 3 pts: 1 for each case. The case ``exactly one'' must say $h \neq 2$ with $k$ arbitrary.\\
+(c) 2 pts: 1 for a correct solution set, best in parametric vector form (any correct particular point and any non-zero multiple of $(7,-3,1)$), 1 for ``they share a common line''.
+\end{markbox}
+
+%=========================== Q3
+\qkey{3}{8}{8}
+\sol{a}
+\gen{q3}
+The system is consistent exactly when the last entry of the last row is zero:
+\[
+7b_1 - 3b_2 + b_3 = 0.
+\]
+\sol{b} For $\vb{w} = (3, 5, -6)$: $7(3) - 3(5) + (-6) = 21 - 15 - 6 = 0$, so $\vb{w}$ \textbf{is} in the span. Putting $\vb{b} = \vb{w}$ in the echelon form gives $x_1 = 3 - 2x_3$, $x_2 = -1 - x_3$ with $x_3$ free. This is \textbf{not} the only combination: every choice of $x_3$ gives one. Two of them:
+\[
+x_3 = 0: \quad \vb{w} = 3\vb{v}_1 - \vb{v}_2, \qquad\qquad x_3 = 1: \quad \vb{w} = \vb{v}_1 - 2\vb{v}_2 + \vb{v}_3.
+\]
+(Check: $3\vb{v}_1 - \vb{v}_2 = (3, 6, -3) - (0, 1, 3) = (3, 5, -6)$.)
+
+\sol{c} There is no pivot in column 3 because $\vb{v}_3 = 2\vb{v}_1 + \vb{v}_2$, so the span is the span of $\vb{v}_1$ and $\vb{v}_2$ alone. These two are not multiples of each other, so the span is a \textbf{plane through the origin} in $\R^3$, the plane $7x_1 - 3x_2 + x_3 = 0$. The vectors do \textbf{not} span $\R^3$: the coefficient matrix has only two pivots, so it does not have a pivot in every row (for example, $(1, 0, 0)$ is not in the span since $7 \neq 0$).
+
+\begin{markbox}
+(a) 4 pts: 2 for correct row reduction with $\vb{b}$ carried along, 2 for the condition $7b_1 - 3b_2 + b_3 = 0$ (or any non-zero multiple).\\
+(b) 2 pts: 1 for ``yes'' with a reason, 1 for a correct combination together with ``not the only one'' (a reason or a second combination).\\
+(c) 2 pts: 1 for ``a plane through the origin'', 1 for ``does not span $\R^3$'' with a reason (pivots, or a vector not in the span).
+\end{markbox}
+
+%=========================== Q4
+\qkey{4}{8}{10}
+\sol{a} Put the vectors in the columns of a matrix and row reduce:
+\gen{q4}
+The set is dependent exactly when there is a column without a pivot, that is, when the third column has no pivot. This happens exactly when $h + 1 = 0$, so $h = -1$. For every other $h$ the set is independent.
+
+\sol{b} With $h = -1$ the homogeneous system reduces to $x_1 + 2x_2 = 0$, $x_2 + x_3 = 0$. Take $x_3 = 1$: then $x_2 = -1$ and $x_1 = 2$. So
+\[
+2\vb{u}_1 - \vb{u}_2 + \vb{u}_3 = \vb{0}.
+\]
+Check: $(2, 0, 4, -2) - (2, 1, 3, 0) + (0, 1, -1, 2) = (0, 0, 0, 0)$.
+
+\sol{c} Yes. The weight of $\vb{u}_1$ in the relation is $2 \neq 0$, so we can solve for $\vb{u}_1$:
+\[
+\vb{u}_1 = \frac{1}{2}\vb{u}_2 - \frac{1}{2}\vb{u}_3,
+\]
+which shows $\vb{u}_1$ is in $\Span\{\vb{u}_2, \vb{u}_3\}$.
+
+\begin{markbox}
+(a) 4 pts: 2 for the row reduction, 1 for linking dependence to a missing pivot (or a free variable), 1 for $h = -1$.\\
+(b) 2 pts: 1 for a correct relation (any non-zero multiple), 1 for the check.\\
+(c) 2 pts: 1 for ``yes'', 1 for solving the relation for $\vb{u}_1$ (the weight of $\vb{u}_1$ is not zero).
+\end{markbox}
+
+%=========================== Q5
+\qkey{5}{8}{8}
+\sol{a} $A$ is $2 \times 3$, $B$ is $3 \times 2$, $C$ is $2 \times 2$.
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{lccccccc}
+\toprule
+Expression & $AB$ & $BA$ & $A + B$ & $A^{T} + B$ & $CA$ & $AC$\\\midrule
+Defined? & yes & yes & no & yes & yes & no\\
+Size & $2 \times 2$ & $3 \times 3$ & -- & $3 \times 2$ & $2 \times 3$ & --\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sol{b}
+\[
+AB = \am{rr}{-1 & 9\\ 2 & 4}, \qquad BA = \am{rrr}{2 & 1 & 5\\ 1 & -1 & 2\\ -1 & 13 & 2}.
+\]
+For example, the $(1,2)$ entry of $AB$ is $(1)(1) + (-1)(0) + (2)(4) = 9$, and the $(3,2)$ entry of $BA$ is $(-1)(-1) + (4)(3) = 13$.
+
+\sol{c}
+\[
+PQ = \am{rr}{0 & 0\\ 0 & 0}, \qquad QP = \am{rr}{10 & -20\\ 5 & -10}.
+\]
+Two rules of numbers fail: (1) \textbf{order matters}: $PQ \neq QP$, so matrix multiplication is not commutative; (2) a \textbf{product can be zero although neither factor is zero}: $PQ = 0$ with $P \neq 0$ and $Q \neq 0$ (so we also cannot cancel: $PQ = P\cdot 0$ does not give $Q = 0$).
+
+\begin{markbox}
+(a) 2 pts: all six correct; 1 pt for four or five correct.\\
+(b) 3 pts: 1 for $AB$, 2 for $BA$ (1 if one or two entries are wrong).\\
+(c) 3 pts: 1 for $PQ$, 1 for $QP$, 1 for naming both failed rules.
+\end{markbox}
+
+%=========================== Q6
+\qkey{6}{8}{10}
+\sol{a} Since $\vb{e}_1 = \tfrac{1}{2}\big[(1,1) + (1,-1)\big]$ and $\vb{e}_2 = \tfrac{1}{2}\big[(1,1) - (1,-1)\big]$, linearity gives
+\[
+T(\vb{e}_1) = \frac{1}{2}\left(\cv{4\\0\\2} + \cv{2\\-2\\0}\right) = \cv{3\\-1\\1}, \qquad
+T(\vb{e}_2) = \frac{1}{2}\left(\cv{4\\0\\2} - \cv{2\\-2\\0}\right) = \cv{1\\1\\1},
+\]
+\[
+A = \left[\, T(\vb{e}_1) \;\; T(\vb{e}_2) \,\right] = \am{rr}{3 & 1\\ -1 & 1\\ 1 & 1}.
+\]
+\sol{b} $T(5, -2) = 5\,T(\vb{e}_1) - 2\,T(\vb{e}_2) = (15, -5, 5) - (2, 2, 2) = (13, -7, 3)$.
+
+\sol{c} Row reduce $A$:
+\gen{q6}
+There is a pivot in \textbf{every column}, so the columns are independent and $T$ \textbf{is one-to-one}. There is \textbf{not} a pivot in every row (the third row is zero), so the columns do not span $\R^3$ and $T$ is \textbf{not onto} $\R^3$. (A $3 \times 2$ matrix can have at most two pivots, so it can never be onto $\R^3$.)
+
+\sol{d} Row reduce $\left[\, A \mid \vb{y} \,\right]$ with the same operations: after $R_1 \leftrightarrow R_3$ the right-hand column is $(y_3, y_2, y_1)$, and the last row becomes
+\[
+\left[\, 0 \;\; 0 \mid y_1 + y_2 - 2y_3 \,\right].
+\]
+So $\vb{y}$ is in the range of $T$ exactly when $y_1 + y_2 - 2y_3 = 0$. (Check: $(4, 0, 2)$ gives $4 + 0 - 4 = 0$.) The vector $(1, 0, 0)$ gives $1 \neq 0$, so it is \textbf{not} in the range.
+
+\begin{markbox}
+(a) 3 pts: 1 for each of $T(\vb{e}_1)$, $T(\vb{e}_2)$, and 1 for $A$ with them as columns.\\
+(b) 1 pt.\\
+(c) 2 pts: 1 for one-to-one with the pivot reason, 1 for not onto with the pivot reason.\\
+(d) 2 pts: 1 for the equation $y_1 + y_2 - 2y_3 = 0$ (or a non-zero multiple), 1 for a correct vector not in the range.
+\end{markbox}
+
+%=========================== Q7
+\qkey{7}{10}{12}
+\sol{a} The columns are the images of $\vb{e}_1$ and $\vb{e}_2$:
+\[
+S = \am{rr}{1 & 2\\ 0 & 1}, \qquad F = \am{rr}{0 & 1\\ 1 & 0}.
+\]
+\sol{b} ``First $S$, then $F$'' is $T_1(\vb{x}) = F(S\vb{x})$, with matrix $FS$; ``first $F$, then $S$'' has matrix $SF$:
+\[
+FS = \am{rr}{0 & 1\\ 1 & 2}, \qquad SF = \am{rr}{2 & 1\\ 1 & 0}.
+\]
+They are \textbf{different}, so $T_1$ and $T_2$ are not the same transformation. The order of the moves matters.
+
+\sol{c} The corners go to
+\[
+(0,0) \mapsto (0,0), \qquad (1,0) \mapsto (0,1), \qquad (0,1) \mapsto (1,2), \qquad (1,1) \mapsto (1,3).
+\]
+The image is the parallelogram with these four corners. Its area is $\left|\det(FS)\right| = \left|0\cdot 2 - 1 \cdot 1\right| = 1$ (a shear keeps area and a reflection keeps area). Since $\det(FS) = -1 < 0$, $T_1$ \textbf{does} reverse orientation (the reflection flips the plane over).
+
+\sol{d}
+\[
+R = \am{rr}{\cos 60^\circ & -\sin 60^\circ\\ \sin 60^\circ & \cos 60^\circ} = \am{rr}{\dfrac{1}{2} & -\dfrac{\sqrt{3}}{2}\\[8pt] \dfrac{\sqrt{3}}{2} & \dfrac{1}{2}}.
+\]
+$R^3$ means ``rotate by $60^\circ$ three times'', which is the rotation by $180^\circ$. It sends every vector $\vb{x}$ to $-\vb{x}$, so
+\[
+R^3 = \am{rr}{-1 & 0\\ 0 & -1} = -I.
+\]
+
+\begin{markbox}
+(a) 2 pts: 1 each.\\
+(b) 3 pts: 1 for $FS$, 1 for $SF$, 1 for ``not the same''. If a student multiplies in the wrong order (writes $SF$ for $T_1$) but computes correctly, give 2 of 3.\\
+(c) 3 pts: 1 for a sketch with the four images labeled, 1 for area $1$, 1 for ``reverses orientation'' with the sign of the determinant (or the reflection) as reason.\\
+(d) 2 pts: 1 for $R$ with exact entries, 1 for $R^3 = -I$ with the geometric reason (rotation by $180^\circ$).
+\end{markbox}
+
+%=========================== Q8
+\qkey{8}{10}{12}
+\sol{a}
+\gen{q8}
+So
+\[
+A^{-1} = \am{rrr}{-4 & -7 & 5\\ 3 & 4 & -3\\ -1 & -1 & 1}.
+\]
+Check with the first row of $A$ times $A^{-1}$: row $(1, 2, 1)$ times the columns gives $-4 + 6 - 1 = 1$, $\;-7 + 8 - 1 = 0$, $\;5 - 6 + 1 = 0$, which is the first row of $I$.
+
+\sol{b}
+\[
+\vb{x} = A^{-1}\vb{b} = \am{rrr}{-4 & -7 & 5\\ 3 & 4 & -3\\ -1 & -1 & 1}\cv{2\\1\\4} = \cv{-8 - 7 + 20\\ 6 + 4 - 12\\ -2 - 1 + 4} = \cv{5\\-2\\1}.
+\]
+Check: $A\vb{x} = (5 - 4 + 1,\; -2 + 3,\; 5 - 6 + 5) = (2, 1, 4) = \vb{b}$.
+
+\sol{c} The rule is $(A^{T})^{-1} = (A^{-1})^{T}$. So
+\[
+(A^{T})^{-1} = \am{rrr}{-4 & 3 & -1\\ -7 & 4 & -1\\ 5 & -3 & 1}.
+\]
+
+\begin{markbox}
+(a) 6 pts: 4 for a correct row reduction of $\left[\, A \mid I \,\right]$ (deduct 1 per arithmetic slip, following the error through), 1 for the inverse, 1 for the check.\\
+(b) 2 pts: 1 for writing $\vb{x} = A^{-1}\vb{b}$, 1 for $(5, -2, 1)$.\\
+(c) 2 pts: 1 for the rule, 1 for the matrix.
+\end{markbox}
+
+%=========================== Q9
+\qkey{9}{8}{10}
+\sol{a} Reduce $A$ to an echelon form with row replacements only, and record the multipliers:
+\gen{q9}
+The operations subtract $-1$ times row 1 from row 2, $2$ times row 1 from row 3, and $-3$ times row 2 from row 3. These multipliers go below the diagonal of $L$:
+\[
+L = \am{rrr}{1 & 0 & 0\\ -1 & 1 & 0\\ 2 & -3 & 1}, \qquad U = \am{rrr}{1 & 2 & -1\\ 0 & -1 & 3\\ 0 & 0 & 2}.
+\]
+Check: the first row of $LU$ is $(1, 2, -1)$, and
+\begin{align*}
+\text{row 2 of } LU &= -(1, 2, -1) + (0, -1, 3) = (-1, -3, 4),\\
+\text{row 3 of } LU &= 2(1, 2, -1) - 3(0, -1, 3) + (0, 0, 2) = (2, 7, -9),
+\end{align*}
+which match the rows of $A$.
+
+\sol{b} \emph{Forward substitution} for $L\vb{y} = \vb{b}$:
+\[
+y_1 = -3, \qquad -y_1 + y_2 = 10 \Rightarrow y_2 = 7, \qquad 2y_1 - 3y_2 + y_3 = -23 \Rightarrow y_3 = -23 + 6 + 21 = 4.
+\]
+\emph{Back substitution} for $U\vb{x} = \vb{y}$:
+\[
+2x_3 = 4 \Rightarrow x_3 = 2, \qquad -x_2 + 3x_3 = 7 \Rightarrow x_2 = -1, \qquad x_1 + 2x_2 - x_3 = -3 \Rightarrow x_1 = 1.
+\]
+So $\vb{y} = (-3, 7, 4)$ and $\vb{x} = (1, -1, 2)$. Check: $A\vb{x} = (1 - 2 - 2,\; -1 + 3 + 8,\; 2 - 7 - 18) = (-3, 10, -23)$.
+
+\begin{markbox}
+(a) 4 pts: 2 for $U$, 2 for $L$ (1 if one multiplier has the wrong sign).\\
+(b) 4 pts: 2 for $\vb{y}$, 2 for $\vb{x}$. A correct $\vb{x}$ found by plain row reduction of $\left[\, A \mid \vb{b} \,\right]$ without using $L$ and $U$ earns 2 of 4.
+\end{markbox}
+
+%=========================== Q10
+\qkey{10}{10}{12}
+\sol{a} Row replacements do not change the determinant; the one row swap changes its sign.
+\gen{q10}
+The last matrix is triangular, so its determinant is the product of the diagonal entries, $2 \cdot 1 \cdot (-1) \cdot 15 = -30$. One swap was used, so
+\[
+\det M = -(-30) = 30.
+\]
+(Cofactor expansion also works; any correct method earns full credit.)
+
+\sol{b}
+\begin{itemize}[itemsep=3pt,topsep=2pt]
+\item[(i)] $\det(3A) = 3^3 \det A = 27(-2) = -54$, because each of the three rows is multiplied by $3$.
+\item[(ii)] $\det\!\left(A^{-1}B^{T}\right) = \dfrac{1}{\det A}\cdot \det B = \dfrac{5}{-2} = -\dfrac{5}{2}$.
+\item[(iii)] $\det\!\left(BAB^{-1}\right) = \det B \cdot \det A \cdot \dfrac{1}{\det B} = \det A = -2$.
+\item[(iv)] The swap changes the sign and the row replacement changes nothing, so the determinant is $-(-2) = 2$.
+\end{itemize}
+
+\sol{c} Expand along the first row:
+\[
+\det K = k\,(k^2 - 1) - 1\,(k - 0) + 0 = k^3 - 2k = k\left(k^2 - 2\right).
+\]
+$K$ is not invertible exactly when $\det K = 0$, so $k = 0$, $k = \sqrt{2}$ or $k = -\sqrt{2}$.
+
+\begin{markbox}
+(a) 4 pts: 2 for a correct reduction to triangular form (or a correct cofactor set-up), 1 for handling the swap sign, 1 for $30$.\\
+(b) 4 pts: 1 for each of (i) to (iv).\\
+(c) 2 pts: 1 for $\det K = k^3 - 2k$, 1 for all three values.
+\end{markbox}
+
+%=========================== Q11
+\qkey{11}{6}{8}
+\sol{a} Two sides from the vertex $(1, 2)$ are $(4,3) - (1,2) = (3, 1)$ and $(2,6) - (1,2) = (1, 4)$. The parallelogram on these sides has area
+\[
+\left|\det\am{rr}{3 & 1\\ 1 & 4}\right| = |12 - 1| = 11,
+\]
+and the triangle is half of it, so its area is $\dfrac{11}{2}$.
+\sol{b} $\det A = 2 \cdot 3 - (-1)\cdot 1 = 7$. The disk has area $\pi \cdot 2^2 = 4\pi$, and $T$ multiplies every area by $|\det A| = 7$, so
+\[
+\text{area of } T(D) = 7 \cdot 4\pi = 28\pi.
+\]
+Since $\det A = 7 > 0$, $T$ does \textbf{not} reverse orientation.
+
+\needspace{16\baselineskip}\sol{c} The volume is the absolute value of the determinant with the edges as columns. Expanding along the first row,
+\[
+\det\am{rrr}{1 & 0 & 2\\ 0 & 3 & 1\\ 2 & 1 & 0} = 1\,(0 - 1) - 0 + 2\,(0 - 6) = -13,
+\]
+so the volume is $13$.
+
+\begin{markbox}
+Each part 2 pts. (a) 1 for the determinant $11$, 1 for halving. (b) 1 for $28\pi$, 1 for orientation with reason. (c) 1 for the determinant, 1 for taking the absolute value.
+\end{markbox}
+
+%=========================== Q12
+\qkey{12}{8}{10}
+\sol{a} \textbf{True.} By the Invertible Matrix Theorem, for a square matrix ``$A\vb{x} = \vb{0}$ has only the trivial solution'' and ``the columns of $A$ span $\R^4$'' are equivalent. ``$A\vb{x} = \vb{0}$ has only the trivial solution'' means $A$ has a pivot in every column. A $4 \times 4$ matrix with $4$ pivots also has a pivot in every row, which is exactly what ``the columns of $A$ span $\R^4$'' means.
+
+\sol{b} \textbf{False.} A $3 \times 5$ matrix has at most $3$ pivots (one per row), so at least two of its five columns have no pivot and give free variables. Equivalently, any five vectors in $\R^3$ are linearly dependent (more vectors than entries).
+
+\sol{c} \textbf{True.} $\det(AB) = \det A \cdot \det B \neq 0$ because $AB$ is invertible, so $\det A \neq 0$ and $A$ is invertible. (Another reason: if $AB$ has an inverse $C$, then $A(BC) = I$, so $BC$ is a right inverse of the square matrix $A$, and by the Invertible Matrix Theorem $A$ is invertible.)
+
+\sol{d} \textbf{False.} Two different solutions mean there is a free variable, so $A$ does not have a pivot in every column. For a square matrix this means $A$ is not invertible, so (Invertible Matrix Theorem) the columns do not span $\R^n$ and some $\vb{c}$ gives no solution. Counterexample:
+\[
+A = \am{rr}{1 & 1\\ 1 & 1};
+\]
+$A\vb{x} = \vb{0}$ has the solutions $(0,0)$ and $(1,-1)$, but $A\vb{x} = (1, 0)$ has none.
+
+\begin{markbox}
+Each part 2 pts: 1 for the correct verdict, 1 for a valid reason. A correct verdict with no reason earns 0.
+\end{markbox}
+\end{document}

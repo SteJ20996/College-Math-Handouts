@@ -1,0 +1,48 @@
+\section{Rank and the Invertible Matrix Theorem}\label{sec:imt}
+
+\subsection{The picture: a square matrix squashes nothing, or something}
+
+For a square $n \times n$ matrix, the picture in Figure~\ref{fig:rank} can end in only two ways. Either \emph{no} direction is squashed (nullity $0$, rank $n$): the grid is moved but still fills $\R^n$, and $A$ is invertible. Or \emph{at least one} direction is squashed (nullity at least $1$, rank less than $n$): space is flattened, and $A$ is singular (Handout 4, Figure 4).
+
+\subsection{The theorem, continued}
+
+\begin{thmbox}{The Invertible Matrix Theorem (continued)}
+Let $A$ be an $n \times n$ matrix. Statements (a) to (m) of Handout 4 (Sections 6.2 and 10.4) are equivalent to each of the following:
+\begin{enumerate}[label=(\alph*),start=14,itemsep=1pt,topsep=2pt]
+\item The columns of $A$ form a basis of $\R^n$.
+\item $\Col A = \R^n$.
+\item $\dim \Col A = n$.
+\item $\rank A = n$.
+\item $\Nul A = \{\vb{0}\}$.
+\item $\dim \Nul A = 0$.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why.} (n) is the same as (e) and (h) together (independent columns that span $\R^n$). (o) is (h) in new words. (o), (p) and (q) are the same by the Basis Theorem and the definition of rank. (r) is statement (d) in new words, and (s) is the same as (r). Finally (q) and (s) are linked by the Rank Theorem: $\rank A = n$ exactly when $\dim \Nul A = n - n = 0$.
+
+\begin{example}[Deciding with the rank]
+Do the columns of $A = \am{rrr}{1 & 2 & 3\\ 0 & 1 & 4\\ 2 & 5 & 3}$ form a basis of $\R^3$?
+
+\textbf{Solution.} Row reduce to an echelon form:
+\gen{ex11_1}
+Three pivots, so $\rank A = 3$. By (q) and (n), the columns form a basis of $\R^3$, and $A$ is invertible.
+\end{example}
+
+\begin{example}[Reasoning without numbers]
+A $4 \times 4$ matrix $A$ has a nonzero vector $\vb{v}$ with $A\vb{v} = \vb{0}$. What can you say about $\rank A$, about $\Col A$, and about $\det A$?
+
+\textbf{Solution.} $\vb{v}$ is a nonzero vector in $\Nul A$, so (r) fails, and by the theorem every statement fails. So $\dim \Nul A \ge 1$, and $\rank A = 4 - \dim \Nul A \le 3$. $\Col A$ is not all of $\R^4$, so $A\vb{x} = \vb{b}$ has no solution for some $\vb{b}$. And $\det A = 0$ (statement (m) fails).
+\end{example}
+
+\begin{checkpoint}{11}
+\begin{practice}{11}
+\item \lev1 $A$ is a $5 \times 5$ matrix with $\rank A = 4$. Is $A$ invertible? What is $\dim \Nul A$?
+\item \lev2 Let
+\[
+A = \am{rrr}{1 & -1 & 2\\ 2 & 1 & 1\\ 0 & 3 & -3}.
+\]
+Do the columns of $A$ form a basis of $\R^3$? If not, find $\rank A$ and a basis for $\Col A$.
+\item \lev2 For which numbers $k$ is $\{(1, k),\; (k, 4)\}$ a basis of $\R^2$?
+\item \lev3 Let $A$ be an $n \times n$ matrix with $\Nul A = \Col A$. Show that $n$ must be even. Check with $A = \sm{0 & 1\\ 0 & 0}$.
+\end{practice}
+\end{checkpoint}

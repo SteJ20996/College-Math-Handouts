@@ -1,0 +1,123 @@
+\section{Vector Spaces Beyond $\R^n$}\label{sec:vs}
+
+\subsection{The picture: other things you can add and stretch}
+
+Everything we did with vectors in $\R^n$ used only two moves: \textbf{adding} two vectors and \textbf{multiplying} a vector by a number. Many other objects can be added and multiplied by numbers in the same way. Polynomials are a good example. Take
+\[
+\vb{p}(t) = 1 + t - t^2 \qquad \text{and} \qquad \vb{q}(t) = -2 + t^2.
+\]
+Their sum is $(\vb{p} + \vb{q})(t) = -1 + t$, and $2\vb{p}$ is $2 + 2t - 2t^2$. In a picture (Figure~\ref{fig:poly}), adding two polynomials adds the heights of their graphs at each $t$, and multiplying by $2$ doubles every height.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=8.2cm,height=5.6cm,axis lines=middle,xmin=-2.2,xmax=2.6,ymin=-3.4,ymax=2.4,
+  xlabel={$t$},xtick={-2,-1,1,2},ytick={-3,-2,-1,1,2},tick label style={font=\footnotesize,fill=white,inner sep=1pt},
+  legend style={font=\footnotesize,at={(1.03,0.5)},anchor=west,draw=none},legend cell align=left]
+\addplot[lA!80!black,line width=1.6pt,domain=-2.2:2.6,samples=80] {1 + x - x^2};
+\addlegendentry{$\vb{p}(t) = 1 + t - t^2$}
+\addplot[lB,line width=1.6pt,domain=-2.2:2.6,samples=80] {-2 + x^2};
+\addlegendentry{$\vb{q}(t) = -2 + t^2$}
+\addplot[lC!80!black,line width=1.8pt,dashed,domain=-2.2:2.6] {-1 + x};
+\addlegendentry{$(\vb{p} + \vb{q})(t) = -1 + t$}
+\draw[->,black!60,thick] (axis cs:2,-1) -- (axis cs:2,1);
+\node[font=\scriptsize,black!70,anchor=west] at (axis cs:2.06,-0.35) {$+2$};
+\end{axis}
+\end{tikzpicture}
+\caption{Polynomials behave like vectors. At $t = 2$: $\vb{p}(2) = -1$ and $\vb{q}(2) = 2$, so $(\vb{p} + \vb{q})(2) = -1 + 2 = 1$. The sum adds heights point by point.}
+\label{fig:poly}
+\end{figure}
+
+A polynomial $a_0 + a_1t + a_2t^2$ is described by its three numbers $(a_0, a_1, a_2)$, and adding polynomials adds these numbers, just like adding vectors in $\R^3$. So we may treat polynomials \emph{as} vectors.
+
+\subsection{The definition}
+
+\begin{defbox}{Vector space}
+A \textbf{vector space} is a set $V$ of objects, called \textbf{vectors}, together with two operations: \textbf{addition} ($\vb{u} + \vb{v}$) and \textbf{scalar multiplication} ($c\vb{u}$, for any real number $c$). For all $\vb{u}, \vb{v}, \vb{w}$ in $V$ and all numbers $c, d$, these rules must hold:
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+1. $\vb{u} + \vb{v}$ is in $V$ & 6. $c\vb{u}$ is in $V$\\
+2. $\vb{u} + \vb{v} = \vb{v} + \vb{u}$ & 7. $c(\vb{u} + \vb{v}) = c\vb{u} + c\vb{v}$\\
+3. $(\vb{u} + \vb{v}) + \vb{w} = \vb{u} + (\vb{v} + \vb{w})$ & 8. $(c + d)\vb{u} = c\vb{u} + d\vb{u}$\\
+4. there is a zero vector $\vb{0}$ with $\vb{u} + \vb{0} = \vb{u}$ & 9. $c(d\vb{u}) = (cd)\vb{u}$\\
+5. each $\vb{u}$ has a $-\vb{u}$ with $\vb{u} + (-\vb{u}) = \vb{0}$ & 10. $1\vb{u} = \vb{u}$
+\end{tabular}
+\end{center}
+\end{defbox}
+
+These are the same rules of vector algebra that we used in $\R^n$ (Handout 2, Section 2.3). You do not need to memorize the list. The point is: \emph{if something can be added and stretched with the usual rules, everything in this handout applies to it.} Here are the vector spaces we will use.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{4.4cm}@{}}
+\toprule
+\textbf{Space} & \textbf{Its vectors} & \textbf{Its zero vector}\\
+\midrule
+$\R^n$ & columns of $n$ numbers & $(0, 0, \dots, 0)$\\
+$\Pn{n}$ & polynomials $a_0 + a_1t + \dots + a_nt^n$ of degree at most $n$ & the zero polynomial $0 + 0t + \dots + 0t^n$\\
+$\M{m}{n}$ & $m \times n$ matrices (added and multiplied by numbers entry by entry) & the zero matrix\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{Subspaces of any vector space.} A \textbf{subspace} of a vector space $V$ is a set $H$ inside $V$ with the same three properties as before: (i) $\vb{0}$ is in $H$, (ii) $H$ is closed under addition, and (iii) $H$ is closed under scalar multiplication. A subspace is a vector space in its own right. The span of any vectors in $V$ is a subspace of $V$, for the same reason as in Section~\ref{sec:sub}.
+
+\begin{example}[A subspace of $\Pn{2}$]
+Let $H$ be the set of polynomials $\vb{p}$ in $\Pn{2}$ with $\vb{p}(1) = 0$. (Their graphs pass through the point $(1, 0)$.) Is $H$ a subspace of $\Pn{2}$?
+
+\textbf{Solution.} Yes.
+\begin{enumerate}[label=(\roman*),itemsep=1pt,topsep=2pt]
+\item The zero polynomial is $0$ at every $t$, so it is $0$ at $t = 1$. It is in $H$.
+\item If $\vb{p}(1) = 0$ and $\vb{q}(1) = 0$, then $(\vb{p} + \vb{q})(1) = \vb{p}(1) + \vb{q}(1) = 0 + 0 = 0$.
+\item If $\vb{p}(1) = 0$, then $(c\vb{p})(1) = c \cdot \vb{p}(1) = c \cdot 0 = 0$.
+\end{enumerate}
+For example, $t - 1$ and $t^2 - 1$ are in $H$, and so is every combination $a(t - 1) + b(t^2 - 1)$.
+\end{example}
+
+\begin{example}[Sets of $2 \times 2$ matrices]
+In $\M{2}{2}$, decide whether each set is a subspace.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $S$: the \textbf{symmetric} matrices, that is, those with $A^T = A$.
+\item $G$: the invertible matrices.
+\end{enumerate}
+
+\textbf{Solution.} (a) Yes. A $2 \times 2$ matrix is symmetric exactly when it has the form
+\[
+\am{cc}{a & b\\ b & d} = a\am{cc}{1 & 0\\ 0 & 0} + b\am{cc}{0 & 1\\ 1 & 0} + d\am{cc}{0 & 0\\ 0 & 1},
+\]
+so $S$ is the span of three matrices, and a span is a subspace.
+
+(b) No. The zero matrix is not invertible, so property (i) fails. (Also, $I$ and $-I$ are invertible, but $I + (-I) = 0$ is not.)
+\end{example}
+
+\begin{example}[A set that misses zero]
+Is $\{\vb{p} \text{ in } \Pn{2} : \vb{p}(0) = 1\}$ a subspace of $\Pn{2}$?
+
+\textbf{Solution.} No. The zero polynomial has value $0$ at $t = 0$, not $1$, so it is not in the set. (Also, $1 + t$ and $1 - t$ are in the set, but their sum $2$ has value $2$ at $t = 0$.)
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The ``zero vector'' of $\Pn{n}$ is the zero \emph{polynomial} (the function that is $0$ everywhere), and the zero vector of $\M{m}{n}$ is the zero \emph{matrix}. It is not the number $0$.
+\item $\Pn{2}$ means degree \emph{at most} $2$. The polynomials of degree \emph{exactly} $2$ do not form a subspace: $t^2$ and $-t^2 + t$ have degree $2$, but their sum $t$ does not.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{2}
+\begin{practice}{2}
+\item \lev1 Let $\vb{p}(t) = 1 - t + 2t^2$ and $\vb{q}(t) = 4 + t - t^2$ in $\Pn{2}$. Find $\vb{p} + \vb{q}$, $3\vb{p}$ and $\vb{p} - \vb{q}$. What is the zero vector of $\Pn{2}$?
+\item \lev2 Which of these sets are subspaces of $\Pn{3}$? Give a reason.
+  \begin{probs}
+  \item The polynomials $\vb{p}$ in $\Pn{3}$ with $\vb{p}(2) = 0$.
+  \item The polynomials of degree exactly $3$.
+  \item The polynomials of the form $at + bt^3$.
+  \end{probs}
+\item \lev2 Which of these sets are subspaces of $\M{2}{2}$? Give a reason.
+  \begin{probs}
+  \item The upper triangular matrices $\sm{a & b\\ 0 & d}$.
+  \item The matrices with determinant $0$.
+  \end{probs}
+\item \lev3 The \textbf{trace} of a $2 \times 2$ matrix is $a_{11} + a_{22}$, the sum of its diagonal entries. Show that the $2 \times 2$ matrices with trace $0$ form a subspace of $\M{2}{2}$ by writing this set as the span of three matrices.
+\end{practice}
+\end{checkpoint}

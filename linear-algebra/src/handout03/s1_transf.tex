@@ -1,0 +1,111 @@
+\section{Transformations: Functions That Move Vectors}\label{sec:transf}
+
+In Handout 2 we read $A\vb{x} = \vb{b}$ as a question: \emph{which weights} combine the columns of $A$ into $\vb{b}$? In this handout we read the same product in a new way. We think of $A$ as a \textbf{machine}: you feed in a vector $\vb{x}$, and the machine hands back a new vector $A\vb{x}$. Before we look at matrices, we set up the language for such machines.
+
+\subsection{The picture: inputs and outputs}
+
+You already know functions such as $f(x) = x^2$, which take a number and return a number. A \emph{transformation} does the same thing with vectors: it takes a vector in one space and returns a vector in another (or the same) space.
+
+\begin{center}
+\begin{tikzpicture}[>={Stealth[length=2.5mm]}]
+\fill[defc!8,draw=defc] (0,0) ellipse (1.9 and 1.35);
+\fill[lB!10,draw=lB] (6.2,0) ellipse (2.4 and 1.6);
+\fill[lB!30,draw=lB,dashed] (6.5,0.1) ellipse (1.25 and 0.8);
+\node[defc,font=\bfseries] at (0,1.7) {$\R^n$ (domain)};
+\node[lB!80!black,font=\bfseries] at (6.2,1.95) {$\R^m$ (codomain)};
+\node[font=\small,lB!80!black] at (6.6,-1.15) {range};
+\fill (0.2,0.2) circle (2pt) node[left] {$\vb{x}$};
+\fill (6.7,0.35) circle (2pt) node[right] {$T(\vb{x})$};
+\draw[->,thick,bend left=22] (0.3,0.3) to node[above,font=\small] {$T$} (6.6,0.4);
+\fill (-0.5,-0.6) circle (2pt) node[left] {$\vb{u}$};
+\fill (6.0,-0.3) circle (2pt) node[below right] {$T(\vb{u})$};
+\draw[->,thick,bend right=12] (-0.4,-0.6) to (5.9,-0.35);
+\end{tikzpicture}
+\end{center}
+
+Every input $\vb{x}$ gets exactly one output $T(\vb{x})$. The outputs that actually occur form the shaded region inside $\R^m$, called the \emph{range}. It may be all of $\R^m$, or only part of it.
+
+\subsection{The definition}
+
+\begin{defbox}{Transformation}
+A \textbf{transformation} (also called a \emph{function} or a \emph{mapping}) $T$ from $\R^n$ to $\R^m$ is a rule that assigns to each vector $\vb{x}$ in $\R^n$ exactly one vector $T(\vb{x})$ in $\R^m$. We write
+\[
+T: \R^n \to \R^m.
+\]
+\begin{itemize}[itemsep=1pt,topsep=2pt]
+\item $\R^n$ is the \textbf{domain} of $T$ (where the inputs live).
+\item $\R^m$ is the \textbf{codomain} of $T$ (where the outputs live).
+\item For $\vb{x}$ in $\R^n$, the vector $T(\vb{x})$ is the \textbf{image} of $\vb{x}$.
+\item The set of all images $T(\vb{x})$ is the \textbf{range} of $T$.
+\end{itemize}
+\end{defbox}
+
+We often write a transformation by giving a formula for each entry of the output, for example $T(x_1, x_2) = (x_1 + x_2,\; 3x_2)$. Here we write vectors on one line, as in $(x_1, x_2)$, to save space. They still mean column vectors.
+
+The \textbf{codomain} and the \textbf{range} are different things. The codomain is the whole space where outputs are allowed to land. The range is only the part that is actually hit.
+
+\begin{example}[Images, domain and codomain]
+Let $T: \R^2 \to \R^3$ be given by $T(x_1, x_2) = (x_1 - x_2,\; 2x_1,\; x_1 + 3x_2)$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Name the domain and the codomain.
+\item Find the images of $\vb{u} = (2, 1)$ and $\vb{0} = (0, 0)$.
+\end{enumerate}
+
+\textbf{Solution.}
+(a) The inputs have two entries and the outputs have three, so the domain is $\R^2$ and the codomain is $\R^3$.
+
+(b) Put $x_1 = 2$, $x_2 = 1$ into each entry of the formula:
+\[
+T(\vb{u}) = \cv{2 - 1\\ 2(2)\\ 2 + 3(1)} = \cv{1\\4\\5},
+\qquad
+T(\vb{0}) = \cv{0 - 0\\ 0\\ 0 + 0} = \cv{0\\0\\0}.
+\]
+\end{example}
+
+\begin{example}[Finding all inputs with a given output]
+Let $T: \R^3 \to \R^2$ be the ``shadow'' transformation $T(x_1, x_2, x_3) = (x_1, x_2)$. It forgets the height $x_3$.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item Find all vectors $\vb{x}$ with $T(\vb{x}) = (4, -1)$.
+\item Is every vector of $\R^2$ in the range of $T$?
+\end{enumerate}
+
+\textbf{Solution.}
+(a) We need $x_1 = 4$ and $x_2 = -1$, and $x_3$ can be anything. So the answer is every vector $(4, -1, t)$ with $t$ any real number. These points form a \textbf{vertical line} through $(4, -1, 0)$: every point on it casts the same shadow.
+
+(b) Yes. Any $(b_1, b_2)$ is the image of $(b_1, b_2, 0)$, for example. So the range is all of $\R^2$.
+\end{example}
+
+\begin{example}[A range that is not the whole codomain]
+Let $T: \R^2 \to \R^2$ be given by $T(x_1, x_2) = (x_1 + x_2,\; 2x_1 + 2x_2)$. Describe the range of $T$.
+
+\textbf{Solution.} Write $s = x_1 + x_2$. Then $T(\vb{x}) = (s, 2s)$. Every output has its second entry equal to twice its first entry, and every number $s$ can occur (take $\vb{x} = (s, 0)$). So the range is the \textbf{line} $y_2 = 2y_1$ through the origin. For example, $(1, 3)$ is in the codomain $\R^2$ but \emph{not} in the range, because $3 \neq 2(1)$.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The codomain is \emph{not} the same as the range. ``$T: \R^2 \to \R^2$'' only says that outputs lie in $\R^2$. It does not say that every vector of $\R^2$ is an output (Example 1.3).
+\item One input never has two outputs. But one output can come from many inputs (Example 1.2).
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{1}
+\begin{practice}{1}
+\item \lev1 Let $T(x_1, x_2) = (x_1,\; x_1 + x_2,\; 3x_2)$.
+  \begin{probs}
+  \item Name the domain and the codomain of $T$.
+  \item Find $T(2, -1)$ and $T(0, 0)$.
+  \end{probs}
+\item \lev1 Let $T(x_1, x_2, x_3) = (x_1 - x_3,\; 2x_2)$. Find $T(1, 2, 3)$ and $T(-1, 0, 4)$.
+\item \lev2 Let $T: \R^2 \to \R^2$ be given by $T(x_1, x_2) = (x_1 + 2x_2,\; 3x_1 + 6x_2)$.
+  \begin{probs}
+  \item Find all vectors $\vb{x}$ with $T(\vb{x}) = (4, 12)$.
+  \item Is $(1, 0)$ in the range of $T$? Describe the range.
+  \end{probs}
+\item \lev2 Let $T(x_1, x_2, x_3) = (x_1, x_2)$ be the shadow transformation of Example 1.2. Find all $\vb{x}$ with $T(\vb{x}) = (3, -2)$, and describe this set geometrically.
+\item \lev3 Let $T: \R^2 \to \R^2$ be given by $T(x_1, x_2) = (x_1^2,\; x_2)$.
+  \begin{probs}
+  \item Find all $\vb{x}$ with $T(\vb{x}) = (4, 3)$.
+  \item Is $(-1, 0)$ in the range of $T$? Describe the range.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

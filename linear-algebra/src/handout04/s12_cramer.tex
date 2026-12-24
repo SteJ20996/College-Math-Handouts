@@ -1,0 +1,149 @@
+\section{Cramer's Rule and a Formula for $A^{-1}$}\label{sec:cramer}
+
+Determinants give \emph{formulas} for the solution of $A\vb{x} = \vb{b}$ and for $A^{-1}$. These formulas are slow for big matrices, but they are very useful for small systems, for systems with a letter in them, and for theory.
+
+\subsection{The picture: solving with areas}
+
+Let $A = \left[\, \vb{a}_1 \;\; \vb{a}_2 \,\right]$ be an invertible $2 \times 2$ matrix and suppose $A\vb{x} = \vb{b}$, that is,
+\[
+\vb{b} = x_1\vb{a}_1 + x_2\vb{a}_2.
+\]
+Compare two parallelograms (Figure~\ref{fig:cramer}): the one built on $\vb{a}_1$ and $\vb{a}_2$, and the one built on $\vb{b}$ and $\vb{a}_2$. Going from $x_1\vb{a}_1$ to $\vb{b}$ only adds a multiple of $\vb{a}_2$. That is a shear along $\vb{a}_2$, and it does not change area. So the parallelogram on $\vb{b}$ and $\vb{a}_2$ has the same area as the one on $x_1\vb{a}_1$ and $\vb{a}_2$, which is $x_1$ times the area of the one on $\vb{a}_1$ and $\vb{a}_2$. With signs,
+\[
+\det\left[\, \vb{b} \;\; \vb{a}_2 \,\right] = x_1 \det\left[\, \vb{a}_1 \;\; \vb{a}_2 \,\right], \qquad\text{so}\qquad x_1 = \frac{\det\left[\, \vb{b} \;\; \vb{a}_2 \,\right]}{\det A}.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.15,>={Stealth[length=2.2mm]}]
+\coordinate (O) at (0,0); \coordinate (a1) at (2,0.5); \coordinate (a2) at (0.6,1.5);
+\coordinate (xa1) at (3,0.75); \coordinate (b) at (3.6,2.25);
+\draw[black!10] (-0.5,-0.5) grid (5,4);
+\draw[->,black!70] (-0.5,0) -- (5,0); \draw[->,black!70] (0,-0.5) -- (0,4);
+\fill[lA!18,draw=lA!80!black,thick,dashed] (O) -- (b) -- ($(b)+(a2)$) -- (a2) -- cycle;
+\fill[lC!45,fill opacity=0.75,draw=lC!70!black,thick] (O) -- (a1) -- ($(a1)+(a2)$) -- (a2) -- cycle;
+\draw[black!60,dashed] (O) -- (xa1) -- (b);
+\draw[->,line width=1.6pt,lA!80!black] (O) -- (a1) node[below right,font=\small,text=black] {$\vb{a}_1$};
+\draw[->,line width=1.6pt,lB] (O) -- (a2) node[left,font=\small,text=black] {$\vb{a}_2$};
+\draw[->,line width=1.6pt,warnc] (O) -- (b) node[right,font=\small,text=black] {$\vb{b} = x_1\vb{a}_1 + x_2\vb{a}_2$};
+\fill (xa1) circle (1.6pt) node[below right,font=\small] {$x_1\vb{a}_1$};
+\end{tikzpicture}
+\caption{Here $x_1 = 1.5$ and $x_2 = 1$. The green parallelogram is built on $\vb{a}_1$ and $\vb{a}_2$; the light-blue one on $\vb{b}$ and $\vb{a}_2$. The light-blue one has $x_1 = 1.5$ times the area of the green one.}
+\label{fig:cramer}
+\end{figure}
+
+\subsection{Cramer's rule}
+
+For an $n \times n$ matrix $A$ and a vector $\vb{b}$, let $A_i(\vb{b})$ be the matrix $A$ with \textbf{column $i$ replaced by $\vb{b}$}.
+
+\begin{thmbox}{Cramer's rule}
+Let $A$ be an invertible $n \times n$ matrix. For every $\vb{b}$ in $\R^n$, the unique solution of $A\vb{x} = \vb{b}$ has entries
+\[
+x_i = \frac{\det A_i(\vb{b})}{\det A}, \qquad i = 1, 2, \ldots, n.
+\]
+\end{thmbox}
+
+\begin{example}[Cramer's rule for a $2 \times 2$ system]
+Solve $3x_1 - 2x_2 = 6$, $\;-5x_1 + 4x_2 = 8$.
+
+\textbf{Solution.}
+\begin{align*}
+\det A &= \left|\begin{array}{rr} 3 & -2\\ -5 & 4 \end{array}\right| = 12 - 10 = 2,\\[4pt]
+\det A_1(\vb{b}) &= \left|\begin{array}{rr} 6 & -2\\ 8 & 4 \end{array}\right| = 24 + 16 = 40 \qquad (\vb{b} \text{ in column 1}),\\[4pt]
+\det A_2(\vb{b}) &= \left|\begin{array}{rr} 3 & 6\\ -5 & 8 \end{array}\right| = 24 + 30 = 54 \qquad (\vb{b} \text{ in column 2}).
+\end{align*}
+So $x_1 = \dfrac{40}{2} = 20$ and $x_2 = \dfrac{54}{2} = 27$. \emph{Check:} $3(20) - 2(27) = 6$ and $-5(20) + 4(27) = 8$.~\checkmark
+\end{example}
+
+\begin{example}[Cramer's rule for a $3 \times 3$ system]
+Solve
+\[
+\begin{array}{r@{\;}c@{\;}r@{\;}c@{\;}r@{\;}c@{\;}r}
+2x_1 & + & x_2 & + & x_3 & = & 3\\
+x_1 & - & x_2 & + & x_3 & = & -2\\
+x_1 & + & 2x_2 & - & x_3 & = & 6
+\end{array}
+\]
+
+\textbf{Solution.} Expand each determinant along its first row.
+\begin{align*}
+\det A &= \left|\begin{array}{rrr} 2 & 1 & 1\\ 1 & -1 & 1\\ 1 & 2 & -1 \end{array}\right| = 2(1 - 2) - 1(-1 - 1) + 1(2 + 1) = 3,\\[4pt]
+\det A_1(\vb{b}) &= \left|\begin{array}{rrr} 3 & 1 & 1\\ -2 & -1 & 1\\ 6 & 2 & -1 \end{array}\right| = 3(1 - 2) - 1(2 - 6) + 1(-4 + 6) = 3,\\[4pt]
+\det A_2(\vb{b}) &= \left|\begin{array}{rrr} 2 & 3 & 1\\ 1 & -2 & 1\\ 1 & 6 & -1 \end{array}\right| = 2(2 - 6) - 3(-1 - 1) + 1(6 + 2) = 6,\\[4pt]
+\det A_3(\vb{b}) &= \left|\begin{array}{rrr} 2 & 1 & 3\\ 1 & -1 & -2\\ 1 & 2 & 6 \end{array}\right| = 2(-6 + 4) - 1(6 + 2) + 3(2 + 1) = -3.
+\end{align*}
+So $x_1 = \dfrac{3}{3} = 1$, $x_2 = \dfrac{6}{3} = 2$ and $x_3 = \dfrac{-3}{3} = -1$. \emph{Check} the first equation: $2 + 2 - 1 = 3$.~\checkmark
+\end{example}
+
+\begin{example}[A system with a letter in it]
+For which values of $s$ does the system $3s\,x_1 - 2x_2 = 4$, $\;-6x_1 + s\,x_2 = 1$ have exactly one solution? Find the solution.
+
+\textbf{Solution.} $\det A = 3s \cdot s - (-2)(-6) = 3s^2 - 12 = 3(s - 2)(s + 2)$. There is exactly one solution when $s \neq 2$ and $s \neq -2$. Then
+\[
+x_1 = \frac{\left|\begin{array}{rr} 4 & -2\\ 1 & s \end{array}\right|}{3(s^2 - 4)} = \frac{4s + 2}{3(s^2 - 4)}, \qquad
+x_2 = \frac{\left|\begin{array}{rr} 3s & 4\\ -6 & 1 \end{array}\right|}{3(s^2 - 4)} = \frac{3s + 24}{3(s^2 - 4)} = \frac{s + 8}{s^2 - 4}.
+\]
+Row reduction would have to divide by expressions in $s$ at every step. Cramer's rule gives the answer in one go.
+\end{example}
+
+\subsection{A formula for the inverse}
+
+Column $j$ of $A^{-1}$ solves $A\vb{x} = \vb{e}_j$ (Section~\ref{sec:algo}). Applying Cramer's rule to these $n$ systems gives a formula for the whole inverse.
+
+\begin{defbox}{Adjugate}
+The \textbf{adjugate} of $A$, written $\operatorname{adj} A$, is the \emph{transpose} of the matrix of cofactors:
+\[
+\operatorname{adj} A = \am{cccc}{C_{11} & C_{21} & \cdots & C_{n1}\\ C_{12} & C_{22} & \cdots & C_{n2}\\ \vdots & \vdots & & \vdots\\ C_{1n} & C_{2n} & \cdots & C_{nn}}.
+\]
+\end{defbox}
+
+\begin{thmbox}{Inverse formula}
+If $\det A \neq 0$, then
+\[
+A^{-1} = \frac{1}{\det A}\operatorname{adj} A.
+\]
+\end{thmbox}
+
+\emph{Why.} Entry $(i, i)$ of $A \operatorname{adj} A$ is $a_{i1}C_{i1} + \cdots + a_{in}C_{in}$, the cofactor expansion of $\det A$ along row $i$. Entry $(i, j)$ with $i \neq j$ is the cofactor expansion of a matrix with two equal rows, which is $0$. So $A \operatorname{adj} A = (\det A)\,I$.
+
+For a $2 \times 2$ matrix the cofactors are $C_{11} = d$, $C_{12} = -c$, $C_{21} = -b$, $C_{22} = a$, and the formula is exactly the one from Section~\ref{sec:inv2}.
+
+\begin{example}[The inverse from cofactors]
+Use the inverse formula for $A = \am{rrr}{1 & 2 & 0\\ 2 & 5 & -1\\ 4 & 10 & -1}$ (the matrix of Example~5.1).
+
+\textbf{Solution.} The nine cofactors (delete row $i$ and column $j$, take the determinant, and use the checkerboard sign):
+\[
+\begin{array}{lll}
+C_{11} = +(-5 + 10) = 5, & C_{12} = -(-2 + 4) = -2, & C_{13} = +(20 - 20) = 0,\\[3pt]
+C_{21} = -(-2 - 0) = 2, & C_{22} = +(-1 - 0) = -1, & C_{23} = -(10 - 8) = -2,\\[3pt]
+C_{31} = +(-2 - 0) = -2, & C_{32} = -(-1 - 0) = 1, & C_{33} = +(5 - 4) = 1.
+\end{array}
+\]
+Expanding along row 1: $\det A = 1(5) + 2(-2) + 0(0) = 1$. Put the cofactors of row $i$ into \emph{column} $i$:
+\[
+A^{-1} = \frac{1}{1}\am{rrr}{5 & 2 & -2\\ -2 & -1 & 1\\ 0 & -2 & 1},
+\]
+the same answer as Example~5.1.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item In Cramer's rule, replace a \textbf{column} of $A$ by $\vb{b}$, not a row.
+\item The adjugate is the \textbf{transpose} of the cofactor matrix. Forgetting the transpose is the most common error.
+\item Cramer's rule only works when $\det A \neq 0$. If $\det A = 0$, use row reduction to see whether there are no solutions or infinitely many.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{12}
+\begin{practice}{12}
+\item \lev1 Use Cramer's rule to solve $2x_1 + x_2 = 7$, $\;-3x_1 + x_2 = -8$.
+\item \lev2 Use Cramer's rule to solve $x_1 + x_2 = 3$, $\;x_2 + x_3 = 5$, $\;x_1 + x_3 = 4$.
+\item \lev2 Use the inverse formula to find the inverse of $\am{rrr}{1 & 0 & 1\\ 0 & 2 & 0\\ 1 & 0 & 2}$.
+\item \lev2 For which values of $s$ does the system $s\,x_1 + x_2 = 1$, $\;4x_1 + s\,x_2 = 2$ have exactly one solution? Use Cramer's rule to find it, and simplify.
+\item \lev3
+  \begin{probs}
+  \item Use a picture like Figure~\ref{fig:cramer} to explain why $x_2 = \dfrac{\det A_2(\vb{b})}{\det A}$ for a $2 \times 2$ system.
+  \item Suppose every entry of $A$ is a whole number and $\det A = 1$ or $\det A = -1$. Explain why every entry of $A^{-1}$ is a whole number.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

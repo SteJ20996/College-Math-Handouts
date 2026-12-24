@@ -1,0 +1,102 @@
+%==================================================
+\needspace{16\baselineskip}\subsection*{Checkpoint 10}
+
+\ansitem{10.1}
+The columns $(1, 1, 1)$ and $(1, -1, 0)$ are orthogonal, so the off-diagonal entries of $A^TA$ (their dot products) are $0$:
+\[
+A^TA = \am{rr}{3 & 0\\ 0 & 2}, \qquad A^T\vb{b} = \cv{3\\ 2}, \qquad \xh = \cv{1\\ 1}.
+\]
+Then $A\xh = (2, 0, 1)$, $\vb{b} - A\xh = (1, 1, -2)$, and the least-squares error is $\sqrt{1 + 1 + 4} = \sqrt{6}$.
+
+\ansitem{10.2}
+$A^TA = \am{rr}{3 & 3\\ 3 & 11}$ and $A^T\vb{b} = \cv{6\\ 14}$. Row reduce:
+\gen{a10_2}
+So $\xh = (1, 1)$, $A\xh = (4, 0, 2)$ and $\vb{b} - A\xh = (1, 1, -2)$. \emph{Check:} $(1, 1, -2) \cdot (1, 1, 1) = 0$ and $(1, 1, -2) \cdot (3, -1, 1) = 3 - 1 - 2 = 0$.~\checkmark
+
+\ansitem{10.3}
+$A^TA = \am{rrr}{4 & 2 & 2\\ 2 & 2 & 0\\ 2 & 0 & 2}$ and $A^T\vb{b} = \cv{14\\ 4\\ 10}$. Row reduce:
+\gen{a10_3}
+$x_3$ is free. With $x_3 = t$: $\xh = (5 - t,\; t - 3,\; t)$ for any number $t$. Every one gives $A\xh = (2, 2, 5, 5)$: the averages of the first two and of the last two entries of $\vb{b}$.
+
+\ansitem{10.4}
+From Problem 9.2, $Q^T\vb{b} = \left(\dfrac{1 + 2}{\sqrt{2}},\; \dfrac{1 - 2 + 6}{\sqrt{6}}\right) = \left(\dfrac{3}{\sqrt{2}},\; \dfrac{5}{\sqrt{6}}\right)$. Solve $R\xh = Q^T\vb{b}$ from the bottom:
+\[
+\frac{\sqrt{6}}{2}\,\hat{x}_2 = \frac{5}{\sqrt{6}} \;\Rightarrow\; \hat{x}_2 = \frac{5}{3}, \qquad
+\sqrt{2}\,\hat{x}_1 + \frac{\sqrt{2}}{2}\cdot\frac{5}{3} = \frac{3}{\sqrt{2}} \;\Rightarrow\; \hat{x}_1 = \frac{3}{2} - \frac{5}{6} = \frac{2}{3}.
+\]
+\emph{Check with the normal equations:} $A^TA = \am{rr}{2 & 1\\ 1 & 2}$, $A^T\vb{b} = \cv{3\\ 4}$, and $2 \cdot \dfrac{2}{3} + \dfrac{5}{3} = 3$, $\dfrac{2}{3} + 2 \cdot \dfrac{5}{3} = 4$.~\checkmark\ The error vector is $\vb{b} - A\xh = \left(-\dfrac{4}{3}, \dfrac{4}{3}, \dfrac{4}{3}\right)$.
+
+\ansitem{10.5}
+(a) If $A^TA\vb{x} = \vb{0}$, then $0 = \vb{x}^TA^TA\vb{x} = (A\vb{x})^T(A\vb{x}) = \norm{A\vb{x}}^2$, so $A\vb{x} = \vb{0}$. When the columns of $A$ are independent, $A\vb{x} = \vb{0}$ forces $\vb{x} = \vb{0}$; so the square matrix $A^TA$ has only the trivial solution of $A^TA\vb{x} = \vb{0}$, and it is invertible.
+
+(b) $\vb{b} = A\xh + (\vb{b} - A\xh)$, where $A\xh$ is in $\Col A$ and $\vb{b} - A\xh$ is orthogonal to $\Col A$. The two pieces are orthogonal, so the Pythagorean Theorem gives the formula. In Example~\ref{ex:ls}: $\norm{\vb{b}}^2 = 4 + 0 + 121 = 125$, $A\xh = (4, 4, 3)$ has $\norm{A\xh}^2 = 41$, and $\vb{b} - A\xh = (-2, -4, 8)$ has $\norm{\vb{b} - A\xh}^2 = 84$. Indeed $41 + 84 = 125$.~\checkmark
+
+%==================================================
+\needspace{9\baselineskip}\subsection*{Checkpoint 11}
+
+\ansitem{11.1}
+With $X = [\,\vb{1}\ \vb{x}\,]$ and $\vb{x} = (1, 2, 4, 5)$:
+\[
+X^TX = \am{rr}{4 & 12\\ 12 & 46}, \qquad X^T\vb{y} = \cv{6\\ 25}, \qquad
+\boldsymbol{\beta} = \frac{1}{40}\am{rr}{46 & -12\\ -12 & 4}\cv{6\\ 25} = \frac{1}{40}\cv{-24\\ 28} = \cv{-\dfrac{3}{5}\\[10pt] \dfrac{7}{10}}.
+\]
+The line is $y = -\dfrac{3}{5} + \dfrac{7}{10}x$. The residuals are $-\dfrac{1}{10}, \dfrac{1}{5}, -\dfrac{1}{5}, \dfrac{1}{10}$, which add up to $0$.
+
+\ansitem{11.2}
+The $x$-values $-2, -1, 0, 1, 2$ add up to $0$, so the two columns of $X$ are orthogonal and $X^TX$ is diagonal:
+\[
+X^TX = \am{rr}{5 & 0\\ 0 & 10}, \qquad X^T\vb{y} = \cv{10\\ 6}, \qquad \beta_0 = \frac{10}{5} = 2, \quad \beta_1 = \frac{6}{10} = \frac{3}{5}.
+\]
+The line is $y = 2 + \dfrac{3}{5}x$. The predicted values are $\dfrac{4}{5}, \dfrac{7}{5}, 2, \dfrac{13}{5}, \dfrac{16}{5}$, so the residuals are $\dfrac{1}{5}, -\dfrac{2}{5}, 0, \dfrac{2}{5}, -\dfrac{1}{5}$.
+
+\ansitem{11.3}
+\[
+X^TX = \am{rr}{4 & 16\\ 16 & 74}, \qquad X^T\vb{y} = \cv{6\\ 17}, \qquad
+\boldsymbol{\beta} = \frac{1}{40}\am{rr}{74 & -16\\ -16 & 4}\cv{6\\ 17} = \frac{1}{40}\cv{172\\ -28} = \cv{\dfrac{43}{10}\\[10pt] -\dfrac{7}{10}}.
+\]
+The line is $y = \dfrac{43}{10} - \dfrac{7}{10}x$, and at $x = 4$ it predicts $y = \dfrac{43}{10} - \dfrac{28}{10} = \dfrac{3}{2}$.
+
+\ansitem{11.4}
+The $x$-values are the same as in Example~\ref{ex:fitpar}, so $X^TX$ is the same. Only $X^T\vb{y}$ changes:
+\[
+X^TX = \am{rrr}{4 & 2 & 6\\ 2 & 6 & 8\\ 6 & 8 & 18}, \qquad X^T\vb{y} = \cv{3\\ 4\\ 6}, \qquad \boldsymbol{\beta} = \cv{\dfrac{3}{4}\\[10pt] \dfrac{3}{4}\\[10pt] -\dfrac{1}{4}}.
+\]
+The parabola is $y = \dfrac{3}{4} + \dfrac{3}{4}x - \dfrac{1}{4}x^2$. \emph{Check:} $3 + \dfrac{3}{2} - \dfrac{3}{2} = 3$, $\dfrac{3}{2} + \dfrac{9}{2} - 2 = 4$, $\dfrac{9}{2} + 6 - \dfrac{9}{2} = 6$.~\checkmark\ The residuals are $\dfrac{1}{4}, -\dfrac{3}{4}, \dfrac{3}{4}, -\dfrac{1}{4}$.
+
+\ansitem{11.5}
+(a) The first normal equation is $n\beta_0 + \left(\sum x_j\right)\beta_1 = \sum y_j$. Divide by $n$: $\beta_0 + \beta_1\bar{x} = \bar{y}$. So the point $(\bar{x}, \bar{y})$ is on the line.
+
+(b) Now $X$ has the single column $\vb{x}$, so the normal equation is $(\vb{x} \cdot \vb{x})\beta_1 = \vb{x} \cdot \vb{y}$:
+\[
+\beta_1 = \frac{\vb{x} \cdot \vb{y}}{\vb{x} \cdot \vb{x}} = \frac{x_1y_1 + \cdots + x_ny_n}{x_1^2 + \cdots + x_n^2}.
+\]
+This is the coefficient of the projection of $\vb{y}$ onto the line spanned by $\vb{x}$.
+
+%==================================================
+\needspace{9\baselineskip}\subsection*{Checkpoint 12}
+
+\ansitem{12.1}
+The values at $-1, 0, 1$ are $0, 1, 2$ for $1 + t$ and $1, 0, 1$ for $t^2$. So
+\[
+\ipr{1 + t}{t^2} = 0 \cdot 1 + 1 \cdot 0 + 2 \cdot 1 = 2, \qquad \norm{1 + t} = \sqrt{0 + 1 + 4} = \sqrt{5}.
+\]
+
+\ansitem{12.2}
+$\ipr{t^2}{1} = 1 + 0 + 1 = 2$, $\ipr{1}{1} = 3$, $\ipr{t^2}{t} = -1 + 0 + 1 = 0$. So the closest polynomial is
+\[
+\hat{p} = \frac{2}{3} \cdot 1 + 0 \cdot t = \frac{2}{3}.
+\]
+$t^2 - \dfrac{2}{3}$ has values $\dfrac{1}{3}, -\dfrac{2}{3}, \dfrac{1}{3}$, so the distance is $\sqrt{\dfrac{1}{9} + \dfrac{4}{9} + \dfrac{1}{9}} = \sqrt{\dfrac{6}{9}} = \dfrac{\sqrt{6}}{3}$.
+
+\ansitem{12.3}
+\[
+\ipr{t}{t^2} = \int_0^1 t^3\,dt = \frac{1}{4}, \qquad \norm{t^2} = \sqrt{\int_0^1 t^4\,dt} = \sqrt{\frac{1}{5}} = \frac{1}{\sqrt{5}}.
+\]
+$\ipr{t - c}{1} = \displaystyle\int_0^1 (t - c)\,dt = \frac{1}{2} - c = 0$ gives $c = \dfrac{1}{2}$.
+
+\ansitem{12.4}
+$\vb{v}_1 = 1$. $\ipr{t}{1} = \displaystyle\int_{-1}^1 t\,dt = 0$, so $\vb{v}_2 = t$. Then $\ipr{t^2}{1} = \dfrac{2}{3}$, $\ipr{1}{1} = 2$ and $\ipr{t^2}{t} = \displaystyle\int_{-1}^1 t^3\,dt = 0$, so
+\[
+\vb{v}_3 = t^2 - \frac{\ipr{t^2}{1}}{\ipr{1}{1}}\cdot 1 - \frac{\ipr{t^2}{t}}{\ipr{t}{t}}\, t = t^2 - \frac{1}{3}\cdot 1 - 0 \cdot t = t^2 - \frac{1}{3}.
+\]
+Orthogonal basis: $1,\ t,\ t^2 - \dfrac{1}{3}$. (Scaled, these are the first three \emph{Legendre polynomials}.)

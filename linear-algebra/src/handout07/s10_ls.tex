@@ -1,0 +1,123 @@
+\section{Least-Squares Problems}\label{sec:ls}
+
+\subsection{The picture: when $A\vb{x} = \vb{b}$ has no solution}
+
+A system $A\vb{x} = \vb{b}$ has a solution exactly when $\vb{b}$ is a combination of the columns of $A$ (Handout 2), that is, when $\vb{b}$ is in $\Col A$ (Handout 5). With more equations than unknowns, as when we fit a line to many measured points, $\vb{b}$ is usually \emph{not} in $\Col A$, and there is no solution. We cannot give up, so we ask for the next best thing: an $\xh$ that makes $A\xh$ \textbf{as close as possible} to $\vb{b}$.
+
+The vectors $A\vb{x}$ fill the subspace $\Col A$. By the Best Approximation Theorem (Section~\ref{sec:proj}), the point of $\Col A$ closest to $\vb{b}$ is the projection
+\[
+\bh = \proj_{\Col A}\vb{b}.
+\]
+So we want $A\xh = \bh$. The error $\vb{b} - A\xh$ then drops straight down from $\vb{b}$ to the subspace and is orthogonal to $\Col A$ (Figure~\ref{fig:lsq}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.48\textwidth]{fig/lsq.pdf}
+\caption{Least squares for $A = [\,\vb{a}_1\ \vb{a}_2\,]$ with $\vb{a}_1 = (4, 0, 1)$, $\vb{a}_2 = (0, 2, 1)$ and $\vb{b} = (2, 0, 11)$ (Example~\ref{ex:ls}). The vector $\vb{b}$ is not in the plane $\Col A$. The closest point is $\bh = A\xh = (4, 4, 3)$, and the error $\vb{b} - A\xh = (-2, -4, 8)$ (red dashed) is orthogonal to the plane.}
+\label{fig:lsq}
+\end{figure}
+
+\begin{defbox}{Least-squares solution}
+Let $A$ be $m \times n$ and $\vb{b}$ in $\R^m$. A \textbf{least-squares solution} of $A\vb{x} = \vb{b}$ is a vector $\xh$ in $\R^n$ such that
+\[
+\norm{\vb{b} - A\xh} \le \norm{\vb{b} - A\vb{x}} \qquad\text{for every } \vb{x} \text{ in } \R^n.
+\]
+The number $\norm{\vb{b} - A\xh}$ is the \textbf{least-squares error}.
+\end{defbox}
+
+The name comes from the fact that $\norm{\vb{b} - A\vb{x}}^2$ is a \emph{sum of squares}, one square for each equation, and we make this sum as small as possible.
+
+\subsection{The normal equations}
+
+To find $\bh$ with the formula of Section~\ref{sec:proj} we would need an orthogonal basis of $\Col A$. There is a faster route that uses the right angle directly. The error $\vb{b} - A\xh$ is orthogonal to $\Col A$, which means it is orthogonal to every column of $A$, which means it is in $(\Col A)^\perp = \Nul A^T$ (Section~\ref{sec:comp}):
+\[
+A^T(\vb{b} - A\xh) = \vb{0}, \qquad\text{that is,}\qquad A^TA\xh = A^T\vb{b}.
+\]
+
+\begin{thmbox}{The normal equations}
+The least-squares solutions of $A\vb{x} = \vb{b}$ are exactly the solutions of the \textbf{normal equations}
+\[
+A^TA\,\vb{x} = A^T\vb{b}.
+\]
+This system always has at least one solution.
+\end{thmbox}
+
+\emph{Why.} By the Best Approximation Theorem, $\xh$ is a least-squares solution exactly when $A\xh = \bh$, and $\bh$ is the only vector of $\Col A$ whose error $\vb{b} - \bh$ is orthogonal to $\Col A$. So $\xh$ is a least-squares solution exactly when $\vb{b} - A\xh$ is in $(\Col A)^\perp = \Nul A^T$, which is the normal equations. There is always a solution, because $\bh$ is in $\Col A$.
+
+\begin{example}[A least-squares solution]\label{ex:ls}
+Find a least-squares solution of $A\vb{x} = \vb{b}$ for $A = \am{rr}{4 & 0\\ 0 & 2\\ 1 & 1}$ and $\vb{b} = \cv{2\\ 0\\ 11}$, and the least-squares error.
+
+\textbf{Solution.} First, the system has no solution: the first two equations give $x_1 = \frac{1}{2}$ and $x_2 = 0$, and then the third says $\frac{1}{2} = 11$. Form the normal equations:
+\[
+A^TA = \am{rrr}{4 & 0 & 1\\ 0 & 2 & 1}\am{rr}{4 & 0\\ 0 & 2\\ 1 & 1} = \am{rr}{17 & 1\\ 1 & 5}, \qquad
+A^T\vb{b} = \am{rrr}{4 & 0 & 1\\ 0 & 2 & 1}\cv{2\\ 0\\ 11} = \cv{19\\ 11}.
+\]
+Row reduce $[\,A^TA \mid A^T\vb{b}\,]$:
+\gen{ex10_1}
+So $\xh = (1, 2)$. Then $A\xh = (4, 4, 3)$ and the error vector is $\vb{b} - A\xh = (-2, -4, 8)$. \emph{Check:} it is orthogonal to both columns, $(-2, -4, 8) \cdot (4, 0, 1) = -8 + 8 = 0$ and $(-2, -4, 8) \cdot (0, 2, 1) = -8 + 8 = 0$.~\checkmark\ The least-squares error is $\norm{(-2, -4, 8)} = \sqrt{4 + 16 + 64} = \sqrt{84} = 2\sqrt{21}$. No choice of $\vb{x}$ gets $A\vb{x}$ closer to $\vb{b}$.
+\end{example}
+
+\subsection{When is the least-squares solution unique?}
+
+The projection $\bh$ is always unique, but there may be many $\xh$ with $A\xh = \bh$. That happens when $A$ has a free variable, that is, when the columns of $A$ are dependent.
+
+\begin{thmbox}{Unique least-squares solution}
+For an $m \times n$ matrix $A$, the following are equivalent:
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $A\vb{x} = \vb{b}$ has exactly one least-squares solution for each $\vb{b}$ in $\R^m$;
+\item the columns of $A$ are linearly independent;
+\item $A^TA$ is invertible.
+\end{enumerate}
+Then the least-squares solution is $\xh = (A^TA)^{-1}A^T\vb{b}$.
+\end{thmbox}
+
+In practice we row reduce the normal equations rather than computing $(A^TA)^{-1}$. A short reason for (b) $\Leftrightarrow$ (c) is in Problem~10.5.
+
+\begin{example}[Many least-squares solutions]\label{ex:lsmany}
+Find all least-squares solutions of $A\vb{x} = \vb{b}$ for $A = \am{rr}{1 & 2\\ 1 & 2\\ 0 & 0}$ and $\vb{b} = \cv{1\\ 3\\ 4}$.
+
+\textbf{Solution.} Here the second column is twice the first, so $\Col A$ is the line through $(1, 1, 0)$. We have $A^TA = \am{rr}{2 & 4\\ 4 & 8}$ and $A^T\vb{b} = (4, 8)$. Row reduce:
+\gen{ex10_2}
+So $x_1 + 2x_2 = 2$ with $x_2$ free: $\xh = (2 - 2t,\; t)$ for any number $t$. Every one of these gives the same $A\xh = (2, 2, 0) = \bh$, the projection of $\vb{b}$ onto the line. \emph{Check:} $\vb{b} - \bh = (-1, 1, 4)$ is orthogonal to $(1, 1, 0)$.~\checkmark
+\end{example}
+
+\subsection{Least squares with QR}
+
+If $A = QR$ (Section~\ref{sec:qr}), the normal equations become much simpler. Using $A^TA = R^TQ^TQR = R^TR$ and $A^T\vb{b} = R^TQ^T\vb{b}$, and cancelling the invertible $R^T$:
+\[
+R\,\xh = Q^T\vb{b}.
+\]
+This is an upper triangular system, solved from the bottom up.
+
+\begin{example}[Least squares with QR]\label{ex:lsqr}
+Use the QR factorization of $A = \am{rr}{3 & 1\\ 6 & 2\\ 0 & 2}$ from Example~\ref{ex:qr2} to find the least-squares solution of $A\vb{x} = \vb{b}$ for $\vb{b} = (10, 10, 6)$.
+
+\textbf{Solution.} With $\vb{q}_1 = \frac{1}{\sqrt{5}}(1, 2, 0)$ and $\vb{q}_2 = (0, 0, 1)$:
+\[
+Q^T\vb{b} = \cv{\dfrac{10 + 20}{\sqrt{5}}\\[10pt] 6} = \cv{6\sqrt{5}\\ 6}, \qquad
+R\xh = Q^T\vb{b}: \quad \am{cc}{3\sqrt{5} & \sqrt{5}\\ 0 & 2}\cv{\hat{x}_1\\ \hat{x}_2} = \cv{6\sqrt{5}\\ 6}.
+\]
+The bottom row gives $\hat{x}_2 = 3$. The top row gives $3\sqrt{5}\,\hat{x}_1 + 3\sqrt{5} = 6\sqrt{5}$, so $\hat{x}_1 = 1$. So $\xh = (1, 3)$, $A\xh = (6, 12, 6)$, and the error vector is $\vb{b} - A\xh = (4, -2, 0)$. \emph{Check:} $(4, -2, 0) \cdot (3, 6, 0) = 0$ and $(4, -2, 0) \cdot (1, 2, 2) = 0$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $\xh$ does \textbf{not} solve $A\vb{x} = \vb{b}$ (unless $\vb{b}$ is in $\Col A$). It solves $A^TA\vb{x} = A^T\vb{b}$.
+\item Do not drop equations to make the system square: the answer then fits some equations exactly and ignores the others. Least squares uses all of them.
+\item The least-squares error is $\norm{\vb{b} - A\xh}$, a distance in $\R^m$. It is not $\norm{\xh}$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{10}
+\begin{practice}{10}
+\item \lev1 Find the least-squares solution of $A\vb{x} = \vb{b}$ for $A = \am{rr}{1 & 1\\ 1 & -1\\ 1 & 0}$ and $\vb{b} = (3, 1, -1)$. Why is $A^TA$ diagonal here? Find the least-squares error.
+\item \lev2 Find the least-squares solution of $A\vb{x} = \vb{b}$ for $A = \am{rr}{1 & 3\\ 1 & -1\\ 1 & 1}$ and $\vb{b} = (5, 1, 0)$, and check that the error vector is orthogonal to the columns of $A$.
+\item \lev2 Find all least-squares solutions of $A\vb{x} = \vb{b}$ for $A = \am{rrr}{1 & 1 & 0\\ 1 & 1 & 0\\ 1 & 0 & 1\\ 1 & 0 & 1}$ and $\vb{b} = (1, 3, 8, 2)$.
+\item \lev2 Use the QR factorization from Problem~9.2 to find the least-squares solution of $A\vb{x} = \vb{b}$ for $A = \am{rr}{1 & 1\\ 1 & 0\\ 0 & 1}$ and $\vb{b} = (1, 2, 3)$. Check your answer with the normal equations.
+\item \lev3 Let $A$ be an $m \times n$ matrix.
+  \begin{probs}
+  \item Show that $A^TA\vb{x} = \vb{0}$ implies $A\vb{x} = \vb{0}$. (Hint: compute $\vb{x}^TA^TA\vb{x}$.) Conclude that $A^TA$ is invertible when the columns of $A$ are independent.
+  \item Show that $\norm{\vb{b}}^2 = \norm{A\xh}^2 + \norm{\vb{b} - A\xh}^2$ for a least-squares solution $\xh$. Check it for Example~\ref{ex:ls}.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

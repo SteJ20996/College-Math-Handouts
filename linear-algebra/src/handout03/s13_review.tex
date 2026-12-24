@@ -1,0 +1,70 @@
+\section{Summary and Mixed Review}\label{sec:review}
+
+\subsection{Key ideas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.6cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Transformation & $T: \R^n \to \R^m$ gives each $\vb{x}$ one image $T(\vb{x})$. Domain $\R^n$, codomain $\R^m$; the range is the set of all images.\\
+Matrix transformation & $\vb{x} \mapsto A\vb{x}$ for an $m \times n$ matrix $A$. Its range is the span of the columns of $A$.\\
+Linear & $T(\vb{u} + \vb{v}) = T(\vb{u}) + T(\vb{v})$ and $T(c\vb{u}) = cT(\vb{u})$. Then $T(\vb{0}) = \vb{0}$, and $T$ keeps linear combinations.\\
+Standard matrix & Every linear $T: \R^n \to \R^m$ is $\vb{x} \mapsto A\vb{x}$ with $A = \left[\, T(\vb{e}_1) \;\; \cdots \;\; T(\vb{e}_n) \,\right]$: column $j$ is where $\vb{e}_j$ lands.\\
+Moves of the plane & Rotation $\sm{\cos\theta & -\sin\theta\\ \sin\theta & \cos\theta}$; reflections, projections, stretches and shears: read each column from where $\vb{e}_1$ and $\vb{e}_2$ land.\\
+Onto, one-to-one & Onto $\R^m$ $\iff$ \textbf{pivot in every row}. One-to-one $\iff$ $T(\vb{x}) = \vb{0}$ only for $\vb{x} = \vb{0}$ $\iff$ \textbf{pivot in every column}. Square: both or neither.\\
+Sum, scalar multiple & Entry by entry, same size only. $(A + B)\vb{x} = A\vb{x} + B\vb{x}$.\\
+Product & $AB = \left[\, A\vb{b}_1 \;\; \cdots \;\; A\vb{b}_p \,\right]$ means \textbf{first $B$, then $A$}. Sizes: $(m \times n)(n \times p) = m \times p$. Entry $(i, j)$ = row $i$ of $A$ times column $j$ of $B$.\\
+Rules & $A(BC) = (AB)C$, $A(B + C) = AB + AC$, $IA = A = AI$. But in general $AB \neq BA$, no cancelling, and $AB = 0$ is possible with $A, B \neq 0$.\\
+Transpose & Rows become columns. $(AB)^T = B^TA^T$. Symmetric: $A^T = A$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Mixed review}
+
+These problems mix all the topics, as on a test. They go roughly from easier to harder.
+
+\begin{practice}{M}
+\item \lev1 Let $A = \am{rrr}{2 & -1 & 0\\ 1 & 3 & 4}$ and $T(\vb{x}) = A\vb{x}$. Give the domain and codomain of $T$, and find $T(1, 2, -1)$.
+\item \lev1 Find the standard matrix of $T(x_1, x_2, x_3) = (x_1 + x_3,\; 2x_2 - x_3)$.
+\item \lev1 Let $A = \am{rr}{1 & 4\\ -2 & 0}$ and $B = \am{rr}{1 & 2\\ 0 & -1}$. Find $2A - 3B$.
+\item \lev1 Find the transpose of $\am{rrr}{1 & 0 & -2\\ 3 & 5 & 4}$ and give its size.
+\item \lev1 Which of these maps $\R^2 \to \R^2$ are linear?
+\[
+\text{(a) } T(x_1, x_2) = (3x_1,\; x_1 - x_2) \qquad
+\text{(b) } T(x_1, x_2) = (x_1 + 1,\; x_2) \qquad
+\text{(c) } T(x_1, x_2) = (x_1^2,\; x_2)
+\]
+\item \lev2 Find $AB$ and $BA$ for
+\[
+A = \am{rrr}{2 & 1 & 0\\ 1 & 0 & -1}, \qquad B = \am{rr}{1 & 2\\ 2 & 5\\ 2 & 2}.
+\]
+\item \lev2 Write the matrix of the rotation by $30^\circ$, and find the image of $(2, 0)$.
+\item \lev2 Let
+\[
+A = \am{rr}{1 & -1\\ 2 & 0\\ 0 & 3}.
+\]
+Is $\vb{x} \mapsto A\vb{x}$ one-to-one? Is it onto $\R^3$?
+\item \lev2 Let
+\[
+A = \am{rrr}{1 & -1 & 2\\ 0 & 1 & -1\\ 2 & -1 & 4}, \qquad \vb{b} = \cv{1\\1\\4}.
+\]
+Find an $\vb{x}$ with $A\vb{x} = \vb{b}$. Is $\vb{x} \mapsto A\vb{x}$ onto $\R^3$? One-to-one?
+\item \lev2 Find the single matrix that first reflects the plane in the $x_1$-axis and then applies the shear $\sm{1 & 2\\ 0 & 1}$. Find the image of $(1, 1)$.
+\item \lev2 In a town, $10\%$ of the people who use the bus switch to the train each month, and $20\%$ of the train users switch to the bus; the rest stay. This month 100 people use the bus and 200 use the train. Write the matrix $M$ and find the numbers after one and after two months.
+\item \lev2 Let $P = \am{rr}{\frac{1}{2} & \frac{1}{2}\\[3pt] \frac{1}{2} & \frac{1}{2}}$ (projection onto the line $x_2 = x_1$). Show that $P^2 = P$, and explain this with the picture.
+\item \lev3 Let
+\[
+A = \am{rr}{1 & h\\ 2 & 4\\ -1 & 3}.
+\]
+Show that $\vb{x} \mapsto A\vb{x}$ is one-to-one for every value of $h$, but never onto $\R^3$.
+\item \lev3 True or false? Give a reason or an example.
+  \begin{probs}
+  \item $AB = BA$ for all $2 \times 2$ matrices $A$ and $B$.
+  \item $(AB)^T = B^TA^T$ whenever $AB$ is defined.
+  \item If $AB = AC$ and $A \neq 0$, then $B = C$.
+  \item If a $3 \times 3$ matrix $A$ has a pivot in every column, then $\vb{x} \mapsto A\vb{x}$ is onto $\R^3$.
+  \item $(A + B)^2 = A^2 + 2AB + B^2$ for all $2 \times 2$ matrices $A$ and $B$.
+  \end{probs}
+\item \lev3 Let $R_\alpha$ be the rotation by $\alpha$ and $R_\beta$ the rotation by $\beta$. Explain why $R_\alpha R_\beta = R_{\alpha + \beta}$. Then multiply out the left side and compare entries to get formulas for $\cos(\alpha + \beta)$ and $\sin(\alpha + \beta)$.
+\end{practice}

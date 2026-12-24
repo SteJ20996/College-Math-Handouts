@@ -1,0 +1,36 @@
+%==================================================
+\subsection*{Checkpoint 3}
+
+\ansitem{3.1} Use $T(c\vb{u} + d\vb{v}) = cT(\vb{u}) + dT(\vb{v})$:
+\[
+T(3\vb{u}) = \cv{6\\-3\\0}, \qquad
+T(\vb{u} + \vb{v}) = \cv{2 + 1\\ -1 + 1\\ 0 + 3} = \cv{3\\0\\3}, \qquad
+T(2\vb{u} - \vb{v}) = \cv{4 - 1\\ -2 - 1\\ 0 - 3} = \cv{3\\-3\\-3}.
+\]
+
+\ansitem{3.2} (a) \textbf{Not linear}: $T(0, 0) = (1, 0) \neq \vb{0}$.
+(b) \textbf{Linear}: it is $\vb{x} \mapsto A\vb{x}$ with $A = \sm{0 & 3\\ -1 & 0}$.
+(c) \textbf{Not linear}: $T(2, 0) = (4, 0)$ but $2T(1, 0) = (2, 0)$.
+(d) \textbf{Linear}: it is $\vb{x} \mapsto A\vb{x}$ with $A = \sm{1 & 0 & -1\\ 0 & 0 & 0}$.
+(e) \textbf{Not linear}: with $c = -1$, $T(-1, 0) = (1, 0)$ but $-T(1, 0) = (-1, 0)$.
+
+\ansitem{3.3} Let $\vb{u} = (u_1, u_2)$, $\vb{v} = (v_1, v_2)$.
+(i) $T(\vb{u} + \vb{v}) = \big((u_1 + v_1) - 2(u_2 + v_2),\; 4(u_1 + v_1)\big) = (u_1 - 2u_2,\; 4u_1) + (v_1 - 2v_2,\; 4v_1) = T(\vb{u}) + T(\vb{v})$.
+(ii) $T(c\vb{u}) = (cu_1 - 2cu_2,\; 4cu_1) = c(u_1 - 2u_2,\; 4u_1) = cT(\vb{u})$.
+Both properties hold, so $T$ is linear.
+
+\ansitem{3.4} $T(0, 0) = (0 + 0,\; 0 \cdot 0) = (0, 0)$. But with $\vb{u} = (1, 1)$ and $c = 2$:
+\[
+T(2\vb{u}) = T(2, 2) = (4, 4), \qquad 2T(\vb{u}) = 2(2, 1) = (4, 2).
+\]
+These differ, so property (ii) fails and $T$ is not linear. (Property (i) fails too: $T(1, 0) + T(0, 1) = (1, 0) + (1, 0) = (2, 0)$, but $T(1, 1) = (2, 1)$.)
+
+\ansitem{3.5} (a) $(3, -2) = 3\vb{e}_1 - 2\vb{e}_2$, so by linearity
+\[
+T(3, -2) = 3T(\vb{e}_1) - 2T(\vb{e}_2) = \cv{6\\15} - \cv{-2\\12} = \cv{8\\3}.
+\]
+(b) In the same way, $(x_1, x_2) = x_1\vb{e}_1 + x_2\vb{e}_2$, so
+\[
+T(x_1, x_2) = x_1\cv{2\\5} + x_2\cv{-1\\6} = \cv{2x_1 - x_2\\ 5x_1 + 6x_2}.
+\]
+This is exactly $A\vb{x}$ for $A = \sm{2 & -1\\ 5 & 6}$, whose columns are $T(\vb{e}_1)$ and $T(\vb{e}_2)$. Section~\ref{sec:std} turns this idea into a general rule.

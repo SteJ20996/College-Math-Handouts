@@ -1,0 +1,56 @@
+\section{Summary and Mixed Review}\label{sec:review}
+
+\subsection{Key ideas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Dot product, length & $\vb{u} \cdot \vb{v} = \vb{u}^T\vb{v} = u_1v_1 + \cdots + u_nv_n$, a number. $\norm{\vb{v}} = \sqrt{\vb{v} \cdot \vb{v}}$; unit vector $\vb{v}/\norm{\vb{v}}$; $\dist(\vb{u}, \vb{v}) = \norm{\vb{u} - \vb{v}}$.\\
+Angles, orthogonality & $\vb{u} \cdot \vb{v} = \norm{\vb{u}}\,\norm{\vb{v}}\cos\theta$. Orthogonal: $\vb{u} \cdot \vb{v} = 0$, and then $\norm{\vb{u} + \vb{v}}^2 = \norm{\vb{u}}^2 + \norm{\vb{v}}^2$.\\
+Orthogonal complement & $W^\perp$: all vectors orthogonal to $W$. $(\Row A)^\perp = \Nul A$, $(\Col A)^\perp = \Nul A^T$. To find $W^\perp$, put a spanning set of $W$ in the rows and find the null space.\\
+Orthogonal basis & Coordinates by dot products: $c_j = \dfrac{\vb{y} \cdot \vb{u}_j}{\vb{u}_j \cdot \vb{u}_j}$ ($= \vb{y} \cdot \vb{u}_j$ for an orthonormal basis). No row reduction.\\
+Projection & Onto a line: $\dfrac{\vb{y} \cdot \vb{u}}{\vb{u} \cdot \vb{u}}\vb{u}$. Onto $W$ with an orthogonal basis: the sum of these. $\vb{y} - \yh \perp W$, and $\yh$ is the closest point of $W$ to $\vb{y}$. With orthonormal columns $U$: $\yh = UU^T\vb{y}$.\\
+Orthogonal matrices & $U^TU = I$: lengths, dot products and right angles are kept. Square: $U^{-1} = U^T$, $\det U = \pm 1$ (rotations and reflections).\\
+Gram--Schmidt & $\vb{v}_k = \vb{x}_k$ minus its projections onto $\vb{v}_1, \ldots, \vb{v}_{k-1}$. Gives an orthogonal basis with the same spans. Normalize at the end.\\
+QR & $A = QR$: $Q$ orthonormal columns (Gram--Schmidt on the columns of $A$), $R = Q^TA$ upper triangular with positive diagonal.\\
+Least squares & $\xh$ makes $\norm{\vb{b} - A\vb{x}}$ smallest: $A\xh = \proj_{\Col A}\vb{b}$. Solve $A^TA\xh = A^T\vb{b}$ (or $R\xh = Q^T\vb{b}$). Unique $\iff$ independent columns.\\
+Fitting data & Line $y = \beta_0 + \beta_1x$: design matrix $X = [\,\vb{1}\ \vb{x}\,]$, solve $X^TX\boldsymbol{\beta} = X^T\vb{y}$. Residuals are vertical gaps and add up to $0$.\\
+Inner products & Any rule with the four properties of the dot product: lengths, angles, projections and Gram--Schmidt for polynomials and functions.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Mixed review}
+
+These problems mix all the topics, as on a test. They go roughly from easier to harder.
+
+\begin{practice}{M}
+\item \lev1 Let $\vb{u} = (1, -2, 2)$ and $\vb{v} = (3, 0, 4)$. Find $\vb{u} \cdot \vb{v}$, $\norm{\vb{u}}$, $\norm{\vb{v}}$ and $\cos\theta$ for the angle $\theta$ between them. Is the angle acute or obtuse?
+\item \lev1 Are $(1, 2, -1, 0)$ and $(3, -1, 1, 5)$ orthogonal? Find the unit vector in the direction of $(-6, 8)$.
+\item \lev1 Find the projection of $\vb{y} = (5, 5)$ onto the line spanned by $\vb{u} = (3, 1)$, and write $\vb{y}$ as a vector on the line plus a vector orthogonal to it.
+\item \lev2 Let $W = \Span\{(1, 0, 2, 1), (0, 1, -1, 1)\}$ in $\R^4$. Find a basis of $W^\perp$.
+\item \lev2 Show that $\{(1, 1, 1), (1, -1, 0), (1, 1, -2)\}$ is an orthogonal basis of $\R^3$, and write $\vb{y} = (4, 2, 6)$ in this basis without row reduction.
+\item \lev2 Find the distance from $\vb{y} = (3, 1, 5, -1)$ to the subspace $W = \Span\{(1, 0, 1, 0), (0, 1, 0, 1)\}$ of $\R^4$.
+\item \lev2 Let $U = \am{rr}{\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}}\\[10pt] -\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}}}$. Show that $U$ is orthogonal, find $U^{-1}$, and describe $U$ as a move of the plane.
+\item \lev2 Apply Gram--Schmidt to $\vb{x}_1 = (1, 0, 1)$ and $\vb{x}_2 = (2, 1, 0)$, and give an orthonormal basis of their span.
+\item \lev2 Use Problem~M.8 to find a QR factorization of $A = \am{rr}{1 & 2\\ 0 & 1\\ 1 & 0}$.
+\item \lev2 For $A$ in Problem~M.9 and $\vb{b} = (3, 3, 3)$, find the least-squares solution of $A\vb{x} = \vb{b}$ with the normal equations, and again with $R\xh = Q^T\vb{b}$. Find the error vector.
+\item \lev2 Find the least-squares line for the data $(1, 2)$, $(2, 3)$, $(3, 7)$, and the residuals.
+\item \lev3 Let $W$ be the plane $x_1 + x_2 + x_3 = 0$ in $\R^3$. Find the matrix $P$ of the projection onto $W$. (Hint: $\vb{y} - \proj_W\vb{y}$ is the projection onto the normal line.) Then project $(3, 0, 0)$.
+\item \lev3 In $\Pn{2}$ with $\ipr{p}{q} = p(-1)q(-1) + p(0)q(0) + p(1)q(1)$, find the projection of $p(t) = t^2 + t$ onto $\Span\{1, t\}$.
+\item \lev3 True or false? Give a reason or an example.
+  \begin{probs}
+  \item If $\norm{\vb{u} + \vb{v}}^2 = \norm{\vb{u}}^2 + \norm{\vb{v}}^2$, then $\vb{u}$ and $\vb{v}$ are orthogonal.
+  \item Every orthogonal set of vectors is linearly independent.
+  \item If $A$ has orthonormal columns, then $AA^T = I$.
+  \item A least-squares solution of $A\vb{x} = \vb{b}$ is always unique.
+  \item If $\vb{y}$ is in $W$, then $\proj_W\vb{y} = \vb{y}$.
+  \end{probs}
+\item \lev3 Let $A$ be $m \times n$ with independent columns, and $P = A(A^TA)^{-1}A^T$.
+  \begin{probs}
+  \item Show that $P\vb{b} = A\xh$, where $\xh$ is the least-squares solution of $A\vb{x} = \vb{b}$. So $P$ is the matrix of the projection onto $\Col A$.
+  \item Show that $P^2 = P$ and $P^T = P$.
+  \item Find $P$ for $A = \am{r}{1\\ 2\\ 2}$, and compare with the projection matrix of Section~\ref{sec:projline}.
+  \end{probs}
+\end{practice}

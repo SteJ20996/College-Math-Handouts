@@ -1,0 +1,107 @@
+\section{The Singular Value Decomposition}\label{sec:svd}
+
+\subsection{The picture: turn, stretch, turn}
+
+Section~\ref{sec:sv} found perpendicular unit vectors $\vb{v}_1, \vb{v}_2$ that $A$ sends to perpendicular vectors $A\vb{v}_1 = \sigma_1\vb{u}_1$ and $A\vb{v}_2 = \sigma_2\vb{u}_2$, where $\vb{u}_1$ and $\vb{u}_2$ are unit vectors. So $A$ acts in three steps, just like a symmetric matrix in Figure~\ref{fig:pdpt}, except that the two turns are \emph{different} (Figure~\ref{fig:svd4}):
+\begin{enumerate}[itemsep=1pt,topsep=2pt]
+\item $V^T$ turns $\vb{v}_1, \vb{v}_2$ onto the standard axes $\vb{e}_1, \vb{e}_2$;
+\item $\Sig$ stretches the axes by $\sigma_1$ and $\sigma_2$;
+\item $U$ turns $\vb{e}_1, \vb{e}_2$ onto $\vb{u}_1, \vb{u}_2$.
+\end{enumerate}
+Here ``turn'' means an orthogonal matrix: a rotation or a reflection. The surprising fact is that \textbf{every} matrix, of any shape, acts this way.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig/svd4.pdf}
+\caption[]{The three steps of $A = U\Sig V^T$ for $A = \sm{3 & 0\\ 4 & 5}$ from Example~\ref{ex:svd1}. The orange and green arrows start as $\vb{v}_1$ and $\vb{v}_2$. After $V^T$ they are $\vb{e}_1$ and $\vb{e}_2$; after $\Sig$ they are $3\sqrt{5}\,\vb{e}_1$ and $\sqrt{5}\,\vb{e}_2$; after $U$ they are $\sigma_1\vb{u}_1 = A\vb{v}_1$ and $\sigma_2\vb{u}_2 = A\vb{v}_2$. The third and fourth panels use a larger scale.}
+\label{fig:svd4}
+\end{figure}
+
+\subsection{The theorem}
+
+\begin{thmbox}{The Singular Value Decomposition (SVD)}
+Let $A$ be an $m \times n$ matrix of rank $r$, with nonzero singular values $\sigma_1 \geq \cdots \geq \sigma_r > 0$. Then
+\[
+A = U\Sig V^T,
+\]
+where $U$ is an $m \times m$ orthogonal matrix, $V$ is an $n \times n$ orthogonal matrix, and $\Sig$ is the $m \times n$ matrix that has $D = \diagm(\sigma_1, \dots, \sigma_r)$ in its top-left corner and zeros everywhere else:
+\[
+\Sig = \am{c|c}{D & 0\\ \hline 0 & 0}.
+\]
+The columns $\vb{v}_j$ of $V$ are the \textbf{right singular vectors} and the columns $\vb{u}_j$ of $U$ are the \textbf{left singular vectors} of $A$.
+\end{thmbox}
+
+\begin{keybox}[How to compute an SVD]
+\begin{enumerate}[itemsep=1pt,topsep=0pt]
+\item Orthogonally diagonalize $A^TA$ (Section~\ref{sec:odiag}). Order the eigenvalues from largest to smallest. The unit eigenvectors, in that order, are the columns $\vb{v}_1, \dots, \vb{v}_n$ of $V$.
+\item The singular values are $\sigma_j = \sqrt{\lambda_j}$. Build $\Sig$ with the same size as $A$.
+\item For $j = 1, \dots, r$, set $\vb{u}_j = \dfrac{1}{\sigma_j}A\vb{v}_j$. These are orthonormal (Section~\ref{sec:sv}).
+\item If $r < m$, extend $\vb{u}_1, \dots, \vb{u}_r$ to an orthonormal basis $\vb{u}_1, \dots, \vb{u}_m$ of $\R^m$: solve $\vb{u}_1 \cdot \vb{x} = 0, \dots, \vb{u}_r \cdot \vb{x} = 0$ and use Gram--Schmidt if needed.
+\end{enumerate}
+\end{keybox}
+
+\emph{Why the recipe works.} Step 3 says $A\vb{v}_j = \sigma_j\vb{u}_j$ for $j \leq r$, and $A\vb{v}_j = \vb{0}$ for $j > r$. In matrix form, $AV = [\,\sigma_1\vb{u}_1 \ \cdots \ \sigma_r\vb{u}_r \ \vb{0} \ \cdots \ \vb{0}\,] = U\Sig$. Multiply on the right by $V^T = V^{-1}$ to get $A = U\Sig V^T$.
+
+\begin{example}[A $2 \times 2$ SVD]\label{ex:svd1}
+Find an SVD of $A = \am{rr}{3 & 0\\ 4 & 5}$.
+
+\textbf{Solution.} Steps 1 and 2 were done in Example~\ref{ex:sv1}: $\sigma_1 = 3\sqrt{5}$, $\sigma_2 = \sqrt{5}$, $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, 1)$, $\vb{v}_2 = \frac{1}{\sqrt{2}}(1, -1)$. Step 3:
+\[
+\vb{u}_1 = \frac{1}{3\sqrt{5}} \cdot \frac{1}{\sqrt{2}}\cv{3\\ 9} = \frac{1}{\sqrt{10}}\cv{1\\ 3}, \qquad \vb{u}_2 = \frac{1}{\sqrt{5}} \cdot \frac{1}{\sqrt{2}}\cv{3\\ -1} = \frac{1}{\sqrt{10}}\cv{3\\ -1}.
+\]
+Since $r = 2 = m$, there is no step 4. So
+\[
+A = \underbrace{\frac{1}{\sqrt{10}}\am{rr}{1 & 3\\ 3 & -1}}_{U}\ \underbrace{\am{cc}{3\sqrt{5} & 0\\ 0 & \sqrt{5}}}_{\Sig}\ \underbrace{\frac{1}{\sqrt{2}}\am{rr}{1 & 1\\ 1 & -1}}_{V^T}.
+\]
+\emph{Check:} $\Sig V^T = \frac{\sqrt{5}}{\sqrt{2}}\sm{3 & 3\\ 1 & -1}$, and $U\Sig V^T = \frac{\sqrt{5}}{\sqrt{10}\sqrt{2}}\sm{1 & 3\\ 3 & -1}\sm{3 & 3\\ 1 & -1} = \frac{1}{2}\sm{6 & 0\\ 8 & 10} = A$.~\checkmark
+\end{example}
+
+\begin{example}[A wide matrix]\label{ex:svd2}
+Find an SVD of $A = \am{rrr}{3 & 2 & 2\\ 2 & 3 & -2}$.
+
+\textbf{Solution.} From Example~\ref{ex:sv2}: $\sigma_1 = 5$, $\sigma_2 = 3$, and $\vb{v}_1, \vb{v}_2, \vb{v}_3$ as found there. Step 3:
+\[
+\vb{u}_1 = \frac{1}{5}A\vb{v}_1 = \frac{1}{5\sqrt{2}}\cv{5\\ 5} = \frac{1}{\sqrt{2}}\cv{1\\ 1}, \qquad \vb{u}_2 = \frac{1}{3}A\vb{v}_2 = \frac{1}{3\sqrt{18}}\cv{9\\ -9} = \frac{1}{\sqrt{2}}\cv{1\\ -1}.
+\]
+Here $r = m = 2$, so $U$ is complete. $\Sig$ has the size of $A$, $2 \times 3$:
+\[
+A = \frac{1}{\sqrt{2}}\am{rr}{1 & 1\\ 1 & -1}\am{rrr}{5 & 0 & 0\\ 0 & 3 & 0}\am{ccc}{1/\sqrt{2} & 1/\sqrt{2} & 0\\ 1/\sqrt{18} & -1/\sqrt{18} & 4/\sqrt{18}\\ 2/3 & -2/3 & -1/3}.
+\]
+The third row of $V^T$ meets the zero column of $\Sig$, so it does not affect the product; it is still needed to make $V$ square and orthogonal.
+\end{example}
+
+\begin{example}[A tall matrix of rank 1]\label{ex:svd3}
+Find an SVD of $A = \am{rr}{2 & 2\\ 1 & 1\\ -2 & -2}$.
+
+\textbf{Solution.} \emph{Steps 1--2.} $A^TA = \sm{9 & 9\\ 9 & 9}$ has eigenvalues $18$ and $0$, with unit eigenvectors $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, 1)$ and $\vb{v}_2 = \frac{1}{\sqrt{2}}(1, -1)$. So $\sigma_1 = \sqrt{18} = 3\sqrt{2}$, $\sigma_2 = 0$, and $r = 1$.
+
+\emph{Step 3.} $\vb{u}_1 = \dfrac{1}{3\sqrt{2}} \cdot \dfrac{1}{\sqrt{2}}(4, 2, -4) = \dfrac{1}{3}(2, 1, -2)$.
+
+\emph{Step 4.} We need $\vb{u}_2, \vb{u}_3$ with $\vb{u}_1, \vb{u}_2, \vb{u}_3$ orthonormal. The vectors orthogonal to $\vb{u}_1$ solve $2x_1 + x_2 - 2x_3 = 0$; one of them is $(1, 2, 2)$. A vector orthogonal to both $(2, 1, -2)$ and $(1, 2, 2)$ solves
+\[
+\am{rrr}{2 & 1 & -2\\ 1 & 2 & 2}\vb{x} = \vb{0}, \quad \text{which gives } x_1 = 2x_3,\ x_2 = -2x_3, \text{ so } \vb{x} = (2, -2, 1).
+\]
+All three vectors have length $3$. So $\vb{u}_2 = \frac{1}{3}(1, 2, 2)$, $\vb{u}_3 = \frac{1}{3}(2, -2, 1)$, and
+\[
+A = \frac{1}{3}\am{rrr}{2 & 1 & 2\\ 1 & 2 & -2\\ -2 & 2 & 1}\am{cc}{3\sqrt{2} & 0\\ 0 & 0\\ 0 & 0}\frac{1}{\sqrt{2}}\am{rr}{1 & 1\\ 1 & -1}.
+\]
+\emph{Check:} only $\sigma_1\vb{u}_1\vb{v}_1^T$ survives the product, and $3\sqrt{2} \cdot \frac{1}{3}(2, 1, -2) \cdot \frac{1}{\sqrt{2}}(1, 1)^T = \sm{2 & 2\\ 1 & 1\\ -2 & -2}$.~\checkmark\ Any orthonormal pair $\vb{u}_2, \vb{u}_3$ orthogonal to $\vb{u}_1$ would do; the SVD is not unique.
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Do not find $U$ by diagonalizing $AA^T$ separately: the signs of its eigenvectors may not match, and then $U\Sig V^T \neq A$. Use $\vb{u}_j = A\vb{v}_j/\sigma_j$.
+\item $\Sig$ has the same size as $A$, not a square size.
+\item The last factor is $V^T$: its \emph{rows} are the $\vb{v}_j$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{9}
+\begin{practice}{9}
+\item \lev1 Find an SVD of $A = \am{rr}{2 & -1\\ 2 & 2}$. (Use Problem~8.3.)
+\item \lev1 Find an SVD of $A = \am{rr}{0 & -2\\ 1 & 0}$. Be careful with the order of the singular values.
+\item \lev2 Find an SVD of $A = \sm{1 & 1\\ 0 & 1\\ 1 & 0}$. (Use Problem~8.2.)
+\item \lev2 Find an SVD of $A = \sm{1 & -1\\ -2 & 2\\ 2 & -2}$. (Use Problem~8.4.)
+\item \lev3 Let $A = U\Sig V^T$ be an SVD. (a) Show that $A^T = V\Sig^TU^T$ is an SVD of $A^T$, and use Example~\ref{ex:svd1} to write an SVD of $\sm{3 & 4\\ 0 & 5}$. (b) Show that $AA^T\vb{u}_j = \sigma_j^2\vb{u}_j$, so the $\vb{u}_j$ are eigenvectors of $AA^T$.
+\end{practice}
+\end{checkpoint}

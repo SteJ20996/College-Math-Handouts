@@ -1,0 +1,27 @@
+%==================================================
+\subsection*{Checkpoint 7}
+
+\ansitem{7.1} (a) $T: \R^5 \to \R^3$. There are at most 3 pivots for 5 columns, so some column has no pivot: $T$ is \textbf{not one-to-one}. It may or may not be onto.
+(b) $T: \R^3 \to \R^5$. There are at most 3 pivots for 5 rows: $T$ is \textbf{not onto} $\R^5$. It may or may not be one-to-one.
+(c) The size alone does not decide. But $A$ is square, so $T$ is either \textbf{both} one-to-one and onto, or \textbf{neither}.
+
+\ansitem{7.2} (a) Both. Reflecting twice brings every point back, so each point is hit exactly once.
+(b) Neither. Every point $(x_1, x_2)$ goes to $(0, x_2)$, so a whole horizontal line lands on one point, and nothing off the $x_2$-axis is ever reached. (Matrix $\sm{0 & 0\\ 0 & 1}$: one pivot.)
+(c) Both. The shear by $-3$ undoes it. (The matrix is already in echelon form with a pivot in each row and each column.)
+(d) Neither. Every input goes to $\vb{0}$, and nothing else is ever hit. (The zero matrix has no pivots.)
+
+\ansitem{7.3} Row reduce $A$:
+\gen{c7_3}
+Only two pivots, so $T$ is \textbf{neither} one-to-one nor onto. With $x_3 = t$ free, $x_2 = 2t$ and $x_1 = t$. Taking $t = 1$, $\vb{x} = (1, 2, 1)$:
+\[
+A\cv{1\\2\\1} = \cv{1 - 4 + 3\\ 2 - 6 + 4\\ -1 + 6 - 5} = \cv{0\\0\\0}.~\checkmark
+\]
+
+\ansitem{7.4} The standard matrix $A$ has columns $T(\vb{e}_1) = (1, 2, 1)$ and $T(\vb{e}_2) = (-1, 1, 3)$. Row reduce it to an echelon form:
+\gen{c7_4}
+There is a pivot in each of the two columns, so $T$ is \textbf{one-to-one}. There are only 2 pivots for 3 rows, so $T$ is \textbf{not onto} $\R^3$. (A $3 \times 2$ matrix can never give a map onto $\R^3$.)
+
+\ansitem{7.5} (a) \textbf{True.} The $3 \times 3$ standard matrix has a pivot in every row, so 3 pivots, which is a pivot in every column.
+(b) \textbf{False.} A $3 \times 2$ matrix has at most 2 pivots for 3 rows. For example, $T(x_1, x_2) = (x_1, x_2, 0)$ is one-to-one but never reaches $(0, 0, 1)$.
+(c) \textbf{True.} $T(\vb{u} - \vb{v}) = T(\vb{u}) - T(\vb{v}) = \vb{0}$, and $\vb{u} - \vb{v} \neq \vb{0}$.
+(d) \textbf{True.} Row reduce: $\am{rr}{1 & 2\\ 3 & h} \sim \am{rr}{1 & 2\\ 0 & h - 6}$. For $h \neq 6$ there is a pivot in both columns. (For $h = 6$ the map is neither one-to-one nor onto.)

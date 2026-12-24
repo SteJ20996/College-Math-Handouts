@@ -1,0 +1,94 @@
+%==================================================
+\needspace{14\baselineskip}\subsection*{Mixed Review}
+
+\ansitem{M.1}
+$\vb{u} \cdot \vb{v} = 3 + 0 + 8 = 11$, $\norm{\vb{u}} = \sqrt{1 + 4 + 4} = 3$, $\norm{\vb{v}} = \sqrt{9 + 16} = 5$, so $\cos\theta = \dfrac{11}{15}$. This is positive, so the angle is acute.
+
+\ansitem{M.2}
+$3 - 2 - 1 + 0 = 0$, so yes, they are orthogonal. $\norm{(-6, 8)} = 10$, so the unit vector is $\left(-\dfrac{3}{5}, \dfrac{4}{5}\right)$.
+
+\ansitem{M.3}
+$\dfrac{\vb{y} \cdot \vb{u}}{\vb{u} \cdot \vb{u}} = \dfrac{20}{10} = 2$, so $\yh = (6, 2)$ and $\vb{y} = (6, 2) + (-1, 3)$. \emph{Check:} $(-1, 3) \cdot (3, 1) = 0$.~\checkmark
+
+\ansitem{M.4}
+$W^\perp$ is the null space of the matrix with the spanning vectors as rows:
+\[
+\am{rrrr}{1 & 0 & 2 & 1\\ 0 & 1 & -1 & 1} \quad\text{(already in RREF)}: \qquad x_1 = -2x_3 - x_4, \quad x_2 = x_3 - x_4.
+\]
+A basis of $W^\perp$ is $\{(-2, 1, 1, 0), (-1, -1, 0, 1)\}$. (Each has dot product $0$ with both rows.)
+
+\ansitem{M.5}
+The three dot products are $1 - 1 + 0 = 0$, $1 + 1 - 2 = 0$ and $1 - 1 + 0 = 0$, and the vectors are nonzero, so they are an orthogonal basis of $\R^3$. The weights are
+\[
+c_1 = \frac{12}{3} = 4, \qquad c_2 = \frac{2}{2} = 1, \qquad c_3 = \frac{4 + 2 - 12}{6} = -1,
+\]
+so $\vb{y} = 4\,(1, 1, 1) + 1\,(1, -1, 0) - 1\,(1, 1, -2)$.
+
+\ansitem{M.6}
+The basis is orthogonal. $\dfrac{\vb{y} \cdot (1, 0, 1, 0)}{2} = \dfrac{8}{2} = 4$ and $\dfrac{\vb{y} \cdot (0, 1, 0, 1)}{2} = \dfrac{0}{2} = 0$, so $\yh = (4, 0, 4, 0)$. Then $\vb{y} - \yh = (-1, 1, 1, -1)$ and the distance is $\sqrt{4} = 2$.
+
+\ansitem{M.7}
+The columns have length $1$ and dot product $\dfrac{1}{2} - \dfrac{1}{2} = 0$, so $U$ is orthogonal, and
+\[
+U^{-1} = U^T = \am{rr}{\dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{2}}\\[10pt] \dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{2}}}.
+\]
+$U$ sends $\vb{e}_1$ to $\left(\dfrac{1}{\sqrt{2}}, -\dfrac{1}{\sqrt{2}}\right)$ and $\det U = 1$: it is the rotation by $45^\circ$ clockwise. ($U^{-1}$ is the rotation by $45^\circ$ counterclockwise.)
+
+\ansitem{M.8}
+$\vb{v}_1 = (1, 0, 1)$, and $\vb{v}_2 = (2, 1, 0) - \dfrac{2}{2}(1, 0, 1) = (1, 1, -1)$. Orthonormal basis: $\dfrac{1}{\sqrt{2}}(1, 0, 1)$ and $\dfrac{1}{\sqrt{3}}(1, 1, -1)$.
+
+\ansitem{M.9}
+$\vb{q}_1 \cdot \vb{x}_1 = \dfrac{2}{\sqrt{2}} = \sqrt{2}$, $\vb{q}_1 \cdot \vb{x}_2 = \dfrac{2}{\sqrt{2}} = \sqrt{2}$, $\vb{q}_2 \cdot \vb{x}_2 = \dfrac{2 + 1 + 0}{\sqrt{3}} = \sqrt{3}$:
+\[
+Q = \am{rr}{\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{3}}\\[10pt] 0 & \dfrac{1}{\sqrt{3}}\\[10pt] \dfrac{1}{\sqrt{2}} & -\dfrac{1}{\sqrt{3}}}, \qquad
+R = \am{cc}{\sqrt{2} & \sqrt{2}\\ 0 & \sqrt{3}}.
+\]
+
+\ansitem{M.10}
+\emph{Normal equations:} $A^TA = \am{rr}{2 & 2\\ 2 & 5}$ and $A^T\vb{b} = \cv{6\\ 9}$. Subtracting the first equation from the second gives $3\hat{x}_2 = 3$, so $\hat{x}_2 = 1$ and $\hat{x}_1 = 2$.
+
+\emph{QR:} $Q^T\vb{b} = \left(\dfrac{6}{\sqrt{2}}, \dfrac{3}{\sqrt{3}}\right) = \left(3\sqrt{2}, \sqrt{3}\right)$. Then $\sqrt{3}\,\hat{x}_2 = \sqrt{3}$ gives $\hat{x}_2 = 1$, and $\sqrt{2}\,\hat{x}_1 + \sqrt{2} = 3\sqrt{2}$ gives $\hat{x}_1 = 2$. Same answer.~\checkmark
+
+$A\xh = (4, 1, 2)$, so the error vector is $\vb{b} - A\xh = (-1, 2, 1)$, of length $\sqrt{6}$. It is orthogonal to both columns: $-1 + 0 + 1 = 0$ and $-2 + 2 + 0 = 0$.
+
+\ansitem{M.11}
+\[
+X^TX = \am{rr}{3 & 6\\ 6 & 14}, \qquad X^T\vb{y} = \cv{12\\ 29}, \qquad
+\boldsymbol{\beta} = \frac{1}{6}\am{rr}{14 & -6\\ -6 & 3}\cv{12\\ 29} = \frac{1}{6}\cv{-6\\ 15} = \cv{-1\\[4pt] \dfrac{5}{2}}.
+\]
+The line is $y = -1 + \dfrac{5}{2}x$. It predicts $\dfrac{3}{2}, 4, \dfrac{13}{2}$, so the residuals are $\dfrac{1}{2}, -1, \dfrac{1}{2}$.
+
+\ansitem{M.12}
+The normal line of $W$ is spanned by $\vb{n} = (1, 1, 1)$, and its projection matrix is $\dfrac{\vb{n}\vb{n}^T}{\vb{n}^T\vb{n}}$. So
+\[
+P = I - \frac{1}{3}\am{rrr}{1 & 1 & 1\\ 1 & 1 & 1\\ 1 & 1 & 1} = \frac{1}{3}\am{rrr}{2 & -1 & -1\\ -1 & 2 & -1\\ -1 & -1 & 2}, \qquad P\cv{3\\ 0\\ 0} = \cv{2\\ -1\\ -1}.
+\]
+\emph{Check:} $2 - 1 - 1 = 0$, so $(2, -1, -1)$ is in $W$, and $(3, 0, 0) - (2, -1, -1) = (1, 1, 1)$ is normal to $W$.~\checkmark
+
+\ansitem{M.13}
+$\{1, t\}$ is orthogonal: $\ipr{1}{t} = -1 + 0 + 1 = 0$. The values of $p$ at $-1, 0, 1$ are $0, 0, 2$, so $\ipr{p}{1} = 2$ and $\ipr{p}{t} = 2$. With $\ipr{1}{1} = 3$ and $\ipr{t}{t} = 2$:
+\[
+\hat{p} = \frac{2}{3} \cdot 1 + \frac{2}{2}\, t = \frac{2}{3} + t.
+\]
+
+\ansitem{M.14}
+(a) True: $\norm{\vb{u} + \vb{v}}^2 = \norm{\vb{u}}^2 + 2\,\vb{u} \cdot \vb{v} + \norm{\vb{v}}^2$, so the equation says $\vb{u} \cdot \vb{v} = 0$.
+
+(b) False: $\{\vb{0}, \vb{e}_1\}$ is an orthogonal set but is dependent. (An orthogonal set of \emph{nonzero} vectors is independent.)
+
+(c) False when $A$ is not square: in Example~\ref{ex:onc}, $U^TU = I$ but $UU^T$ is the projection onto a plane, not $I$.
+
+(d) False: Example~\ref{ex:lsmany} has infinitely many. It is unique only when the columns of $A$ are independent.
+
+(e) True: the closest point of $W$ to $\vb{y}$ is $\vb{y}$ itself (distance $0$).
+
+\ansitem{M.15}
+(a) The columns are independent, so $A^TA$ is invertible and $\xh = (A^TA)^{-1}A^T\vb{b}$. Then $P\vb{b} = A(A^TA)^{-1}A^T\vb{b} = A\xh$, which is $\proj_{\Col A}\vb{b}$.
+
+(b) $P^2 = A(A^TA)^{-1}(A^TA)(A^TA)^{-1}A^T = A(A^TA)^{-1}A^T = P$. Also $A^TA$ is symmetric, so its inverse is symmetric, and $P^T = A\left((A^TA)^{-1}\right)^TA^T = P$.
+
+(c) $A^TA = 1 + 4 + 4 = 9$, so
+\[
+P = \frac{1}{9}\cv{1\\ 2\\ 2}\am{rrr}{1 & 2 & 2} = \frac{1}{9}\am{rrr}{1 & 2 & 2\\ 2 & 4 & 4\\ 2 & 4 & 4}.
+\]
+This is $\dfrac{\vb{u}\vb{u}^T}{\vb{u}^T\vb{u}}$ for $\vb{u} = (1, 2, 2)$, the projection matrix onto a line from Section~\ref{sec:projline}.

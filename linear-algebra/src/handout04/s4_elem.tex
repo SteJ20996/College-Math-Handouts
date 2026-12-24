@@ -1,0 +1,138 @@
+\section{Elementary Matrices}\label{sec:elem}
+
+Row reduction uses three kinds of row operation (Handout 1): \textbf{replacement} (add a multiple of one row to another), \textbf{scaling} (multiply a row by a nonzero number) and \textbf{interchange} (swap two rows). In this section we see that each row operation is itself a matrix, and so it is a move of space.
+
+\subsection{The picture: each row operation is a simple move}
+
+Do one row operation to the identity matrix $I_2$, and look at the matrix you get as a transformation of the plane.
+
+\begin{figure}[H]
+\centering
+\renewcommand{\Txmax}{4.1}
+\begin{tabular}{@{}c@{\hspace{1.2em}}c@{\hspace{1.2em}}c@{}}
+\Tpic[0.5]{1}{0}{1}{1}{}{right}{}{left} &
+\Tpic[0.5]{2}{0}{0}{1}{}{right}{}{left} &
+\Tpic[0.5]{0}{1}{1}{0}{}{right}{}{left}\\[2pt]
+{\small (a) \op{R_2 \leftarrow R_2 + R_1}: $\am{rr}{1 & 0\\ 1 & 1}$} &
+{\small (b) \op{R_1 \leftarrow 2R_1}: $\am{rr}{2 & 0\\ 0 & 1}$} &
+{\small (c) \op{R_1 \leftrightarrow R_2}: $\am{rr}{0 & 1\\ 1 & 0}$}
+\end{tabular}
+\caption{One row operation on $I_2$ gives (a) a \textbf{shear}, (b) a \textbf{stretch} and (c) a \textbf{reflection} in the line $x_2 = x_1$. Blue is the image of $\vb{e}_1$, orange the image of $\vb{e}_2$.}
+\label{fig:elem}
+\end{figure}
+
+\begin{keybox}
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\hspace{2em}}l@{}}
+replacement & \textbf{shear} (slides the plane along a line)\\
+scaling by $c$ & \textbf{stretch} by the factor $c$ in one direction (also a flip if $c < 0$)\\
+interchange & \textbf{reflection} (swaps two axes)
+\end{tabular}
+\end{center}
+Each of these moves can be undone, so each one is invertible. We will use this picture again in Section~\ref{sec:rowdet}, where it explains how row operations change determinants.
+\end{keybox}
+
+\subsection{The algebra}
+
+\begin{defbox}{Elementary matrix}
+An \textbf{elementary matrix} is a matrix obtained by doing \emph{one} row operation on an identity matrix.
+\end{defbox}
+
+For example, these are the $3 \times 3$ elementary matrices for \op{R_2 \leftarrow R_2 - 2R_1}, \op{R_3 \leftarrow 5R_3} and \op{R_1 \leftrightarrow R_3}:
+\[
+E_1 = \am{rrr}{1 & 0 & 0\\ -2 & 1 & 0\\ 0 & 0 & 1}, \qquad
+E_2 = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 5}, \qquad
+E_3 = \am{rrr}{0 & 0 & 1\\ 0 & 1 & 0\\ 1 & 0 & 0}.
+\]
+
+\begin{thmbox}{Row operations are multiplications}
+If a row operation is done to an $m \times n$ matrix $A$, the result is $EA$, where $E$ is the $m \times m$ elementary matrix made by doing the \emph{same} row operation to $I_m$.
+\end{thmbox}
+
+\begin{example}[A row operation as a product]
+Let $A = \am{rrr}{1 & 2 & 1\\ 2 & 5 & 4\\ 3 & 1 & 0}$. Compare \op{R_2 \leftarrow R_2 - 2R_1} on $A$ with the product $E_1A$, where $E_1$ is the matrix above.
+
+\textbf{Solution.} Doing the row operation directly changes only row 2: $(2, 5, 4) - 2(1, 2, 1) = (0, 1, 2)$. The product gives the same matrix:
+\[
+E_1A = \am{rrr}{1 & 0 & 0\\ -2 & 1 & 0\\ 0 & 0 & 1}\am{rrr}{1 & 2 & 1\\ 2 & 5 & 4\\ 3 & 1 & 0} = \am{rrr}{1 & 2 & 1\\ 0 & 1 & 2\\ 3 & 1 & 0}.
+\]
+Row 2 of $E_1A$ is ``$-2$ times row 1 of $A$ plus $1$ times row 2 of $A$'', which is exactly the replacement. This is the row rule from Handout 3, Section 9.3: row 2 of $E_1A$ is (row 2 of $E_1$) times $A$.
+\end{example}
+
+\textbf{Inverses of elementary matrices.} Every row operation can be undone by another row operation of the same kind:
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}l@{\hspace{2.5em}}l@{}}
+\toprule
+\textbf{Operation} & \textbf{Undone by}\\
+\midrule
+\op{R_i \leftarrow R_i + cR_j} & \op{R_i \leftarrow R_i - cR_j}\\
+\op{R_i \leftarrow cR_i} \;($c \neq 0$) & \op{R_i \leftarrow \dfrac{1}{c}R_i}\\
+\op{R_i \leftrightarrow R_j} & \op{R_i \leftrightarrow R_j} (the same swap again)\\
+\bottomrule
+\end{tabular}
+\end{center}
+So every elementary matrix $E$ is invertible, and $E^{-1}$ is the elementary matrix of the undoing operation. For the three matrices above,
+\[
+E_1^{-1} = \am{rrr}{1 & 0 & 0\\ 2 & 1 & 0\\ 0 & 0 & 1}, \qquad
+E_2^{-1} = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & \dfrac{1}{5}}, \qquad
+E_3^{-1} = E_3.
+\]
+
+\subsection{Row reduction as a product}
+
+Suppose that row operations take $A$ to $I$, and that their elementary matrices are $E_1, E_2, \ldots, E_k$, in this order. Each step multiplies on the left, so
+\[
+E_k \cdots E_2E_1A = I.
+\]
+This says that the matrix $E_k \cdots E_2E_1$ undoes $A$. (It also works in the other order, by Section~\ref{sec:imt}.) So
+\[
+A^{-1} = E_k \cdots E_2E_1 \qquad \text{and} \qquad A = E_1^{-1}E_2^{-1} \cdots E_k^{-1}.
+\]
+The second formula says: \emph{every invertible matrix is a product of elementary matrices.} In the plane, every invertible move is a chain of shears, stretches and reflections.
+
+\begin{example}[Writing $A$ and $A^{-1}$ with elementary matrices]
+Let $A = \am{rr}{2 & 1\\ 6 & 4}$. Row reduce $A$ to $I$, write $A^{-1}$ as a product of elementary matrices, and write $A$ as a product of elementary matrices.
+
+\textbf{Solution.} Row reduce:
+\gen{ex4_3}
+The elementary matrices of the three steps are (new matrices, so we reuse the names $E_1, E_2, E_3$)
+\[
+E_1 = \am{rr}{1 & 0\\ -3 & 1}, \qquad E_2 = \am{rr}{1 & -1\\ 0 & 1}, \qquad E_3 = \am{rr}{\dfrac{1}{2} & 0\\ 0 & 1}.
+\]
+Then $E_2E_1 = \sm{4 & -1\\ -3 & 1}$ and
+\[
+A^{-1} = E_3E_2E_1 = \am{rr}{\dfrac{1}{2} & 0\\ 0 & 1}\am{rr}{4 & -1\\ -3 & 1} = \am{rr}{2 & -\dfrac{1}{2}\\ -3 & 1}.
+\]
+The formula of Section~\ref{sec:inv2} gives the same: $ad - bc = 8 - 6 = 2$, and
+\[
+\frac{1}{2}\am{rr}{4 & -1\\ -6 & 2} = \am{rr}{2 & -\dfrac{1}{2}\rule[-2.2ex]{0pt}{5.6ex}\\ -3 & 1}.
+\]
+Undoing the steps in reverse order gives $A$:
+\[
+A = E_1^{-1}E_2^{-1}E_3^{-1} = \am{rr}{1 & 0\\ 3 & 1}\am{rr}{1 & 1\\ 0 & 1}\am{rr}{2 & 0\\ 0 & 1}.
+\]
+In words, $A$ is ``stretch by $2$ in the $x_1$-direction, then a horizontal shear, then a vertical shear''.
+\end{example}
+
+\begin{checkpoint}{4}
+\begin{practice}{4}
+\item \lev1 Which of these are elementary matrices? For each one that is, name the row operation.
+\[
+\text{(a) } \am{rr}{1 & 0\\ 0 & -4} \qquad
+\text{(b) } \am{rrr}{1 & 0 & 0\\ 0 & 0 & 1\\ 0 & 1 & 0} \qquad
+\text{(c) } \am{rr}{1 & 2\\ 0 & 3} \qquad
+\text{(d) } \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 5 & 0 & 1}
+\]
+\item \lev1 Write the $3 \times 3$ elementary matrix and its inverse for each row operation.
+  \begin{probs}
+  \item \op{R_3 \leftarrow R_3 + 4R_2}
+  \item \op{R_1 \leftrightarrow R_3}
+  \item \op{R_2 \leftarrow -2R_2}
+  \end{probs}
+\item \lev2 Let $E = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ -3 & 0 & 1}$ and $A = \am{rr}{1 & 2\\ 0 & 1\\ 3 & 4}$. Find $EA$, and say which row operation it does to $A$.
+\item \lev2 Let $A = \am{rr}{1 & 3\\ 2 & 7}$. Row reduce $A$ to $I$, write $A^{-1}$ as a product of elementary matrices and compute it. Then write $A$ as a product of elementary matrices.
+\item \lev3 Write $A = \am{rr}{0 & 2\\ 1 & 0}$ as a product of two elementary matrices. Describe $A$ as ``a reflection followed by a stretch'', and draw what it does to the unit square.
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,19 @@
+%==================================================
+\subsection*{Checkpoint 10}
+
+\ansitem{10.1} $\rank A = 3$ (the number of pivots). $\dim \Nul A = 6 - 3 = 3$. $\dim \Row A = \rank A = 3$. $\rank A^T = \dim \Row A = 3$.
+
+\ansitem{10.2}
+\gen{a10_2}
+Two pivots, so $\rank A = 2$ and $\dim \Row A = 2$. One free variable ($x_2$), so $\dim \Nul A = 1$. \emph{Check:} $2 + 1 = 3$ columns.~\checkmark
+
+\ansitem{10.3} $\dim \Nul A = 7 - 5 = 2$. Yes: $\dim \Col A = 5$, so $\Col A$ is a $5$-dimensional subspace of $\R^5$, which is all of $\R^5$. Every $\vb{b}$ is in $\Col A$.
+
+\ansitem{10.4} A $3 \times 5$ matrix has $\rank A \le 3$ (at most one pivot per row), so $\dim \Nul A = 5 - \rank A \ge 2$. A $1$-dimensional null space is impossible. A $5 \times 3$ matrix can have one: it needs $\rank A = 3 - 1 = 2$, for example
+\[
+A = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 0}, \qquad \Nul A = \Span\{(0, 0, 1)\}.
+\]
+
+\ansitem{10.5} Yes. The coefficient matrix $A$ is $6 \times 8$. The two solutions form a basis of $\Nul A$, so $\dim \Nul A = 2$ and $\rank A = 8 - 2 = 6$. Then $\Col A$ is a $6$-dimensional subspace of $\R^6$, so $\Col A = \R^6$, and $A\vb{x} = \vb{b}$ has a solution for every $\vb{b}$.
+
+\ansitem{10.6} By Problem~4.5, $\Col(AB)$ is a subspace of $\Col A$. A subspace cannot have a larger dimension than the space that contains it (a basis of the smaller space is an independent set in the larger one, so it has at most $\dim \Col A$ vectors). So $\rank(AB) = \dim \Col(AB) \le \dim \Col A = \rank A$.

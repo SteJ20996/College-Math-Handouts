@@ -1,0 +1,141 @@
+\section{Adding Vectors and Multiplying by Scalars}\label{sec:arith}
+
+There are two basic operations on vectors: adding two vectors, and multiplying a vector by a number. Both have a simple picture.
+
+\subsection{Addition: the parallelogram rule}
+
+\textbf{The picture.} To add $\vb{u}$ and $\vb{v}$, place the tail of $\vb{v}$ at the tip of $\vb{u}$. The arrow from the origin to the new tip is $\vb{u} + \vb{v}$ (``tip to tail''). If instead we draw both arrows from the origin, then $\vb{u} + \vb{v}$ is the diagonal of the parallelogram they make (``parallelogram rule''). Both pictures give the same arrow.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>={Stealth[length=3mm]}]
+\begin{scope}
+\draw[black!12] (-0.5,-0.5) grid (4.5,4.5);
+\draw[->,thick] (-0.5,0) -- (4.8,0) node[right] {$x_1$};
+\draw[->,thick] (0,-0.5) -- (0,4.8) node[above] {$x_2$};
+\draw[->,very thick,lA] (0,0) -- (2,1) node[midway,below right,font=\small] {$\vb{u}$};
+\draw[->,very thick,lB] (2,1) -- (3,4) node[midway,right,font=\small] {$\vb{v}$};
+\draw[->,very thick,black] (0,0) -- (3,4) node[above,font=\small] {$\vb{u} + \vb{v}$};
+\node[font=\small\bfseries] at (2,-1.2) {(a) Tip to tail};
+\end{scope}
+\begin{scope}[xshift=7.5cm]
+\draw[black!12] (-0.5,-0.5) grid (4.5,4.5);
+\draw[->,thick] (-0.5,0) -- (4.8,0) node[right] {$x_1$};
+\draw[->,thick] (0,-0.5) -- (0,4.8) node[above] {$x_2$};
+\draw[dashed,lB] (2,1) -- (3,4);
+\draw[dashed,lA] (1,3) -- (3,4);
+\draw[->,very thick,lA] (0,0) -- (2,1) node[below right,font=\small] {$\vb{u} = \cv{2\\1}$};
+\draw[->,very thick,lB] (0,0) -- (1,3) node[left,font=\small] {$\vb{v} = \cv{1\\3}$};
+\draw[->,very thick,black] (0,0) -- (3,4) node[above right,font=\small] {$\vb{u} + \vb{v} = \cv{3\\4}$};
+\node[font=\small\bfseries] at (2,-1.2) {(b) Parallelogram rule};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\textbf{The algebra.} In the picture, $\vb{u}$ moves 2 right and 1 up, and $\vb{v}$ moves 1 right and 3 up. Together they move $2 + 1 = 3$ right and $1 + 3 = 4$ up. So we simply add the entries:
+\[
+\cv{2\\1} + \cv{1\\3} = \cv{2 + 1\\ 1 + 3} = \cv{3\\4}.
+\]
+
+\subsection{Scalar multiplication: stretching and flipping}
+
+\textbf{The picture.} Multiplying $\vb{u}$ by a number $c$ stretches or shrinks the arrow by the factor $|c|$. If $c$ is negative, the arrow also flips to point the opposite way. All the multiples $c\vb{u}$ lie on one line through the origin.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>={Stealth[length=3mm]}]
+\draw[black!12] (-4.5,-2.5) grid (6.5,3.5);
+\draw[->,thick] (-4.5,0) -- (6.8,0) node[right] {$x_1$};
+\draw[->,thick] (0,-2.5) -- (0,3.8) node[above] {$x_2$};
+\draw[black!35,thin] (-4.5,-2.25) -- (6.5,3.25);
+\draw[->,line width=3.2pt,lA!35] (0,0) -- (4,2);
+\node[font=\small,lA,above left] at (4,2.05) {$2\vb{u}$};
+\draw[->,very thick,lA] (0,0) -- (2,1) node[above left,font=\small] {$\vb{u}$};
+\draw[->,very thick,lC] (0,0) -- (1,0.5);
+\node[font=\small,lC,anchor=north west,fill=white,inner sep=1pt] at (1.15,0.42) {$\tfrac{1}{2}\vb{u}$};
+\draw[->,line width=3.2pt,lB!45] (0,0) -- (-3,-1.5);
+\node[font=\small,lB,above left] at (-2.9,-1.45) {$-\tfrac{3}{2}\vb{u}$};
+\draw[->,very thick,warnc] (0,0) -- (-2,-1);
+\node[font=\small,warnc,anchor=north west,fill=white,inner sep=1pt] at (-1.85,-1.05) {$-\vb{u}$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{The algebra.} We multiply every entry by $c$:
+\[
+2\cv{2\\1} = \cv{4\\2}, \qquad \frac{1}{2}\cv{2\\1} = \cv{1\\[2pt] \tfrac{1}{2}}, \qquad (-1)\cv{2\\1} = \cv{-2\\-1}.
+\]
+
+\begin{defbox}{Vector addition and scalar multiplication}
+For vectors $\vb{u}$ and $\vb{v}$ in $\R^n$ and a number $c$ (a \textbf{scalar}),
+\[
+\vb{u} + \vb{v} = \cv{u_1 + v_1\\ u_2 + v_2\\ \vdots\\ u_n + v_n}, \qquad
+c\vb{u} = \cv{cu_1\\ cu_2\\ \vdots\\ cu_n}.
+\]
+We write $-\vb{u}$ for $(-1)\vb{u}$, and $\vb{u} - \vb{v}$ for $\vb{u} + (-1)\vb{v}$. Only vectors with the same number of entries can be added.
+\end{defbox}
+
+\textbf{Subtraction.} The difference $\vb{u} - \vb{v}$ is the vector that takes you from the tip of $\vb{v}$ to the tip of $\vb{u}$, because $\vb{v} + (\vb{u} - \vb{v}) = \vb{u}$. This is the same rule we used in Worked Example~1.1(b): the arrow from $P$ to $Q$ is $\vb{q} - \vb{p}$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8,>={Stealth[length=3mm]}]
+\draw[black!12] (-0.5,-0.5) grid (5.5,4.5);
+\draw[->,thick] (-0.5,0) -- (5.8,0) node[right] {$x_1$};
+\draw[->,thick] (0,-0.5) -- (0,4.8) node[above] {$x_2$};
+\draw[->,very thick,lA] (0,0) -- (5,2) node[right,font=\small] {$\vb{u} = \cv{5\\2}$};
+\draw[->,very thick,lB] (0,0) -- (1,4) node[left,font=\small] {$\vb{v} = \cv{1\\4}$};
+\draw[->,very thick,black] (1,4) -- (5,2) node[midway,above right,font=\small] {$\vb{u} - \vb{v} = \cv{4\\-2}$};
+\end{tikzpicture}
+\end{center}
+
+\subsection{The rules of vector algebra}
+
+Because the operations are done entry by entry, they obey the familiar rules of arithmetic. For all $\vb{u}$, $\vb{v}$, $\vb{w}$ in $\R^n$ and all scalars $c$, $d$:
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabular}{@{}l@{\hspace{2.2em}}l@{}}
+\toprule
+(1) $\vb{u} + \vb{v} = \vb{v} + \vb{u}$ & (5) $c(\vb{u} + \vb{v}) = c\vb{u} + c\vb{v}$\\
+(2) $(\vb{u} + \vb{v}) + \vb{w} = \vb{u} + (\vb{v} + \vb{w})$ & (6) $(c + d)\vb{u} = c\vb{u} + d\vb{u}$\\
+(3) $\vb{u} + \vb{0} = \vb{u}$ & (7) $c(d\vb{u}) = (cd)\vb{u}$\\
+(4) $\vb{u} + (-\vb{u}) = \vb{0}$ & (8) $1\vb{u} = \vb{u}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Rule (1) is the parallelogram picture: going along $\vb{u}$ then $\vb{v}$ ends at the same corner as going along $\vb{v}$ then $\vb{u}$. You can use these rules to solve vector equations just as you solve equations with numbers.
+
+\begin{example}[Computing with vectors]
+Let $\vb{u} = \cv{1\\-2\\3}$ and $\vb{v} = \cv{4\\0\\-1}$. Compute $2\vb{u} - 3\vb{v}$.
+
+\textbf{Solution.}
+\[
+2\vb{u} - 3\vb{v} = \cv{2\\-4\\6} - \cv{12\\0\\-3} = \cv{2 - 12\\ -4 - 0\\ 6 + 3} = \cv{-10\\-4\\9}.
+\]
+\end{example}
+
+\begin{example}[Solving a vector equation]
+Let $\vb{a} = \cv{3\\-1}$ and $\vb{b} = \cv{5\\7}$. Find the vector $\vb{x}$ such that $2\vb{x} + \vb{a} = \vb{b}$.
+
+\textbf{Solution.} Treat it like an equation with numbers. Subtract $\vb{a}$ from both sides, then multiply by $\frac{1}{2}$:
+\[
+2\vb{x} = \vb{b} - \vb{a} = \cv{2\\8}, \qquad \vb{x} = \frac{1}{2}\cv{2\\8} = \cv{1\\4}.
+\]
+\emph{Check:}
+\[
+2\cv{1\\4} + \cv{3\\-1} = \cv{2 + 3\\ 8 - 1} = \cv{5\\7} \;\checkmark
+\]
+\end{example}
+
+\begin{checkpoint}{2}
+\begin{practice}{2}
+\item \lev1 Let $\vb{u} = \cv{1\\-2}$ and $\vb{v} = \cv{3\\4}$. Compute $\vb{u} + \vb{v}$, \;$3\vb{u}$, \;$\vb{u} - \vb{v}$ and $-2\vb{v}$. On one set of axes, sketch $\vb{u}$, $\vb{v}$ and $\vb{u} + \vb{v}$, and show the parallelogram.
+\item \lev1 Let $\vb{a} = \cv{2\\0\\-1}$, \;$\vb{b} = \cv{1\\3\\4}$ and $\vb{c} = \cv{0\\-1\\2}$. Compute $2\vb{a} - \vb{b} + 3\vb{c}$.
+\item \lev1 A bakery records its daily sales of (bread, muffins, cookies, cakes) as a vector in $\R^4$. On Monday it sold $\vb{s} = (40, 25, 60, 8)$ and on Tuesday $\vb{t} = (35, 30, 55, 10)$. Compute $\vb{s} + \vb{t}$ and $\frac{1}{2}(\vb{s} + \vb{t})$, and say what each vector means.
+\item \lev2 Let $\vb{a} = \cv{1\\-4\\2}$ and $\vb{b} = \cv{2\\1\\-5}$. Find the vector $\vb{x}$ such that $3\vb{x} + \vb{a} = 2\vb{b}$.
+\item \lev2 Find a number $c$ such that $c\cv{2\\-1\\4} = \cv{-6\\3\\-12}$. Then explain why no number $c$ gives $c\cv{2\\-1\\4} = \cv{-6\\3\\12}$.
+\item \lev3 Let $P = (1, 5)$ and $Q = (7, -1)$, with position vectors $\vb{p} = \cv{1\\5}$ and $\vb{q} = \cv{7\\-1}$.
+  \begin{probs}
+  \item Explain why the midpoint $M$ of the segment $PQ$ has position vector $\vb{p} + \frac{1}{2}(\vb{q} - \vb{p}) = \frac{1}{2}(\vb{p} + \vb{q})$, and find $M$.
+  \item Find the two points that divide the segment $PQ$ into three equal parts.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

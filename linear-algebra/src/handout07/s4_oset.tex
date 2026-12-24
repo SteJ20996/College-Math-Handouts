@@ -1,0 +1,127 @@
+\section{Orthogonal Sets and Orthonormal Bases}\label{sec:oset}
+
+\subsection{The picture: a square grid makes coordinates easy}
+
+In Handout 5, Section 8, finding the coordinates of a vector in a basis meant solving a system by row reduction. When the basis vectors are \emph{perpendicular} to each other, there is a much faster way.
+
+Take $\vb{u}_1 = (2, 1)$ and $\vb{u}_2 = (-1, 2)$. They are orthogonal ($-2 + 2 = 0$), so the grid they make is a tilted grid of rectangles, here even squares (Figure~\ref{fig:ogrid}). To find the $\vb{u}_1$-coordinate of a point $\vb{y}$, walk along the $\vb{u}_1$-direction until you are level with $\vb{y}$, that is, drop a perpendicular from $\vb{y}$ onto the $\vb{u}_1$-line. The $\vb{u}_2$-direction is perpendicular to $\vb{u}_1$, so it does not change your position along $\vb{u}_1$ at all. The dot product sees exactly this: dot both sides of $\vb{y} = c_1\vb{u}_1 + c_2\vb{u}_2$ with $\vb{u}_1$:
+\[
+\vb{y} \cdot \vb{u}_1 = c_1\,(\vb{u}_1 \cdot \vb{u}_1) + c_2\,\underbrace{(\vb{u}_2 \cdot \vb{u}_1)}_{0}, \qquad\text{so}\qquad c_1 = \frac{\vb{y} \cdot \vb{u}_1}{\vb{u}_1 \cdot \vb{u}_1}.
+\]
+For $\vb{y} = (4, 7)$: $c_1 = \dfrac{8 + 7}{5} = 3$ and $c_2 = \dfrac{\vb{y} \cdot \vb{u}_2}{\vb{u}_2 \cdot \vb{u}_2} = \dfrac{-4 + 14}{5} = 2$. Indeed $3\vb{u}_1 + 2\vb{u}_2 = (6 - 2,\; 3 + 4) = (4, 7)$. No row reduction was needed.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.6,>={Stealth[length=2.2mm]}]
+\begin{scope}
+\clip (-3.5,-1.5) rectangle (7.5,8.5);
+\draw[black!8] (-4,-2) grid (8,9);
+\begin{scope}[cm={2,1,-1,2,(0,0)}]
+\draw[lA!35] (-6,-6) grid (6,6);
+\end{scope}
+\end{scope}
+\draw[->,black!60] (-3.5,0) -- (7.7,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-1.5) -- (0,8.7) node[above,font=\footnotesize] {$x_2$};
+\draw[black!70,densely dotted,thick] (6,3) -- (4,7) -- (-2,4);
+\draw[vec,lA!80!black] (0,0) -- (6,3) node[right,font=\footnotesize,text=black] {$3\vb{u}_1$};
+\draw[vec,lB] (0,0) -- (-2,4) node[left,font=\footnotesize,text=black] {$2\vb{u}_2$};
+\draw[vec,lA!60!black,line width=2.2pt] (0,0) -- (2,1) node[below right,font=\footnotesize,text=black] {$\vb{u}_1$};
+\draw[vec,lB!80!black,line width=2.2pt] (0,0) -- (-1,2) node[left,font=\footnotesize,text=black] {$\vb{u}_2$};
+\rmark{(0,0)}{(2,1)}{(-1,2)}
+\rmark{(6,3)}{(0,0)}{(4,7)}
+\fill (4,7) circle (3.5pt) node[above right,font=\footnotesize] {$\vb{y} = (4, 7)$};
+\end{tikzpicture}
+\caption{An orthogonal basis $\vb{u}_1 = (2, 1)$, $\vb{u}_2 = (-1, 2)$ makes a grid of squares. The coordinates of $\vb{y}$ are found by dropping perpendiculars: $\vb{y} = 3\vb{u}_1 + 2\vb{u}_2$.}
+\label{fig:ogrid}
+\end{figure}
+
+\subsection{Orthogonal sets and bases}
+
+\begin{defbox}{Orthogonal set, orthogonal basis}
+A set of vectors $\{\vb{u}_1, \ldots, \vb{u}_p\}$ in $\R^n$ is an \textbf{orthogonal set} if every two different vectors in it are orthogonal: $\vb{u}_i \cdot \vb{u}_j = 0$ whenever $i \neq j$. An \textbf{orthogonal basis} of a subspace $W$ is a basis of $W$ that is also an orthogonal set.
+\end{defbox}
+
+\begin{thmbox}{Orthogonal sets are independent}
+If $\{\vb{u}_1, \ldots, \vb{u}_p\}$ is an orthogonal set of \textbf{nonzero} vectors, then it is linearly independent, so it is a basis of the subspace it spans.
+\end{thmbox}
+\emph{Why.} Suppose $c_1\vb{u}_1 + \cdots + c_p\vb{u}_p = \vb{0}$. Dot both sides with $\vb{u}_1$. Every term except the first gives $0$, so $c_1\,(\vb{u}_1 \cdot \vb{u}_1) = 0$. Since $\vb{u}_1 \neq \vb{0}$, $\vb{u}_1 \cdot \vb{u}_1 > 0$, so $c_1 = 0$. In the same way every $c_j = 0$. In the picture, perpendicular directions can never cancel each other out.
+
+\begin{thmbox}{Coordinates in an orthogonal basis}
+Let $\{\vb{u}_1, \ldots, \vb{u}_p\}$ be an orthogonal basis of a subspace $W$. Every $\vb{y}$ in $W$ is
+\[
+\vb{y} = c_1\vb{u}_1 + \cdots + c_p\vb{u}_p \qquad\text{with}\qquad c_j = \frac{\vb{y} \cdot \vb{u}_j}{\vb{u}_j \cdot \vb{u}_j} \quad (j = 1, \ldots, p).
+\]
+\end{thmbox}
+
+\begin{example}[An orthogonal basis of $\R^3$]\label{ex:oset}
+Let $\vb{u}_1 = (3, 1, 1)$, $\vb{u}_2 = (-1, 2, 1)$ and $\vb{u}_3 = (-1, -4, 7)$. Show that $\{\vb{u}_1, \vb{u}_2, \vb{u}_3\}$ is an orthogonal basis of $\R^3$, and write $\vb{y} = (6, 1, -8)$ as a combination of $\vb{u}_1$, $\vb{u}_2$, $\vb{u}_3$.
+
+\textbf{Solution.} Check all three pairs:
+\[
+\vb{u}_1 \cdot \vb{u}_2 = -3 + 2 + 1 = 0, \qquad \vb{u}_1 \cdot \vb{u}_3 = -3 - 4 + 7 = 0, \qquad \vb{u}_2 \cdot \vb{u}_3 = 1 - 8 + 7 = 0.
+\]
+So the set is orthogonal. Its three vectors are nonzero, so they are independent, and three independent vectors in $\R^3$ form a basis (Handout 5, Section 9). Now the coordinates:
+\begin{align*}
+\vb{y} \cdot \vb{u}_1 &= 18 + 1 - 8 = 11, & \vb{u}_1 \cdot \vb{u}_1 &= 11, & c_1 &= \frac{11}{11} = 1,\\
+\vb{y} \cdot \vb{u}_2 &= -6 + 2 - 8 = -12, & \vb{u}_2 \cdot \vb{u}_2 &= 6, & c_2 &= \frac{-12}{6} = -2,\\
+\vb{y} \cdot \vb{u}_3 &= -6 - 4 - 56 = -66, & \vb{u}_3 \cdot \vb{u}_3 &= 66, & c_3 &= \frac{-66}{66} = -1.
+\end{align*}
+So $\vb{y} = \vb{u}_1 - 2\vb{u}_2 - \vb{u}_3$. \emph{Check:} $(3 + 2 + 1,\; 1 - 4 + 4,\; 1 - 2 - 7) = (6, 1, -8)$.~\checkmark
+\end{example}
+
+\subsection{Orthonormal sets}
+
+The formula for $c_j$ is even simpler when every $\vb{u}_j$ has length $1$, because then $\vb{u}_j \cdot \vb{u}_j = 1$.
+
+\begin{defbox}{Orthonormal set, orthonormal basis}
+An \textbf{orthonormal set} is an orthogonal set of \textbf{unit} vectors. An \textbf{orthonormal basis} of $W$ is a basis of $W$ that is an orthonormal set. In an orthonormal basis, the coordinates of $\vb{y}$ are just $c_j = \vb{y} \cdot \vb{u}_j$.
+\end{defbox}
+
+The standard basis $\{\vb{e}_1, \ldots, \vb{e}_n\}$ of $\R^n$ is orthonormal. To make any orthogonal set of nonzero vectors orthonormal, \textbf{normalize} each vector: divide it by its length. Scaling does not change right angles, so the new set is still orthogonal.
+
+\begin{example}[An orthonormal basis of $\R^2$]
+Show that $\vb{u}_1 = \left(\frac{3}{5}, \frac{4}{5}\right)$ and $\vb{u}_2 = \left(-\frac{4}{5}, \frac{3}{5}\right)$ form an orthonormal basis of $\R^2$, and find the coordinates of $\vb{y} = (10, 5)$ in this basis.
+
+\textbf{Solution.} $\vb{u}_1 \cdot \vb{u}_2 = -\frac{12}{25} + \frac{12}{25} = 0$ and $\norm{\vb{u}_1}^2 = \norm{\vb{u}_2}^2 = \frac{9}{25} + \frac{16}{25} = 1$. So the set is orthonormal, and two independent vectors in $\R^2$ form a basis. The coordinates are
+\[
+c_1 = \vb{y} \cdot \vb{u}_1 = 6 + 4 = 10, \qquad c_2 = \vb{y} \cdot \vb{u}_2 = -8 + 3 = -5.
+\]
+\emph{Check:} $10\left(\frac{3}{5}, \frac{4}{5}\right) - 5\left(-\frac{4}{5}, \frac{3}{5}\right) = (6 + 4,\; 8 - 3) = (10, 5)$.~\checkmark
+\end{example}
+
+\begin{example}[Normalizing an orthogonal basis]
+Turn the orthogonal basis of Example~\ref{ex:oset} into an orthonormal basis.
+
+\textbf{Solution.} The lengths are $\norm{\vb{u}_1} = \sqrt{11}$, $\norm{\vb{u}_2} = \sqrt{6}$ and $\norm{\vb{u}_3} = \sqrt{66}$. So an orthonormal basis of $\R^3$ is
+\[
+\cv{\dfrac{3}{\sqrt{11}}\\[10pt] \dfrac{1}{\sqrt{11}}\\[10pt] \dfrac{1}{\sqrt{11}}}, \qquad
+\cv{-\dfrac{1}{\sqrt{6}}\\[10pt] \dfrac{2}{\sqrt{6}}\\[10pt] \dfrac{1}{\sqrt{6}}}, \qquad
+\cv{-\dfrac{1}{\sqrt{66}}\\[10pt] -\dfrac{4}{\sqrt{66}}\\[10pt] \dfrac{7}{\sqrt{66}}}.
+\]
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The formula $c_j = \dfrac{\vb{y} \cdot \vb{u}_j}{\vb{u}_j \cdot \vb{u}_j}$ works \textbf{only} for an orthogonal basis. For a basis such as $(1, 0)$, $(1, 1)$ it gives wrong coordinates; use row reduction there.
+\item An orthogonal set may contain $\vb{0}$, and then it is \textbf{not} independent: $\{(1, 0), (0, 0)\}$ is orthogonal but dependent. The theorem needs nonzero vectors.
+\item Check \textbf{every} pair. With three vectors there are three dot products to compute, with four vectors six.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{4}
+\begin{practice}{4}
+\item \lev1 Which sets are orthogonal?
+  \begin{probs}
+  \item $\{(1, -2, 1),\; (0, 1, 2),\; (-5, -2, 1)\}$
+  \item $\{(2, -7, -1),\; (-6, -3, 9),\; (3, 1, -1)\}$
+  \end{probs}
+\item \lev2 Show that $\{(2, -3),\; (6, 4)\}$ is an orthogonal basis of $\R^2$, and write $\vb{y} = (9, -7)$ as a combination of the two vectors.
+\item \lev2 Use the orthogonal set in Problem 4.1(a) as a basis of $\R^3$, and write $\vb{y} = (-3, -7, 1)$ as a combination of its vectors.
+\item \lev2 Normalize the set in Problem 4.1(a) to get an orthonormal basis of $\R^3$. Then find the coordinates of $\vb{y} = (-3, -7, 1)$ in this orthonormal basis, using only dot products.
+\item \lev3 Let $\{\vb{u}_1, \ldots, \vb{u}_p\}$ be an orthogonal set. Show that
+\[
+\norm{c_1\vb{u}_1 + \cdots + c_p\vb{u}_p}^2 = c_1^2\norm{\vb{u}_1}^2 + \cdots + c_p^2\norm{\vb{u}_p}^2.
+\]
+This is the Pythagorean theorem with many legs. Use it to find $\norm{\vb{y}}$ for $\vb{y}$ in Example~\ref{ex:oset} in a second way.
+\end{practice}
+\end{checkpoint}

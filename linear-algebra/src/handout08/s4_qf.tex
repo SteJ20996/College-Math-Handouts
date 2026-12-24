@@ -1,0 +1,70 @@
+\section{Quadratic Forms}\label{sec:qf}
+
+\subsection{The picture: level curves}
+
+Many quantities in science and statistics are built from squares and products of the variables: energy, distance, variance, the error in least squares. With two variables such a quantity looks like
+\[
+Q(\vb{x}) = 5x_1^2 + 10x_2^2 \qquad \text{or} \qquad Q(\vb{x}) = 6x_1^2 - 4x_1x_2 + 9x_2^2.
+\]
+The best way to see such a function is to draw its \emph{level curves} $Q(\vb{x}) = c$ (Figure~\ref{fig:contours}). For the first one, the level curves are ellipses lined up with the coordinate axes, and we can read off their shape at once: the ellipse $5x_1^2 + 10x_2^2 = 10$ crosses the $x_1$-axis at $\pm\sqrt{2}$ and the $x_2$-axis at $\pm 1$. The second one also has ellipses as level curves, of the \emph{same} shape, but they are tilted, and the cross term $-4x_1x_2$ hides the shape. In Section~\ref{sec:axes} we will remove the cross term by turning the axes, and the tilt in panel (b) will turn out to be along the eigenvectors of the matrix $\sm{6 & -2\\ -2 & 9}$ from Example~\ref{ex:od1}.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig/contours.pdf}
+\caption[]{Level curves $Q(\vb{x}) = 5$, $10$, $20$ and $30$ of two quadratic forms. (a) The ellipses are lined up with the axes. (b) The ellipses have the same shapes as in (a) but are tilted. The purple dashed lines are the lines through $\vb{u}_1 = \frac{1}{\sqrt{5}}(2, 1)$ and $\vb{u}_2 = \frac{1}{\sqrt{5}}(1, -2)$, the unit eigenvectors of $\sm{6 & -2\\ -2 & 9}$; the axes of the ellipses lie along them.}
+\label{fig:contours}
+\end{figure}
+
+\subsection{The definition: $Q(\vb{x}) = \vb{x}^TA\vb{x}$}
+
+\begin{defbox}{Quadratic form}
+A \textbf{quadratic form} on $\mathbb{R}^n$ is a function $Q(\vb{x}) = \vb{x}^TA\vb{x}$, where $A$ is a symmetric $n \times n$ matrix, called the \textbf{matrix of the form}.
+\end{defbox}
+
+For $n = 2$ and $A = \am{cc}{a & b\\ b & c}$,
+\[
+\vb{x}^TA\vb{x} = \am{cc}{x_1 & x_2}\am{c}{ax_1 + bx_2\\ bx_1 + cx_2} = ax_1^2 + 2bx_1x_2 + cx_2^2.
+\]
+This gives the rule for going back and forth between a form and its matrix.
+
+\begin{keybox}[From a form to its symmetric matrix]
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item The coefficient of $x_i^2$ goes on the diagonal, in position $(i, i)$.
+\item The coefficient of the cross term $x_ix_j$ ($i \neq j$) is \textbf{split in half}: half goes in position $(i, j)$ and half in position $(j, i)$.
+\end{itemize}
+\end{keybox}
+
+\begin{example}[Computing $\vb{x}^TA\vb{x}$]\label{ex:qf1}
+Write out $Q(\vb{x}) = \vb{x}^TA\vb{x}$ and find $Q(1, 2)$ for (a) $A = \am{rr}{4 & 0\\ 0 & 3}$ and (b) $A = \am{rr}{3 & -2\\ -2 & 7}$.
+
+\textbf{Solution.} (a) A diagonal matrix gives no cross term: $Q(\vb{x}) = 4x_1^2 + 3x_2^2$, and $Q(1, 2) = 4 + 12 = 16$.
+
+(b) The off-diagonal entries $-2$ and $-2$ add up to the cross-term coefficient $-4$: $Q(\vb{x}) = 3x_1^2 - 4x_1x_2 + 7x_2^2$. So $Q(1, 2) = 3 - 8 + 28 = 23$. \emph{Check} with matrices: $A\vb{x} = (3 - 4, -2 + 14) = (-1, 12)$ and $\vb{x}^TA\vb{x} = 1(-1) + 2(12) = 23$.~\checkmark
+\end{example}
+
+\begin{example}[A form in three variables]\label{ex:qf2}
+Find the matrix of $Q(\vb{x}) = x_1^2 + 2x_2^2 - 3x_3^2 + 4x_1x_2 - 6x_2x_3$, and find $Q(\vb{x})$ for $\vb{x} = (1, -1, 2)$.
+
+\textbf{Solution.} The squares give the diagonal $1$, $2$, $-3$. The term $4x_1x_2$ puts $2$ in positions $(1, 2)$ and $(2, 1)$; the term $-6x_2x_3$ puts $-3$ in positions $(2, 3)$ and $(3, 2)$; there is no $x_1x_3$ term, so positions $(1, 3)$ and $(3, 1)$ hold $0$:
+\[
+A = \am{rrr}{1 & 2 & 0\\ 2 & 2 & -3\\ 0 & -3 & -3}.
+\]
+Then $Q(1, -1, 2) = 1 + 2 - 12 + 4(1)(-1) - 6(-1)(2) = 1 + 2 - 12 - 4 + 12 = -1$. \emph{Check:} $A\vb{x} = (1 - 2, 2 - 2 - 6, 3 - 6) = (-1, -6, -3)$ and $\vb{x} \cdot A\vb{x} = -1 + 6 - 6 = -1$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Do not put the whole cross-term coefficient in one place. For $Q = x_1^2 + 6x_1x_2$, the matrix is $\sm{1 & 3\\ 3 & 0}$, not $\sm{1 & 6\\ 6 & 0}$ (that would give $12x_1x_2$).
+\item $Q(\vb{x})$ is a \emph{number}, not a vector.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{4}
+\begin{practice}{4}
+\item \lev1 Let $A = \am{rr}{5 & 1\\ 1 & -2}$. Write out $\vb{x}^TA\vb{x}$, and find its value at $\vb{x} = (2, 3)$ in two ways.
+\item \lev1 Find the matrix of each form. (a) $Q = 3x_1^2 - 7x_2^2 + 10x_1x_2$. (b) $Q = x_1^2 - x_3^2 + 4x_1x_3 + 6x_2x_3$.
+\item \lev2 Write out the form of $A = \sm{2 & -1 & 0\\ -1 & 3 & 4\\ 0 & 4 & -5}$, and find $Q(1, 1, 1)$.
+\item \lev2 Show that every quadratic form satisfies $Q(c\vb{x}) = c^2Q(\vb{x})$ for every number $c$. For $Q = 6x_1^2 - 4x_1x_2 + 9x_2^2$, use this to find $Q(3, 3)$ from $Q(1, 1)$.
+\item \lev3 Let $B$ be any $n \times n$ matrix. Show that $\vb{x}^TB\vb{x} = \vb{x}^TA\vb{x}$ for $A = \frac{1}{2}(B + B^T)$. (Hint: $\vb{x}^TB\vb{x}$ is a number, so it equals its transpose.) Find $A$ for $B = \sm{1 & 4\\ 0 & 3}$ and write the form.
+\end{practice}
+\end{checkpoint}

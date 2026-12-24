@@ -1,0 +1,89 @@
+\section{Applications: Low-Rank Approximation and Principal Components}\label{sec:apps}
+
+\subsection{The picture: keep the big pieces}
+
+The reduced SVD writes a matrix as a sum of rank-$1$ pieces, largest first:
+\[
+A = \sigma_1\vb{u}_1\vb{v}_1^T + \sigma_2\vb{u}_2\vb{v}_2^T + \cdots + \sigma_r\vb{u}_r\vb{v}_r^T.
+\]
+If the first few $\sigma_j$ are much bigger than the rest, the first few pieces already carry most of $A$. Figure~\ref{fig:lowrank} shows this for a $48 \times 48$ picture, stored as a matrix of gray levels: entry $0$ is white and entry $1$ is black. Its rank is $21$. One piece gives only rough bands; two pieces show the outline of a house; five pieces show the roof, the door and the windows.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.94\textwidth]{fig/lowrank.pdf}
+\caption[]{A $48 \times 48$ picture of a house (right) and the sums of its first $1$, $2$ and $5$ SVD pieces. The rank-$5$ picture needs $5(48 + 48 + 1) = 485$ numbers, about $21\%$ of the $48 \cdot 48 = 2304$ numbers of the original.}
+\label{fig:lowrank}
+\end{figure}
+
+\subsection{The best approximation of lower rank}
+
+To say how close two matrices are, we use the \textbf{size} $\norm{M}$ of a matrix: the square root of the sum of the squares of all its entries. This is the length of $M$ if we read its entries as one long vector. One can show (Problem~11.5) that
+\[
+\norm{A}^2 = \sigma_1^2 + \sigma_2^2 + \cdots + \sigma_r^2.
+\]
+
+\begin{thmbox}{Best low-rank approximation}
+Let $A$ have reduced SVD $\sum_{j=1}^{r}\sigma_j\vb{u}_j\vb{v}_j^T$, and for $k < r$ let
+\[
+A_k = \sigma_1\vb{u}_1\vb{v}_1^T + \cdots + \sigma_k\vb{u}_k\vb{v}_k^T.
+\]
+Then $A_k$ has rank $k$, and among all matrices of rank at most $k$ it is the closest to $A$:
+\[
+\norm{A - A_k}^2 = \sigma_{k+1}^2 + \cdots + \sigma_r^2.
+\]
+\end{thmbox}
+
+We state this without proof. The fraction $(\sigma_1^2 + \cdots + \sigma_k^2)/(\sigma_1^2 + \cdots + \sigma_r^2)$ measures how much of $A$ the approximation keeps. For the house picture it is about $78\%$ for $k = 1$, $88\%$ for $k = 2$ and $96\%$ for $k = 5$. To store $A_k$ we only need the $k$ numbers $\sigma_j$ and the $k$ pairs $\vb{u}_j$, $\vb{v}_j$: that is $k(m + n + 1)$ numbers instead of $mn$.
+
+\begin{example}[A rank-1 approximation]\label{ex:lr1}
+Find the best rank-$1$ approximation $A_1$ of $A = \am{rr}{3 & 0\\ 4 & 5}$, the error $A - A_1$, and the fraction of $\norm{A}^2$ that $A_1$ keeps.
+
+\textbf{Solution.} From Example~\ref{ex:svd1}, $\sigma_1 = 3\sqrt{5}$, $\vb{u}_1 = \frac{1}{\sqrt{10}}(1, 3)$ and $\vb{v}_1 = \frac{1}{\sqrt{2}}(1, 1)$. So
+\[
+A_1 = \sigma_1\vb{u}_1\vb{v}_1^T = \frac{3\sqrt{5}}{\sqrt{20}}\am{rr}{1 & 1\\ 3 & 3} = \frac{3}{2}\am{rr}{1 & 1\\ 3 & 3}, \qquad A - A_1 = \frac{1}{2}\am{rr}{3 & -3\\ -1 & 1}.
+\]
+The error is exactly the second piece $\sigma_2\vb{u}_2\vb{v}_2^T$, and $\norm{A - A_1}^2 = \frac{1}{4}(9 + 9 + 1 + 1) = 5 = \sigma_2^2$.~\checkmark\ Since $\norm{A}^2 = 9 + 0 + 16 + 25 = 50 = 45 + 5$, the approximation keeps $45/50 = 90\%$.
+\end{example}
+
+\subsection{Principal component analysis}
+
+Data often come as points in $\R^n$: for example, a height and a weight for each person. Principal component analysis (PCA) asks: \emph{along which direction do the points spread out most?} (Figure~\ref{fig:pca}.)
+
+\begin{keybox}[PCA in four steps]
+Let the data be $N$ points $\vb{x}_1, \dots, \vb{x}_N$ in $\R^n$.
+\begin{enumerate}[itemsep=1pt,topsep=0pt]
+\item Find the mean $\bar{\vb{x}} = \frac{1}{N}(\vb{x}_1 + \cdots + \vb{x}_N)$, and put the deviations $\vb{x}_k - \bar{\vb{x}}$ as the columns of an $n \times N$ matrix $B$.
+\item Form the \textbf{covariance matrix} $S = \frac{1}{N - 1}BB^T$. It is symmetric and positive semidefinite (Example~\ref{ex:cl3}).
+\item Orthogonally diagonalize $S$. The unit eigenvectors $\vb{u}_1, \vb{u}_2, \dots$ (largest eigenvalue first) are the \textbf{principal directions}.
+\item The eigenvalue $\lambda_j$ is the variance of the data along $\vb{u}_j$. The sum of all the eigenvalues is $\tr S$, the total variance, and $\lambda_1/\tr S$ is the fraction of it along $\vb{u}_1$.
+\end{enumerate}
+\end{keybox}
+
+Step 4 is the constrained optimization of Section~\ref{sec:opt}: the variance of the data along a unit vector $\vb{w}$ is $\vb{w}^TS\vb{w}$, which is largest at $\vb{w} = \vb{u}_1$. In practice one computes the SVD of $B$ instead of forming $S$: if $B = U\Sig V^T$, then $S = \frac{1}{N - 1}U\Sig\Sig^TU^T$, so the principal directions are the left singular vectors of $B$ and $\lambda_j = \sigma_j^2/(N - 1)$.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.56\textwidth]{fig/pca.pdf}
+\caption[]{The five data points of Example~\ref{ex:pca} (blue). The point $(5, 3)$ is both a data point and the mean (black square). The orange line through the mean is the first principal direction $\vb{u}_1 = \frac{1}{\sqrt{5}}(2, 1)$; the gray dotted segments show each point's distance to it. The green dashed line is the second principal direction.}
+\label{fig:pca}
+\end{figure}
+
+\begin{example}[Five points in the plane]\label{ex:pca}
+Find the principal directions of the data $(2, 1)$, $(4, 3)$, $(5, 3)$, $(6, 5)$, $(8, 3)$, and the fraction of the total variance along the first.
+
+\textbf{Solution.} The mean is $\bar{\vb{x}} = \frac{1}{5}(25, 15) = (5, 3)$. The deviations are $(-3, -2)$, $(-1, 0)$, $(0, 0)$, $(1, 2)$, $(3, 0)$, so
+\[
+B = \am{rrrrr}{-3 & -1 & 0 & 1 & 3\\ -2 & 0 & 0 & 2 & 0}, \qquad S = \frac{1}{4}BB^T = \frac{1}{4}\am{rr}{20 & 8\\ 8 & 8} = \am{rr}{5 & 2\\ 2 & 2}.
+\]
+The characteristic equation is $\lambda^2 - 7\lambda + 6 = (\lambda - 6)(\lambda - 1) = 0$. For $\lambda = 6$, $S - 6I = \sm{-1 & 2\\ 2 & -4}$ gives $\vb{u}_1 = \frac{1}{\sqrt{5}}(2, 1)$; for $\lambda = 1$, $\vb{u}_2 = \frac{1}{\sqrt{5}}(1, -2)$. The total variance is $\tr S = 7$, and the first principal direction carries $6/7 \approx 86\%$ of it. So the points lie mostly along a line of slope $\frac{1}{2}$ through $(5, 3)$, as Figure~\ref{fig:pca} shows.
+\end{example}
+
+\begin{checkpoint}{11}
+\begin{practice}{11}
+\item \lev1 Using Problem~9.1, find the best rank-$1$ approximation of $A = \am{rr}{2 & -1\\ 2 & 2}$ and the fraction of $\norm{A}^2$ it keeps.
+\item \lev1 A gray picture is stored as a $100 \times 80$ matrix. How many numbers are needed to store its best rank-$10$ approximation, and what fraction of the original count is that?
+\item \lev2 Find the best rank-$1$ approximation $A_1$ of $A = \sm{3 & 2 & 2\\ 2 & 3 & -2}$ (Example~\ref{ex:svd2}), and compute $\norm{A - A_1}$ in two ways.
+\item \lev2 Find the principal directions of the data $(7, 17)$, $(9, 21)$, $(10, 20)$, $(11, 19)$, $(13, 23)$, and the fraction of the total variance along the first.
+\item \lev3 Show that $\norm{A}^2 = \tr(A^TA)$, and use it to prove $\norm{A}^2 = \sigma_1^2 + \cdots + \sigma_r^2$. Check it for $A = \sm{3 & 2 & 2\\ 2 & 3 & -2}$.
+\end{practice}
+\end{checkpoint}

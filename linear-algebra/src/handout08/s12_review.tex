@@ -1,0 +1,43 @@
+\section{Summary and Mixed Review}\label{sec:review}
+
+\subsection{Key ideas}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.3}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash\bfseries}p{3.4cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+Symmetric matrix & $A^T = A$. Eigenvalues are real, and eigenvectors for different eigenvalues are orthogonal.\\
+Spectral Theorem & $A$ is symmetric $\iff$ $A = PDP^T$ with $P$ orthogonal. Recipe: eigenvalues, eigenspaces, Gram--Schmidt inside a repeated eigenspace, normalize.\\
+Spectral decomposition & $A = \lambda_1\vb{u}_1\vb{u}_1^T + \cdots + \lambda_n\vb{u}_n\vb{u}_n^T$: a weighted sum of projections onto perpendicular lines. Powers: $A^k = \sum\lambda_j^k\vb{u}_j\vb{u}_j^T$.\\
+Quadratic form & $Q(\vb{x}) = \vb{x}^TA\vb{x}$ with $A$ symmetric. Squares go on the diagonal; each cross-term coefficient is split in half.\\
+Principal axes & $\vb{x} = P\vb{y}$ gives $Q = \lambda_1y_1^2 + \cdots + \lambda_ny_n^2$. The columns of $P$ are the axes of the ellipses or hyperbolas $Q = c$.\\
+Classification & All $\lambda > 0$: positive definite. All $\lambda < 0$: negative definite. Both signs: indefinite. All $\lambda \geq 0$: positive semidefinite. $2 \times 2$: look at $\det A$ and $a$.\\
+Constrained optimization & On unit vectors, $\vb{x}^TA\vb{x}$ ranges from $\lambda_n$ (at $\vb{u}_n$) to $\lambda_1$ (at $\vb{u}_1$). With $\vb{x} \perp \vb{u}_1$ the maximum is $\lambda_2$.\\
+Singular values & $\sigma_j = \sqrt{\lambda_j(A^TA)} = \norm{A\vb{v}_j}$, largest first. The semi-axes of the image of the unit circle. Number of nonzero $\sigma_j$ $=$ $\rank A$.\\
+SVD & $A = U\Sig V^T$: $V$ from eigenvectors of $A^TA$, $\vb{u}_j = A\vb{v}_j/\sigma_j$, extend $U$ to an orthonormal basis. $\Sig$ has the size of $A$.\\
+Four subspaces & $\vb{u}_1..\vb{u}_r$: $\Col A$; $\vb{u}_{r+1}..\vb{u}_m$: $\Nul A^T$; $\vb{v}_1..\vb{v}_r$: $\Row A$; $\vb{v}_{r+1}..\vb{v}_n$: $\Nul A$.\\
+Pseudoinverse & $\Ap = V_rD^{-1}U_r^T$. $\xp = \Ap\vb{b}$ is the least-squares solution of smallest length; $A\xp = \proj_{\Col A}\vb{b}$.\\
+Low rank, PCA & $A_k = \sum_{j \leq k}\sigma_j\vb{u}_j\vb{v}_j^T$ is the best rank-$k$ approximation, with $\norm{A - A_k}^2 = \sigma_{k+1}^2 + \cdots$. PCA: eigenvectors of the covariance matrix $S = BB^T/(N - 1)$.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Mixed review}
+
+\begin{practice}{M}
+\item \lev1 Orthogonally diagonalize $A = \am{rr}{4 & -1\\ -1 & 4}$.
+\item \lev1 Find the matrix of $Q = 2x_1^2 - x_2^2 + 3x_3^2 - 6x_1x_2 + x_2x_3$, and find $Q(1, 1, 1)$.
+\item \lev1 Classify (a) $4x_1^2 - 4x_1x_2 + x_2^2$ and (b) $-2x_1^2 + 2x_1x_2 - 3x_2^2$.
+\item \lev1 Find the singular values of $A = \sm{0 & 3\\ 0 & 0\\ 4 & 0}$.
+\item \lev2 Orthogonally diagonalize $A = \sm{1 & -2 & 0\\ -2 & 1 & 0\\ 0 & 0 & 3}$.
+\item \lev2 Find the symmetric matrix $A$ with eigenvalue $2$ for the eigenvector $(1, 1)$ and eigenvalue $6$ for the eigenvector $(1, -1)$. Then use the spectral decomposition to find $A^{-1}$.
+\item \lev2 Find the principal axes of the ellipse $5x_1^2 - 4x_1x_2 + 5x_2^2 = 21$ and the lengths of its semi-axes.
+\item \lev2 Let $A = \sm{3 & 1 & 0\\ 1 & 3 & 0\\ 0 & 0 & 5}$. Find the largest and smallest values of $\vb{x}^TA\vb{x}$ on the unit sphere, and the largest value among unit vectors with $x_3 = 0$.
+\item \lev2 Find an SVD of $A = \am{rr}{4 & 4\\ -3 & 3}$.
+\item \lev2 Find an SVD of $A = \am{rrr}{1 & 0 & 1\\ -1 & 1 & 0}$. (Hint: $(2, -1, 1)$, $(0, 1, 1)$ and $(1, 1, -1)$ are eigenvectors of $A^TA$.)
+\item \lev2 For the matrix $A$ of Problem~M.10 and $\vb{b} = (2, -2)$, find the solution of $A\vb{x} = \vb{b}$ of smallest length. Then write all solutions.
+\item \lev2 Find the best rank-$1$ approximation of the matrix in Problem~M.9, and the fraction of $\norm{A}^2$ it keeps.
+\item \lev2 Find the first principal direction of the data $(1, 1)$, $(2, 4)$, $(3, 2)$, $(4, 5)$, $(5, 3)$, and the fraction of the total variance along it.
+\item \lev3 Let $A$ be positive definite. Show that $A$ is invertible and that $A^{-1}$ is also positive definite.
+\item \lev3 Let $A$ be a square matrix with SVD $A = U\Sig V^T$. Show that $|\det A| = \sigma_1\sigma_2\cdots\sigma_n$. Check this for $A = \sm{3 & 0\\ 4 & 5}$, and explain it with the picture of Figure~\ref{fig:svdmap} (Handout 4, Section 8).
+\end{practice}

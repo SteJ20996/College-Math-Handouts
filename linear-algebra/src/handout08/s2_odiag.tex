@@ -1,0 +1,131 @@
+\section{Orthogonal Diagonalization and the Spectral Theorem}\label{sec:odiag}
+
+\subsection{The picture: turn, stretch, turn back}
+
+In Handout 6, Section 5 we wrote a diagonalizable matrix as $A = PDP^{-1}$, where the columns of $P$ are eigenvectors and $D$ holds the eigenvalues. For a symmetric matrix we can do better. Its eigenvectors are perpendicular (Section~\ref{sec:sym}), so we can scale them to unit length and get an \textbf{orthonormal} set. Then $P$ is an orthogonal matrix (Handout 7, Section 7), and $P^{-1} = P^T$. So
+\[
+A = PDP^T.
+\]
+Read from right to left, this says that $A$ acts in three simple steps (Figure~\ref{fig:pdpt}). First $P^T$ turns the eigenvector axes onto the standard axes; this is a rotation (or a reflection), so it keeps lengths and angles. Then $D$ stretches along the standard axes by the eigenvalues. Then $P$ turns everything back. A symmetric matrix is a pure stretch along a set of perpendicular axes; the axes just happen to be tilted.
+
+\begin{figure}[tbp]
+\centering
+\begin{tikzpicture}[scale=0.78,>={Stealth[length=2mm]}]
+\newcommand{\panel}[4]{%
+\begin{scope}[xshift=#1cm]
+\draw[black!8] (-1.6,-1.2) grid (2.6,3.2);
+\draw[->,black!55] (-1.7,0) -- (2.8,0);
+\draw[->,black!55] (0,-1.3) -- (0,3.4);
+\draw[ucirc] (0,0) circle (1);
+\begin{scope}[cm={#2}]
+\fill[lA!18] (0,0) rectangle (1,1);
+\draw[lA!80!black,thick] (0,0) rectangle (1,1);
+\draw[vec,lB] (0,0) -- (1,0);
+\draw[vec,lC] (0,0) -- (0,1);
+\end{scope}
+\node[font=\small,align=center] at (0.5,-1.85) {#3};
+\node[font=\footnotesize] at (0.5,3.75) {#4};
+\end{scope}}
+\panel{0}{0.7071,0.7071,-0.7071,0.7071,(0,0)}{square on the\\ eigenvector axes}{start}
+\panel{5.2}{1,0,0,1,(0,0)}{turned onto\\ the standard axes}{after $P^T$}
+\panel{10.4}{3,0,0,1,(0,0)}{stretched by\\ $3$ and $1$}{after $D$}
+\panel{15.6}{2.1213,2.1213,-0.7071,0.7071,(0,0)}{turned back:\\ this is $A$ times the square}{after $P$}
+\foreach \x in {2.7,7.9,13.1} \draw[->,thick,black!60] (\x,1.2) -- ++(0.9,0);
+\end{tikzpicture}
+\caption[]{The three steps of $A = PDP^T$ for $A = \sm{2 & 1\\ 1 & 2}$, with $P = \frac{1}{\sqrt{2}}\sm{1 & -1\\ 1 & 1}$ and $D = \sm{3 & 0\\ 0 & 1}$. The orange arrow is $\vb{u}_1 = \frac{1}{\sqrt{2}}(1, 1)$ and the green arrow is $\vb{u}_2 = \frac{1}{\sqrt{2}}(-1, 1)$. In the last panel the orange arrow has become $3\vb{u}_1$ and the green arrow is still $\vb{u}_2$. The gray dashed circle is the unit circle.}
+\label{fig:pdpt}
+\end{figure}
+
+\subsection{The definition and the Spectral Theorem}
+
+\begin{defbox}{Orthogonally diagonalizable}
+An $n \times n$ matrix $A$ is \textbf{orthogonally diagonalizable} if there are an orthogonal matrix $P$ (so $P^{-1} = P^T$) and a diagonal matrix $D$ with
+\[
+A = PDP^T = PDP^{-1}.
+\]
+The columns of $P$ are then $n$ orthonormal eigenvectors of $A$, and the diagonal entries of $D$ are the matching eigenvalues.
+\end{defbox}
+
+One direction is easy. If $A = PDP^T$, then $A^T = (PDP^T)^T = (P^T)^TD^TP^T = PDP^T = A$, using $(XYZ)^T = Z^TY^TX^T$ (Handout 3, Section 11) and $D^T = D$. So \textbf{only a symmetric matrix can be orthogonally diagonalizable}. The surprise is that every symmetric matrix is.
+
+\begin{thmbox}{The Spectral Theorem for symmetric matrices}
+An $n \times n$ matrix $A$ is orthogonally diagonalizable if and only if $A$ is symmetric. Moreover, a symmetric $A$ has these properties.
+\begin{enumerate}[label=(\alph*),itemsep=1pt,topsep=2pt]
+\item $A$ has $n$ real eigenvalues, counted with multiplicity.
+\item For each eigenvalue, the dimension of its eigenspace equals its multiplicity as a root of the characteristic equation.
+\item Eigenspaces for different eigenvalues are orthogonal to each other.
+\item $A$ is orthogonally diagonalizable.
+\end{enumerate}
+\end{thmbox}
+
+Part (b) is why a symmetric matrix never runs short of eigenvectors, which can happen for other matrices (Handout 6, Section 6). The word \emph{spectrum} means the set of eigenvalues; that is where the name comes from. We use the theorem without its proof, which needs more tools than this course has.
+
+\begin{keybox}[How to orthogonally diagonalize a symmetric matrix]
+\begin{enumerate}[itemsep=1pt,topsep=0pt]
+\item Solve $\det(A - \lambda I) = 0$ to find the eigenvalues.
+\item For each eigenvalue, find a basis of its eigenspace $\Nul(A - \lambda I)$.
+\item If an eigenspace has dimension $2$ or more, make its basis orthogonal with Gram--Schmidt (Handout 7, Section 8). Bases of \emph{different} eigenspaces are orthogonal already.
+\item Divide every vector by its length. Put these unit vectors into $P$ and the matching eigenvalues, in the same order, into $D$.
+\end{enumerate}
+\end{keybox}
+
+\begin{example}[A $2 \times 2$ matrix]\label{ex:od1}
+Orthogonally diagonalize $A = \am{rr}{6 & -2\\ -2 & 9}$.
+
+\textbf{Solution.} In Example~\ref{ex:sym2} we found $\lambda_1 = 5$ with $\vb{v}_1 = (2, 1)$ and $\lambda_2 = 10$ with $\vb{v}_2 = (1, -2)$. They are orthogonal, and both have length $\sqrt{5}$. So
+\[
+P = \frac{1}{\sqrt{5}}\am{rr}{2 & 1\\ 1 & -2}, \qquad D = \am{rr}{5 & 0\\ 0 & 10}, \qquad A = PDP^T.
+\]
+\emph{Check:} $PDP^T = \dfrac{1}{5}\am{rr}{2 & 1\\ 1 & -2}\am{rr}{5 & 0\\ 0 & 10}\am{rr}{2 & 1\\ 1 & -2} = \dfrac{1}{5}\am{rr}{10 & 10\\ 5 & -20}\am{rr}{2 & 1\\ 1 & -2} = \dfrac{1}{5}\am{rr}{30 & -10\\ -10 & 45} = A$.~\checkmark
+\end{example}
+
+\begin{example}[A $3 \times 3$ matrix with three different eigenvalues]\label{ex:od2}
+Orthogonally diagonalize $A = \sm{3 & 2 & 0\\ 2 & 4 & 2\\ 0 & 2 & 5}$ from Example~\ref{ex:sym3}.
+
+\textbf{Solution.} We found eigenvalues $7$, $4$ and $1$ with eigenvectors $(1, 2, 2)$, $(2, 1, -2)$ and $(2, -2, 1)$. These are orthogonal, and each has length $\sqrt{1 + 4 + 4} = 3$. So
+\[
+P = \frac{1}{3}\am{rrr}{1 & 2 & 2\\ 2 & 1 & -2\\ 2 & -2 & 1}, \qquad D = \am{rrr}{7 & 0 & 0\\ 0 & 4 & 0\\ 0 & 0 & 1}, \qquad A = PDP^T.
+\]
+\emph{Check that $P$ is orthogonal:} each column has length $1$, and the columns are orthogonal, so $P^TP = I$. Since the eigenvalues are all different, step 3 of the recipe was not needed.
+\end{example}
+
+\begin{example}[A repeated eigenvalue]\label{ex:od3}
+Orthogonally diagonalize $A = \sm{2 & 1 & 1\\ 1 & 2 & 1\\ 1 & 1 & 2}$.
+
+\textbf{Solution.} \emph{Eigenvalues.} Write $t = 2 - \lambda$. Expanding the determinant gives
+\[
+\det(A - \lambda I) = t^3 - 3t + 2 = (t - 1)^2(t + 2).
+\]
+So $t = 1$ (twice) or $t = -2$, that is, $\lambda = 1$ with multiplicity $2$ and $\lambda = 4$ with multiplicity $1$.
+
+\emph{Eigenspaces.} For $\lambda = 4$, row reducing $A - 4I$ gives $x_1 = x_3$ and $x_2 = x_3$, so $\vb{v}_1 = (1, 1, 1)$. For $\lambda = 1$, every row of $A - I$ is $(1, 1, 1)$, so the eigenspace is the plane $x_1 + x_2 + x_3 = 0$, with basis $\vb{w}_2 = (1, -1, 0)$ and $\vb{w}_3 = (1, 0, -1)$. Its dimension is $2$, as part (b) of the theorem promises.
+
+\emph{Gram--Schmidt inside the plane.} $\vb{w}_2 \cdot \vb{w}_3 = 1 \neq 0$, so we set $\vb{v}_2 = \vb{w}_2 = (1, -1, 0)$ and
+\[
+\vb{v}_3 = \vb{w}_3 - \frac{\vb{w}_3 \cdot \vb{v}_2}{\vb{v}_2 \cdot \vb{v}_2}\,\vb{v}_2 = (1, 0, -1) - \frac{1}{2}(1, -1, 0) = \Bigl(\frac{1}{2}, \frac{1}{2}, -1\Bigr), \quad \text{scaled to } (1, 1, -2).
+\]
+
+\emph{Normalize.} The lengths are $\sqrt{3}$, $\sqrt{2}$ and $\sqrt{6}$, so
+\[
+P = \am{ccc}{\dfrac{1}{\sqrt{3}} & \dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{6}}\rule[-2ex]{0pt}{5.2ex}\\ \dfrac{1}{\sqrt{3}} & -\dfrac{1}{\sqrt{2}} & \dfrac{1}{\sqrt{6}}\rule[-2ex]{0pt}{5.2ex}\\ \dfrac{1}{\sqrt{3}} & 0 & -\dfrac{2}{\sqrt{6}}\rule[-2ex]{0pt}{5.2ex}}, \qquad D = \am{rrr}{4 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1}.
+\]
+\emph{Check:} $\vb{v}_1 \cdot \vb{v}_2 = 0$, $\vb{v}_1 \cdot \vb{v}_3 = 1 + 1 - 2 = 0$ and $\vb{v}_2 \cdot \vb{v}_3 = 1 - 1 + 0 = 0$.~\checkmark
+\end{example}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item Forgetting to normalize. With columns $(2, 1)$ and $(1, -2)$, the matrix $P$ has orthogonal columns but is \emph{not} an orthogonal matrix, and $P^{-1} \neq P^T$.
+\item For a repeated eigenvalue, an arbitrary basis of the eigenspace is usually \emph{not} orthogonal. Run Gram--Schmidt inside that eigenspace. Never run it across two eigenspaces: that would change the vectors into non-eigenvectors.
+\item The order of the columns of $P$ must match the order of the eigenvalues in $D$.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{2}
+\begin{practice}{2}
+\item \lev1 Orthogonally diagonalize $A = \am{rr}{1 & 2\\ 2 & 1}$.
+\item \lev1 Orthogonally diagonalize $A = \am{rr}{7 & 2\\ 2 & 4}$.
+\item \lev2 The matrix $A = \sm{2 & 2 & 0\\ 2 & 1 & 2\\ 0 & 2 & 0}$ from Problem~1.3 has eigenvectors $(2, 2, 1)$, $(2, -1, -2)$ and $(1, -2, 2)$. Write $A = PDP^T$.
+\item \lev2 Orthogonally diagonalize $A = \sm{0 & 1 & 1\\ 1 & 0 & 1\\ 1 & 1 & 0}$. (Hint: compare it with Example~\ref{ex:od3}.)
+\item \lev3 A symmetric $3 \times 3$ matrix $A$ has eigenvalue $5$ with eigenvector $(1, 1, 1)$, and eigenvalue $2$ whose eigenspace is the plane $x_1 + x_2 + x_3 = 0$. Find $A$. (Hint: use $P$ from Example~\ref{ex:od3}, or think about which matrix is $2I$ on the plane.)
+\end{practice}
+\end{checkpoint}

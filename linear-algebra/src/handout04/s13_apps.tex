@@ -1,0 +1,103 @@
+\section{Applications: Areas, Volumes and Codes}\label{sec:apps}
+
+\subsection{Area of a triangle}
+
+A triangle is half of a parallelogram. If a triangle has corners $P$, $Q$ and $R$, the edges $Q - P$ and $R - P$ start at the same corner and span a parallelogram with twice the triangle's area. So
+\[
+\text{area of triangle } PQR = \frac{1}{2}\,\bigl|\det\left[\, Q - P \;\;\; R - P \,\right]\bigr|.
+\]
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.62,>={Stealth[length=2.2mm]}]
+\draw[black!10] (-0.5,-0.5) grid (9.5,7.5);
+\draw[->,black!70] (-0.5,0) -- (9.5,0) node[right,font=\small] {$x_1$};
+\draw[->,black!70] (0,-0.5) -- (0,7.5) node[above,font=\small] {$x_2$};
+\fill[lC!12,draw=lC!70!black,dashed] (1,1) -- (5,2) -- (6,7) -- (2,6) -- cycle;
+\fill[lC!40,draw=lC!80!black,thick] (1,1) -- (5,2) -- (2,6) -- cycle;
+\draw[->,line width=1.4pt,lA] (1,1) -- (5,2);
+\draw[->,line width=1.4pt,lB] (1,1) -- (2,6);
+\foreach \p/\n/\pos in {(1,1)/P/below left,(5,2)/Q/below right,(2,6)/R/left} {\fill \p circle (2.2pt) node[\pos,font=\small] {$\n$};}
+\node[font=\small,fill=white,inner sep=1.5pt] at (2.7,3.0) {triangle};
+\node[font=\small,fill=white,inner sep=1.5pt,align=center] at (4.6,5.2) {other half};
+\end{tikzpicture}
+\caption{The triangle $PQR$ with $P = (1, 1)$, $Q = (5, 2)$, $R = (2, 6)$ is half of the parallelogram on $Q - P$ and $R - P$.}
+\label{fig:triangle}
+\end{figure}
+
+\begin{example}[Area of a triangle]
+Find the area of the triangle with corners $P = (1, 1)$, $Q = (5, 2)$ and $R = (2, 6)$ (Figure~\ref{fig:triangle}).
+
+\textbf{Solution.} $Q - P = (4, 1)$ and $R - P = (1, 5)$, so
+\[
+\text{area} = \frac{1}{2}\left|\,\det\am{rr}{4 & 1\\ 1 & 5}\right| = \frac{1}{2}\,|20 - 1| = \frac{19}{2}.
+\]
+\emph{Another way.} Put the three corners as rows, with a $1$ at the end of each row:
+\[
+\det\am{rrr}{1 & 1 & 1\\ 5 & 2 & 1\\ 2 & 6 & 1} = 1(2 - 6) - 1(5 - 2) + 1(30 - 4) = -4 - 3 + 26 = 19,
+\]
+and the area is again $\dfrac{1}{2} \cdot 19 = \dfrac{19}{2}$. (Subtracting row 1 from rows 2 and 3 turns this $3 \times 3$ determinant into the $2 \times 2$ one above.)
+\end{example}
+
+\subsection{Volume of a box in space}
+
+In $\R^3$, three edges $\vb{a}_1$, $\vb{a}_2$, $\vb{a}_3$ from one corner span a slanted box (a \textbf{parallelepiped}, Figure~\ref{fig:cube}). Its volume is $\left|\det\left[\, \vb{a}_1 \;\; \vb{a}_2 \;\; \vb{a}_3 \,\right]\right|$.
+
+\begin{example}[Volume of a parallelepiped]
+Find the volume of the parallelepiped with edges $(1, 0, 2)$, $(2, 1, 0)$ and $(0, 3, 1)$ from the origin.
+
+\textbf{Solution.} Expand along the first row of the matrix whose rows are the edges (by $\det A^T = \det A$, rows or columns give the same number):
+\[
+\det\am{rrr}{1 & 0 & 2\\ 2 & 1 & 0\\ 0 & 3 & 1} = 1(1 - 0) - 0 + 2(6 - 0) = 1 + 12 = 13.
+\]
+The volume is $13$.
+\end{example}
+
+\subsection{Areas of curved regions}
+
+The rule ``a linear move multiplies \emph{every} area by $|\det A|$'' works for any region, not only for parallelograms: cut the region into tiny squares, and each one is multiplied by the same factor.
+
+\begin{example}[Area of an ellipse]
+The matrix $A = \am{rr}{a & 0\\ 0 & b}$ with $a, b > 0$ stretches the unit disk $x_1^2 + x_2^2 \le 1$ into the ellipse
+\[
+\frac{x_1^2}{a^2} + \frac{x_2^2}{b^2} \le 1.
+\]
+Find the area of the ellipse.
+
+\textbf{Solution.} The disk has area $\pi$ and $\det A = ab$, so the ellipse has area $\pi ab$. (Example~8.3 used the same idea.)
+\end{example}
+
+\subsection{Coding messages}
+
+An invertible matrix can scramble a message, and its inverse unscrambles it. Number the letters $A = 1$, $B = 2$, \ldots, $Z = 26$, cut the message into pairs, and multiply each pair by a fixed matrix. Whole-number answers after decoding are guaranteed when the matrix has whole-number entries and $\det A = \pm 1$ (Problem~12.5).
+
+\begin{example}[Encoding and decoding]
+Use $A = \am{rr}{2 & 1\\ 5 & 3}$ to encode the word MATH. Then decode.
+
+\textbf{Solution.} MATH gives the pairs $(13, 1)$ and $(20, 8)$.
+\[
+A\cv{13\\1} = \cv{26 + 1\\ 65 + 3} = \cv{27\\68}, \qquad A\cv{20\\8} = \cv{40 + 8\\ 100 + 24} = \cv{48\\124}.
+\]
+The coded message is $27,\ 68,\ 48,\ 124$. Since $\det A = 6 - 5 = 1$, the inverse is $A^{-1} = \am{rr}{3 & -1\\ -5 & 2}$, and
+\[
+A^{-1}\cv{27\\68} = \cv{81 - 68\\ -135 + 136} = \cv{13\\1}, \qquad A^{-1}\cv{48\\124} = \cv{144 - 124\\ -240 + 248} = \cv{20\\8},
+\]
+which is MATH again.
+\end{example}
+
+\begin{checkpoint}{13}
+\begin{practice}{13}
+\item \lev1 Find the area of the triangle with corners $(0, 0)$, $(4, 1)$ and $(1, 3)$.
+\item \lev1 Find the area of the triangle with corners $(-1, 2)$, $(3, 0)$ and $(2, 5)$.
+\item \lev2 Find the volume of the parallelepiped with edges $(1, 1, 0)$, $(0, 2, 1)$ and $(3, 0, 1)$ from the origin.
+\item \lev2 A message was coded with $A = \am{rr}{2 & 1\\ 5 & 3}$ as in Example~13.4. The coded numbers are $21,\ 60,\ 13,\ 35$. Decode the message.
+\item \lev3
+  \begin{probs}
+  \item Find the area of the ellipse
+  \[
+  \frac{x_1^2}{9} + \frac{x_2^2}{4} \le 1.
+  \]
+  \item Someone codes messages with $B = \am{rr}{2 & 1\\ 4 & 3}$. Find $B^{-1}$ and explain why $\det B = 2$ makes decoding awkward.
+  \end{probs}
+\end{practice}
+\end{checkpoint}

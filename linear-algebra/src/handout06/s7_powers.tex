@@ -1,0 +1,90 @@
+\section{Powers of a Matrix}\label{sec:powers}
+
+\subsection{The picture: repeat the stretch}
+
+Applying a move $k$ times gives the power $A^k$ (Handout 3, Section 10.3). For most matrices, computing $A^{10}$ means nine matrix products. For a diagonal matrix it is easy, because stretching by $2$ ten times is stretching by $2^{10}$:
+\[
+D = \am{cc}{2 & 0\\ 0 & 3}, \qquad D^2 = \am{cc}{4 & 0\\ 0 & 9}, \qquad D^k = \am{cc}{2^k & 0\\ 0 & 3^k}.
+\]
+A diagonalizable matrix is a diagonal matrix in disguise: in the eigenvector grid it only stretches. So $A^k$ stretches by $2^k$ along $\vb{v}_1$ and by $3^k$ along $\vb{v}_2$. In algebra, the middle factors cancel:
+\[
+A^2 = (PDP^{-1})(PDP^{-1}) = PD(P^{-1}P)DP^{-1} = PD^2P^{-1}, \qquad A^3 = PD^3P^{-1}, \qquad\dots
+\]
+
+\begin{keybox}[Powers of a diagonalizable matrix]
+If $A = PDP^{-1}$, then for every $k = 1, 2, 3, \dots$
+\[
+A^k = PD^kP^{-1},
+\]
+and $D^k$ is found by raising each diagonal entry to the $k$th power. To apply $A^k$ to a vector, write the vector in eigenvector coordinates: if $\vb{x} = c_1\vb{v}_1 + \dots + c_n\vb{v}_n$, then
+\[
+A^k\vb{x} = c_1\lambda_1^k\vb{v}_1 + \dots + c_n\lambda_n^k\vb{v}_n.
+\]
+\end{keybox}
+
+\begin{example}[A formula for $A^k$]\label{ex:power}
+Find a formula for $A^k$ when $A = \am{rr}{4 & -2\\ 1 & 1}$, and use it to compute $A^5$.
+
+\textbf{Solution.} From Example~\ref{ex:diag2}, $P = \sm{1 & 2\\ 1 & 1}$, $D = \sm{2 & 0\\ 0 & 3}$ and $P^{-1} = \sm{-1 & 2\\ 1 & -1}$. Then
+\[
+\begin{aligned}
+A^k = \am{cc}{1 & 2\\ 1 & 1}\am{cc}{2^k & 0\\ 0 & 3^k}\am{rr}{-1 & 2\\ 1 & -1}
+&= \am{cc}{2^k & 2 \cdot 3^k\\ 2^k & 3^k}\am{rr}{-1 & 2\\ 1 & -1}\\[4pt]
+&= \am{cc}{-2^k + 2 \cdot 3^k & 2^{k+1} - 2 \cdot 3^k\\ -2^k + 3^k & 2^{k+1} - 3^k}.
+\end{aligned}
+\]
+\emph{Check} with $k = 1$, and then use $2^5 = 32$ and $3^5 = 243$ for $k = 5$:
+\[
+A^1 = \am{rr}{-2 + 6 & 4 - 6\\ -2 + 3 & 4 - 3} = \am{rr}{4 & -2\\ 1 & 1} = A~\checkmark,
+\]
+\[
+A^5 = \am{cc}{-32 + 486 & 64 - 486\\ -32 + 243 & 64 - 243} = \am{rr}{454 & -422\\ 211 & -179}.
+\]
+\end{example}
+
+\begin{example}[Following one vector]\label{ex:follow}
+Let $\vb{x}_0 = (1, 0)$. Find $A^k\vb{x}_0$ for the same $A$, and describe what happens when $k$ is large.
+
+\textbf{Solution.} Write $\vb{x}_0$ in terms of the eigenvectors $\vb{v}_1 = (1, 1)$ and $\vb{v}_2 = (2, 1)$: solving $c_1\vb{v}_1 + c_2\vb{v}_2 = (1, 0)$ gives $c_1 = -1$, $c_2 = 1$, so $\vb{x}_0 = -\vb{v}_1 + \vb{v}_2$. \emph{Check:} $-(1, 1) + (2, 1) = (1, 0)$.~\checkmark{} Then
+\[
+A^k\vb{x}_0 = -2^k\vb{v}_1 + 3^k\vb{v}_2 = \cv{2 \cdot 3^k - 2^k\\ 3^k - 2^k}.
+\]
+(This is the first column of $A^k$, as it should be.) The term $3^k\vb{v}_2$ grows faster than $2^k\vb{v}_1$: the ratio $2^k/3^k = (2/3)^k$ goes to $0$. So for large $k$ the vector $A^k\vb{x}_0$ points more and more along $\vb{v}_2 = (2, 1)$, and its length grows by about a factor $3$ each step. Figure~\ref{fig:follow} shows $A^k\vb{x}_0$ divided by $3^k$, which moves toward $\vb{v}_2$.
+\end{example}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=2.0,>={Stealth[length=2.2mm]}]
+\draw[black!8] (-0.3,-0.3) grid[step=0.5] (2.6,1.4);
+\draw[->,black!60] (-0.3,0) -- (2.7,0) node[right,font=\footnotesize] {$x_1$};
+\draw[->,black!60] (0,-0.3) -- (0,1.5) node[above,font=\footnotesize] {$x_2$};
+\draw[eigl] (-0.3,-0.15) -- (2.7,1.35) node[right,font=\footnotesize,text=keyc] {line of $\vb{v}_2$};
+\draw[eigl,lC!70!black] (-0.3,-0.3) -- (1.4,1.4) node[above,font=\footnotesize,text=lC!60!black] {line of $\vb{v}_1$};
+\foreach \k in {0,...,8} {
+  \pgfmathsetmacro{\xx}{2-(2/3)^\k}\pgfmathsetmacro{\yy}{1-(2/3)^\k}
+  \fill[lB] (\xx,\yy) circle (1.4pt);}
+\node[below,font=\footnotesize] at (1,0) {$\vb{x}_0$};
+\node[left,font=\footnotesize] at (1.30,0.333) {$\frac{1}{3}A\vb{x}_0$};
+\node[below right,font=\footnotesize] at (1.58,0.54) {$\frac{1}{9}A^2\vb{x}_0$};
+\fill[keyc] (2,1) circle (1.6pt) node[above left,font=\footnotesize] {$\vb{v}_2$};
+\end{tikzpicture}
+\caption{The points $A^k\vb{x}_0 / 3^k$ for $k = 0, 1, \dots, 8$ (orange), with $\vb{x}_0 = (1, 0)$. They equal $\vb{v}_2 - (2/3)^k\vb{v}_1$, so they move along a line parallel to $\vb{v}_1$ toward $\vb{v}_2 = (2, 1)$.}
+\label{fig:follow}
+\end{figure}
+
+\begin{warnbox}
+\begin{itemize}[itemsep=1pt,topsep=0pt]
+\item $A^k$ is \textbf{not} found by raising each entry of $A$ to the $k$th power. That works only for diagonal matrices.
+\item In $A^k = PD^kP^{-1}$ only $D$ is raised to the power; $P$ and $P^{-1}$ appear once.
+\end{itemize}
+\end{warnbox}
+
+\begin{checkpoint}{7}
+\begin{practice}{7}
+\item \lev1 Let $D = \am{rr}{2 & 0\\ 0 & -1}$. Find $D^5$ and $D^{100}$.
+\item \lev2 Diagonalize $A = \am{rr}{1 & 1\\ 0 & 2}$ and show that $A^k = \am{cc}{1 & 2^k - 1\\ 0 & 2^k}$. Check your formula for $k = 2$.
+\item \lev2 Use the diagonalization of Problem 5.1 to compute $A^3$ for $A = \am{rr}{2 & 3\\ 4 & 1}$. Check by multiplying $A \cdot A \cdot A$.
+\item \lev2 Let $A$ be the matrix of Problem 5.5. Without multiplying, find $A^{100}$, and explain the answer with the picture.
+\item \lev3 Let $A = \am{rr}{2 & 3\\ 4 & 1}$ and $\vb{x}_0 = (4, -3)$. Write $\vb{x}_0$ in terms of eigenvectors of $A$, find a formula for $A^k\vb{x}_0$, and say along which line $A^k\vb{x}_0$ points when $k$ is large.
+\end{practice}
+\end{checkpoint}

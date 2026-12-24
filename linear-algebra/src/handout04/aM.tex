@@ -1,0 +1,85 @@
+%==================================================
+\subsection*{Mixed review}
+
+\ansitem{M.1} $ad - bc = 8 - 7 = 1$, so the inverse is $\am{rr}{2 & -7\\ -1 & 4}$.
+\emph{Check:}
+\[
+\am{rr}{4 & 7\\ 1 & 2}\am{rr}{2 & -7\\ -1 & 4} = \am{rr}{8 - 7 & -28 + 28\\ 2 - 2 & -7 + 8} = I.~\checkmark
+\]
+
+\ansitem{M.2} $2(1) - (-3)(4) = 2 + 12 = 14$. It is not $0$, so the matrix is invertible.
+
+\ansitem{M.3} The matrix is triangular: $1 \cdot 3 \cdot (-2) = -6$.
+
+\ansitem{M.4}
+\[
+E = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ -2 & 0 & 1}, \qquad E^{-1} = \am{rrr}{1 & 0 & 0\\ 0 & 1 & 0\\ 2 & 0 & 1} \quad (\op{R_3 \leftarrow R_3 + 2R_1}).
+\]
+$E$ is triangular with $1$s on the diagonal, so $\det E = 1$ (a replacement keeps the determinant).
+
+\ansitem{M.5}
+\gen{m5}
+So $A^{-1} = \am{rrr}{3 & -2 & 1\\ -2 & 2 & -1\\ 1 & -1 & 1}$.
+
+\ansitem{M.6} Column 2 has two zeros, so use it. The only nonzero entry is $5$ in position $(3, 2)$, with sign $(-1)^{3+2} = -1$:
+\[
+\det = -5\left|\begin{array}{rr} 2 & 1\\ 3 & -1 \end{array}\right| = -5(-2 - 3) = 25.
+\]
+
+\ansitem{M.7}
+\gen{m7}
+One swap: $\det = (-1)^1 \cdot 1 \cdot 1 \cdot 5 = -5$.
+
+\ansitem{M.8} The coefficient matrix is the $A$ of M.5, and $\vb{b} = (1, 3, 5)$:
+\[
+\vb{x} = A^{-1}\vb{b} = \am{rrr}{3 & -2 & 1\\ -2 & 2 & -1\\ 1 & -1 & 1}\cv{1\\3\\5} = \cv{3 - 6 + 5\\ -2 + 6 - 5\\ 1 - 3 + 5} = \cv{2\\-1\\3}.
+\]
+\emph{Check:} $2 - 1 = 1$, $2 - 2 + 3 = 3$, $-1 + 6 = 5$.~\checkmark
+
+\ansitem{M.9} $A = \am{rrr}{1 & 0 & 2\\ 2 & 1 & 0\\ 0 & 3 & 1}$ is the matrix of Example~13.2, so $\det A = 13$. Put $\vb{b} = (5, 4, 8)$ in column 2:
+\[
+\det A_2(\vb{b}) = \left|\begin{array}{rrr} 1 & 5 & 2\\ 2 & 4 & 0\\ 0 & 8 & 1 \end{array}\right| = 1(4 - 0) - 5(2 - 0) + 2(16 - 0) = 26, \qquad x_2 = \frac{26}{13} = 2.
+\]
+
+\ansitem{M.10} Here $n = 4$:
+\[
+\det(3A) = 3^4(-2) = -162, \quad \det(A^{-1}) = -\frac{1}{2}, \quad \det(A^TA) = (-2)^2 = 4, \quad \det(A^3) = (-2)^3 = -8.
+\]
+
+\ansitem{M.11} $\det A = -1 - 6 = -7$. The image of the unit square has area $7$, and $A$ flips the plane because $\det A < 0$. The disk of radius $2$ has area $4\pi$, so its image has area $7 \cdot 4\pi = 28\pi$.
+
+\ansitem{M.12}
+\gen{m12}
+The multipliers are $2$ and $-1$ in column 1 and $4$ in column 2, so
+\[
+L = \am{rrr}{1 & 0 & 0\\ 2 & 1 & 0\\ -1 & 4 & 1}, \qquad U = \am{rrr}{2 & 3 & 1\\ 0 & 1 & 3\\ 0 & 0 & -2}.
+\]
+Solve $L\vb{y} = \vb{b}$ from the top down: $y_1 = 5$, $y_2 = 17 - 2(5) = 7$, $y_3 = 15 + 5 - 4(7) = -8$.
+Then $U\vb{x} = \vb{y}$ from the bottom up: $-2x_3 = -8$ gives $x_3 = 4$; $x_2 + 3(4) = 7$ gives $x_2 = -5$; $2x_1 + 3(-5) + 4 = 5$ gives $x_1 = 8$.
+So $\vb{x} = (8, -5, 4)$. \emph{Check:} $16 - 15 + 4 = 5$, $32 - 35 + 20 = 17$, $-16 - 5 + 36 = 15$.~\checkmark
+
+\ansitem{M.13} Along row 1:
+\[
+1\left|\begin{array}{cc} 1 & k\\ 0 & 1 \end{array}\right| - k\left|\begin{array}{cc} 0 & k\\ k & 1 \end{array}\right| + 0 = 1 - k(0 - k^2) = 1 + k^3.
+\]
+The matrix is invertible exactly when $k^3 \neq -1$, that is, $k \neq -1$.
+
+\ansitem{M.14}
+(a) False: $A = I$ and $B = -I$ are invertible, but $A + B = 0$ is not.
+(b) True: $\det A = 0$ means $A$ is not invertible, so statement (d) of the Invertible Matrix Theorem fails.
+(c) True: $\det(A^TA) = \det A^T \det A = (\det A)^2 \ge 0$.
+(d) False: $\det(2A) = 2^3 \cdot 2 = 16$.
+(e) True: the inverse operation gives its inverse.
+(f) True: $AB = I$ is statement (k) for $A$, so $A$ is invertible, and then $B = A^{-1}AB = A^{-1}$, so $BA = I$.
+
+\ansitem{M.15} Subtract row 1 from rows 2 and 3 (no change), then expand down column 1:
+\begin{align*}
+\left|\begin{array}{ccc} 1 & a & a^2\\ 0 & b - a & b^2 - a^2\\ 0 & c - a & c^2 - a^2 \end{array}\right|
+&= (b - a)(c^2 - a^2) - (c - a)(b^2 - a^2)\\
+&= (b - a)(c - a)\bigl[(c + a) - (b + a)\bigr] = (b - a)(c - a)(c - b).
+\end{align*}
+The curve passes through the three points when
+\[
+p + qa + ra^2 = y_1, \qquad p + qb + rb^2 = y_2, \qquad p + qc + rc^2 = y_3.
+\]
+This is a system for $(p, q, r)$ whose coefficient matrix is the matrix above. If $a$, $b$, $c$ are different, its determinant is not $0$, so the system has exactly one solution: exactly one such curve.

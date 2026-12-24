@@ -1,0 +1,97 @@
+\section{Independence at a Glance: Special Cases}\label{sec:special}
+
+Often we can decide independence without any row reduction. This section collects the cases that can be seen by inspection, and gives one more way to understand dependence.
+
+\subsection{Sets of one or two vectors}
+
+\begin{itemize}[itemsep=3pt,topsep=2pt]
+\item \textbf{One vector.} $\{\vb{v}\}$ is independent exactly when $\vb{v} \neq \vb{0}$. (If $\vb{v} \neq \vb{0}$, then $x\vb{v} = \vb{0}$ forces $x = 0$. If $\vb{v} = \vb{0}$, then $1\vb{0} = \vb{0}$ is a dependence relation.)
+\item \textbf{Two vectors.} $\{\vb{u}, \vb{v}\}$ is dependent exactly when one of them is a multiple of the other. Geometrically: \textbf{dependent means both lie on one line through the origin}.
+\end{itemize}
+
+\emph{Why the two-vector rule?} If $c_1\vb{u} + c_2\vb{v} = \vb{0}$ with, say, $c_1 \neq 0$, then $\vb{u} = -\frac{c_2}{c_1}\vb{v}$, a multiple of $\vb{v}$. Conversely, if $\vb{u} = k\vb{v}$, then $\vb{u} - k\vb{v} = \vb{0}$ is a dependence relation.
+
+\subsection{Two quick tests for dependence}
+
+\begin{thmbox}{Sets that are always dependent}
+\begin{enumerate}[label=(\arabic*),itemsep=2pt,topsep=2pt]
+\item \textbf{A set containing the zero vector is dependent.} If $\vb{v}_1 = \vb{0}$, then $1\vb{v}_1 + 0\vb{v}_2 + \cdots + 0\vb{v}_p = \vb{0}$ is a dependence relation.
+\item \textbf{Too many vectors.} If a set contains more vectors than each vector has entries ($p > n$ vectors in $\R^n$), the set is dependent.
+\end{enumerate}
+\end{thmbox}
+
+\emph{Why (2)?} The matrix $A = \left[\begin{array}{ccc} \vb{v}_1 & \cdots & \vb{v}_p\end{array}\right]$ is $n \times p$. It has at most $n$ pivots (at most one per row), but $p > n$ columns. So some column has no pivot, there is a free variable, and $A\vb{x} = \vb{0}$ has a nontrivial solution. For example, any three vectors in $\R^2$ are dependent, and any five vectors in $\R^4$ are dependent.
+
+\begin{warnbox}[Careful: these tests only work one way]
+Having $p \le n$ vectors does \emph{not} make a set independent. For example, $\left\{\cv{1\\2\\3}, \cv{2\\4\\6}\right\}$ has only two vectors in $\R^3$, but it is dependent (the second is twice the first). When none of the quick tests applies, row reduce.
+\end{warnbox}
+
+\subsection{What dependence really means}
+
+\begin{thmbox}{Characterization of dependent sets}
+A set $\{\vb{v}_1, \ldots, \vb{v}_p\}$ of two or more vectors is linearly dependent \quad$\Longleftrightarrow$\quad at least one of the vectors is a linear combination of the others.
+\end{thmbox}
+
+\emph{Why?} If $c_1\vb{v}_1 + \cdots + c_p\vb{v}_p = \vb{0}$ and some weight $c_j \neq 0$, divide by $c_j$ and solve for $\vb{v}_j$: it is a combination of the others. Conversely, if, say, $\vb{v}_3 = 2\vb{v}_1 - \vb{v}_2$, then $2\vb{v}_1 - \vb{v}_2 - \vb{v}_3 = \vb{0}$ is a dependence relation (the weight on $\vb{v}_3$ is $-1 \neq 0$).
+
+\begin{keybox}[Key idea: dependence and span]
+If one vector is a combination of the others, removing it does not change the span. So a \textbf{dependent set has a redundant vector}, and an \textbf{independent set has none}: each of its vectors adds a new direction. This is exactly what Figure~\ref{fig:indep3d} shows.
+\end{keybox}
+
+\begin{example}[Not every vector has to be redundant]
+Let $\vb{u} = \cv{1\\0}$, $\vb{v} = \cv{2\\0}$ and $\vb{w} = \cv{0\\1}$. The set $\{\vb{u}, \vb{v}, \vb{w}\}$ is dependent (three vectors in $\R^2$), and indeed $\vb{v} = 2\vb{u}$. But $\vb{w}$ is \emph{not} a combination of $\vb{u}$ and $\vb{v}$: every combination of $\vb{u}$ and $\vb{v}$ has second entry $0$. So ``dependent'' means \emph{at least one} vector is a combination of the others, not \emph{every} vector.
+\end{example}
+
+\begin{example}[Deciding by inspection]
+Decide whether each set is linearly independent, without row reduction.
+\[
+\text{(a) } \left\{\cv{3\\-6}, \cv{-1\\2}\right\} \quad
+\text{(b) } \left\{\cv{2\\5}, \cv{1\\3}\right\} \quad
+\text{(c) } \left\{\cv{1\\4\\0}, \cv{0\\0\\0}, \cv{5\\2\\1}\right\} \quad
+\text{(d) } \left\{\cv{1\\2}, \cv{3\\1}, \cv{0\\5}\right\}
+\]
+
+\textbf{Solution.} (a) Dependent: $\cv{3\\-6} = -3\cv{-1\\2}$. \;(b) Independent: two vectors, and neither is a multiple of the other ($\frac{2}{1} \neq \frac{5}{3}$). \;(c) Dependent: the set contains $\vb{0}$. \;(d) Dependent: three vectors in $\R^2$.
+\end{example}
+
+\begin{example}[Four vectors in $\R^3$]
+Let $\vb{v}_1 = \cv{1\\0\\1}$, \;$\vb{v}_2 = \cv{0\\1\\1}$, \;$\vb{v}_3 = \cv{1\\1\\0}$, \;$\vb{v}_4 = \cv{2\\3\\5}$. Without computing, why is this set dependent? Then find a dependence relation.
+
+\textbf{Solution.} Four vectors in $\R^3$ are always dependent. To find a relation, row reduce $\left[\begin{array}{cccc} \vb{v}_1 & \vb{v}_2 & \vb{v}_3 & \vb{v}_4\end{array}\right]$:
+\gen{ex10_3}
+The free variable is $x_4$; the RREF gives $x_1 = -2x_4$, $x_2 = -3x_4$, $x_3 = 0$. Taking $x_4 = -1$:
+\[
+2\vb{v}_1 + 3\vb{v}_2 + 0\vb{v}_3 - \vb{v}_4 = \vb{0}, \qquad\text{that is,}\qquad \vb{v}_4 = 2\vb{v}_1 + 3\vb{v}_2.
+\]
+\emph{Check:}
+\[
+2\cv{1\\0\\1} + 3\cv{0\\1\\1} = \cv{2\\3\\5} \;\checkmark
+\]
+\end{example}
+
+\begin{checkpoint}{10}
+\begin{practice}{10}
+\item \lev1 Decide by inspection whether each set is linearly independent. Give the reason.
+\[
+\text{(a) } \left\{\cv{2\\-4}, \cv{-3\\6}\right\} \quad
+\text{(b) } \left\{\cv{1\\2\\3}, \cv{0\\0\\0}, \cv{4\\5\\6}\right\} \quad
+\text{(c) } \left\{\cv{1\\2}, \cv{3\\4}, \cv{5\\6}\right\}
+\]
+\[
+\text{(d) } \left\{\cv{1\\0\\0}, \cv{0\\1\\0}\right\} \quad
+\text{(e) } \left\{\cv{3\\1\\-2}\right\} \quad
+\text{(f) } \left\{\cv{1\\2\\3}, \cv{2\\4\\5}\right\}
+\]
+\item \lev2 Let $\vb{u} = \cv{1\\2\\-1}$ and $\vb{v} = \cv{3\\1\\2}$. Find a vector $\vb{w}$ such that $\{\vb{u}, \vb{v}, \vb{w}\}$ is linearly dependent, and a vector $\vb{w}$ such that it is linearly independent. Justify each choice.
+\item \lev2 Let $\vb{v}_1 = \cv{1\\-1\\0}$, \;$\vb{v}_2 = \cv{2\\1\\3}$, \;$\vb{v}_3 = \cv{0\\1\\1}$, \;$\vb{v}_4 = \cv{3\\1\\5}$. Explain why the set is dependent and find a linear dependence relation.
+\item \lev3 True or false? Give a reason or an example.
+  \begin{probs}
+  \item If $\{\vb{u}, \vb{v}, \vb{w}\}$ is linearly dependent, then $\vb{w}$ is a linear combination of $\vb{u}$ and $\vb{v}$.
+  \item Any four vectors in $\R^3$ are linearly dependent.
+  \item If $\{\vb{u}, \vb{v}\}$ is linearly independent and $\{\vb{u}, \vb{v}, \vb{w}\}$ is linearly dependent, then $\vb{w}$ is in $\Span\{\vb{u}, \vb{v}\}$.
+  \item The columns of a $5 \times 3$ matrix can be linearly independent.
+  \item If $\vb{v}_1, \ldots, \vb{v}_4$ are in $\R^4$ and $\vb{v}_3 = \vb{0}$, then the set is linearly dependent.
+  \end{probs}
+\item \lev3 Suppose $\{\vb{u}, \vb{v}\}$ is linearly independent and $\vb{w}$ is \emph{not} in $\Span\{\vb{u}, \vb{v}\}$. Prove that $\{\vb{u}, \vb{v}, \vb{w}\}$ is linearly independent. \emph{Hint:} in a relation $c_1\vb{u} + c_2\vb{v} + c_3\vb{w} = \vb{0}$, first show that $c_3 = 0$.
+\end{practice}
+\end{checkpoint}

@@ -1,0 +1,11 @@
+from sympy import *
+A=Matrix([[5,5,5],[1,7,-5]]); AAt=A*A.T; print(AAt, factor(AAt.charpoly().as_expr()))
+s1=3*sqrt(10); s2=2*sqrt(15); u1=Matrix([1,1])/sqrt(2); u2=Matrix([1,-1])/sqrt(2)
+print((A.T*Matrix([1,1])).T,(A.T*Matrix([1,-1])).T)
+v1=simplify(A.T*u1/s1); v2=simplify(A.T*u2/s2); v3=Matrix([2,-1,-1])/sqrt(6); print(v1.T,v2.T,A*v3)
+U=Matrix.hstack(u1,u2); V=Matrix.hstack(v1,v2,v3); S=Matrix([[s1,0,0],[0,s2,0]])
+print('SVD',simplify(U*S*V.T-A)==zeros(2,3), simplify(V.T*V)==eye(3))
+Ap=simplify(V[:,:2]*diag(1/s1,1/s2)*U.T); print('A+*60',Ap*60, simplify(Ap-A.pinv())==zeros(3,2))
+print('pieces', simplify(v1*u1.T/s1*30), simplify(v2*u2.T/s2*60), simplify(s1*sqrt(5)*sqrt(2)), simplify(s2*sqrt(30)*sqrt(2)))
+xp=Ap*Matrix([15,3]); print('x+',xp.T, (A*xp).T, sqrt(xp.dot(xp)), xp.dot(Matrix([2,-1,-1])))
+print('nul eqs', Matrix([[1,2,0],[2,-1,5]]).nullspace())
