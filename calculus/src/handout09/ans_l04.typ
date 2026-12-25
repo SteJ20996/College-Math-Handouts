@@ -14,7 +14,7 @@
 #sub[Check 4.3]
 #ans("1.")[Does not factor ($0 - 36 < 0$). Arctan form with $a = 3$: \ $display(1/3) arctan(display(x/3)) + C$.]
 #ans("2.")[Does not factor. $u = x^2 + 9$, $4x dif x = 2 dif u$: \ $2 ln(x^2 + 9) + C$.]
-#ans("3.")[Factors: $(x - 1)(x + 3)$; $A = display(1/4)$, $B = -display(1/4)$. \ $display(1/4) ln abs(display((x - 1)/(x + 3))) + C$.]
+#ans("3.")[Factors: $(x - 3)(x + 5)$; $A = display(1/8)$, $B = -display(1/8)$. \ $display(1/8) ln abs(display((x - 3)/(x + 5))) + C$.]
 #ans("4.")[Does not factor ($4 - 8 < 0$). $(x + 1)^2 + 1$, $u = x + 1$: \ $arctan(x + 1) + C$.]
 #sub[Check 4.4]
 #ans("1.")[Substitution: $u = x^2 + 2x + 5$, $(x + 1) dif x = display(1/2) dif u$. \ $display(1/2) ln(x^2 + 2x + 5) + C$.]

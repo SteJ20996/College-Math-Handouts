@@ -145,7 +145,7 @@ Some quadratics have no real roots, so they do not split into linear factors. Ex
   #grid(columns: (1fr, 1fr), column-gutter: 16pt,
   [
     #set enum(start: 3)
-    + $integral display(1/(x^2 + 2x - 3)) dif x$
+    + $integral display(1/(x^2 + 2x - 15)) dif x$
   ],
   [
     #set enum(start: 4)
