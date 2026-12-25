@@ -76,24 +76,24 @@ def p07_steps():
     done(fig, "p07_steps")
 
 
-# ---------- Example 7.5: dy/dx = 2x - y, f(0) = 1, two steps of -0.2 (to the left) ----------
+# ---------- Example 7.5: dy/dx = y/2 - x, f(0) = 2, two steps of -0.4 (to the left) ----------
 def p07_left():
-    F = lambda x, y: 2 * x - y
+    F = lambda x, y: y / 2 - x
     fig, ax = plt.subplots(figsize=(2.9, 2.7))
-    boxaxes(ax, (-0.52, 0.12), (0.8, 1.85), xticks=[-0.4, -0.2, 0], yticks=[1, 1.2, 1.4, 1.6, 1.8])
-    ax.set_xticklabels(["$-0.4$", "$-0.2$", "0"])
-    ax.set_yticklabels(["1", "1.2", "1.4", "1.6", "1.8"])
-    slopefield(ax, F, [-0.5, -0.4, -0.3, -0.2, -0.1, 0.0, 0.1], [0.9, 1.1, 1.3, 1.5, 1.7], L=0.5, c="#95a5a6", lw=1.1)
-    f = lambda x: 2 * x - 2 + 3 * np.exp(-x)
-    curve(ax, f, -0.5, 0.1, c=BLUE, lw=2.2)
-    pts = euler(F, 0, 1, Fr(-1, 5), 2)
+    boxaxes(ax, (-1.04, 0.24), (0.7, 2.4), xticks=[-0.8, -0.4, 0], yticks=[1, 1.5, 2])
+    ax.set_xticklabels(["$-0.8$", "$-0.4$", "0"])
+    ax.set_yticklabels(["1", "1.5", "2"])
+    slopefield(ax, F, [-1.0, -0.8, -0.6, -0.4, -0.2, 0.0, 0.2], [0.85, 1.15, 1.45, 1.75, 2.05, 2.3], L=0.5, c="#95a5a6", lw=1.1)
+    f = lambda x: 2 * x + 4 - 2 * np.exp(x / 2)
+    curve(ax, f, -1.0, 0.2, c=BLUE, lw=2.2)
+    pts = euler(F, 0, 2, Fr(-2, 5), 2)
     path(ax, pts)
-    ax.plot([-0.4, -0.4], [1.52, f(-0.4)], color=GRAY, lw=1.1, ls=":", zorder=5)
-    ax.plot([-0.4], [f(-0.4)], "o", ms=5.5, color=BLUE, zorder=7)
-    ax.text(-0.02, 0.96, "$(0, 1)$", fontsize=10, ha="right", va="top", bbox=WB, zorder=8)
-    ax.text(-0.22, 1.15, "$(-0.2, 1.2)$", fontsize=10, ha="right", va="top", bbox=WB, zorder=8)
-    ax.text(-0.512, 1.33, "$(-0.4, 1.52)$", fontsize=10, ha="left", va="top", bbox=WB, zorder=8)
-    ax.text(-0.25, 1.78, "true solution", fontsize=10, color=BLUE, ha="left", va="center", bbox=WB, zorder=8)
+    ax.plot([-0.8, -0.8], [1.12, f(-0.8)], color=GRAY, lw=1.1, ls=":", zorder=5)
+    ax.plot([-0.8], [f(-0.8)], "o", ms=5.5, color=BLUE, zorder=7)
+    ax.text(-0.06, 2.09, "$(0, 2)$", fontsize=10, ha="right", va="bottom", bbox=WB, zorder=8)
+    ax.text(-0.46, 1.66, "$(-0.4, 1.6)$", fontsize=10, ha="right", va="bottom", bbox=WB, zorder=8)
+    ax.text(-1.03, 1.37, "$(-0.8, 1.12)$", fontsize=10, ha="left", va="bottom", bbox=WB, zorder=8)
+    ax.text(-0.52, 1.05, "true solution", fontsize=10, color=BLUE, ha="left", va="center", bbox=WB, zorder=8)
     done(fig, "p07_left")
 
 

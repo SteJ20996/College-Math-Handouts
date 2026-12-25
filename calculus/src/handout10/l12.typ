@@ -184,7 +184,7 @@ An AP free-response question on polar curves usually has four or five parts. One
   + Find the area of the region inside both the circle $r = 2$ and the cardioid $r = 2 + 2 cos theta$.
   + Find the area of the region inside the petal of $r = 2 sin 2 theta$ in the first quadrant and outside the circle $r = 1$.
   + For the limaçon $r = 1 + 2 cos theta$, find $r$ and $display((dif r)/(dif theta))$ at $theta = display((5 pi)/4)$. Is the point moving closer to or farther from the origin there? Explain. (Hint: look at $abs(r)$.)
-  + #block(breakable: false)[*AP style.* Which integral gives the area of the region inside $r = 4 sin theta$ and outside $r = 2$?
-    #choices2([$display(1/2) integral_(pi/6)^((5 pi)/6) (4 sin theta - 2)^2 dif theta$], [$display(1/2) integral_(pi/6)^((5 pi)/6) (16 sin^2 theta - 4) dif theta$], [$display(1/2) integral_0^pi (16 sin^2 theta - 4) dif theta$], [$integral_(pi/6)^((5 pi)/6) (16 sin^2 theta - 4) dif theta$])]
+  + #block(breakable: false)[*AP style.* Which integral gives the area of the region inside $r = 2 sqrt(3) cos theta$ and outside $r = 3$?
+    #choices2([$display(1/2) integral_(-pi/6)^(pi/6) (2 sqrt(3) cos theta - 3)^2 dif theta$], [$display(1/2) integral_(-pi/6)^(pi/6) (12 cos^2 theta - 9) dif theta$], [$display(1/2) integral_(-pi/2)^(pi/2) (12 cos^2 theta - 9) dif theta$], [$integral_(-pi/6)^(pi/6) (12 cos^2 theta - 9) dif theta$])]
   + *AP style.* The cardioid $r = 2 + 2 sin theta$ and the circle $r = 2$ are drawn on the same polar grid. (a) Find the angles in $0 <= theta < 2 pi$ where they meet. (b) Find the area of the region inside the cardioid and outside the circle. (c) Find $display((dif r)/(dif theta))$ for the cardioid at $theta = display((5 pi)/6)$, and say what it means. (d) Find the tangent line to the cardioid at $theta = 0$. (e) Find the #box[$x y$-coordinates] of the points on the cardioid that are $3$ units from the origin.
 ]

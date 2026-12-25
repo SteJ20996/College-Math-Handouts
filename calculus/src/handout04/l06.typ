@@ -139,5 +139,5 @@ Word problems use the same idea. A plan keeps the steps in order.
   + A spherical snowball melts, and its volume shrinks at $2$~#box[cm#super[3]/min]. How fast is the radius changing when $r = 4$~cm?
   + The length of a rectangle grows at $3$~#box[cm/s] and its width shrinks at $2$~#box[cm/s]. When the length is $10$~cm and the width is $6$~cm, how fast is the area changing? Is it increasing or decreasing?
   + When the radius of a sphere is $6$~cm, its volume is growing at $144 pi$~#box[cm#super[3]/s]. (a) How fast is the radius growing? (b) How fast is the surface area $S = 4 pi r^2$ growing at that moment?
-  + *AP style.* The radius of a circle grows at a constant rate of $0.2$~#box[m/s]. What is the rate of increase of the area at the moment when the circumference is $20 pi$~m?
+  + *AP style.* The length of a rectangle is always twice its width, and the width grows at a constant rate of $0.3$~#box[m/s]. What is the rate of increase of the area at the moment when the perimeter is $30$~m?
 ]

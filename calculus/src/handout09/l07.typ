@@ -138,17 +138,17 @@ The method is the same for any equation: only the slope formula changes. Keep th
 To estimate a value to the *left* of the starting point, use a negative step size, such as $Delta x = -0.2$. The formulas do not change. But watch the sign of $Delta y = "slope" dot Delta x$: when you walk to the left along a line with a *positive* slope, you go *down*.
 
 #example("7.5", [Steps to the left])[
-  Let $y = f(x)$ be the solution of $(dif y)/(dif x) = 2x - y$ with $f(0) = 1$. Use Euler's method with two steps of equal size to approximate $f(-0.4)$.
+  Let $y = f(x)$ be the solution of $(dif y)/(dif x) = display(y/2) - x$ with $f(0) = 2$. Use Euler's method with two steps of equal size to approximate $f(-0.8)$.
 
   #grid(columns: (1fr, 35%), column-gutter: 14pt, align: horizon, [
   #set par(justify: false)
-  #sol[ Two equal steps from $x = 0$ to $x = -0.4$ means $Delta x = -0.2$.
+  #sol[ Two equal steps from $x = 0$ to $x = -0.8$ means $Delta x = -0.4$.
   \
-  *Step 1.* At $(0, 1)$ the slope is $0 - 1 = -1$. So $Delta y = (-1)(-0.2) = 0.2$, and the new point is $(-0.2, 1.2)$.
+  *Step 1.* At $(0, 2)$ the slope is $1 - 0 = 1$. So $Delta y = (1)(-0.4) = -0.4$, and the new point is $(-0.4, 1.6)$.
   \
-  *Step 2.* At $(-0.2, 1.2)$ the slope is $-0.4 - 1.2 = -1.6$. So $Delta y = (-1.6)(-0.2) = 0.32$, and the new point is $(-0.4, 1.52)$.]
-  ], fig("p07_left", width: 100%, caption: [Two steps to the left on the slope field of $(dif y)/(dif x) = 2x - y$.]))
-  So $f(-0.4) approx 1.52$. The slopes are negative, so going *left* the path goes *up*. (The true solution is $y = 2x - 2 + 3e^(-x)$, which gives $f(-0.4) approx 1.675$.)
+  *Step 2.* At $(-0.4, 1.6)$ the slope is $0.8 - (-0.4) = 1.2$. So $Delta y = (1.2)(-0.4) = -0.48$, and the new point is $(-0.8, 1.12)$.]
+  ], fig("p07_left", width: 100%, caption: [Two steps to the left on the slope field of $(dif y)/(dif x) = display(y/2) - x$.]))
+  So $f(-0.8) approx 1.12$. The slopes are positive, so going *left* the path goes *down*. (The true solution is $y = 2x + 4 - 2e^(x/2)$, which gives $f(-0.8) approx 1.059$.)
 ]
 
 #check("7.3")[

@@ -242,8 +242,8 @@ For a definite integral, find the antiderivative, then use the Fundamental Theor
   + Evaluate $integral_3^4 display((4x + 2)/(x^2 - 1)) dif x$. Write the answer as one logarithm.
   + For a constant $k > 0$, find $integral display(1/(x^2 - k^2)) dif x$.
   + Find the area of the region between the graph of $y = display(2/(x^2 + 2x))$ and the $x$-axis from $x = 1$ to $x = 4$.
-  + #block(breakable: false, width: 100%)[*AP style.* $integral display(1/((x - 1)(x + 3))) dif x = $
-    #choices2([$display(1/4) ln abs(display((x - 1)/(x + 3))) + C$], [$display(1/4) ln abs(display((x + 3)/(x - 1))) + C$], [$ln abs((x - 1)(x + 3)) + C$], [$ln abs(x - 1) dot ln abs(x + 3) + C$])]
+  + #block(breakable: false, width: 100%)[*AP style.* $integral display(1/((x - 2)(x + 5))) dif x = $
+    #choices2([$display(1/7) ln abs(display((x - 2)/(x + 5))) + C$], [$ln abs(display((x - 2)/(x + 5))) + C$], [$display(1/3) ln abs(display((x - 2)/(x + 5))) + C$], [$display(1/7) ln abs((x - 2)(x + 5)) + C$])]
   + #block(breakable: false, width: 100%)[*AP style.* $integral_0^1 display(1/(x^2 + 3x + 2)) dif x = $
     #choices([$ln display(3/2)$], [$ln display(4/3)$], [$ln 6$], [$display(1/2) ln display(4/3)$])]
 ]

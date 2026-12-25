@@ -35,5 +35,5 @@
 #ans("10.")[By Problem 5: $[3 ln(x - 1) + ln(x + 1)]_3^4$ \ $= (3 ln 3 + ln 5) - (3 ln 2 + ln 4)$ \ $= ln display(135/32) approx 1.440$.]
 #ans("11.")[$1 = A(x + k) + B(x - k)$: $A = display(1/(2k))$, $B = -display(1/(2k))$. \ $display(1/(2k)) ln abs(display((x - k)/(x + k))) + C$.]
 #ans("12.")[$display(2/(x(x + 2)) = 1/x - 1/(x + 2)) > 0$ on $[1, 4]$. \ $[ln display(x/(x + 2))]_1^4 = ln display(4/6) - ln display(1/3)$ \ $= ln 2 approx 0.693$~#box[square units].]
-#ans("13.")[(A). The constants are $display(1/4)$ and $-display(1/4)$, so the integral is $display(1/4) ln abs(x - 1) - display(1/4) ln abs(x + 3) + C$.]
+#ans("13.")[(A). The constants are $display(1/7)$ and $-display(1/7)$, so the integral is $display(1/7) ln abs(x - 2) - display(1/7) ln abs(x + 5) + C$.]
 #ans("14.")[(B). $display(1/((x + 1)(x + 2)) = 1/(x + 1) - 1/(x + 2))$. \ $[ln display((x + 1)/(x + 2))]_0^1 = ln display(2/3) - ln display(1/2) = ln display(4/3)$.]

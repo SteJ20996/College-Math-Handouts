@@ -22,34 +22,34 @@ A full answer always shows the work that leads to a number. In a "justify" or "s
 
 == A function given by its derivatives
 
-#example("12.1", [Derivatives at $x = 1$])[
-  The function $f$ has derivatives of all orders, and $f^((n)) (1) = display(((n + 1)!)/3^n)$ for $n = 0, 1, 2, dots$
+#example("12.1", [Derivatives at $x = -1$])[
+  The function $f$ has derivatives of all orders, and $f^((n)) (-1) = display(((2n + 1) n!)/5^n)$ for $n = 0, 1, 2, dots$
   \
-  (a) Write the third-degree Taylor polynomial for $f$ about $x = 1$.
+  (a) Write the third-degree Taylor polynomial for $f$ about $x = -1$.
   \
-  (b) Write the general term of the Taylor series for $f$ about $x = 1$.
+  (b) Write the general term of the Taylor series for $f$ about $x = -1$.
   \
   (c) Find the interval of convergence of the Taylor series. Justify your answer.
   \
-  (d) Write the second-degree Taylor polynomial for $f'$ about $x = 1$.
+  (d) Write the second-degree Taylor polynomial for $f'$ about $x = -1$.
 
   #sol[ (a) The coefficients are
-  $ c_n = (f^((n)) (1))/(n!) = ((n + 1)!)/(3^n n!) = (n + 1)/3^n, $
-  because $(n + 1)! = (n + 1) dot n!$. So $c_0 = 1$, $c_1 = display(2/3)$, $c_2 = display(3/9 = 1/3)$, $c_3 = display(4/27)$, and
-  $ P_3(x) = 1 + 2/3 (x - 1) + 1/3 (x - 1)^2 + 4/27 (x - 1)^3. $
-  (b) The general term is $display(((n + 1)(x - 1)^n)/3^n)$. (Check: $n = 1$ gives $display(2/3) (x - 1)$.)
+  $ c_n = (f^((n)) (-1))/(n!) = ((2n + 1) n!)/(5^n n!) = (2n + 1)/5^n. $
+  So $c_0 = 1$, $c_1 = display(3/5)$, $c_2 = display(5/25 = 1/5)$, $c_3 = display(7/125)$, and
+  $ P_3(x) = 1 + 3/5 (x + 1) + 1/5 (x + 1)^2 + 7/125 (x + 1)^3. $
+  (b) The general term is $display(((2n + 1)(x + 1)^n)/5^n)$. (Check: $n = 1$ gives $display(3/5) (x + 1)$.)
   \
-  (c) *Radius.* With $a_n = display(((n + 1)(x - 1)^n)/3^n)$,
-  $ abs((a_(n + 1))/(a_n)) = (n + 2)/(n + 1) dot abs(x - 1)/3 -> abs(x - 1)/3 = L. $
-  The series converges when $L < 1$, that is, $abs(x - 1) < 3$, or $-2 < x < 4$. The radius is $R = 3$.
+  (c) *Radius.* With $a_n = display(((2n + 1)(x + 1)^n)/5^n)$,
+  $ abs((a_(n + 1))/(a_n)) = (2n + 3)/(2n + 1) dot abs(x + 1)/5 -> abs(x + 1)/5 = L. $
+  The series converges when $L < 1$, that is, $abs(x + 1) < 5$, or $-6 < x < 4$. The radius is $R = 5$.
   \
-  *Endpoints.* At $x = 4$, $(x - 1)^n = 3^n$, and the series is $sum_(n = 0)^oo (n + 1)$. Its terms go to $oo$, not $0$, so it diverges by the $n$th term test. At $x = -2$, $(x - 1)^n = (-3)^n$, and the series is $sum_(n = 0)^oo (-1)^n (n + 1)$. Its terms do not go to $0$ either ($abs(a_n) = n + 1$), so it diverges by the $n$th term test.
+  *Endpoints.* At $x = 4$, $(x + 1)^n = 5^n$, and the series is $sum_(n = 0)^oo (2n + 1)$. Its terms go to $oo$, not $0$, so it diverges by the $n$th term test. At $x = -6$, $(x + 1)^n = (-5)^n$, and the series is $sum_(n = 0)^oo (-1)^n (2n + 1)$. Its terms do not go to $0$ either ($abs(a_n) = 2n + 1$), so it diverges by the $n$th term test.
   \
-  The interval of convergence is $(-2, 4)$.
+  The interval of convergence is $(-6, 4)$.
   \
   (d) Differentiate $P_3$ term by term:
-  $ 2/3 + 2/3 (x - 1) + 4/9 (x - 1)^2. $
-  This is the second-degree Taylor polynomial for $f'$. (Check: its constant term is $f'(1) = display((2!)/3) = display(2/3)$.)]
+  $ 3/5 + 2/5 (x + 1) + 21/125 (x + 1)^2. $
+  This is the second-degree Taylor polynomial for $f'$. (Check: $f'(-1) = display((3 dot 1!)/5) = display(3/5)$.)]
 ]
 
 == A function given by its series
@@ -88,7 +88,7 @@ A full answer always shows the work that leads to a number. In a "justify" or "s
 
 #check("12.1")[
   + The function $f$ has $f^((n)) (0) = display((n!)/((n + 1)^2 2^n))$ for $n = 0, 1, 2, dots$ (a) Write the first four terms and the general term of the Maclaurin series for $f$. (b) Find its interval of convergence, and justify the endpoints.
-  + Let $f$ be the function of Example 12.1, and let $g(x) = display(integral_1^x f(t) dif t)$. Write the first four nonzero terms and the general term of the Taylor series for $g$ about $x = 1$.
+  + Let $f$ be the function of Example 12.1, and let $g(x) = display(integral_(-1)^x f(t) dif t)$. Write the first four nonzero terms and the general term of the Taylor series for $g$ about $x = -1$.
   + Let $f(x) = display(sum_(n = 0)^oo ((-1)^n x^(2n + 1))/((2n + 1) n!))$. Write the series for $f'(x)$ and name the function it equals. Then find $f'''(0)$.
   + The Maclaurin series for $f$ begins $2 - 3x^2 + 5x^4 - dots.c$ Does $f$ have a relative maximum, a relative minimum, or neither at $x = 0$? Justify your answer.
 ]
@@ -132,7 +132,7 @@ When the question gives only a few derivative values and a bound on a higher der
 ]
 
 #check("12.2")[
-  + The function $f$ has $f(0) = 2$, $f'(0) = -1$, $f''(0) = 6$, and $f'''(0) = 12$. Write $P_3(x)$ about $x = 0$ and use it to estimate $f(0.2)$.
+  + The function $f$ has $f(0) = 1$, $f'(0) = 3$, $f''(0) = -4$, and $f'''(0) = 18$. Write $P_3(x)$ about $x = 0$ and use it to estimate $f(0.2)$.
   + For the function in Problem 1, $abs(f^((4)) (x)) <= 30$ for $0 <= x <= 0.2$. Find the Lagrange error bound for the estimate of $f(0.2)$.
   + For the same function, $f^((4)) (x) < 0$ for $0 <= x <= 0.2$. Is the estimate of $f(0.2)$ too big or too small? Give an interval that must contain $f(0.2)$.
   + The second-degree Taylor polynomial for $g$ about $x = 1$ is $4 + 3(x - 1) - (x - 1)^2$, and $abs(g'''(x)) <= 2$ for all $x$. Use the Lagrange error bound to show that $g(1.3)$ cannot equal $4.8$.

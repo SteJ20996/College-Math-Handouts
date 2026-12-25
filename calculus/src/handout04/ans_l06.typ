@@ -33,4 +33,4 @@
 #ans("11.")[$display(-2 = 4 pi (16) (d r)/(d t))$, so $display((d r)/(d t) = -1/(32 pi) approx -0.00995)$. The radius is decreasing at about $0.00995$~#box[cm/min].]
 #ans("12.")[$A = l w$: $display((d A)/(d t) = (d l)/(d t) w + l (d w)/(d t))$ \ $= 3(6) + 10(-2) = -2$. The area is decreasing at $2$~#box[cm#super[2]/s].]
 #ans("13.")[(a) $display(144 pi = 4 pi (36) (d r)/(d t))$, so $display((d r)/(d t) = 1)$~#box[cm/s]. \ (b) $display((d S)/(d t) = 8 pi r (d r)/(d t) = 48 pi approx 150.8)$~#box[cm#super[2]/s].]
-#ans("14.")[$2 pi r = 20 pi$ gives $r = 10$; $display((d A)/(d t) = 2 pi (10)(0.2) = 4 pi approx 12.57)$~#box[m#super[2]/s].]
+#ans("14.")[The sides are $w$ and $2w$. $6w = 30$ gives $w = 5$. $A = 2w^2$, so $display((d A)/(d t) = 4w (d w)/(d t) = 4(5)(0.3) = 6)$~#box[m#super[2]/s].]
