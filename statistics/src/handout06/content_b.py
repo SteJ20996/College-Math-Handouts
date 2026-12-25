@@ -157,10 +157,11 @@ def part6():
         ("6.2", "Leah walks to the bus stop and then rides the bus to school. Her walking time has mean 6 minutes "
                 "and standard deviation 1.5 minutes. The bus ride has mean 20 minutes and standard deviation "
                 "4 minutes. The two times are independent. Find the mean and standard deviation of her total time."),
-        ("6.3", "Choose a man and a woman at random, independently. Men\u2019s heights $M$ are approximately normal "
-                "with mean 70 inches and standard deviation 3 inches. Women\u2019s heights $W$ are approximately "
-                "normal with mean 65 inches and standard deviation 2.5 inches. Find the probability that the woman "
-                "is taller than the man."),
+        ("6.3", "A bakery makes sourdough loaves and rye loaves. The weights $S$ of sourdough loaves are "
+                "approximately normal with mean 820 grams and standard deviation 15 grams. The weights $R$ of rye "
+                "loaves are approximately normal with mean 790 grams and standard deviation 20 grams. Choose one "
+                "loaf of each kind at random, independently. Find the probability that the rye loaf is heavier than "
+                "the sourdough loaf."),
         ("6.4", "At a chili cook-off, each chili gets a taste score $T$ with mean 7 and standard deviation 1, and a "
                 "look score $L$ with mean 6 and standard deviation 2. The two scores are independent and "
                 "approximately normal. Taste counts more, so the final score is $F = 3T + 2L$.",

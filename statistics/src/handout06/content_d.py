@@ -238,10 +238,10 @@ def answers():
              "<b>5</b>; SD also $\\sqrt{9 + 16}$ = <b>5</b> (variances add for a difference too). (c) Standard "
              "deviations do not add; variances add. 3 + 4 = 7 is too large.")
     A("6.2", "Mean 6 + 20 = <b>26 minutes</b>; SD $\\sqrt{1.5^2 + 4^2} = \\sqrt{18.25}$ \u2248 <b>4.272 minutes</b>.")
-    A("6.3", "Let $D = W - M$. $\\mu_D$ = 65 \u2212 70 = \u22125 and $\\sigma_D = \\sqrt{2.5^2 + 3^2} = "
-             "\\sqrt{15.25}$ \u2248 3.905, and $D$ is approximately normal. "
-             "$P(D > 0)$: $z = \\dfrac{0 - (-5)}{3.905}$ \u2248 1.28. Table: 1 \u2212 0.8997 = <b>0.1003</b>. "
-             f"Calculator: {C('normalcdf(0, 1E99, -5, 3.905)')} = 0.1002.")
+    A("6.3", "Let $D = R - S$. $\\mu_D$ = 790 \u2212 820 = \u221230 and $\\sigma_D = \\sqrt{20^2 + 15^2} = "
+             "\\sqrt{625}$ = 25, and $D$ is approximately normal. "
+             "$P(D > 0)$: $z = \\dfrac{0 - (-30)}{25}$ = 1.20. Table: 1 \u2212 0.8849 = <b>0.1151</b>. "
+             f"Calculator: {C('normalcdf(0, 1E99, -30, 25)')} = 0.1151.")
     A("6.4", "(a) $\\mu_F$ = 3(7) + 2(6) = <b>33</b>. $3T$ has SD 3 and $2L$ has SD 4, so $\\sigma_F = "
              "\\sqrt{3^2 + 4^2}$ = <b>5</b>. (b) 30 and 40 have $z$ = \u22120.60 and 1.40. Table: 0.9192 \u2212 0.2743 = "
              f"<b>0.6449</b>. Calculator: {C('normalcdf(30, 40, 33, 5)')} = 0.6450. "
